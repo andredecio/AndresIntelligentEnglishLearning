@@ -256,7 +256,7 @@ function toggleConditionalFields(moduleType) {
 /**
  * Updates the 'Currently Included Modules' list based on currentActiveRecordInternal.MODULEID_ARRAY.
  */
-export async function updateCurrentChildrenDisplay() { // Export updateCurrentChildrenDisplay
+export async function updateCurrentChildrenDisplay() { 
     if (currentChildrenDisplay) {
         currentChildrenDisplay.innerHTML = '';
     }
@@ -268,35 +268,48 @@ export async function updateCurrentChildrenDisplay() { // Export updateCurrentCh
         return;
     }
 
+    console.log("=== Editor Syllable Diagnostic ===");
+    console.log("Active Record ID:", currentActiveRecordInternal.id);
+    console.log("Database Array (MODULEID_ARRAY):", JSON.stringify(currentActiveRecordInternal.MODULEID_ARRAY));
+
     const childPromises = currentActiveRecordInternal.MODULEID_ARRAY.map(async (childId) => {
         let docSnap = null;
-        // Use the modular 'db' instance and Firestore functions.
         const collectionsToSearch = ['LESSON', 'learningContent', 'syllables', 'phonemes'];
         for (const col of collectionsToSearch) {
             const docRef = doc(db, col, childId);
             docSnap = await getDoc(docRef);
             if (docSnap.exists()) {
                 const data = docSnap.data();
-                return { id: docSnap.id, title: data.TITLE || data.name, type: data.MODULETYPE };
+                const inferredType = data.MODULETYPE || (col === 'syllables' ? 'SYLLABLE' : col === 'phonemes' ? 'PHONEME' : col === 'LESSON' ? 'LESSON' : 'LEARNING_CONTENT');
+                const resolvedTitle = data.TITLE || data.name || data.syllable || data.phoneme || `Untitled (${inferredType})`;
+                return { id: docSnap.id, title: resolvedTitle, type: inferredType, found: true };
             }
         }
-        return { id: childId, title: 'Unknown Module (ID: ' + childId + ')', type: 'Unknown' };
+        return { id: childId, title: `Orphaned/Missing Module (ID: ${childId})`, type: 'Unknown', found: false };
     });
 
     const childrenDetails = await Promise.all(childPromises);
 
+    const parentIds = currentActiveRecordInternal.MODULEID_ARRAY;
+    childrenDetails.sort((a, b) => parentIds.indexOf(a.id) - parentIds.indexOf(b.id));
+
+    console.log("Resolved Children Details:", JSON.stringify(childrenDetails.map(c => c.id)));
+    console.log("=================================");
+
     childrenDetails.forEach(child => {
         const li = document.createElement('li');
-        
+        if (!child.found) li.style.borderLeft = '4px solid #ff4d4d';
+
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
-        checkbox.checked = true; // Checked by default
+        checkbox.checked = child.found; 
         checkbox.className = 'child-module-checkbox';
         checkbox.dataset.id = child.id;
         checkbox.style.marginRight = '8px';
 
         const label = document.createElement('span');
         label.textContent = `${child.title} (${child.type})`;
+        if (!child.found) label.style.color = '#ff4d4d';
 
         li.appendChild(checkbox);
         li.appendChild(label);

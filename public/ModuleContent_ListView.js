@@ -469,7 +469,16 @@ export async function fetchAndRenderChildren(parentId, childIds, level, parentLi
     const children = (await Promise.all(allChildPromises)).filter(Boolean);
     console.log(`DEBUG: Number of valid children fetched for parent ${parentId}: ${children.length}`);
     console.log(`DEBUG: Fetched children data (filtered):`, children);
+	    // 👉 ADD THIS LINE TO ENFORCE SEQUENCE ORDER:
+		 // 🚀 ADD THESE DIAGNOSTIC LOGS HERE:
+    console.log("=== Syllable Sorting Diagnostic ===");
+    console.log("Parent ID:", parentId);
+    console.log("Target Sequence (childIds):", JSON.stringify(childIds));
+    console.log("Before Sorting:", JSON.stringify(children.map(c => c.id)));
 
+    children.sort((a, b) => childIds.indexOf(a.id) - childIds.indexOf(b.id));
+  console.log("After Sorting:", JSON.stringify(children.map(c => c.id)));
+    console.log("==================================");
     const existingNoContent = parentLi.nextElementSibling;
     if (existingNoContent && existingNoContent.classList.contains('no-content-message') && parseInt(existingNoContent.dataset.level) > level) {
         existingNoContent.remove();
@@ -496,16 +505,26 @@ export async function fetchAndRenderChildren(parentId, childIds, level, parentLi
  */
 export async function loadAllAvailableModules(resetLimit = false) { 
     if (resetLimit) {
-        currentLimit = 10; // Reset pagination limit back to 10 for the new parent
+        currentLimit = 10; 
     }
     
-    // Clear old active listeners to prevent memory leaks or duplicate rendering
     unsubscribes.forEach(unsub => unsub());
     unsubscribes = [];
 
     showSpinner(availableModulesList, loadingSpinner);
     
-    const collectionsToFetch = ['COURSE', 'LESSON', 'syllables', 'phonemes'];
+    // 🌟 Fix: Declare activeRecord ONCE here at the top level of this function scope
+    const activeRecord = getCurrentActiveRecord();
+    const activeType = activeRecord?.MODULETYPE;
+
+    const collectionsToFetch = ['COURSE', 'LESSON'];
+
+    if (activeType === 'VOCABULARY') {
+        collectionsToFetch.push('syllables');
+    } else if (activeType === 'SYLLABLE') {
+        collectionsToFetch.push('phonemes');
+    }
+    
     const fetchedMap = new Map(); 
 
     const triggerDisplayUpdate = () => {
@@ -514,13 +533,11 @@ export async function loadAllAvailableModules(resetLimit = false) {
         displayFilteredModules();
     };
 
-    // 1. Listen in real-time to smaller metadata collections
     collectionsToFetch.forEach(colName => {
-        // Only apply a limit to COURSE/LESSON; let syllables and phonemes load fully [1]!
         const isReferenceCol = ['phonemes', 'syllables'].includes(colName);
         const q = isReferenceCol 
-            ? query(collection(db, colName)) // No limit—loads all ~100 documents instantly [1]!
-            : query(collection(db, colName), limit(100)); // COURSE/LESSON stay capped [1]
+            ? query(collection(db, colName)) 
+            : query(collection(db, colName), limit(100)); 
         const unsub = onSnapshot(q, (snapshot) => {
             snapshot.forEach(docSnap => {
                 const data = docSnap.data();
@@ -539,7 +556,6 @@ export async function loadAllAvailableModules(resetLimit = false) {
         unsubscribes.push(unsub);
     });
 
-    // 2. Stream 'learningContent' using the dynamic scrolling limit
     const learningContentQuery = query(collection(db, 'learningContent'), limit(currentLimit));
     
     const unsubLC = onSnapshot(learningContentQuery, (snapshot) => {
@@ -551,10 +567,7 @@ export async function loadAllAvailableModules(resetLimit = false) {
             const data = docSnap.data();
             const inferredType = data.MODULETYPE || getSingularModuleTypeFromCollection('learningContent');
             
-            // 🌟 SKIP child/nested vocabulary modules from showing up at the top level!
-            if (data.isNested === true) {
-                return;
-            }
+            if (data.isNested === true) return;
 
             if (topLevelLearningContentTypes.includes(inferredType)) {
                 fetchedMap.set(docSnap.id, {
@@ -575,26 +588,43 @@ export async function loadAllAvailableModules(resetLimit = false) {
     });
     unsubscribes.push(unsubLC);
 
-    // 3. NEW: If the active record has selected children, explicitly stream them!
-    const activeRecord = getCurrentActiveRecord();
+    // 🌟 Fix: Use the existing activeRecord variable directly (no duplicate 'const'!) [2]
     const currentModuleIds = activeRecord?.MODULEID_ARRAY || [];
 
-    if (currentModuleIds.length > 0) {
-        // Retrieve and stream selected docs instantly, bypassing the scroll limit!
+    let targetChildCollection = null;
+    if (activeRecord) {
+        if (activeType === 'COURSE') {
+            targetChildCollection = 'LESSON';
+        } else if (activeType === 'LESSON') {
+            targetChildCollection = 'learningContent';
+        } else if (activeType === 'VOCABULARY') {
+            targetChildCollection = 'syllables';
+        } else if (activeType === 'SYLLABLE') {
+            targetChildCollection = 'phonemes';
+        } else {
+            targetChildCollection = 'learningContent';
+        }
+    }
+
+    if (currentModuleIds.length > 0 && targetChildCollection) {
         const selectedQuery = query(
-            collection(db, 'learningContent'),
-            where(documentId(), 'in', currentModuleIds.slice(0, 30)) // 'in' handles up to 30 items
+            collection(db, targetChildCollection),
+            where(documentId(), 'in', currentModuleIds.slice(0, 30))
         );
 
         const unsubSelected = onSnapshot(selectedQuery, (snapshot) => {
             snapshot.forEach(docSnap => {
                 const data = docSnap.data();
-                const inferredType = data.MODULETYPE || getSingularModuleTypeFromCollection('learningContent');
+				 // 🌟 FIX: Do not allow nested items to inject themselves into the top-level fetchedMap!
+                if (data.isNested === true || data.parentGroupId || data.vocabularyGroupId) {
+                    return;
+                }
+                const inferredType = data.MODULETYPE || getSingularModuleTypeFromCollection(targetChildCollection);
                 fetchedMap.set(docSnap.id, {
                     id: docSnap.id,
                     ...data,
                     MODULETYPE: inferredType,
-                    collection: 'learningContent'
+                    collection: targetChildCollection
                 });
             });
             triggerDisplayUpdate();
@@ -618,7 +648,6 @@ export function displayFilteredModules() { // Exported
     const currentModuleIds = activeRecord?.MODULEID_ARRAY || [];
 
     let modulesToConsider = [...allAvailableModules];
-
     modulesToConsider = modulesToConsider.filter(module => module.MODULETYPE !== 'COURSE');
 
     if (filterModuleTypeSelect) {
@@ -640,11 +669,9 @@ export function displayFilteredModules() { // Exported
             }
             else if (activeRecord.MODULETYPE === 'LESSON') {
                 modulesToConsider = modulesToConsider.filter(module => module.MODULETYPE !== 'LESSON');
-
                 if (filterModuleTypeSelect.value === 'LESSON') {
                     filterModuleTypeSelect.value = 'all';
                 }
-
                 Array.from(filterModuleTypeSelect.options).forEach(option => {
                     if (option.value === 'LESSON') {
                         option.style.display = 'none';
@@ -680,7 +707,13 @@ export function displayFilteredModules() { // Exported
     filtered.sort((a, b) => {
         const aChecked = currentModuleIds.includes(a.id);
         const bChecked = currentModuleIds.includes(b.id);
-// 1. Primary Sort: Selected Status (records with checkboxes checked appear first)
+
+        // 🚀 👉 STEP 1: If both are checked, sort them strictly by parent array index order! [2]
+        if (aChecked && bChecked) {
+            return currentModuleIds.indexOf(a.id) - currentModuleIds.indexOf(b.id);
+        }
+
+        // 2. Primary Sort: Selected Status (records with checkboxes checked appear first) [2]
         if (aChecked && !bChecked) return -1;
         if (!aChecked && bChecked) return 1;
 
