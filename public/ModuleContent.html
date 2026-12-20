@@ -1,152 +1,536 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Firebase Admin: Module Content</title>
-    <!-- Link to your existing global styles -->
-    <link rel="stylesheet" href="style.css">
-    <!-- Link to the specific styles for this page -->
-    <link rel="stylesheet" href="ModuleContent.css">
-    <!-- Firebase SDKs - These are loaded via the Firebase Hosting reserved URL -->
-	<script src="https://accounts.google.com/gsi/client" async defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Courses &amp; Lessons</title>
+  <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye1" />
+  <script defer src="/js/brandEyeBlink.js?v=eye4"></script>
+  <script defer src="/js/teacherUiI18n.js?v=ti18n1"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="css/LessonBuilderModal.css?v=genie4" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: #060914;
+      color: #f8fafc;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    /* Lock exact 2-column viewport on desktop/laptop screens (>=1024px wide AND >=520px tall, including 125%-scaled Windows laptops!).
+       Phones in Portrait (390x844) & Landscape (844x390) use mobile tabs and scroll naturally! */
+    @media (min-width: 1024px) and (min-height: 520px) {
+      html, body { height: 100%; overflow: hidden; }
+      body.mc-body { height: 100vh; }
+      .mc-course-hidden-stretched { display: none !important; }
+      .mc-lessons-stretched { grid-column: span 12 / span 12 !important; }
+      .mc-stretched-course-pulse {
+        position: relative;
+        border-left: 2.5px solid rgba(125, 211, 252, 0.72) !important;
+        box-shadow:
+          inset 4px 0 18px rgba(56, 189, 248, 0.20),
+          -5px 0 20px rgba(56, 189, 248, 0.18),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12),
+          0 20px 50px rgba(0, 0, 0, 0.42) !important;
+      }
+      /* GPU composite-only (opacity) pulse strip — avoids repainting box-shadow over backdrop-filter */
+      .mc-stretched-course-pulse::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 16px;
+        bottom: 16px;
+        width: 4px;
+        border-radius: 999px;
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(125, 211, 252, 0.9), rgba(253, 224, 71, 0.92), rgba(125, 211, 252, 0.9));
+        animation: mcStretchedCoursePulse 3.2s ease-in-out infinite;
+        will-change: opacity;
+      }
+    }
+    @keyframes mcStretchedCoursePulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.95; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mc-stretched-course-pulse::before { animation: none; opacity: 0.75; }
+    }
+    .mc-course-state-red {
+      background: linear-gradient(160deg, rgba(52, 20, 32, 0.72), rgba(26, 15, 28, 0.76)) !important;
+      border: 1px solid rgba(251, 113, 133, 0.30) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(254, 205, 211, 0.14),
+        inset 0 0 26px rgba(244, 63, 94, 0.06),
+        0 16px 40px rgba(0, 0, 0, 0.38) !important;
+    }
+    .mc-course-state-amber {
+      background: linear-gradient(160deg, rgba(124, 88, 26, 0.54), rgba(68, 48, 19, 0.62)) !important;
+      border: 1px solid rgba(252, 211, 77, 0.42) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(254, 243, 199, 0.24),
+        inset 0 0 28px rgba(251, 191, 36, 0.10),
+        0 16px 40px rgba(0, 0, 0, 0.38) !important;
+    }
+    .mc-course-state-green {
+      background: linear-gradient(160deg, rgba(13, 46, 39, 0.74), rgba(10, 27, 30, 0.78)) !important;
+      border: 1px solid rgba(52, 211, 153, 0.36) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(167, 243, 208, 0.16),
+        inset 0 0 26px rgba(16, 185, 129, 0.07),
+        0 16px 40px rgba(0, 0, 0, 0.38) !important;
+    }
+    .mc-gc-icon-presync {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(203, 213, 225, 0.24);
+      filter: grayscale(65%) saturate(0.75);
+      opacity: 0.62;
+    }
+    .mc-gc-icon-presync:hover {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.52);
+      filter: grayscale(0%) saturate(1);
+      opacity: 1;
+    }
+    .mc-gc-icon-synced {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.44);
+      filter: none;
+      opacity: 1;
+    }
+    .mc-gc-icon-synced:hover {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: rgba(110, 231, 183, 0.68);
+    }
+    .mc-active-course-banner {
+      background: linear-gradient(90deg, rgba(14, 116, 144, 0.32), rgba(30, 58, 138, 0.30) 55%, rgba(180, 132, 34, 0.24));
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(254, 240, 138, 0.22);
+      transition: all 0.2s ease;
+    }
+    .mc-active-course-banner:hover {
+      border-color: rgba(253, 224, 71, 0.65);
+      filter: brightness(1.12);
+    }
+    .mc-locked-input {
+      opacity: 0.72;
+      cursor: not-allowed;
+      background-color: rgba(15, 23, 42, 0.48) !important;
+      border-color: rgba(148, 163, 184, 0.18) !important;
+    }
+    .mc-filter-active {
+      background-color: rgba(127, 29, 29, 0.44) !important;
+      border-color: rgba(248, 113, 113, 0.78) !important;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.25), inset 0 0 12px rgba(239, 68, 68, 0.14);
+    }
+    .mc-mobile-tabs { display: none; }
+    @media (max-width: 1023px), (max-height: 519px) {
+      body.mc-body { height: auto !important; overflow-y: auto !important; }
+      .mc-mobile-tabs { display: flex !important; }
+      .mc-desktop-only { display: none !important; }
+      .mc-panel-hidden-mobile { display: none !important; }
+      #mcCoursePanel, #mcLessonsPanel { grid-column: 1 / -1 !important; }
+      #lessonsList { min-height: 240px; max-height: none; overflow-y: visible; }
+      #courseAttachedLessons { min-height: 90px; max-height: 260px; }
+      #lessonDrawer {
+        position: fixed !important;
+        inset: 10px !important;
+        max-height: calc(100dvh - 20px) !important;
+        overflow-y: auto !important;
+      }
+    }
+    /* Subtle dark internal scrollbars (no chunky white OS scrollbar) */
+    .subtle-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+    }
+    .subtle-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .subtle-scroll::-webkit-scrollbar-track { background: transparent; }
+    .subtle-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.26); border-radius: 999px; }
+    .subtle-scroll::-webkit-scrollbar-thumb:hover { background: rgba(125, 211, 252, 0.45); }
+
+    /* Chapter B: Midnight Sapphire Soft Veins (static backdrop — never animate behind backdrop-filter) */
+    .mc-marble-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("assets/marble-clean.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.30;
+      filter: saturate(1.12) contrast(1.06);
+    }
+    .mc-marble-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(65% 55% at 50% 42%, rgba(7, 11, 24, 0.25), rgba(6, 9, 20, 0.74) 100%),
+        radial-gradient(50% 40% at 15% 10%, rgba(56, 189, 248, 0.08), transparent 65%);
+    }
+    .brand-eye-sm {
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.24);
+      border: 1px solid rgba(125, 211, 252, 0.30);
+    }
+    .glass-panel {
+      background: rgba(13, 19, 36, 0.70);
+      border: 1px solid rgba(203, 213, 225, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 50px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(10px);
+    }
+    .drawer-stone-banner {
+      background-image: linear-gradient(135deg, rgba(8, 14, 30, 0.72), rgba(15, 28, 54, 0.62)), url("assets/tile-teal-sapphire-gold-marble.jpg");
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(253, 230, 138, 0.28);
+    }
+    .luminous-btn {
+      background: linear-gradient(135deg, rgba(46, 148, 206, 0.84), rgba(92, 104, 214, 0.86) 58%, rgba(124, 92, 204, 0.84));
+      color: #f8fafc;
+      font-weight: 600;
+      border: 1px solid rgba(186, 230, 253, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(30, 64, 175, 0.28);
+      backdrop-filter: blur(12px);
+      transition: all 0.22s ease;
+    }
+    .luminous-btn:hover { transform: translateY(-1px); filter: brightness(1.09); border-color: rgba(186, 230, 253, 0.62); }
+    .frosted-pill {
+      background: rgba(226, 232, 240, 0.14);
+      color: #f1f5f9;
+      border: 1px solid rgba(203, 213, 225, 0.32);
+      backdrop-filter: blur(14px);
+      transition: all 0.2s ease;
+    }
+    .frosted-pill:hover { background: rgba(226, 232, 240, 0.22); border-color: rgba(186, 230, 253, 0.55); color: #ffffff; }
+    .mc-dense-theme { display: none; }
+    .mc-dense-lp { display: none; }
+    @media (min-width: 640px) { .mc-dense-theme { display: inline; } }
+    @media (min-width: 768px) { .mc-dense-lp { display: inline; } }
+    .hidden { display: none !important; }
+  </style>
 </head>
-<body>
-    <h1>Module Content Management</h1>
+<body class="mc-body min-h-[100dvh] flex flex-col px-3 sm:px-7 py-2.5 sm:py-4">
+  <div class="mc-marble-bg" aria-hidden="true"></div>
+  <div class="mc-marble-veil" aria-hidden="true"></div>
 
-    <!-- Login/Auth Status (from common.js) -->
+  <div class="relative z-10 w-full max-w-[1460px] mx-auto flex-1 min-h-0 flex flex-col gap-3">
+    <!-- Top Header (Wraps cleanly on narrow phones; single crisp line on wider screens) -->
+    <header class="shrink-0 flex items-center justify-between gap-2.5 sm:gap-4 flex-wrap px-0.5 sm:px-1">
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <a href="AdminSystem.html" class="shrink-0">
+          <img src="/assets/brand/eye-open.webp?v=eye1" alt="AI Learning" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover brand-eye-sm" />
+        </a>
+        <div class="text-left">
+          <h1 class="text-base sm:text-lg font-medium tracking-wide text-white leading-tight">AI Learning</h1>
+          <div data-ti18n="workspaceSub" class="text-[11px] sm:text-xs text-slate-400 font-light">Courses &amp; Lessons Workspace</div>
+        </div>
+      </div>
 
-    <div class="content-wrapper">
-        <!-- Single Record View (for active COURSE/LESSON/SEMANTIC_GROUP) -->
-        <div class="single-record-view">
-            <h2>Active Module Details</h2>
-            <div class="record-navigation">
-                <button id="prevRecordBtn" disabled>&lt; Prev</button>
-                <button id="newRecordBtn">New</button>
-                <button id="nextRecordBtn" disabled>Next &gt;</button>
-            </div>
-			<div class="filter-controls">
-				<label for="moduleTypeFilter">Filter by Type:</label>
-				<select id="moduleTypeFilter">
-					<option value="ALL">All Module Types</option>
-        <!-- Options will be populated here by JavaScript -->
-				</select>
-			</div>
+      <div class="flex items-center justify-end gap-2 flex-wrap">
+        <button id="studioWalletPill" type="button" title="Open Wallet, Top Up &amp; Currency Settings" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-600/30 hover:bg-blue-500/42 border border-blue-400/60 hover:border-blue-300/85 text-xs font-semibold text-blue-50 shadow-[0_0_16px_rgba(37,99,235,0.24)] backdrop-blur-md transition cursor-pointer">
+          <span>Wallet: <strong id="studioWalletAmount">$0.00 USD</strong></span>
+          <span class="ml-1 px-2 py-0.5 rounded-full bg-blue-500/45 border border-blue-300/60 text-white text-[11px] font-bold">+ Top Up</span>
+        </button>
+        <button id="createNewLessonTopBtn" data-ti18n="createLessonTop" type="button" class="luminous-btn px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs">✦ Create Lesson</button>
+        <label class="frosted-pill inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1.5 rounded-full text-xs font-semibold text-sky-100 border-sky-300/35 cursor-pointer" title="Choose interface &amp; Help Guide language">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="shrink-0" style="display:block;">
+            <circle cx="12" cy="12" r="10.2" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.1"/>
+            <circle cx="10.5" cy="10.2" r="8.2" fill="#3b82f6" fill-opacity="0.62"/>
+            <path d="M6.4 7.2c1.1-.9 2.9-1.2 3.8-.4.6.6-.2 1.7.4 2.4.7.8 2.1.4 2.6 1.2.4.7-.6 1.8-.3 2.7.3.8 1.5 1.1 1.3 2.1-.2 1.2-1.8 2.4-2.8 2.1-.9-.3-.8-1.8-1.5-2.5-.8-.8-2.2-.8-2.7-1.8-.4-.8.1-2-.4-2.8-.6-.8-1.4-1.3-.4-3z" fill="#34d399"/>
+            <path d="M15.1 5.4c1.3.4 2.8 1.4 3.4 2.8.5 1.1-.2 2.4-1.1 2.7-.8.3-1.4-.6-2.1-.4-.8.2-1.3 1.4-2.1 1-.8-.4-.5-1.9.1-2.8.6-.9.8-2.2 1.8-3.3z" fill="#10b981"/>
+            <path d="M16.4 14.3c.9-.2 2 .4 2.2 1.3.2 1-.6 2.1-1.6 2.4-.9.2-1.7-.4-1.7-1.3 0-1 .3-2.2 1.1-2.4z" fill="#34d399"/>
+            <ellipse cx="9" cy="7.3" rx="3.4" ry="1.6" transform="rotate(-25 9 7.3)" fill="#ffffff" fill-opacity="0.25"/>
+          </svg>
+          <select id="workspaceLangSelect" data-teacher-lang-select aria-label="Choose language" class="bg-transparent text-sky-100 outline-none cursor-pointer pr-0.5">
+            <option value="en" style="background:#0f172a;color:#f8fafc;">EN</option>
+            <option value="th" style="background:#0f172a;color:#f8fafc;">ไทย</option>
+            <option value="zh" style="background:#0f172a;color:#f8fafc;">中文</option>
+            <option value="ar" style="background:#0f172a;color:#f8fafc;">العربية</option>
+          </select>
+        </label>
+        <button id="workspaceHelpMeBtn" data-ti18n="helpMe" type="button" title="Open step-by-step live Help Guide" class="frosted-pill px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold text-sky-100 border-sky-300/35">? Help Me</button>
+        <a href="AdminSystem.html" data-ti18n="hub" class="frosted-pill px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-medium no-underline">Hub</a>
+        <button id="signOutBtn" data-ti18n="signOut" type="button" class="frosted-pill px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-medium">Sign Out</button>
+      </div>
+    </header>
 
-            <div class="record-form">
-                <input type="hidden" id="activeRecordId">
-                <input type="hidden" id="activeRecordCollection">
-                <!-- NEW: Replaces hidden activeRecordType. This will be shown/hidden/disabled by JS -->
-                <div class="form-group new-record-type-selector-group">
-                    <label for="activeRecordTypeSelect">Module Type:</label>
-                    <select id="activeRecordTypeSelect" class="form-control">
-                        <option value="COURSE">Course</option>
-                        <option value="LESSON">Lesson</option>
-                        <option value="SEMANTIC_GROUP">Semantic Group</option>
-                        <option value="VOCABULARY_GROUP">Vocabulary Group</option>
-                        <option value="VOCABULARY">Vocabulary</option>
-                        <option value="SYLLABLE">Syllable</option>
-                        <option value="PHONEME">Phoneme</option>
-                        <option value="GRAMMAR">Grammar</option>
-                        <option value="CONVERSATION">Conversation</option>
-                        <option value="READING-WRITING">Reading & Writing</option>
-                        <option value="LISTENINGSPEAKING">Listening & Speaking</option>
-                    </select>
-                </div>
-                <!-- The existing label and input for recordTitle will now follow this block -->
+    <!-- Mobile & Landscape Phone View Switcher (Hidden on tall desktop >=1024x620) -->
+    <div class="mc-mobile-tabs shrink-0 items-center gap-2 p-1 rounded-2xl glass-panel">
+      <button id="mcTabLessons" data-ti18n="yourLessons" type="button" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition bg-sky-500/25 border border-sky-400/50 text-white">Your Lessons</button>
+      <button id="mcTabCourse" data-ti18n="courseRecord" type="button" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition text-slate-300 border border-transparent hover:text-white">Course Record</button>
+    </div>
 
-                <label for="recordTitle">Title:</label>
-                <input type="text" id="recordTitle" placeholder="Module Title" required>
-				<div class="form-group cefr-fields hidden">
-					<label for="cefrInput">CEFR Level:</label>
-					<input type="text" id="cefrInput" placeholder="e.g., A1, B2, C1">
-				</div>
+    <!-- Status Toast -->
+    <div id="studioToast" class="hidden shrink-0 glass-panel rounded-2xl px-4 py-2.5 text-xs text-center border-sky-400/40 text-sky-100"></div>
 
-                <label for="recordTheme" class="theme-field hidden">Theme:</label>
-                <input type="text" id="recordTheme" placeholder="Module Theme (for Course/Lesson)" class="theme-field hidden">
-
-                <label for="recordDescription">Description:</label>
-                 <textarea id="recordDescription" rows="3" placeholder="Module Description" class="scrollable-textarea"></textarea>
-                <div class="form-group image-status-field hidden"> <!-- Starts hidden by default -->
-                    <label for="imageStatus">Image Status:</label>
-                    <select id="imageStatus" class="form-control">
-                        <option value="pending">Pending</option>
-                        <option value="failed">Failed</option>
-                        <option value="completed">Completed</option>
-                    </select>
-                </div>
-                <!-- END NEW -->
-
-                <div class="actions">
-                    <button id="saveRecordBtn">Save Module</button>
-                    <button id="deleteRecordBtn" class="delete-btn">Delete Module</button>
-                    <!-- NEW BUTTON FOR GOOGLE CLASSROOM -->
-                    <button id="generateClassroomBtn" style="display: none;" disabled>Generate to Classroom</button>
-                    <!-- NEW BUTTON FOR PDF GENERATION -->
-                    <button id="generatePdfBtn" style="display: none;">Generate PDF</button>
-                    <!-- NEW BUTTON FOR HTML GENERATION -->
-                    <button id="generateHtmlBtn" style="display: none;" disabled>Generate HTML</button>
-                </div>
-
-                <div class="current-children-list">
-                    <h3>Currently Included Modules:</h3>
-                    <ul id="currentChildrenDisplay">
-                        <!-- Dynamically populated -->
-                        <li>No modules included yet.</li>
-                    </ul>
-                </div>
-            </div>
+    <!-- Main 2-Column Workspace (Exact viewport fit on desktop 4/8 split or 12-col stretch; spacious tabs on mobile/landscape!) -->
+    <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
+      <!-- LEFT PANEL: FLOATING COURSE NAV + TRAFFIC-LIGHT COURSE BOX (4 cols on desktop) -->
+      <section id="mcCoursePanel" class="mc-panel-hidden-mobile lg:col-span-4 flex flex-col gap-2 min-h-0 transition-all duration-300">
+        <!-- Course Selector Pills (Outside & Above the Course Box — never shifts) -->
+        <div class="shrink-0 flex items-center justify-center sm:justify-start gap-2 px-1">
+          <button id="prevCourseBtn" data-ti18n="prevCourse" type="button" class="frosted-pill px-3 py-1.5 rounded-full text-xs font-medium disabled:opacity-35 disabled:cursor-not-allowed">&lt; Prev</button>
+          <button id="newCourseBtn" data-ti18n="newCourse" type="button" class="px-3 py-1.5 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-semibold text-sky-100 transition">+ New</button>
+          <button id="nextCourseBtn" data-ti18n="nextCourse" type="button" class="frosted-pill px-3 py-1.5 rounded-full text-xs font-medium disabled:opacity-35 disabled:cursor-not-allowed">Next &gt;</button>
         </div>
 
-        <!-- Larger Module List View (for selecting children) -->
-        <div class="larger-list-view">
-		
-            <h2>Available Modules for Selection</h2>
-            <div class="module-filter-search">
-                <select id="filterModuleType">
-                    <option value="all">All Selectable Modules</option>
-                    <option value="LESSON">Lessons</option>
-                    <option value="SEMANTIC_GROUP">Semantic Groups</option>
-                    <option value="VOCABULARY_GROUP">Vocabulary Groups</option>
-                    <option value="VOCABULARY">Vocabulary</option>                  
-					<option value="GRAMMAR">Grammar</option>
-					<option value="CONVERSATION">Conversation</option>
-					<option value="READING-WRITING">Reading & Writing</option>
-					<option value="LISTENINGSPEAKING">Listening & Speaking</option>
-                </select>
-                <input type="text" id="searchModules" placeholder="Search by theme/title...">
+        <!-- Course Glass Box -->
+        <div id="mcCourseCard" class="flex-1 min-h-0 glass-panel rounded-3xl p-4 sm:p-5 flex flex-col transition-all duration-300">
+          <div class="shrink-0 flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+            <div class="min-w-0">
+              <h2 id="courseRecordHeading" class="inline-flex items-center gap-1.5 text-base font-light tracking-wide text-white">
+                <span id="courseRecordLockIcon" class="hidden text-xs opacity-90" aria-hidden="true">🔒</span>
+                <span data-ti18n="courseRecord">Course Record</span>
+              </h2>
+              <p id="courseCounterLabel" class="text-xs text-slate-400 truncate">No Course Selected</p>
             </div>
+            <button id="courseClassroomBtn" type="button" title="Sync this course &amp; its lessons to Google Classroom" aria-label="Google Classroom" class="hidden shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl shadow-sm transition-all duration-200 hover:scale-105 disabled:opacity-45 disabled:cursor-wait">
+              <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+                <rect x="2" y="4" width="28" height="24" rx="3.2" fill="#F4B400" />
+                <rect x="4.6" y="6.6" width="22.8" height="18.8" rx="1.4" fill="#0F9D58" />
+                <circle cx="16" cy="13" r="2.6" fill="#FFFFFF" />
+                <path d="M11.6 20.5c0-2.4 2-4 4.4-4s4.4 1.6 4.4 4v.9h-8.8v-.9z" fill="#FFFFFF" />
+                <circle cx="9.8" cy="14.3" r="1.8" fill="#D2EEDB" />
+                <path d="M6.8 20.5c0-1.6 1.3-2.8 3-2.8 1 0 1.8.4 2.3 1-.7.7-1.1 1.6-1.2 2.7H6.8v-.9z" fill="#D2EEDB" />
+                <circle cx="22.2" cy="14.3" r="1.8" fill="#D2EEDB" />
+                <path d="M25.2 20.5c0-1.6-1.3-2.8-3-2.8-1 0-1.8.4-2.3 1 .7.7 1.1 1.6 1.2 2.7h4.1v-.9z" fill="#D2EEDB" />
+                <rect x="19.6" y="23.4" width="5.2" height="1.8" rx="0.6" fill="#FFFFFF" />
+              </svg>
+            </button>
+          </div>
 
-            <ul id="availableModulesList">
-                <!-- Dynamically populated with LESSONs for Course creation,
-                     or other module types for LESSON/SEMANTIC_GROUP content -->
-                <li class="loading-placeholder">Loading modules... <span class="spinner"></span></li>
+        <!-- Default Slot 0: No Course Selected Placeholder -->
+        <div id="courseEmptyState" class="flex-1 min-h-0 flex flex-col items-center justify-center text-center px-4 py-8 gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/12 border border-sky-400/25 flex items-center justify-center text-sky-300 text-xl" aria-hidden="true">✦</div>
+          <div class="space-y-1.5 max-w-xs">
+            <h3 data-ti18n="noCourseSelected" class="text-sm font-semibold text-white tracking-wide">No Course Selected</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Step through your Courses with <strong class="text-slate-200">Next &gt;</strong>, or click <strong class="text-sky-200">+ New</strong> to create a Course (which maps 1-to-1 to a Google Classroom Class).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button id="emptyBrowseFirstCourseBtn" data-ti18n="browseCourses" type="button" class="hidden frosted-pill px-3.5 py-1.5 rounded-full text-xs font-medium">Browse Courses &rarr;</button>
+            <button id="emptyCreateCourseBtn" data-ti18n="newCourseBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-semibold text-sky-100 transition">+ New Course</button>
+          </div>
+        </div>
+
+        <!-- Active Course Editor (Hidden in Slot 0) -->
+        <div id="courseEditorBody" class="hidden flex-1 min-h-0 flex flex-col gap-2 pt-2.5 overflow-y-auto lg:overflow-hidden subtle-scroll pr-1">
+          <div class="shrink-0">
+            <label for="courseTitleInput" data-ti18n="courseTitleLabel" class="block text-xs text-slate-300 mb-0.5">Title</label>
+            <input id="courseTitleInput" data-ti18n-ph="courseTitlePh" type="text" maxlength="160" placeholder="e.g., B1 Everyday English Term 1" class="w-full px-3 py-1.5 rounded-2xl bg-slate-950/65 border border-slate-300/20 text-sm text-white outline-none focus:border-sky-400" />
+          </div>
+          <div class="shrink-0 flex items-end gap-2.5">
+            <div class="shrink-0">
+              <label for="courseCefrSelect" data-ti18n="cefrLevelLabel" class="block text-xs text-slate-300 mb-0.5">CEFR Level</label>
+              <select id="courseCefrSelect" class="w-[72px] px-2.5 py-1.5 rounded-2xl bg-slate-950/65 border border-slate-300/20 text-sm text-white outline-none focus:border-sky-400">
+                <option value="">All</option>
+                <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
+                <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
+              </select>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div id="courseLessonCountBadge" class="w-full px-2.5 py-1.5 rounded-2xl bg-white/8 border border-white/15 text-xs text-center text-sky-200 font-semibold truncate">
+                0 Lessons Attached
+              </div>
+            </div>
+          </div>
+
+          <div id="courseDescWrap" class="shrink-0 flex flex-col">
+            <label for="courseDescInput" data-ti18n="descLabel" class="block text-xs text-slate-300 mb-0.5 shrink-0">Description</label>
+            <textarea id="courseDescInput" data-ti18n-ph="descPh" rows="3" maxlength="2000" placeholder="Brief overview of this course…" class="w-full px-3 py-1.5 rounded-2xl bg-slate-950/65 border border-slate-300/20 text-sm leading-snug text-white outline-none focus:border-sky-400 subtle-scroll"></textarea>
+          </div>
+
+          <!-- Attached Lessons (Shown only on unsynced Courses; dedicated internal scroll for large courses) -->
+          <div id="courseAttachedSection" class="flex-1 min-h-0 flex flex-col gap-1.5 pt-0.5 overflow-hidden">
+            <div data-ti18n="lessonsInsideCourse" class="shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-400">Lessons Inside This Course</div>
+            <ul id="courseAttachedLessons" class="flex-1 min-h-0 overflow-y-auto subtle-scroll space-y-1.5 pr-1">
+              <li class="text-xs text-slate-400 p-2.5 rounded-2xl bg-white/5 text-center">No lessons attached yet. Click &ldquo;+ Add to Course&rdquo; on a matching lesson on the right.</li>
             </ul>
+          </div>
         </div>
+
+        <div id="courseEditorFooter" class="hidden shrink-0 flex flex-wrap items-center gap-2 pt-2 mt-1.5 border-t border-white/10">
+          <button id="copyCourseBtn" data-ti18n="copyCourse" type="button" title="Duplicate this Course into a new unlinked copy" class="hidden frosted-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-sky-100">&#9112; Copy Course</button>
+          <button id="deleteCourseBtn" data-ti18n="deleteCourse" type="button" class="hidden px-3.5 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-xs font-semibold text-rose-200 transition">Delete Course</button>
+        </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: USER'S LESSON DOCUMENTS + EXACT-FIT DETAIL OVERLAY (8 cols split / 12 cols stretched) -->
+      <section id="mcLessonsPanel" class="lg:col-span-8 relative flex flex-col min-h-0 transition-all duration-300">
+        <!-- Lessons List Panel -->
+        <div id="mcLessonsCard" class="glass-panel rounded-3xl p-4 sm:p-5 flex-1 flex flex-col min-h-0 transition-all duration-300">
+          <div class="shrink-0 flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-white/10">
+            <div class="min-w-0">
+              <h2 id="lessonsPanelHeading" class="inline-flex items-center flex-wrap gap-1.5 text-base font-light tracking-wide text-white" title="Open any Lesson to launch the student app, clone &amp; customize with AI, export, or sync to Google Classroom">
+                <span data-ti18n="yourLessons">Your Lessons</span>
+                <span id="lessonsClassroomSuffix" class="hidden inline-flex items-center gap-1.5 text-sm text-emerald-200/95">
+                  <span>(</span>
+                  <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" class="shrink-0">
+                    <rect x="2" y="4" width="28" height="24" rx="3.2" fill="#F4B400" />
+                    <rect x="4.6" y="6.6" width="22.8" height="18.8" rx="1.4" fill="#0F9D58" />
+                    <circle cx="16" cy="13" r="2.6" fill="#FFFFFF" />
+                    <path d="M11.6 20.5c0-2.4 2-4 4.4-4s4.4 1.6 4.4 4v.9h-8.8v-.9z" fill="#FFFFFF" />
+                    <circle cx="9.8" cy="14.3" r="1.8" fill="#D2EEDB" />
+                    <path d="M6.8 20.5c0-1.6 1.3-2.8 3-2.8 1 0 1.8.4 2.3 1-.7.7-1.1 1.6-1.2 2.7H6.8v-.9z" fill="#D2EEDB" />
+                    <circle cx="22.2" cy="14.3" r="1.8" fill="#D2EEDB" />
+                    <path d="M25.2 20.5c0-1.6-1.3-2.8-3-2.8-1 0-1.8.4-2.3 1 .7.7 1.1 1.6 1.2 2.7h4.1v-.9z" fill="#D2EEDB" />
+                    <rect x="19.6" y="23.4" width="5.2" height="1.8" rx="0.6" fill="#FFFFFF" />
+                  </svg>
+                  <span data-ti18n="classroomSuffix">Coursework Assignments)</span>
+                </span>
+              </h2>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="lessonCountPill" class="px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-xs font-semibold text-amber-100">0 Lessons</span>
+              <button id="toggleStretchBtn" type="button" aria-pressed="false" title="Toggle full-width dense lessons view" class="mc-desktop-only inline-flex items-center gap-1.5 frosted-pill px-3.5 py-1 rounded-full text-xs font-semibold text-sky-100">&#10530; Expand</button>
+            </div>
+          </div>
+
+          <!-- Stretched Active Course Cue Banner (shown only when stretched AND a Course is active) -->
+          <div id="stretchedActiveCourseBanner" class="hidden mc-desktop-only shrink-0 mt-2.5 w-full mc-active-course-banner rounded-2xl px-3.5 py-2 flex items-center gap-2 text-xs text-left">
+            <span id="stretchedActiveCourseText" class="font-medium text-sky-100 truncate">Active Course</span>
+          </div>
+
+          <!-- Search, Dynamic Filters & Order By Controls -->
+          <div class="shrink-0 flex flex-wrap items-center gap-2 pt-3 pb-3">
+            <input id="lessonSearchInput" data-ti18n-ph="searchTitlePh" type="text" placeholder="Search Title" class="flex-1 min-w-[180px] px-3.5 py-2 rounded-2xl bg-slate-950/65 border border-slate-300/20 text-xs text-white outline-none focus:border-sky-400" />
+            <select id="lessonThemeFilter" aria-label="Filter by theme" class="max-w-[170px] px-3 py-2 rounded-2xl bg-slate-950/65 border border-slate-300/20 text-xs text-white outline-none focus:border-sky-400">
+              <option value="ALL">All Themes</option>
+            </select>
+            <select id="lessonLpFilter" aria-label="Filter by learning point" class="max-w-[185px] px-3 py-2 rounded-2xl bg-slate-950/65 border border-slate-300/20 text-xs text-white outline-none focus:border-sky-400">
+              <option value="ALL">All Learning Points</option>
+            </select>
+            <select id="lessonCefrFilter" aria-label="Filter by CEFR level" class="px-3 py-2 rounded-2xl bg-slate-950/65 border border-slate-300/20 text-xs text-white outline-none focus:border-sky-400">
+              <option value="ALL">All CEFR</option>
+              <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
+              <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
+            </select>
+            <select id="lessonSortSelect" aria-label="Order lessons by" class="px-3 py-2 rounded-2xl bg-slate-950/65 border border-slate-300/20 text-xs text-white outline-none focus:border-sky-400">
+              <option value="date">Date Created (Newest)</option>
+              <option value="title">Title (A&ndash;Z)</option>
+              <option value="cefr">CEFR Level (A1 &rarr; C2)</option>
+            </select>
+          </div>
+
+          <ul id="lessonsList" class="flex-1 min-h-0 overflow-y-auto subtle-scroll space-y-2 pr-1.5">
+            <li class="p-6 text-center text-xs text-slate-400">Loading your lessons…</li>
+          </ul>
+        </div>
+
+        <!-- LESSON DETAIL OVERLAY (Exact-fit to #mcLessonsPanel: 8 cols in Split View, 12 cols in Stretched View; fixed sheet on mobile/landscape) -->
+        <aside id="lessonDrawer" class="hidden absolute inset-0 z-30 glass-panel rounded-3xl p-4 sm:p-5 flex flex-col gap-3 overflow-y-auto subtle-scroll" style="background: rgba(9, 14, 29, 0.96);">
+          <!-- Teal-Sapphire & Gold Stone Header Banner -->
+          <div class="shrink-0 drawer-stone-banner rounded-2xl px-4 py-3.5 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="drawerCefr" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400/25 text-amber-100 border border-amber-300/45">B1</span>
+                <span id="drawerSource" class="px-2.5 py-0.5 rounded-full text-xs bg-slate-950/55 text-slate-200 border border-white/15">Source</span>
+                <span id="drawerMeta" class="text-xs text-sky-200 truncate">Theme &middot; Learning Point</span>
+              </div>
+              <h2 id="drawerTitle" class="text-base sm:text-lg font-medium text-white mt-1.5 leading-snug truncate">Lesson Title</h2>
+            </div>
+            <button id="closeDrawerBtn" data-ti18n="backToList" type="button" class="px-3 py-1.5 rounded-full bg-slate-950/65 hover:bg-slate-900 border border-white/25 text-xs font-medium text-slate-200 shrink-0 transition">&larr; Back to List</button>
+          </div>
+
+          <!-- Primary Layer 3 & Smart Clone Actions (Single clean row across wide panel) -->
+          <div class="shrink-0 flex flex-wrap items-center gap-2">
+            <a id="drawerOpenSessionLink" data-ti18n="openStudentLesson" href="#" target="_blank" rel="noopener" class="luminous-btn py-2.5 px-5 rounded-full text-xs text-center no-underline">
+              &#9654; Open Student Lesson
+            </a>
+            <button id="drawerCloneBtn" data-ti18n="cloneCustomize" type="button" class="frosted-pill py-2.5 px-4 rounded-full text-xs font-semibold text-sky-100">
+              &#10022; Clone &amp; Customize AI
+            </button>
+            <button id="drawerCopyUrlBtn" data-ti18n="copyLink" type="button" class="frosted-pill py-2.5 px-4 rounded-full text-xs font-medium">
+              &#128279; Copy Link
+            </button>
+            <button id="drawerAttachCourseBtn" data-ti18n="attachCourse" type="button" class="py-2.5 px-4 rounded-full bg-emerald-500/18 hover:bg-emerald-500/28 border border-emerald-400/40 text-xs font-semibold text-emerald-200 transition disabled:opacity-55 disabled:cursor-not-allowed">
+              + Attach to Course
+            </button>
+          </div>
+
+          <!-- Wide 2-Column Body (Internally scrollable so Export Lesson Materials is NEVER clipped on PC or mobile!) -->
+          <div id="drawerBodyGrid" class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-1 gap-3 overflow-y-auto subtle-scroll pr-0.5">
+            <!-- Left Sub-Column: Vocabulary + Overview + Exports -->
+            <div class="flex flex-col gap-2.5 min-h-0">
+              <div class="p-3 rounded-2xl bg-white/5 border border-white/12 space-y-1.5 text-xs">
+                <div data-ti18n="targetVocab" class="font-semibold text-slate-300 uppercase tracking-wider text-[11px]">Target Vocabulary</div>
+                <div id="drawerVocabPills" class="flex flex-wrap gap-1.5"></div>
+                <div data-ti18n="enabledActivities" class="font-semibold text-slate-300 uppercase tracking-wider text-[11px] pt-1">Enabled Lesson Activities</div>
+                <div id="drawerTabsCount" class="text-slate-300 leading-snug"></div>
+                <div id="drawerAdvAiStatus" class="text-amber-200"></div>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-white/5 border border-white/12 space-y-2 shrink-0 flex flex-col">
+                <div data-ti18n="exportMaterials" class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Export Lesson Materials</div>
+                <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+                  <button id="drawerExportPdfBtn" data-ti18n="pdfPack" type="button" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">PDF Pack</button>
+                  <button id="drawerExportPptxBtn" data-ti18n="powerPoint" type="button" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">PowerPoint</button>
+                  <button id="drawerExportSlidesBtn" data-ti18n="googleSlides" type="button" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">Google Slides</button>
+                </div>
+                <div id="drawerExportLinks" class="space-y-1.5 overflow-y-auto subtle-scroll max-h-28"></div>
+              </div>
+            </div>
+
+            <!-- Right Sub-Column: Google Classroom & Student Submissions -->
+            <div id="drawerClassroomBox" class="hidden p-3.5 rounded-2xl bg-white/5 border border-white/12 flex flex-col gap-2.5 min-h-0">
+              <div class="shrink-0 flex items-center justify-between gap-2">
+                <span data-ti18n="classroomGrades" class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Google Classroom &amp; Grades</span>
+                <button id="drawerClassroomSyncBtn" data-ti18n="postAssignment" type="button" class="px-3.5 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-xs font-semibold text-emerald-100 transition disabled:opacity-45 disabled:cursor-not-allowed">Post Assignment</button>
+              </div>
+              <div id="drawerClassroomCourseHint" class="shrink-0 text-[11px] text-slate-400 leading-snug"></div>
+              <div id="drawerClassroomInfo" class="shrink-0 text-xs text-slate-300">Select a saved Course on the left and attach this lesson to publish to Google Classroom.</div>
+              <div class="flex-1 min-h-0 flex flex-col gap-1.5 pt-2 border-t border-white/10">
+                <div class="shrink-0 flex items-center justify-between gap-2 flex-wrap">
+                  <span data-ti18n="studentSubmissions" class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Student Submissions &amp; Voice Quiz</span>
+                  <span id="drawerSubmissionsScopeBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/8 border border-white/15 text-slate-300">All / Standalone</span>
+                </div>
+                <div id="drawerSubmissionsList" class="flex-1 min-h-0 overflow-y-auto subtle-scroll space-y-2 text-xs text-slate-400 pr-1">No student submissions yet.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Danger Action -->
+          <div class="shrink-0 pt-2 border-t border-white/10 flex items-center justify-end">
+            <button id="drawerDeleteLessonBtn" data-ti18n="deleteLesson" type="button" class="px-4 py-1.5 rounded-full bg-rose-500/18 hover:bg-rose-500/30 border border-rose-400/40 text-xs font-semibold text-rose-200 transition">Delete Lesson</button>
+          </div>
+        </aside>
+      </section>
     </div>
 
-    <!-- Error/Status Alert (using your common styles) -->
-    <div id="statusAlert" class="error-alert hidden">
-        <span id="statusMessage"></span>
-        <button class="error-button" onclick="document.getElementById('statusAlert').classList.add('hidden');">Dismiss</button>
-    </div>
-	    <div id="login-info" style="display: none; text-align: center; margin-top: 20px; margin-bottom: 20px;">
-        <p>Logged in as: <span id="currentUserEmail"></span></p>
-        <button id="signOutButtonMain" class="signOutButton">Sign Out</button>
-    </div>
+    <footer class="shrink-0 flex items-center justify-center gap-3 pt-1 text-[11px] text-slate-400">
+      <a href="/guide.html" data-ti18n="userGuide" target="_blank" rel="noopener" class="hover:text-slate-200 transition">User Guide</a>
+      <span aria-hidden="true" class="opacity-40">&middot;</span>
+      <a href="/terms.html" data-ti18n="terms" target="_blank" rel="noopener" class="hover:text-slate-200 transition">Terms of Service</a>
+      <span aria-hidden="true" class="opacity-40">&middot;</span>
+      <a href="/privacy.html" data-ti18n="privacy" target="_blank" rel="noopener" class="hover:text-slate-200 transition">Privacy Policy</a>
+    </footer>
+  </div>
 
-    <!-- Your NEW custom modular JavaScript files -->
-    <script type="module" src="firebase-services.js"></script>
-    <script type="module" src="ui-utilities.js"></script>
-    <script type="module" src="common.js"></script> 
-
-    <!-- Load the sub-modules first, as the main orchestrator imports from them -->
-    <script type="module" src="ModuleContent_Classroom.js"></script>
-    <script type="module" src="ModuleContent_Editor.js"></script>
-    <script type="module" src="ModuleContent_ListView.js"></script>
-
-    <!-- The main orchestrator script for this page -->
-    <script type="module" src="ModuleContent.js"></script>
-
+  <script>
+    (function () {
+      const btnL = document.getElementById("mcTabLessons");
+      const btnC = document.getElementById("mcTabCourse");
+      const panL = document.getElementById("mcLessonsPanel");
+      const panC = document.getElementById("mcCoursePanel");
+      if (!btnL || !btnC || !panL || !panC) return;
+      const activeCls = "flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition bg-sky-500/25 border border-sky-400/50 text-white";
+      const idleCls = "flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition text-slate-300 border border-transparent hover:text-white";
+      const setTab = (which) => {
+        const showLessons = which === "lessons";
+        panL.classList.toggle("mc-panel-hidden-mobile", !showLessons);
+        panC.classList.toggle("mc-panel-hidden-mobile", showLessons);
+        btnL.className = showLessons ? activeCls : idleCls;
+        btnC.className = showLessons ? idleCls : activeCls;
+      };
+      btnL.addEventListener("click", () => setTab("lessons"));
+      btnC.addEventListener("click", () => setTab("course"));
+    })();
+  </script>
+  <script type="module" src="js/ModuleContent_Studio.js?v=rework37"></script>
 </body>
 </html>

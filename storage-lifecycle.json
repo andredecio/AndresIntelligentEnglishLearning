@@ -1,0 +1,28 @@
+{
+  "lifecycle": {
+    "rule": [
+      {
+        "action": {
+          "type": "Delete"
+        },
+        "condition": {
+          "age": 60,
+          "matchesPrefix": [
+            "lesson_submissions/"
+          ]
+        }
+      },
+      {
+        "action": {
+          "type": "Delete"
+        },
+        "condition": {
+          "age": 14,
+          "matchesPrefix": [
+            "exports/"
+          ]
+        }
+      }
+    ]
+  }
+}

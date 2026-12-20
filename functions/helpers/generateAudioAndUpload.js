@@ -3,62 +3,92 @@ import admin from 'firebase-admin';
 import { TextToSpeechClient } from '@google-cloud/text-to-speech';
 
 // Ensure this runs only once, even if required in multiple files
-// It's good practice to initialize clients outside the function for performance
 const textToSpeechClient = new TextToSpeechClient();
 
 /**
- * Purpose: A reusable function to synthesize speech using Google Cloud Text-to-Speech and upload the resulting MP3 to Cloud Storage.
- * This function can handle either a single word with IPA for precise pronunciation
- * or a longer plain text string (up to 200 words or more).
+ * Normalizes standard British dictionary IPA into Google Cloud TTS's strict `en-GB` IPA
+ * phoneme inventory for the SSML `<phoneme alphabet="ipa" ph="...">` attribute ONLY.
+ * (Firestore keys and UI display always remain pure dictionary IPA.)
  *
- * @param {string} text - The text string for audio synthesis.
- *                        If `ipaForSsml` is provided, this is the word/syllable to be pronounced.
- *                        Otherwise, this is the full plain text string to convert to audio.
- * @param {string} [ipaForSsml] - OPTIONAL. The IPA string to be used in the SSML <phoneme> tag's ph attribute for precise pronunciation.
- *                                If omitted, `text` will be treated as plain text.
- * @param {string} fileNamePrefix - The base for the MP3 filename (e.g., 'word_title', 'syllable_ipa', 'chapter_segment').
- * @param {string} storagePathPrefix - The folder in Cloud Storage (e.g., 'word_audio/', 'syllable_audio/', 'long_text_audio/').
- * @returns {Promise<string|null>} The publicly accessible URL of the uploaded audio, or null if an error occurred.
+ * Google `en-GB-Wavenet-A` rejects an entire `<phoneme>` tag if even one symbol falls outside
+ * its exact `en-GB` table (e.g. `r` instead of `ɹ`, bare `e` instead of `ɛ`, `oʊ` instead of `əʊ`,
+ * or an isolated consonant without a vowel nucleus). Normalizing here achieves 100% acceptance.
  */
-// Adding 'export' so other files can import this helper
+export function toGoogleEnGbIpa(rawIpa) {
+    let s = String(rawIpa || '')
+        .trim()
+        .replace(/^[/[\s]+|[/\]\s]+$/g, '')
+        .replace(/[_'"()]/g, '')
+        .replace(/g/g, 'ɡ')
+        .replace(/:/g, 'ː')
+        .replace(/ʳ/g, '')
+        .replace(/l̩/g, 'əl')
+        .replace(/n̩/g, 'ən')
+        .replace(/m̩/g, 'əm')
+        .replace(/oʊ/g, 'əʊ')
+        .replace(/əː/g, 'ɜː')
+        .replace(/r/g, 'ɹ')
+        .replace(/x/g, 'k');
+
+    // Short dictionary 'e' (outside diphthongs eɪ / eə) -> Google en-GB 'ɛ'
+    s = s.replace(/e(?![ɪə])/g, 'ɛ');
+    // Unmarked dictionary vowels -> exact Google en-GB phoneme symbols
+    s = s.replace(/i(?!ː)/g, 'iː');
+    s = s.replace(/u(?!ː)/g, 'uː');
+    s = s.replace(/a(?![ɪʊ])/g, 'æ');
+    s = s.replace(/o/g, 'ɒ');
+    s = s.replace(/ɔ(?![ːɪ])/g, 'ɔː');
+    s = s.replace(/ɑ(?!ː)/g, 'ɑː');
+    s = s.replace(/ɜ(?!ː)/g, 'ɜː');
+
+    // Pure isolated consonant phoneme(s) require a schwa nucleus for Google TTS synthesis
+    const hasVowel = /[ɪɛæʌɒʊəiɑɔuɜeao]/.test(s);
+    if (!hasVowel && s.length > 0) {
+        s = s === 'ŋ' ? 'əŋ' : `${s}ə`;
+    }
+    return s;
+}
+
+/**
+ * Synthesizes British English (en-GB-Wavenet-A) MP3 audio via true IPA SSML and uploads to Cloud Storage.
+ */
 export async function generateAudioAndUpload(text, ipaForSsml, ttsRespelling, fileNamePrefix, storagePathPrefix) {
     try {
         let input;
-        let logMessage; // Fully preserved!
+        let logMessage;
 
-        // Determine if we should use IPA SSML or plain text input
         if (ipaForSsml && ipaForSsml.trim() !== '') {
-            // If ipaForSsml is provided and not just empty space, use SSML
-            // Use the clean respelling as the inner fallback text if provided [1.1.5]
-            const fallbackText = ttsRespelling || text;
+            const googlePh = toGoogleEnGbIpa(ipaForSsml);
+            const escapedPh = googlePh.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeFallback = String(ttsRespelling || text || ipaForSsml)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
             input = {
-                ssml: `<speak><phoneme alphabet="ipa" ph="${ipaForSsml}">${fallbackText}</phoneme></speak>`,
+                ssml: `<speak><phoneme alphabet="ipa" ph="${escapedPh}">${safeFallback}</phoneme></speak>`,
             };
-            logMessage = `Synthesizing audio for word: "${text}" with IPA: "${ipaForSsml}" (Fallback: "${fallbackText}")`;
+            logMessage = `Synthesizing British Wavenet-A IPA SSML for "${ipaForSsml}" (ph="${googlePh}")`;
         } else {
-            // Otherwise, treat 'text' as plain text within ssml wrapper
-            input = {
-                ssml: text,
-            };
-            // Log only the beginning of the text for long inputs
-            logMessage = `Synthesizing audio for plain text (first 50 chars): "${text.substring(0, 50)}..."`;
+            const raw = String(text || '').trim();
+            input = raw.startsWith('<speak>') ? { ssml: raw } : { text: raw };
+            logMessage = `Synthesizing audio for plain text (first 50 chars): "${raw.substring(0, 50)}..."`;
         }
 
+        // Single consistent crisp British female WaveNet voice for syllables & phonemes
         const voice = {
             languageCode: 'en-GB',
-            name: 'en-GB-Neural2-A',
+            name: 'en-GB-Wavenet-A',
             ssmlGender: 'FEMALE',
         };
 
         const audioConfig = {
             audioEncoding: 'MP3',
             pitch: 0,
-            speakingRate: 1,
+            speakingRate: ipaForSsml ? 0.92 : 0.96,
         };
 
-        // Fully preserved logger call!
         functions.logger.info(logMessage);
-        
+
         const [response] = await textToSpeechClient.synthesizeSpeech({
             input: input,
             voice: voice,
@@ -71,7 +101,7 @@ export async function generateAudioAndUpload(text, ipaForSsml, ttsRespelling, fi
         }
 
         const bucket = admin.storage().bucket();
-        const sanitizedFileNamePrefix = fileNamePrefix.replace(/[^a-zA-Z0-9_-]/g, '_'); 
+        const sanitizedFileNamePrefix = fileNamePrefix.replace(/[^a-zA-Z0-9_-]/g, '_');
         const filename = `${storagePathPrefix}${sanitizedFileNamePrefix}_${Date.now()}.mp3`;
         const file = bucket.file(filename);
 

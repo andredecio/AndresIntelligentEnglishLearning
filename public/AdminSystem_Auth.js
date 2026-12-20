@@ -4,13 +4,19 @@
 
 // --- Import necessary Firebase modules ---
 // Import the initialized 'auth' instance and helper functions from your central Firebase services file.
-import { auth, observeAuthState, signInUserWithEmailAndPassword, signOutCurrentUser } from './firebase-services.js'; // Adjust path if firebase-services.js is elsewhere
+import {
+    auth,
+    observeAuthState,
+    signInUserWithEmailAndPassword,
+    signInWithGoogle,
+    signInWithFacebook,
+    signOutCurrentUser
+} from './firebase-services.js'; // Adjust path if firebase-services.js is elsewhere
 
 // Import UI utility functions.
 import { displayError, showErrorPopup } from './ui-utilities.js'; // Adjust path if ui-utilities.js is elsewhere
-
-// Import functions from AdminSystem_Generator.js (assuming it will be modularized and export these)
-import { updateGeneratorUI, clearGeneratorUI } from './AdminSystem_Generator.js'; // Adjust path as needed
+import { ensureFxRatesLoaded, formatMoneyFromUsd, setDisplayCurrencyLocal } from './js/currencyHelper.js?v=wallet1';
+import { WalletModal } from './js/WalletModal.js?v=wallet4';
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -24,6 +30,53 @@ document.addEventListener('DOMContentLoaded', () => {
     const generatorSection = document.getElementById('generatorSection');
     const logoutButton = document.getElementById('logoutButton');
     const manageContentBtn = document.getElementById('manageContentBtn');
+    const adminGoogleSignInBtn = document.getElementById('adminGoogleSignInBtn');
+    const adminFacebookSignInBtn = document.getElementById('adminFacebookSignInBtn');
+    const walletBalanceValue = document.getElementById('walletBalanceValue');
+    const walletZeroNotice = document.getElementById('walletZeroNotice');
+    const walletZeroAmount = document.getElementById('walletZeroAmount');
+    const openWalletBtn = document.getElementById('openWalletBtn');
+    const zeroNoticeTopUpBtn = document.getElementById('zeroNoticeTopUpBtn');
+    const userEmailBadge = document.getElementById('userEmailBadge');
+
+    const walletModal = window.__sharedWalletModal || new WalletModal();
+    window.__sharedWalletModal = walletModal;
+
+    let cachedBalanceUsd = 0;
+    let cachedIsAdmin = false;
+
+    const renderWalletReadout = () => {
+        if (walletBalanceValue) {
+            walletBalanceValue.textContent = formatMoneyFromUsd(cachedBalanceUsd);
+        }
+        if (walletZeroAmount) {
+            walletZeroAmount.textContent = formatMoneyFromUsd(0);
+        }
+        if (walletZeroNotice) {
+            walletZeroNotice.classList.toggle('hidden', cachedBalanceUsd > 0 || cachedIsAdmin);
+        }
+    };
+
+    if (openWalletBtn) {
+        openWalletBtn.addEventListener('click', () => walletModal.open({ initialTab: 'topup' }));
+    }
+    if (zeroNoticeTopUpBtn) {
+        zeroNoticeTopUpBtn.addEventListener('click', () => walletModal.open({ initialTab: 'topup' }));
+    }
+
+    window.addEventListener('aiLearning:walletUpdated', (e) => {
+        if (typeof e.detail?.currentBalanceUsd === 'number') {
+            cachedBalanceUsd = e.detail.currentBalanceUsd;
+            if (window.__currentStudioUser?.profile) {
+                window.__currentStudioUser.profile.currentBalance = cachedBalanceUsd;
+            }
+        }
+        renderWalletReadout();
+    });
+
+    window.addEventListener('aiLearning:currencyChanged', () => {
+        renderWalletReadout();
+    });
 
     // Flag to prevent multiple UI updates if observeAuthState fires rapidly or during initial load
     let isProcessingAuth = false;
@@ -36,53 +89,79 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (augmentedUser) {
             try {
-                const customClaims = augmentedUser.customClaims;
-                const userProfile = augmentedUser.profile;
+                const customClaims = augmentedUser.customClaims || {};
+                const userProfile = augmentedUser.profile || {};
 
-                const isAdmin = customClaims.admin;
-                const paymentPlanId = userProfile ? userProfile.paymentPlanId : null;
-                const currentBalance = userProfile && typeof userProfile.currentBalance === 'number' ? userProfile.currentBalance : 0;
-                const isG0Plan = paymentPlanId && paymentPlanId.endsWith('G0');
+                const isAdmin = Boolean(customClaims.admin);
+                const currentBalance = typeof userProfile.currentBalance === 'number' ? userProfile.currentBalance : 0;
+                const currency = userProfile.currency || 'USD';
                 const isInCredit = currentBalance > 0;
 
-                let authorizedForAdminSystem = false;
+                // Pure Pay-As-You-Go USD Wallet model:
+                // Authenticated teachers can always sign in, view their USD wallet, manage courses/lessons,
+                // and create $0.00 tab-only clones. AI generation enforces credit pre-authorization server-side.
+                const authorizedForAdminSystem = !augmentedUser.isAnonymous;
 
-                if (isAdmin) {
-                    authorizedForAdminSystem = true;
-                    console.log("Admin user logged in and authorized.");
-                } else if (isG0Plan) {
-                    console.warn(`User (${augmentedUser.email}) is on a G0 plan (${paymentPlanId}) and cannot access AdminSystem.`);
-                    showErrorPopup('Users on G0 plans cannot access this Admin System. Please navigate to Module Content directly.');
-                    // Use the modular 'signOutCurrentUser' helper function
-                    await signOutCurrentUser();
-                } else if (!isInCredit) {
-                    console.warn(`User (${augmentedUser.email}) is out of credit and cannot access AdminSystem.`);
-                    showErrorPopup('Your account is out of credit. Please top up to access the Admin System.');
-                    // Use the modular 'signOutCurrentUser' helper function
+                if (!authorizedForAdminSystem) {
+                    showErrorPopup('Please sign in with Email, Google, or Facebook to access the Lesson Studio.');
                     await signOutCurrentUser();
                 } else {
-                    authorizedForAdminSystem = true;
-                    console.log(`Participating user (${augmentedUser.email}) logged in, in credit, and authorized.`);
+                    console.log(`Authorized ${isAdmin ? 'Admin' : 'Teacher'} (${augmentedUser.email}) — Wallet: $${currentBalance.toFixed(4)} ${currency}`);
+                }
+
+                // Expose current augmented user for shared LessonBuilderModal
+                window.__currentStudioUser = augmentedUser;
+                cachedBalanceUsd = currentBalance;
+                cachedIsAdmin = isAdmin;
+
+                await ensureFxRatesLoaded();
+                if (userProfile.displayCurrency) {
+                    setDisplayCurrencyLocal(userProfile.displayCurrency);
+                }
+                renderWalletReadout();
+
+                if (userEmailBadge) {
+                    userEmailBadge.textContent = augmentedUser.email || augmentedUser.displayName || 'Teacher';
                 }
 
                 // --- UI UPDATE AFTER AUTHORIZATION ---
+                const marbleBg = document.getElementById('marbleBgLayer');
                 if (authorizedForAdminSystem) {
                     authSection.style.display = 'none';
-                    generatorSection.style.display = 'block';
+                    generatorSection.style.display = 'flex';
+                    if (marbleBg) marbleBg.style.backgroundImage = 'url("assets/marble-streaky-gold.jpg")';
                     loginErrorDiv.textContent = '';
-                    // Call the imported 'updateGeneratorUI' function
-                    if (typeof updateGeneratorUI === 'function') { // Defensive check still useful for initial integration
-                        updateGeneratorUI(augmentedUser);
-                    } else {
-                        console.error("updateGeneratorUI function not found or not imported correctly.");
+
+                    // Handle return from Stripe Checkout / Card Setup
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const walletStatus = urlParams.get('wallet');
+                    if (walletStatus) {
+                        urlParams.delete('wallet');
+                        urlParams.delete('session_id');
+                        const cleanUrl = `${window.location.pathname}${urlParams.toString() ? '?' + urlParams.toString() : ''}`;
+                        window.history.replaceState({}, '', cleanUrl);
+                        if (walletStatus === 'success') {
+                            walletModal.open({
+                                initialTab: 'history',
+                                bannerMsg: 'Payment received! Your settled credit is now live in your wallet.'
+                            });
+                        } else if (walletStatus === 'card_saved') {
+                            walletModal.open({
+                                initialTab: 'rules',
+                                bannerMsg: 'Payment card saved securely with Stripe for Auto-Top-Up!'
+                            });
+                        } else if (walletStatus === 'cancelled') {
+                            walletModal.open({
+                                initialTab: 'topup',
+                                bannerMsg: 'Stripe Checkout was cancelled — no charge was made.',
+                                bannerIsError: true
+                            });
+                        }
                     }
                 } else {
                     authSection.style.display = 'block';
                     generatorSection.style.display = 'none';
-                    // Call the imported 'clearGeneratorUI' function
-                    if (typeof clearGeneratorUI === 'function') { // Defensive check still useful for initial integration
-                        clearGeneratorUI();
-                    }
+                    if (marbleBg) marbleBg.style.backgroundImage = 'url("assets/marble-black-gold-prestige.jpg")';
                 }
 
             } catch (error) {
@@ -98,21 +177,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } else {
             // User signed out or no user found
-            const responseDiv = document.getElementById('response'); // This element belongs to generator UI, not auth
-            const skippedWordsDisplay = document.getElementById('skippedWordsDisplay'); // Also generator UI
-            if (responseDiv) responseDiv.textContent = '';
-            if (skippedWordsDisplay) skippedWordsDisplay.textContent = '';
-
             authSection.style.display = 'block';
             generatorSection.style.display = 'none';
+            const marbleBgOut = document.getElementById('marbleBgLayer');
+            if (marbleBgOut) marbleBgOut.style.backgroundImage = 'url("assets/marble-black-gold-prestige.jpg")';
             if (loadingSpinner) {
                 loadingSpinner.classList.add('hidden');
             }
             console.log("User signed out or no user found.");
-            // Call the imported 'clearGeneratorUI' function
-            if (typeof clearGeneratorUI === 'function') { // Defensive check
-                clearGeneratorUI();
-            }
             isProcessingAuth = false;
         }
     });
@@ -139,6 +211,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+
+    // --- Social Sign-In Handlers (Google & Facebook) ---
+    if (adminGoogleSignInBtn) {
+        adminGoogleSignInBtn.addEventListener('click', async () => {
+            if (loginErrorDiv) loginErrorDiv.textContent = '';
+            if (loadingSpinner) loadingSpinner.classList.remove('hidden');
+            try {
+                await signInWithGoogle();
+            } catch (error) {
+                console.error("Google Login Error:", error);
+                displayError(loginErrorDiv, `Google login failed: ${error.message}`);
+                if (loadingSpinner) loadingSpinner.classList.add('hidden');
+            }
+        });
+    }
+
+    if (adminFacebookSignInBtn) {
+        adminFacebookSignInBtn.addEventListener('click', async () => {
+            if (loginErrorDiv) loginErrorDiv.textContent = '';
+            if (loadingSpinner) loadingSpinner.classList.remove('hidden');
+            try {
+                await signInWithFacebook();
+            } catch (error) {
+                console.error("Facebook Login Error:", error);
+                displayError(loginErrorDiv, `Facebook login failed: ${error.message}`);
+                if (loadingSpinner) loadingSpinner.classList.add('hidden');
+            }
+        });
+    }
 
     // --- Logout Button Handler ---
     logoutButton.addEventListener('click', async () => {

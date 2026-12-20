@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Springboard Learning Sequence (4-Stage)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --card-border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0f172a;
+      --primary-foreground: #ffffff;
+    }
+
+    html.dark {
+      --background: #0f172a;
+      --card: #1e293b;
+      --card-border: #334155;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #f8fafc;
+      --primary-foreground: #0f172a;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased m-0 p-4 sm:p-8">
+  <div class="max-w-5xl mx-auto space-y-4 min-w-0">
+    <!-- Control Row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)] text-xs">
+      <span class="font-semibold tracking-wide uppercase text-[var(--muted-foreground)]">
+        Springboard Learning Sequence &middot; 4 Core Stages
+      </span>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-0.5" role="group" aria-label="Diagram Mode">
+          <button id="btnCore" type="button" onclick="setMode('core')"
+            class="px-3 py-1.5 rounded-md font-semibold text-xs transition bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Core Sequence
+          </button>
+          <button id="btnTabs" type="button" onclick="setMode('tabs')"
+            class="px-3 py-1.5 rounded-md font-semibold text-xs transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            Layer 3 Tabs (a&ndash;r)
+          </button>
+        </div>
+        <button id="btnTheme" type="button" onclick="toggleTheme()"
+          class="px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] font-semibold text-xs hover:opacity-80 transition"
+          title="Toggle Light / Dark Theme">
+          Dark Mode
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Diagram Canvas (stays legible on narrow screens) -->
+    <div class="w-full overflow-x-auto pb-2">
+      <div class="min-w-[680px] max-w-4xl mx-auto">
+        <!-- SVG Hub & Curved Stage Arrows -->
+        <svg viewBox="0 0 800 135" class="w-full h-auto block" role="img" aria-label="Springboard Learning Sequence branching into Evocation, Intake, Consolidation, and Expansion">
+          <!-- Title Pill -->
+          <rect x="210" y="6" width="380" height="32" rx="16" fill="var(--card)" stroke="var(--card-border)" stroke-width="1.5" />
+          <text x="400" y="27" text-anchor="middle" fill="var(--foreground)" font-size="14" font-weight="800" letter-spacing="1">
+            SPRINGBOARD LEARNING SEQUENCE
+          </text>
+
+          <!-- Arrow 1: Blue -> Evocation (x=100) -->
+          <path d="M 300 42 C 235 66, 155 62, 108 114" fill="none" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 101 101 L 106 117 L 122 112" fill="none" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Arrow 2: Teal -> Intake (x=300) -->
+          <path d="M 362 42 C 344 70, 318 76, 304 114" fill="none" stroke="#0D9488" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 294 103 L 303 117 L 315 107" fill="none" stroke="#0D9488" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Arrow 3: Orange -> Consolidation (x=500) -->
+          <path d="M 438 42 C 456 70, 482 76, 496 114" fill="none" stroke="#EA580C" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 485 107 L 497 117 L 506 103" fill="none" stroke="#EA580C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Arrow 4: Yellow/Amber -> Expansion (x=700) -->
+          <path d="M 500 42 C 565 66, 645 62, 692 114" fill="none" stroke="#EAB308" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 678 112 L 694 117 L 699 101" fill="none" stroke="#EAB308" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Subtle Stage Divider Lines -->
+          <line x1="200" y1="68" x2="200" y2="134" stroke="var(--card-border)" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="400" y1="68" x2="400" y2="134" stroke="var(--card-border)" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="600" y1="68" x2="600" y2="134" stroke="var(--card-border)" stroke-width="1" stroke-dasharray="3 3" />
+        </svg>
+
+        <!-- 4 Stage Columns -->
+        <div class="grid grid-cols-4 gap-3 pt-1">
+          <!-- STAGE 1: EVOCATION (Blue) -->
+          <div class="flex flex-col items-center text-center space-y-2">
+            <div class="space-y-1">
+              <div class="text-xs font-extrabold tracking-wider uppercase text-[#2563EB]">1. Evocation</div>
+              <!-- Eye Icon -->
+              <div class="flex items-center justify-center gap-1.5 text-[var(--foreground)]" title="Visual / Reading">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                  <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="w-full space-y-2 mode-core">
+              <div class="rounded-xl border-2 border-[#2563EB] bg-[#2563EB]/10 p-2.5 text-left shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="px-1.5 py-0.5 rounded bg-[#2563EB] text-white text-xs font-bold">Opener</span>
+                  <span class="text-xs text-[#2563EB] font-semibold">Hook</span>
+                </div>
+                <div class="text-xs font-bold text-[var(--foreground)]">Engaging Theme Hook</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Opening statement &amp; warm-up tied to THEME</div>
+              </div>
+            </div>
+
+            <div class="w-full space-y-1.5 mode-tabs hidden text-left">
+              <div class="rounded-xl border-2 border-[#2563EB] bg-[#2563EB]/10 p-2.5">
+                <div class="text-xs font-bold text-[#2563EB] mb-1">1 Tab</div>
+                <div class="px-2 py-1 rounded bg-[#2563EB] text-white text-xs font-semibold">First: Evocation Opener</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 2: INTAKE (Teal) -->
+          <div class="flex flex-col items-center text-center space-y-2">
+            <div class="space-y-1">
+              <div class="text-xs font-extrabold tracking-wider uppercase text-[#0D9488]">2. Intake</div>
+              <!-- Ear + Eye Icons -->
+              <div class="flex items-center justify-center gap-1.5 text-[var(--foreground)]" title="Listening + Reading">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M6 9a6 6 0 0 1 12 0c0 3-2 4.5-3 6s-1 3-3 3a2.5 2.5 0 0 1-2.5-2.5" />
+                  <path d="M10 9.5a2 2 0 0 1 4 0c0 1.2-1 2-1.5 2.5" />
+                </svg>
+                <span class="text-xs font-bold text-[var(--muted-foreground)]">+</span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                  <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="w-full space-y-2 mode-core">
+              <div class="rounded-xl border-2 border-[#0D9488] bg-[#0D9488]/10 p-2.5 text-left shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="px-1.5 py-0.5 rounded bg-[#0D9488] text-white text-xs font-bold">#1</span>
+                  <span class="text-xs text-[#0D9488] font-semibold">Self-paced</span>
+                </div>
+                <div class="text-xs font-bold text-[var(--foreground)]">Receptive Comprehension</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Individual learner study</div>
+              </div>
+              <div class="rounded-xl border-2 border-[#0D9488] bg-[#0D9488]/10 p-2.5 text-left shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="px-1.5 py-0.5 rounded bg-[#0D9488] text-white text-xs font-bold">#2</span>
+                  <span class="text-xs text-[#0D9488] font-semibold">Classroom</span>
+                </div>
+                <div class="text-xs font-bold text-[var(--foreground)]">Receptive Comprehension</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Instructor-led presentation</div>
+              </div>
+            </div>
+
+            <div class="w-full space-y-1.5 mode-tabs hidden text-left">
+              <div class="rounded-xl border-2 border-[#0D9488] bg-[#0D9488]/10 p-2.5 space-y-1.5">
+                <div class="text-xs font-bold text-[#0D9488]">2 Tabs</div>
+                <div class="px-2 py-1 rounded bg-[#0D9488] text-white text-xs font-semibold">(a) Form</div>
+                <div class="px-2 py-1 rounded bg-[#0D9488] text-white text-xs font-semibold">(b) Meaning</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 3: CONSOLIDATION (Orange) -->
+          <div class="flex flex-col items-center text-center space-y-2">
+            <div class="space-y-1">
+              <div class="text-xs font-extrabold tracking-wider uppercase text-[#EA580C]">3. Consolidation</div>
+              <!-- Eye + Ear + Pen Icons -->
+              <div class="flex items-center justify-center gap-1 text-[var(--foreground)]" title="Reading + Listening + Writing">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                  <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+                </svg>
+                <span class="text-xs font-bold text-[var(--muted-foreground)]">+</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M6 9a6 6 0 0 1 12 0c0 3-2 4.5-3 6s-1 3-3 3a2.5 2.5 0 0 1-2.5-2.5" />
+                </svg>
+                <span class="text-xs font-bold text-[var(--muted-foreground)]">+</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="w-full space-y-2 mode-core">
+              <div class="rounded-xl border-2 border-[#EA580C] bg-[#EA580C]/10 p-2.5 text-left shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-xs font-bold">#3</span>
+                  <span class="text-xs text-[#EA580C] font-semibold">Audio + Text</span>
+                </div>
+                <div class="text-xs font-bold text-[var(--foreground)]">Transcription</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Listening &amp; written capture</div>
+              </div>
+              <div class="rounded-xl border-2 border-[#EA580C] bg-[#EA580C]/10 p-2.5 text-left shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-xs font-bold">#4</span>
+                  <span class="text-xs text-[#EA580C] font-semibold">Practice</span>
+                </div>
+                <div class="text-xs font-bold text-[var(--foreground)]">Literal Comprehension</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Quizzes, gap-fills &amp; vocab games</div>
+              </div>
+            </div>
+
+            <div class="w-full space-y-1.5 mode-tabs hidden text-left">
+              <div class="rounded-xl border-2 border-[#EA580C] bg-[#EA580C]/10 p-2 space-y-1">
+                <div class="text-xs font-bold text-[#EA580C]">16 Activity Sub-tabs</div>
+                <div class="flex flex-wrap gap-1 text-xs">
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(c) Prac. Form</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(d) Prac. Meaning</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">Transform</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(e) Reading</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(f) Listening</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(g) Comp.</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(h) Quiz</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(i) Gap Sent.</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(j) Unscramble</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(k) Gap Text</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(l) True/False</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(n) Flashcards</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(o) Img Match</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(p) Wordsearch</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(q) Crossword</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#EA580C] text-white font-semibold">(r) Hangman</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE 4: EXPANSION (Yellow) -->
+          <div class="flex flex-col items-center text-center space-y-2">
+            <div class="space-y-1">
+              <div class="text-xs font-extrabold tracking-wider uppercase text-[#CA8A04]">4. Expansion</div>
+              <!-- Ear + Mouth Icons -->
+              <div class="flex items-center justify-center gap-1.5 text-[var(--foreground)]" title="Listening + Speaking">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M6 9a6 6 0 0 1 12 0c0 3-2 4.5-3 6s-1 3-3 3a2.5 2.5 0 0 1-2.5-2.5" />
+                  <path d="M10 9.5a2 2 0 0 1 4 0c0 1.2-1 2-1.5 2.5" />
+                </svg>
+                <span class="text-xs font-bold text-[var(--muted-foreground)]">+</span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                  <path d="M3 12c2.5-3.5 5-4.5 9-2.5 4-2 6.5-1 9 2.5-2.5 4-5.5 6-9 6s-6.5-2-9-6z" />
+                  <path d="M7 12h10" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="w-full space-y-2 mode-core">
+              <div class="rounded-xl border-2 border-[#EAB308] bg-[#EAB308]/15 p-2.5 text-left shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="px-1.5 py-0.5 rounded bg-[#EAB308] text-neutral-950 text-xs font-bold">#5</span>
+                  <span class="text-xs text-[#CA8A04] font-semibold">Peers</span>
+                </div>
+                <div class="text-xs font-bold text-[var(--foreground)]">Discussion</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Questions &amp; Question Wheel</div>
+              </div>
+              <div class="rounded-xl border-2 border-[#EAB308] bg-[#EAB308]/15 p-2.5 text-left shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="px-1.5 py-0.5 rounded bg-[#EAB308] text-neutral-950 text-xs font-bold">#6</span>
+                  <span class="text-xs text-[#CA8A04] font-semibold">AI Voice/Chat</span>
+                </div>
+                <div class="text-xs font-bold text-[var(--foreground)]">Discussion Chatbot</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Interactive AI conversation</div>
+              </div>
+            </div>
+
+            <div class="w-full space-y-1.5 mode-tabs hidden text-left">
+              <div class="rounded-xl border-2 border-[#EAB308] bg-[#EAB308]/15 p-2.5 space-y-1.5">
+                <div class="text-xs font-bold text-[#CA8A04]">3 Tabs</div>
+                <div class="px-2 py-1 rounded bg-[#EAB308] text-neutral-950 text-xs font-semibold">(m) Discussion</div>
+                <div class="px-2 py-1 rounded bg-[#EAB308] text-neutral-950 text-xs font-semibold">Question Wheel</div>
+                <div class="px-2 py-1 rounded bg-[#EAB308] text-neutral-950 text-xs font-semibold">AI Chatbot</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setMode(mode) {
+      const showTabs = mode === 'tabs';
+      document.querySelectorAll('.mode-core').forEach(el => el.classList.toggle('hidden', showTabs));
+      document.querySelectorAll('.mode-tabs').forEach(el => el.classList.toggle('hidden', !showTabs));
+
+      const btnCore = document.getElementById('btnCore');
+      const btnTabs = document.getElementById('btnTabs');
+      if (showTabs) {
+        btnTabs.className = 'px-3 py-1.5 rounded-md font-semibold text-xs transition bg-[var(--primary)] text-[var(--primary-foreground)]';
+        btnCore.className = 'px-3 py-1.5 rounded-md font-semibold text-xs transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      } else {
+        btnCore.className = 'px-3 py-1.5 rounded-md font-semibold text-xs transition bg-[var(--primary)] text-[var(--primary-foreground)]';
+        btnTabs.className = 'px-3 py-1.5 rounded-md font-semibold text-xs transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('btnTheme').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    }
+  </script>
+</body>
+</html>

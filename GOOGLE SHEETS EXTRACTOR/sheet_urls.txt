@@ -1,0 +1,7 @@
+# Paste ONE Google Sheets URL per month's attendance workbook below (one per line).
+# You do NOT need to copy individual tab (gid=...) links — the script reads ALL tabs automatically
+# and accumulates all unique contacts into ONE single file: ALL THE STUDENTS MASTER.json.
+# Lines starting with # and blank lines are ignored.
+#
+# Example:
+# https://docs.google.com/spreadsheets/d/1_OLds9F2AflKPlqTFZtXabNvQX6LnGun/edit

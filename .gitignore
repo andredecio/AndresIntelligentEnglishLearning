@@ -74,6 +74,7 @@ node_modules/
 
 # Credentials and temporary data
 functions/key.json
+.local-secrets/
 part.inlineData
 Cost Reports/
 
@@ -87,3 +88,10 @@ GOOGLE SHEETS EXTRACTOR/*.json
 functions/logic/NEWFILE.txt
 cd
 {
+.genkit/
+node_modules/
+.env
+__pycache__/
+*.pyc
+search_results.txt
+

@@ -24,39 +24,50 @@ export const recalculateCustomerPrices = onDocumentUpdated({
 }, async (event) => {
   const before = event.data?.before.data();
   const after = event.data?.after.data();
-  
-  // ADD THIS TEMPORARY DEBUG LOG:
-  console.log("DEBUG - Document data after update:", JSON.stringify(after));
 
   if (!after) return;
 
-  // 1. Check if any base prices (including cached), or calculation factors changed
-  const hasChanged = 
-    before?.applicationGoogleTokenPrice !== after.applicationGoogleTokenPrice ||
-    before?.inputGoogleTokenPrice !== after.inputGoogleTokenPrice ||
-    before?.cachedInputGoogleTokenPrice !== after.cachedInputGoogleTokenPrice ||
-    before?.outputGoogleTokenPrice !== after.outputGoogleTokenPrice ||
+  // 1. Check if any base prices (including cached, thinking, lite, image, audio, TTS, search), or calculation factors changed
+  const basePriceFields = [
+    ["applicationGoogleTokenPrice", "applicationTokenPriceToCustomer"],
+    ["inputGoogleTokenPrice", "inputTokenPriceToCustomer"],
+    ["cachedInputGoogleTokenPrice", "cachedInputTokenPriceToCustomer"],
+    ["outputGoogleTokenPrice", "outputTokenPriceToCustomer"],
+    ["thinkingOutputGoogleTokenPrice", "thinkingOutputTokenPriceToCustomer"],
+    ["flashLiteInputGoogleTokenPrice", "flashLiteInputTokenPriceToCustomer"],
+    ["flashLiteOutputGoogleTokenPrice", "flashLiteOutputTokenPriceToCustomer"],
+    ["imageOutputGoogleTokenPrice", "imageOutputTokenPriceToCustomer"],
+    ["imageFixedGooglePrice", "imageFixedPriceToCustomer"],
+    ["audioInputGoogleTokenPrice", "audioInputTokenPriceToCustomer"],
+    ["ttsCharGooglePrice", "ttsCharPriceToCustomer"],
+    ["searchGroundingGooglePrice", "searchGroundingPriceToCustomer"]
+  ];
+
+  const hasChanged =
     before?.TopUpCostFactor !== after.TopUpCostFactor ||
-    before?.MarkUpFactor !== after.MarkUpFactor;
+    before?.MarkUpFactor !== after.MarkUpFactor ||
+    before?.currency !== after.currency ||
+    basePriceFields.some(([baseKey]) => before?.[baseKey] !== after?.[baseKey]);
 
   if (!hasChanged) return;
 
-  // 2. Perform calculations
-  const topUp = after.TopUpCostFactor ?? 1.1;
-  const markup = after.MarkUpFactor ?? 1.5;
+  // 2. Perform USD calculations
+  const topUp = Number(after.TopUpCostFactor ?? 1.15);
+  const markup = Number(after.MarkUpFactor ?? 1.5);
+  const multiplier = topUp * markup;
 
-  const applicationTokenPriceToCustomer = roundTo10Decimals((after.applicationGoogleTokenPrice ?? 0) * topUp * markup);
-  const inputTokenPriceToCustomer = roundTo10Decimals((after.inputGoogleTokenPrice ?? 0) * topUp * markup);
-  const cachedInputTokenPriceToCustomer = roundTo10Decimals((after.cachedInputGoogleTokenPrice ?? 0) * topUp * markup);
-  const outputTokenPriceToCustomer = roundTo10Decimals((after.outputGoogleTokenPrice ?? 0) * topUp * markup);
+  const updates = {
+    currency: after.currency || "USD"
+  };
+
+  for (const [baseKey, customerKey] of basePriceFields) {
+    if (after[baseKey] !== undefined && after[baseKey] !== null) {
+      updates[customerKey] = roundTo10Decimals(Number(after[baseKey]) * multiplier);
+    }
+  }
 
   // 3. Update the calculated customer fields
-  await event.data?.after.ref.update({
-    applicationTokenPriceToCustomer,
-    inputTokenPriceToCustomer,
-    cachedInputTokenPriceToCustomer,
-    outputTokenPriceToCustomer
-  });
+  await event.data?.after.ref.update(updates);
 
-  console.log("Successfully recalculated and updated customer prices (including cached input) in Pricing/CostAndProfit.");
+  console.log("Successfully recalculated and updated USD customer prices in Pricing/CostAndProfit.", Object.keys(updates));
 });

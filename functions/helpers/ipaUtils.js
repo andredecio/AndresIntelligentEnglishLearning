@@ -16,8 +16,15 @@ if (getApps().length === 0) {
 function getPhonemeIDsFromSyllableIPA(ipaSyllable) {
     if (!ipaSyllable) return [];
 
-    // Sanitize stress marks and syllable boundaries before parsing
-    const cleanedSyllable = ipaSyllable.replace(/[ˈˌ.]/g, '').trim();
+    // Sanitize stress marks, boundaries, slashes, underscores, and normalize ASCII g / :
+    const cleanedSyllable = String(ipaSyllable)
+        .replace(/[/\\[\]()_'"ˈˌ.\s]/g, '')
+        .replace(/g/g, 'ɡ')
+        .replace(/:/g, 'ː')
+        .replace(/l̩/g, 'əl')
+        .replace(/n̩/g, 'ən')
+        .replace(/m̩/g, 'əm')
+        .trim();
     const phonemeIDs = [];
     let currentIndex = 0;
     const syllableLength = cleanedSyllable.length;

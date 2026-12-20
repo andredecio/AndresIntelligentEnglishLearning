@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide — AI Learning (Teachers &amp; Students)</title>
+  <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye1" />
+  <script defer src="/js/brandEyeBlink.js?v=eye4"></script>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #060914;
+      color: #e2e8f0;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      padding: 24px 14px 56px;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(13, 19, 36, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .brand img { width: 40px; height: 40px; border-radius: 11px; border: 1px solid rgba(125, 211, 252, 0.35); }
+    .brand-title { font-size: 1.12rem; font-weight: 500; letter-spacing: 0.02em; }
+    .brand-sub { font-size: 0.78rem; color: #94a3b8; }
+    .nav-links { display: flex; gap: 14px; font-size: 0.84rem; flex-wrap: wrap; }
+    .nav-links a { color: #93c5fd; text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+    h1 { margin: 0 0 6px; font-size: 1.7rem; font-weight: 500; color: #f8fafc; }
+    .meta { font-size: 0.88rem; color: #94a3b8; margin: 0 0 18px; }
+    .tab-bar {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(6, 10, 22, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: rgba(37, 99, 235, 0.42);
+      border-color: rgba(147, 197, 253, 0.65);
+      color: #ffffff;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 22px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .toc a {
+      font-size: 0.8rem;
+      color: #bae6fd;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+    }
+    .toc a:hover { background: rgba(56, 189, 248, 0.24); }
+    .guide-panel.hidden { display: none; }
+    section {
+      padding: 20px 0 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      scroll-margin-top: 20px;
+    }
+    section:first-of-type { border-top: none; padding-top: 4px; }
+    h2 { margin: 0 0 10px; font-size: 1.18rem; font-weight: 600; color: #bae6fd; }
+    h3 { margin: 16px 0 6px; font-size: 0.98rem; font-weight: 600; color: #e0f2fe; }
+    p { margin: 0 0 11px; font-size: 0.94rem; color: #cbd5e1; }
+    ul { margin: 6px 0 14px; padding-left: 20px; color: #cbd5e1; font-size: 0.93rem; }
+    li { margin-bottom: 6px; }
+    .callout {
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.36);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    .callout-emerald {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.36);
+    }
+    .pill {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      vertical-align: baseline;
+    }
+    .pill-red { background: rgba(244, 63, 94, 0.22); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.45); }
+    .pill-amber { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
+    .pill-green { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .pill-free { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 520px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    th {
+      background: rgba(30, 58, 138, 0.28);
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    a { color: #93c5fd; }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 20px 16px; border-radius: 18px; }
+      h1 { font-size: 1.4rem; }
+    }
+    @media print {
+      body { background: #ffffff; color: #111827; padding: 0; }
+      .wrap { background: #ffffff; border: none; box-shadow: none; max-width: 100%; padding: 0; }
+      .tab-bar, .toc, .nav-links { display: none; }
+      .guide-panel.hidden { display: block !important; page-break-before: always; }
+      h1, h2, h3, p, li, td, th { color: #111827 !important; }
+      .callout { border: 1px solid #cbd5e1; background: #f8fafc; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <a href="/AdminSystem.html" class="brand">
+        <img src="/assets/brand/eye-open.webp?v=eye1" alt="AI Learning" />
+        <div>
+          <div class="brand-title">AI Learning</div>
+          <div class="brand-sub">Official Teacher &amp; Student User Guide</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Quick links">
+        <a href="/AdminSystem.html">Launch Hub</a>
+        <a href="/ModuleContent.html">Courses &amp; Lessons</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <h1>AI Learning User Guide</h1>
+    <p class="meta">Plain-English walkthrough for ESL teachers, school administrators, and students — printable and free to share.</p>
+
+    <div class="tab-bar" role="tablist" aria-label="Choose guide audience">
+      <button id="tabTeacher" class="tab-btn" role="tab" aria-selected="true" aria-controls="panelTeacher" type="button">Teacher Guide</button>
+      <button id="tabStudent" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelStudent" type="button">Student Guide</button>
+    </div>
+
+    <!-- ==================== TEACHER GUIDE ==================== -->
+    <div id="panelTeacher" class="guide-panel" role="tabpanel" aria-labelledby="tabTeacher">
+      <nav class="toc" aria-label="Teacher sections">
+        <a href="#getting-started">Getting Started</a>
+        <a href="#lesson-studio">Lesson Studio &amp; Re-Invigorate</a>
+        <a href="#courses-classroom">Courses &amp; Optional Classroom</a>
+        <a href="#ai-costs">Wallet &amp; Realistic AI Costs</a>
+        <a href="#living-guide">Living Studio Guide</a>
+      </nav>
+
+      <section id="getting-started">
+        <h2>1. Getting Started &amp; Launch Hub</h2>
+        <p>Sign in at the <strong>Launch Hub</strong> (<code>AdminSystem.html</code>) using Google or email. From the Hub you have two main paths:</p>
+        <ul>
+          <li><strong>✦ Create New Lesson:</strong> Opens the guided 6-step Lesson Studio (or Re-Invigorate an existing slide deck, PDF, Word doc, photo, or video).</li>
+          <li><strong>Manage Courses &amp; Lessons →:</strong> Opens your side-by-side workspace where you organize Courses, share standalone student links, export PDF/PowerPoint/Slides, or optionally sync with Google Classroom.</li>
+          <li><strong>Blue Wallet Pill (top-right):</strong> Always visible on every teacher screen—shows your balance in your preferred local currency (GBP, USD, THB, EUR, AUD &amp; more) and opens Stripe top-up, Auto-Top-Up settings, and itemized billing history.</li>
+        </ul>
+      </section>
+
+      <section id="lesson-studio">
+        <h2>2. Creating &amp; Re-Invigorating Lessons</h2>
+        <p>On Step 0 of Lesson Studio, pick your starting point:</p>
+        <ul>
+          <li><strong>✦ Create New Lesson (Step-by-Step):</strong>
+            <ol style="margin:6px 0 6px 18px; padding:0;">
+              <li><strong>Step 1 — English Level (CEFR):</strong> Pick <strong>A1</strong> through <strong>C2</strong> to calibrate reading difficulty, vocabulary, and grammar.</li>
+              <li><strong>Step 2 — Theme:</strong> Choose from ~92 global themes, or type any custom topic and click <em>Use Custom</em>.</li>
+              <li><strong>Step 3 — Learning Point:</strong> Choose from <strong>150 CEFR-scoped</strong> grammar, pronunciation, vocabulary, and functional targets (A1–C2), or validate your own.</li>
+              <li><strong>Step 4 — Main Text / Source:</strong> Generate an AI passage, pull <em>Latest on the Web</em> news, import a YouTube or local video (auto-clipped into 6 teaching segments), upload a file, or paste your own text.</li>
+              <li><strong>Step 5 — Target Vocabulary (3–15 Words):</strong> Pick how many words AI should auto-select (<strong>3 to 15 words</strong>, default 6) or type/edit up to 15 lowercase words directly. AI automatically prepares British (RP) IPA, syllables, individual phonemes, definitions, audio, and illustrations—reusing already-cached global vocabulary words at <span class="pill pill-free">$0.00</span>.</li>
+              <li><strong>Step 6 — Final Review &amp; Compile:</strong> Edit the title, choose your Activity Tabs Preset (up to 20 interactive tabs), leave <em>Advanced AI</em> OFF for <span class="pill pill-free">$0.00</span> student visits (or enable it with a hard USD spend cap), and compile.</li>
+            </ol>
+          </li>
+          <li><strong>✦ Re-Invigorate Existing Lesson:</strong> Upload your existing Google Slides, PowerPoint (<code>.pptx</code>), PDF, Word (<code>.docx</code>), photo/scan, or video. AI reads it and auto-fills CEFR level, Theme, Learning Point, passage, vocabulary, and interactive games.</li>
+          <li><strong>Smart Clone (<span class="pill pill-free">$0.00</span> Tab-Only Clone):</strong> From any saved lesson in Courses &amp; Lessons, click <em>Clone &amp; Customize AI</em>. If you only change which activity tabs are enabled, cloning costs <strong>$0.00</strong>.</li>
+        </ul>
+      </section>
+
+      <section id="courses-classroom">
+        <h2>3. Courses, Traffic-Light Status &amp; Optional Google Classroom</h2>
+        <p>Google Classroom is <strong>100% optional</strong>. You can share standalone lesson links with students or project lessons in class without ever connecting Google Classroom. When you do use Courses (left column of <code>ModuleContent.html</code>), every change saves automatically and the card uses a clear traffic-light colour:</p>
+        <ul>
+          <li><span class="pill pill-red">Slightly Red</span> — New or saved Course with <strong>0 attached lessons</strong>, not linked to Google Classroom.</li>
+          <li><span class="pill pill-amber">Slightly Amber</span> — Has <strong>1+ attached lessons</strong> saved in AI Learning, not pushed to Google Classroom yet. You can add or remove lessons freely, and a slightly greyed-out Google Classroom chalkboard icon appears at the top-right of the Course card.</li>
+          <li><span class="pill pill-green">Slightly Green</span> — <strong>Synced with Google Classroom</strong> (1 Course = 1 Google Class). A 🔒 padlock appears left of <em>Course Record</em> (Title, CEFR &amp; Description lock to stay aligned), the Classroom icon turns vivid green-and-gold (click to open your Class directly), and any new matching lesson you attach auto-syncs as a new assignment.</li>
+        </ul>
+        <div class="callout callout-emerald">
+          <strong>Automatic Classroom Sync &amp; Clean Non-Classroom View:</strong> If you delete a Class in Google Classroom, returning to AI Learning automatically returns the Course to Amber (keeping all lessons safe). Deleting an individual Assignment in Google Classroom detaches that lesson from the synced Course while keeping the lesson safe in <em>Your Lessons</em>. On standalone lessons without Google Classroom, Classroom grade boxes and student Progress/Submit pills stay completely hidden.
+        </div>
+        <p><strong>Search &amp; Filters:</strong> The <em>✓ In Course</em> block mirrors your Course's amber or green tint and stays visible at the top. Search Title, Theme, Learning Point, and CEFR filters apply only to the lower <em>Available Lessons</em> list and highlight red whenever active so you never overlook a filter.</p>
+      </section>
+
+      <section id="ai-costs">
+        <h2>4. Pay-As-You-Go Wallet &amp; Realistic AI Cost Examples</h2>
+        <p>AI Learning uses a pure <strong>Pay-As-You-Go USD wallet</strong> (displayed in your local currency) with <strong>no monthly subscription</strong>. Standard student lesson visits, Tab-Only Clones, running Living Guide step walkthroughs, and built-in quick-help topics all cost <span class="pill pill-free">$0.00</span>.</p>
+
+        <h3>Teacher Lesson Creation Costs (Typical)</h3>
+        <ul>
+          <li><strong>Compiling a brand-new lesson:</strong> Base platform fee ($0.25) plus exact AI/TTS/image usage. Words already in the shared global library cost <strong>$0.00</strong>; brand-new uncached words cost roughly <strong>~$0.05 each</strong> (illustration + British audio + syllable/phoneme breakdown).</li>
+          <li><strong>Lesson Exports (PDF Pack, PowerPoint, Google Slides):</strong> <span class="pill pill-free">$0.00</span> (auto-splits 9–15 vocabulary words cleanly across 2 slides).</li>
+        </ul>
+
+        <h3>Opt-In Student AI Tutor &amp; Advanced AI Cost Estimates</h3>
+        <p>By default, <strong>Opt-In Advanced AI is OFF</strong> on every lesson, meaning <strong>10, 100, or 1,000 students visit for $0.00</strong>. If you turn Advanced AI ON for a lesson (enabling the Socratic Student AI Tutor, AI Chat, or Acoustic Voice Quiz), every lesson enforces your <strong>Hard Lesson Spend Cap</strong> (e.g., $0.50–$5.00) and caps the Student AI Tutor at <strong>8 turns per student per lesson</strong>.</p>
+        <p>Unit cost per Student AI Tutor turn (billed to the teacher's wallet): <strong>~$0.0010</strong> for text-only (~0.1¢), or <strong>~$0.0072</strong> with Chirp 3 HD spoken voice (~0.72¢, of which ~84% is studio voice synthesis).</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Class Size (3 assignments/week · 12/month)</th>
+                <th>Standard Lessons (Advanced AI OFF)</th>
+                <th>Opt-In AI Tutor · Typical Text Only (~2 turns/assignment)</th>
+                <th>Opt-In AI Tutor · Typical Spoken Voice (~2 turns/assignment)</th>
+                <th>Opt-In AI Tutor · Heavy Voice Ceiling (all 8 turns/assignment)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>10 Students</strong> (120 submissions/mo)</td>
+                <td class="num"><strong>$0.00 / mo</strong></td>
+                <td class="num">~$0.24 / mo</td>
+                <td class="num">~$1.73 / mo</td>
+                <td class="num">~$6.91 / mo</td>
+              </tr>
+              <tr>
+                <td><strong>100 Students</strong> (1,200 submissions/mo)</td>
+                <td class="num"><strong>$0.00 / mo</strong></td>
+                <td class="num">~$2.40 / mo</td>
+                <td class="num">~$17.28 / mo</td>
+                <td class="num">~$69.12 / mo</td>
+              </tr>
+              <tr>
+                <td><strong>1,000 Students</strong> (12,000 submissions/mo)</td>
+                <td class="num"><strong>$0.00 / mo</strong></td>
+                <td class="num">~$24.00 / mo</td>
+                <td class="num">~$172.80 / mo</td>
+                <td class="num">~$691.20 / mo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Budget Tip:</strong> Most students only ask 1–3 questions per lesson, and your per-lesson <strong>Hard Lesson Spend Cap</strong> guarantees no single lesson can ever exceed the maximum you set on Step 6.
+        </div>
+      </section>
+
+      <section id="living-guide">
+        <h2>5. Using the Living Studio Guide (Clara &amp; Oliver)</h2>
+        <p>Click <strong>? Help Me</strong> at top-right on any teacher screen to summon your draggable Living Studio Guide:</p>
+        <ul>
+          <li><strong>Drag Anywhere:</strong> Grab the circular portrait or the <em>Clara / Oliver · Studio Guide</em> header bar to move it out of the way; it stays where you park it across screens.</li>
+          <li><strong>Switch Host or Mode:</strong> Use the orbiting icons around the portrait to switch between <strong>Clara (Female)</strong> and <strong>Oliver (Male)</strong> (<code>☯</code>), toggle <strong>Voice / Text</strong> (<code>🔊/💬</code>), open the <strong>Transcript &amp; $0.00 Quick Help</strong> drawer (<code>☰</code>), or close (<code>✕</code>).</li>
+          <li><strong>Built-In Earth Globe Language Selector (EN / ไทย / 中文 / العربية) + Speak Any Language:</strong> Use the mini-Earth globe dropdown in any teacher header bar or inside the guide ribbon to switch both teacher screen pills/labels <em>and</em> full $0.00 Clara/Oliver guidance &amp; studio voices instantly between <strong>English, Thai, Mandarin Chinese, and Arabic</strong>—or tap <strong>🎤</strong> and speak in any of 30+ languages (including mixed Thai+English).</li>
+          <li><strong>Animated Red Poking Arrow:</strong> Automatically points right at the exact button, filter, or input field Clara/Oliver is explaining.</li>
+          <li><strong>Smart Memory &amp; Privacy:</strong> Clara/Oliver can remember useful teaching preferences (like your preferred CEFR levels or student group). Say or type <strong>&ldquo;Forget what you remember about me&rdquo;</strong> at any time to wipe saved preferences completely clean.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ==================== STUDENT GUIDE ==================== -->
+    <div id="panelStudent" class="guide-panel hidden" role="tabpanel" aria-labelledby="tabStudent">
+      <nav class="toc" aria-label="Student sections">
+        <a href="#student-overview">Navigating Your Lesson</a>
+        <a href="#student-words">Word Inspector &amp; Pronunciation</a>
+        <a href="#student-rooms">Solo vs. Room Mode</a>
+        <a href="#student-help">Using ? Help</a>
+        <a href="#student-classroom">Google Classroom Grades</a>
+      </nav>
+
+      <section id="student-overview">
+        <h2>1. Navigating Your Interactive Lesson</h2>
+        <p>Every lesson is organized into up to 4 clear stages across the top of the screen:</p>
+        <ul>
+          <li><strong>1. Welcome:</strong> A quick studio introduction to today's topic and language focus.</li>
+          <li><strong>2. Discover:</strong> Interactive <em>Form</em>, <em>Meaning</em>, and <em>Transform</em> boards showing how the English pattern works in real life.</li>
+          <li><strong>3. Practice &amp; Games:</strong> Reading, Listening, Comprehension, Quizzes, Gap-Fill, Unscramble, Flashcards, Lantern Lexicon, Wordsearch, Crossword, and Splash Cipher.</li>
+          <li><strong>4. Speak &amp; Create:</strong> Question Wheel speaking prompts (plus AI Chat or Voice Quiz if your teacher enabled them).</li>
+        </ul>
+        <p>Your <strong>Journey</strong> bar tracks how many activities you've explored. Aim for your best careful answer on your first try!</p>
+      </section>
+
+      <section id="student-words">
+        <h2>2. Using the Interactive Word Inspector</h2>
+        <p>Anywhere you see a <strong>highlighted vocabulary word</strong> (in the story, flashcards, or grammar boards), tap or click it to open the <strong>Word Inspector</strong>:</p>
+        <ul>
+          <li><strong>Full Word Audio:</strong> Hear crisp British English pronunciation at normal speed or tap <strong>Slow (0.58×)</strong> to hear every sound clearly.</li>
+          <li><strong>Syllables &amp; Individual Phonemes:</strong> Tap any syllable chunk—or drill down to individual IPA phoneme tiles—to hear and practice tricky sounds step by step.</li>
+          <li><strong>Illustration &amp; Example:</strong> See a bespoke picture, learner-friendly definition, and natural example sentence.</li>
+        </ul>
+      </section>
+
+      <section id="student-rooms">
+        <h2>3. Solo Mode vs. Live Room Mode</h2>
+        <ul>
+          <li><strong>Solo Mode (default):</strong> Work through the lesson at your own pace on a phone, tablet, or computer.</li>
+          <li><strong>Room Mode (<code>📱 Solo</code> button at top-right):</strong> If your teacher gives your class a short Room Code, enter it to join your classmates in a shared live session and see class standings.</li>
+        </ul>
+      </section>
+
+      <section id="student-help">
+        <h2>4. Using the ? Help Companion</h2>
+        <p>Tap <strong>? Help</strong> at top-right anytime you aren't sure how an activity works:</p>
+        <ul>
+          <li><strong>Free Activity Guides &amp; Localized Navigation (EN / ไทย / 中文 / العربية):</strong> Clara or Oliver will explain how to play the exact tab you are on and point a red arrow at helpful controls. Use the mini-Earth globe language dropdown at the top-right anytime to switch Clara/Oliver's text &amp; studio voice <em>plus</em> the lesson's stage, activity, and header pills instantly between <strong>English, Thai, Mandarin Chinese, and Arabic</strong>.</li>
+          <li><strong>Ask AI Tutor (when enabled by your teacher):</strong> If your teacher turned on Advanced AI for the lesson, you can type or tap <strong>🎤</strong> to ask questions in English, Thai, or your own language. Your tutor will explain rules and give helpful hints (without spoiling the exact quiz answers!).</li>
+        </ul>
+      </section>
+
+      <section id="student-classroom">
+        <h2>5. Signing In &amp; Submitting Grades (Only if Assigned via Google Classroom)</h2>
+        <div class="callout callout-emerald">
+          <strong>Standalone Lessons:</strong> If your teacher simply shared a direct lesson link (not through Google Classroom), no sign-in or grade submission is required—just enjoy the activities!
+        </div>
+        <p>If you opened this lesson from an assignment link inside <strong>Google Classroom</strong>:</p>
+        <ul>
+          <li>Tap <strong>Sign in (Google)</strong> at the top-right and sign in with the exact Google account you use for Google Classroom (no separate account creation needed).</li>
+          <li>Watch the <strong>Progress</strong> pill at the top-right—once you finish at least <strong>75%</strong> of the scorable activities, the green <strong>Submit Score</strong> button unlocks (or finishing <strong>100%</strong> submits automatically).</li>
+          <li>Your official 1st-attempt grade locks and updates straight into your teacher's Google Classroom Gradebook. After submitting, you can keep replaying any game in <em>Practice Replay</em> mode!</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      <span>&copy; AI Learning (Andre's Intelligent Learning)</span>
+      <span>
+        <a href="/terms.html">Terms of Service</a> &middot;
+        <a href="/privacy.html">Privacy Policy</a> &middot;
+        <a href="/AdminSystem.html">Back to Launch Hub</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const tabTeacher = document.getElementById("tabTeacher");
+      const tabStudent = document.getElementById("tabStudent");
+      const panelTeacher = document.getElementById("panelTeacher");
+      const panelStudent = document.getElementById("panelStudent");
+
+      function selectTab(which) {
+        const isStudent = which === "student";
+        tabTeacher.setAttribute("aria-selected", String(!isStudent));
+        tabStudent.setAttribute("aria-selected", String(isStudent));
+        panelTeacher.classList.toggle("hidden", isStudent);
+        panelStudent.classList.toggle("hidden", !isStudent);
+      }
+
+      function syncFromHash() {
+        const hash = (window.location.hash || "").replace(/^#/, "");
+        if (!hash) return;
+        if (hash === "student" || hash.startsWith("student-")) {
+          selectTab("student");
+        } else if (hash === "teacher" || document.getElementById(hash)?.closest("#panelTeacher")) {
+          selectTab("teacher");
+        }
+        const target = document.getElementById(hash);
+        if (target) {
+          requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
+        }
+      }
+
+      tabTeacher.addEventListener("click", () => {
+        selectTab("teacher");
+        if (window.location.hash.startsWith("#student")) {
+          history.replaceState(null, "", "#getting-started");
+        }
+      });
+      tabStudent.addEventListener("click", () => {
+        selectTab("student");
+        if (!window.location.hash.startsWith("#student")) {
+          history.replaceState(null, "", "#student-overview");
+        }
+      });
+
+      window.addEventListener("hashchange", syncFromHash);
+      syncFromHash();
+    })();
+  </script>
+</body>
+</html>

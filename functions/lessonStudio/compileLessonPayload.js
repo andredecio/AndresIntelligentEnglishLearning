@@ -1,0 +1,834 @@
+// functions/lessonStudio/compileLessonPayload.js
+// Master Layer 2 Lesson Compiler:
+// - Supports: 'new', 'clone_tabs_only' ($0.00 AI), 'clone_partial' (smart learning_point adaptation), 'clone_full'
+// - Runs JIT global lowercase `vocabulary` enrichment (high-res gemini-3.1-flash-image + British Cloud TTS MP3)
+// - Runs JIT global `Themes.studioBackdropUrl` enrichment (Virtual Broadcast Studio Evocation backdrop, cached once forever)
+// - Generates structured `compiled_json_payload` with adaptive learningPointProfile renderers (never raw inline HTML spans!)
+// - Publishes sanitized student-safe JSON to Firebase Storage CDN (`lesson_cdn/{lessonId}/v{version}.json` & `latest.json`)
+// - Reconciles exact USD usage atomically via billingService.js (or 100% refund on error)
+
+import { getApps, initializeApp } from "firebase-admin/app";
+import { getFirestore, FieldValue } from "firebase-admin/firestore";
+import * as functions from "firebase-functions/v1";
+import { regionalFunctions } from "../config.js";
+import {
+  GEMINI_MODELS,
+  generateStructuredJson,
+  generateHighResImage
+} from "../helpers/gemini.js";
+import {
+  getPricing,
+  estimateOperationCost,
+  reserveCredit,
+  reconcileUsage,
+  refundHold
+} from "../helpers/billingService.js";
+import {
+  uploadCdnBuffer,
+  synthesizeAndUploadTts,
+  slugify
+} from "./mediaHelper.js";
+import {
+  resolveWordSyllablePhonemeTree,
+  sanitizeIpaNoSlashes,
+  splitCleanIpaToSyllableIds
+} from "./phonologyHelper.js";
+
+if (!getApps().length) {
+  initializeApp();
+}
+
+const db = getFirestore();
+
+export const DEFAULT_ENABLED_TABS = [
+  "first",
+  "a_form",
+  "b_meaning",
+  "c_prac_form",
+  "d_prac_meaning",
+  "transform",
+  "e_reading",
+  "f_listening",
+  "g_comp",
+  "h_quiz",
+  "i_gap_sent",
+  "j_unscramble",
+  "k_gap_text",
+  "l_true_false",
+  "n_flashcards",
+  "o_img_match",
+  "p_wordsearch",
+  "q_crossword",
+  "r_cipher",
+  "m_wheel"
+];
+
+const VALID_PROFILES = new Set([
+  "grammar_tense",
+  "grammar_syntax",
+  "pronunciation_phonology",
+  "functional",
+  "vocabulary"
+]);
+
+function inferLearningPointProfile(lpName, providedProfile) {
+  if (VALID_PROFILES.has(providedProfile)) return providedProfile;
+  const s = String(lpName || "").toLowerCase();
+  if (/(pronunci|phonem|syllab|stress|intonation|ending|minimal pair|-ed|-s sound|vowel|consonant)/i.test(s)) {
+    return "pronunciation_phonology";
+  }
+  if (/(present|past|future|perfect|continuous|tense|conditional|used to|going to|will |modal)/i.test(s)) {
+    return "grammar_tense";
+  }
+  if (/(polite|request|apolog|agree|disagree|register|formal|informal|idiom|suggest|advice|greet)/i.test(s)) {
+    return "functional";
+  }
+  if (/(collocation|phrasal verb|prefix|suffix|synonym|antonym|vocab|lexis)/i.test(s)) {
+    return "vocabulary";
+  }
+  return "grammar_syntax";
+}
+
+const MAX_VOCAB_WORDS = 15;
+
+function normalizeWords(words) {
+  const seen = new Set();
+  const out = [];
+  for (const raw of Array.isArray(words) ? words : []) {
+    const w = String(raw || "")
+      .toLowerCase()
+      .trim()
+      .replace(/^[^a-z]+|[^a-z-]+$/g, "");
+    if (w && w.length >= 2 && w.length <= 40 && !seen.has(w)) {
+      seen.add(w);
+      out.push(w);
+      if (out.length >= MAX_VOCAB_WORDS) break;
+    }
+  }
+  return out;
+}
+
+/**
+ * Enriches any missing/incomplete word in the global `vocabulary` collection ONCE,
+ * then caches its high-res image, British TTS MP3, IPA, and definition for all future teachers ($0.00 reuse).
+ */
+async function ensureGlobalVocabularyEnriched(words, cefrLevel, metricsTracker) {
+  if (!words.length) return [];
+
+  const refs = words.map((w) => db.collection("vocabulary").doc(w));
+  const snaps = await db.getAll(...refs);
+
+  // Enrich missing words in concurrency batches of 5 so up to 15 brand-new words finish cleanly without rate-limit spikes
+  const enrichSingleWord = async (word, i) => {
+      const snap = snaps[i];
+      const existing = snap.exists ? snap.data() || {} : {};
+      let definition = existing.definition || existing.DEFINITION || "";
+      let ipa = sanitizeIpaNoSlashes(existing.IPA || existing.ipa || existing.phonetic || "");
+      let ttsRespelling = existing.ttsRespelling || "";
+      let existingModuleIdArray = Array.isArray(existing.MODULEID_ARRAY) ? existing.MODULEID_ARRAY.filter(Boolean) : [];
+      let pos = existing.pos || existing.partOfSpeech || existing.WORD_TYPE || "word";
+      let sentence = existing.exampleSentence || existing.sentence || "";
+      let tip = existing.tip || "";
+      let syllables = existing.syllables || "";
+      let imageUrl = existing.IMAGEURL || existing.imageUrl || null;
+      let audioUrl = existing.audioUrl || existing.AUDIOURL || existing.ukAudioUrl || null;
+
+      const patch = { word, updatedAt: FieldValue.serverTimestamp() };
+      let needsSave = !snap.exists;
+
+      // 1. Metadata enrichment if missing definition, IPA, or dot-delimited syllable IPA for a multi-syllable word
+      const needsSyllableIpaRefresh =
+        !ipa ||
+        (!existingModuleIdArray.length && !/[.ˈˌ]/.test(ipa) && word.length >= 6);
+
+      if (!definition || !sentence || needsSyllableIpaRefresh) {
+        const metaPrompt = `Provide concise ESL learner metadata for the English word "${word}" (lowercase, CEFR ${cefrLevel}).
+Return STRICT JSON:
+{
+  "ipa": string (British RP IPA WITHOUT slashes, MUST include primary/secondary stress marks ˈ/ˌ and dot "." syllable boundaries between every syllable, e.g. "enˈdɔː.fɪnz", "ˈɒp.tɪ.mɪ.zəm", "ˈset.bæk", "ˈhæp.i"),
+  "ttsRespelling": string (hyphen-separated phonetic respelling matching the exact syllable count, e.g. "en-dor-finz", "op-ti-mi-zum"),
+  "pos": "noun" | "verb" | "adjective" | "adverb" | "phrase",
+  "syllables": "dot-separated spelling syllables e.g. en·dor·phins",
+  "definition": string (clear learner-friendly definition, max 16 words),
+  "exampleSentence": string (one natural sentence with _____ replacing the target word),
+  "tip": string (short collocation or pronunciation hint, max 18 words),
+  "imagePrompt": string (vivid concrete visual scene description with NO text or letters for illustrating "${word}")
+}`;
+        const metaRes = await generateStructuredJson({
+          model: GEMINI_MODELS.FLASH_LITE,
+          prompt: metaPrompt,
+          thinkingBudget: 0,
+          maxOutputTokens: 340,
+          temperature: 0.2
+        });
+        metricsTracker.aiCalls.push({ model: metaRes.model, usageMetadata: metaRes.usageMetadata });
+
+        const m = metaRes.data || {};
+        definition = definition || m.definition || `Meaning of ${word}`;
+        ipa = sanitizeIpaNoSlashes(m.ipa || ipa || word);
+        ttsRespelling = m.ttsRespelling || ttsRespelling || "";
+        pos = existing.pos || existing.WORD_TYPE || m.pos || pos;
+        syllables = m.syllables || syllables;
+        sentence = sentence || m.exampleSentence || `We learned the word _____ today.`;
+        tip = tip || m.tip || "";
+
+        Object.assign(patch, {
+          definition,
+          IPA: ipa,
+          ipa,
+          ttsRespelling,
+          pos,
+          WORD_TYPE: pos,
+          syllables,
+          exampleSentence: sentence,
+          tip,
+          imagePrompt: m.imagePrompt || existing.imagePrompt || ""
+        });
+        needsSave = true;
+      }
+
+      // 2, 3 & 4. Generate missing Illustration, British Word TTS MP3, and resolve Syllable -> Phoneme Tree in parallel
+      const mediaJobs = [];
+      let phonologyResult = { cleanIpa: ipa, syllableIds: existingModuleIdArray, syllableTree: [] };
+
+      mediaJobs.push(
+        resolveWordSyllablePhonemeTree({
+          rawIpa: ipa,
+          ttsRespelling,
+          existingModuleIdArray: existingModuleIdArray.length ? existingModuleIdArray : null,
+          metricsTracker
+        }).then((res) => {
+          phonologyResult = res;
+          if (res.cleanIpa && (res.cleanIpa !== existing.IPA || res.cleanIpa !== existing.ipa)) {
+            patch.IPA = res.cleanIpa;
+            patch.ipa = res.cleanIpa;
+            needsSave = true;
+          }
+          if (res.syllableIds.length && JSON.stringify(res.syllableIds) !== JSON.stringify(existingModuleIdArray)) {
+            patch.MODULEID_ARRAY = res.syllableIds;
+            needsSave = true;
+          }
+        })
+      );
+
+      if (!imageUrl) {
+        const visualPrompt =
+          patch.imagePrompt ||
+          `Warm editorial educational illustration depicting the English word "${word}" (${definition}). Clean modern twilight-studio lighting, rich detail, friendly and clear visual focus, strictly NO text, NO letters, NO words, NO watermarks.`;
+        mediaJobs.push(
+          generateHighResImage({ prompt: visualPrompt, aspectRatio: "1:1" }).then(async (imgRes) => {
+            metricsTracker.aiCalls.push({
+              model: imgRes.model,
+              imageCount: 1,
+              usageMetadata: imgRes.usageMetadata
+            });
+            const ext = imgRes.mimeType.includes("png") ? "png" : "jpg";
+            const buf = Buffer.from(imgRes.base64, "base64");
+            imageUrl = await uploadCdnBuffer(`vocabulary_images/${word}.${ext}`, buf, imgRes.mimeType);
+            patch.IMAGEURL = imageUrl;
+            patch.imageUrl = imageUrl;
+            needsSave = true;
+          })
+        );
+      }
+
+      if (!audioUrl) {
+        mediaJobs.push(
+          synthesizeAndUploadTts(word, `vocabulary_audio/${word}_uk.mp3`).then((tts) => {
+            metricsTracker.ttsChars += tts.charsCount;
+            audioUrl = tts.url;
+            patch.audioUrl = audioUrl;
+            patch.ukAudioUrl = audioUrl;
+            needsSave = true;
+          })
+        );
+      }
+
+      if (mediaJobs.length) {
+        await Promise.all(mediaJobs);
+      }
+
+      if (needsSave) {
+        if (!snap.exists) {
+          patch.createdAt = FieldValue.serverTimestamp();
+          patch.translations = {};
+        }
+        await db.collection("vocabulary").doc(word).set(patch, { merge: true });
+      }
+
+      return {
+        word,
+        ipa: phonologyResult.cleanIpa || ipa,
+        pos,
+        syllables,
+        MODULEID_ARRAY: phonologyResult.syllableIds,
+        syllableTree: phonologyResult.syllableTree,
+        definition,
+        sentence,
+        tip,
+        imageUrl,
+        audioUrl
+      };
+    };
+
+  const results = [];
+  const BATCH_SIZE = 5;
+  for (let start = 0; start < words.length; start += BATCH_SIZE) {
+    const batch = words.slice(start, start + BATCH_SIZE);
+    const batchOut = await Promise.all(batch.map((w, idx) => enrichSingleWord(w, start + idx)));
+    results.push(...batchOut);
+  }
+
+  return results;
+}
+
+/**
+ * Ensures the selected Theme has a cached Virtual Broadcast Studio backdrop (`Themes.studioBackdropUrl`).
+ * Generated ONCE per Theme via gemini-3.1-flash-image and reused globally at $0.00 forever.
+ */
+async function ensureThemeStudioBackdrop(themeId, themeName, metricsTracker) {
+  let themeRef = null;
+  let existingUrl = null;
+
+  if (themeId) {
+    themeRef = db.collection("Themes").doc(themeId);
+    const snap = await themeRef.get();
+    if (snap.exists && snap.data()?.studioBackdropUrl) {
+      return snap.data().studioBackdropUrl;
+    }
+  } else if (themeName) {
+    const q = await db.collection("Themes").where("name", "==", themeName).limit(1).get();
+    if (!q.empty) {
+      themeRef = q.docs[0].ref;
+      existingUrl = q.docs[0].data()?.studioBackdropUrl || null;
+      if (existingUrl) return existingUrl;
+    }
+  }
+
+  try {
+    const prompt = `Photorealistic 16:9 widescreen modern educational broadcast studio interior with warm wood accents, soft golden bokeh lights, and tall floor-to-ceiling twilight windows looking out onto a subtle scenic view inspired by "${themeName}". Soft cinematic depth of field, calm welcoming atmosphere, no people, no text, no logos.`;
+    const imgRes = await generateHighResImage({ prompt, aspectRatio: "16:9" });
+    metricsTracker.aiCalls.push({
+      model: imgRes.model,
+      imageCount: 1,
+      usageMetadata: imgRes.usageMetadata
+    });
+
+    const slug = slugify(themeName || themeId || "studio");
+    const ext = imgRes.mimeType.includes("png") ? "png" : "jpg";
+    const buf = Buffer.from(imgRes.base64, "base64");
+    const backdropUrl = await uploadCdnBuffer(`theme_backdrops/${slug}.${ext}`, buf, imgRes.mimeType);
+
+    if (themeRef) {
+      await themeRef.set(
+        { studioBackdropUrl: backdropUrl, updatedAt: FieldValue.serverTimestamp() },
+        { merge: true }
+      );
+    }
+    return backdropUrl;
+  } catch (err) {
+    functions.logger.warn("Theme backdrop JIT generation fallback to default studio:", err.message);
+    return "/assets/evocation-teachers-default.jpg";
+  }
+}
+
+/**
+ * Publishes sanitized student-safe JSON to Firebase Storage CDN (zero teacher PII or billing data!).
+ */
+async function publishStudentCdnPayload(lessonId, version, payloadObj) {
+  const sanitized = {
+    ...payloadObj,
+    lessonId,
+    payloadVersion: version,
+    publishedAt: new Date().toISOString()
+  };
+  // Strip any accidental private fields
+  delete sanitized.ownerUid;
+  delete sanitized.billing;
+  delete sanitized.googleClassroomTokens;
+
+  const jsonBuffer = Buffer.from(JSON.stringify(sanitized), "utf8");
+  const versionedPath = `lesson_cdn/${lessonId}/v${version}.json`;
+  const latestPath = `lesson_cdn/${lessonId}/latest.json`;
+
+  const [versionedUrl] = await Promise.all([
+    uploadCdnBuffer(versionedPath, jsonBuffer, "application/json; charset=utf-8", "public, max-age=31536000, immutable"),
+    uploadCdnBuffer(latestPath, jsonBuffer, "application/json; charset=utf-8", "public, max-age=60, s-maxage=300")
+  ]);
+
+  return {
+    versionedUrl,
+    cdnApiUrl: `/api/lesson-payload/${lessonId}?v=${version}`,
+    sessionUrl: `/session/${lessonId}?v=${version}`,
+    sanitized
+  };
+}
+
+export const compileLessonPayload = regionalFunctions
+  .runWith({ timeoutSeconds: 540, memory: "1GB" })
+  .https.onCall(async (data, context) => {
+    if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
+      throw new functions.https.HttpsError("unauthenticated", "Please sign in to compile lessons.");
+    }
+
+    const uid = context.auth.uid;
+    const mode = String(data?.mode || "new"); // new | clone_tabs_only | clone_partial | clone_full
+    const sourceLessonId = data?.sourceLessonId ? String(data.sourceLessonId).trim() : null;
+    const enabledTabs =
+      Array.isArray(data?.enabledTabs) && data.enabledTabs.length > 0
+        ? data.enabledTabs.map((t) => String(t))
+        : DEFAULT_ENABLED_TABS;
+
+    const advancedAiInput = data?.advancedAi || {};
+    const advancedAi = {
+      enabled: Boolean(advancedAiInput.enabled),
+      acousticQuizEnabled: Boolean(advancedAiInput.enabled && advancedAiInput.acousticQuizEnabled),
+      chatbotEnabled: Boolean(advancedAiInput.enabled && advancedAiInput.chatbotEnabled),
+      mode: "lite",
+      maxBudgetUsd: Math.min(50, Math.max(0.1, Number(advancedAiInput.maxBudgetUsd ?? 0.5))),
+      spendUsd: 0
+    };
+
+    // --- PATH 1: TAB-ONLY CLONE ($0.00 AI COST, ZERO WALLET DEDUCTION!) ---
+    if (mode === "clone_tabs_only") {
+      if (!sourceLessonId) {
+        throw new functions.https.HttpsError("invalid-argument", "sourceLessonId is required for cloning.");
+      }
+      const parentSnap = await db.collection("LESSON").doc(sourceLessonId).get();
+      if (!parentSnap.exists) {
+        throw new functions.https.HttpsError("not-found", "Source lesson not found.");
+      }
+      const parent = parentSnap.data();
+      if (parent.ownerUid !== uid && context.auth.token.admin !== true) {
+        throw new functions.https.HttpsError("permission-denied", "You can only clone your own lessons.");
+      }
+
+      const newRef = db.collection("LESSON").doc();
+      const newTitle = String(data?.title || `${parent.TITLE} (Copy)`).trim().slice(0, 180);
+      const basePayload = typeof parent.compiled_json_payload === "string"
+        ? JSON.parse(parent.compiled_json_payload)
+        : (parent.compiled_json_payload || {});
+
+      const clonedPayload = {
+        ...basePayload,
+        lessonId: newRef.id,
+        TITLE: newTitle,
+        enabledTabs,
+        advancedAi: {
+          enabled: advancedAi.enabled,
+          acousticQuizEnabled: advancedAi.acousticQuizEnabled,
+          chatbotEnabled: advancedAi.chatbotEnabled,
+          mode: "lite"
+        }
+      };
+
+      const cdn = await publishStudentCdnPayload(newRef.id, 1, clonedPayload);
+
+      const newDoc = {
+        MODULETYPE: "LESSON",
+        ownerUid: uid,
+        TITLE: newTitle,
+        CEFR_LEVEL: parent.CEFR_LEVEL || "B1",
+        THEME: parent.THEME || "",
+        themeId: parent.themeId || null,
+        learningPointId: parent.learningPointId || null,
+        learningPointName: parent.learningPointName || "",
+        learningPointProfile: parent.learningPointProfile || "grammar_syntax",
+        sourceMode: parent.sourceMode || "paste",
+        sourceUrl: parent.sourceUrl || "",
+        youtubeVideoId: parent.youtubeVideoId || null,
+        lessonVideoUrl: parent.lessonVideoUrl || null,
+        lessonImageUrl: parent.lessonImageUrl || null,
+        videoClips: parent.videoClips || [],
+        Main_Text: parent.Main_Text || "",
+        vocabularyWords: parent.vocabularyWords || [],
+        enabledTabs,
+        advancedAi,
+        compiled_json_payload: cdn.sanitized,
+        payloadVersion: 1,
+        cdnPayloadUrl: cdn.cdnApiUrl,
+        cdnStorageUrl: cdn.versionedUrl,
+        sessionUrl: cdn.sessionUrl,
+        clonedFromLessonId: sourceLessonId,
+        COURSE_ID: data?.courseId || null,
+        supportLanguage: data?.supportLanguage || null,
+        contentSafety: data?.contentSafety || "standard",
+        createdAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp()
+      };
+
+      await newRef.set(newDoc);
+      await db.collection("users").doc(uid).set(
+        { lessonsCreatedCount: FieldValue.increment(1), updatedAt: FieldValue.serverTimestamp() },
+        { merge: true }
+      );
+
+      return {
+        success: true,
+        lessonId: newRef.id,
+        sessionUrl: cdn.sessionUrl,
+        cdnPayloadUrl: cdn.cdnApiUrl,
+        mode: "clone_tabs_only",
+        billing: { customerChargeUsd: 0, rawGoogleCostUsd: 0, refundedHoldUsd: 0 }
+      };
+    }
+
+    // --- PATHS 2 & 3: NEW LESSON / SMART PARTIAL CLONE / FULL CLONE ---
+    let parentData = null;
+    if (sourceLessonId) {
+      const pSnap = await db.collection("LESSON").doc(sourceLessonId).get();
+      if (pSnap.exists && (pSnap.data().ownerUid === uid || context.auth.token.admin === true)) {
+        parentData = pSnap.data();
+      }
+    }
+
+    const cefrLevel = String(data?.cefrLevel || parentData?.CEFR_LEVEL || "B1").toUpperCase();
+    const theme = String(data?.theme || parentData?.THEME || "Everyday English").trim();
+    const themeId = data?.themeId || parentData?.themeId || null;
+    const learningPointName = String(data?.learningPointName || parentData?.learningPointName || "Present Simple").trim();
+    const learningPointId = data?.learningPointId || parentData?.learningPointId || null;
+    const learningPointProfile = inferLearningPointProfile(learningPointName, data?.learningPointProfile);
+    const title = String(data?.title || `${theme} — ${learningPointName}`).trim().slice(0, 180);
+    const sourceMode = String(data?.sourceMode || parentData?.sourceMode || "paste");
+    const sourceUrl = String(data?.sourceUrl || parentData?.sourceUrl || "");
+    const youtubeVideoId = data?.youtubeVideoId || parentData?.youtubeVideoId || null;
+    const lessonVideoUrl = data?.lessonVideoUrl || parentData?.lessonVideoUrl || null;
+    const lessonImageUrl = data?.lessonImageUrl || parentData?.lessonImageUrl || null;
+    const teacherBlueprint =
+      data?.teacherBlueprint && typeof data.teacherBlueprint === "object"
+        ? data.teacherBlueprint
+        : null;
+    const videoClips = Array.isArray(data?.videoClips) ? data.videoClips : (parentData?.videoClips || []);
+    const paragraphs = Array.isArray(data?.paragraphs) && data.paragraphs.length
+      ? data.paragraphs.map((p) => String(p).trim()).filter(Boolean)
+      : String(data?.mainText || parentData?.Main_Text || "")
+          .split(/\n{2,}/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+    const mainText = paragraphs.join("\n\n");
+    const words = normalizeWords(data?.vocabularyWords || parentData?.vocabularyWords || []);
+
+    if (!mainText || mainText.length < 30) {
+      throw new functions.https.HttpsError("invalid-argument", "Main_Text is required to compile a lesson.");
+    }
+
+    // Pre-check how many words & theme backdrop actually need JIT images so hold is tight and accurate
+    const pricing = await getPricing();
+    const vocabRefs = words.map((w) => db.collection("vocabulary").doc(w));
+    const [vocabSnaps, themeSnap] = await Promise.all([
+      vocabRefs.length ? db.getAll(...vocabRefs) : Promise.resolve([]),
+      themeId ? db.collection("Themes").doc(themeId).get() : Promise.resolve(null)
+    ]);
+    const missingVocabImages = vocabSnaps.filter((s) => !s.exists || !(s.data()?.IMAGEURL || s.data()?.imageUrl)).length;
+    const needsBackdrop = !(themeSnap && themeSnap.exists && themeSnap.data()?.studioBackdropUrl) && !parentData?.compiled_json_payload?.evocation?.studioBackdropUrl;
+
+    const estSpec =
+      mode === "clone_partial"
+        ? {
+            flashInputTokens: 1800,
+            flashOutputTokens: 1600,
+            imageCount: missingVocabImages,
+            ttsChars: 240 + missingVocabImages * 24 + (advancedAi.acousticQuizEnabled ? 300 : 0),
+            applyLessonPlatformFee: true
+          }
+        : {
+            flashInputTokens: 2600,
+            flashOutputTokens: 3400,
+            imageCount: missingVocabImages + (needsBackdrop ? 1 : 0),
+            ttsChars: Math.max(400, mainText.length + 220) + missingVocabImages * 24 + (advancedAi.acousticQuizEnabled ? 300 : 0),
+            applyLessonPlatformFee: true
+          };
+
+    const est = estimateOperationCost(estSpec, pricing);
+    const newLessonRef = db.collection("LESSON").doc();
+    const hold = await reserveCredit(uid, est.maxHoldUsd, {
+      operation: `compile_lesson_${mode}`,
+      lessonId: newLessonRef.id,
+      cefrLevel,
+      theme
+    });
+
+    const metrics = { aiCalls: [], ttsChars: 0, searchQueries: 0, applyLessonPlatformFee: true };
+
+    try {
+      // A & B. Enrich any missing lowercase global vocabulary words AND Virtual Broadcast Studio backdrop in parallel
+      const [enrichedVocab, studioBackdropUrl] = await Promise.all([
+        ensureGlobalVocabularyEnriched(words, cefrLevel, metrics),
+        parentData?.compiled_json_payload?.evocation?.studioBackdropUrl
+          ? Promise.resolve(parentData.compiled_json_payload.evocation.studioBackdropUrl)
+          : ensureThemeStudioBackdrop(themeId, theme, metrics)
+      ]);
+
+      // C. Compile lesson exercises in a SINGLE structured Gemini 2.5 Flash pass (thinkingBudget: 0)
+      const isPartial = mode === "clone_partial" && parentData?.compiled_json_payload;
+      const parentPayload = isPartial
+        ? (typeof parentData.compiled_json_payload === "string"
+            ? JSON.parse(parentData.compiled_json_payload)
+            : parentData.compiled_json_payload)
+        : null;
+
+      const profileGuidance = {
+        grammar_tense: `For (a) Form, provide affirmative, negative, and question syntaxChips arrays ({text, role}) showing word-order changes. For (b) Meaning, provide 3 timelineStops ({label, tense, sentence, note}) spanning past/now/habit plus 3 registerVariants (casual/neutral/formal).`,
+        grammar_syntax: `For (a) Form, provide 3 structural blueprint views (e.g. Base / Inverted / Complex) with syntaxChips ({text, role}). For (b) Meaning, provide 3 contrastStops showing how syntax shifts emphasis plus 3 registerVariants.`,
+        pronunciation_phonology: `For (a) Form, provide 3 phonologyGroups ({label, rule, ipaSymbol, examples: [{word, ipa, cue}]}) — e.g. /t/, /d/, /ɪd/ sound groups! For (b) Meaning, provide 3 listeningContrastPairs ({label, tense: pattern, sentence, note}) explaining voicing/stress rules plus 3 registerVariants.`,
+        functional: `For (a) Form, provide 3 functional phrase patterns (Polite Request / Softening / Direct) with syntaxChips ({text, role}). For (b) Meaning, provide 3 socialContextStops plus 3 registerVariants (Casual / Neutral / Formal).`,
+        vocabulary: `For (a) Form, provide 3 lexical/collocation patterns (Verb+Noun / Adj+Noun / Word Family) with syntaxChips ({text, role}). For (b) Meaning, provide 3 nuanceStops plus 3 registerVariants.`
+      }[learningPointProfile];
+
+      const blueprintPromptBlock = teacherBlueprint
+        ? `\nAUTHORITATIVE TEACHER LESSON BLUEPRINT (from teacher's uploaded slides/deck — preserve and weave this pedagogy directly into the lesson!):
+${teacherBlueprint.summary ? `- Lesson Intent: ${teacherBlueprint.summary}` : ""}
+${teacherBlueprint.grammarRules?.length ? `- Teacher's Grammar Rules (reflect these in (a) Form and (b) Meaning): ${teacherBlueprint.grammarRules.join(" | ")}` : ""}
+${teacherBlueprint.exampleSentences?.length ? `- Teacher's Examples: ${teacherBlueprint.exampleSentences.join(" | ")}` : ""}
+${teacherBlueprint.quizQuestions?.length ? `- Teacher's Quiz Items & Notes (incorporate into (h) Quiz and (c) Practice Form): ${teacherBlueprint.quizQuestions.join(" | ")}` : ""}
+${teacherBlueprint.discussionPrompts?.length ? `- Teacher's Speaking Scenarios & Prompts (incorporate into discussionQuestions & acousticQuizQuestions): ${teacherBlueprint.discussionPrompts.join(" | ")}` : ""}\n`
+        : "";
+
+      const compilePrompt = isPartial
+        ? `You are adapting an existing CEFR ${cefrLevel} ESL lesson to a NEW Learning Point: "${learningPointName}" (Profile: "${learningPointProfile}").
+Reuse the passage and vocabulary below, and regenerate ONLY the learning-point-specific tabs so they adapt intelligently to "${learningPointName}".
+${profileGuidance}
+${blueprintPromptBlock}
+PASSAGE:
+${mainText}
+VOCABULARY: ${enrichedVocab.map((v) => v.word).join(", ")}
+
+Return STRICT JSON:
+{
+  "formSection": {
+    "profile": "${learningPointProfile}",
+    "headline": string,
+    "views": [
+      { "key": string, "label": string, "formula": string, "chips": [{ "text": string, "role": string }], "examples": [{ "word": string, "ipa": string, "cue": string }] }
+    ]
+  },
+  "meaningSection": {
+    "profile": "${learningPointProfile}",
+    "stops": [{ "label": string, "tense": string, "sentence": string, "note": string }],
+    "registerVariants": [string, string, string]
+  },
+  "practiceFormItems": [{ "before": string, "answer": string, "after": string, "choices": [string, string, string], "why": string }],
+  "practiceMeaningCards": [{ "sentence": string, "zoneA": string, "zoneB": string, "answer": "A" | "B", "why": string }],
+  "transforms": [{ "cue": string, "before": [string], "after": [string], "changed": [number] }],
+  "acousticQuizQuestions": [string, string, string]
+}`
+        : `You are an expert British ESL curriculum designer. Compile a complete, engaging CEFR ${cefrLevel} lesson payload in ONE pass.
+CRITICAL RULES:
+1. NEVER put HTML tags, highlight spans, or inline IPA/phonetic brackets like [t], [d], [ɪd] inside Main_Text or reading sentences (the frontend highlights target vocabulary automatically).
+2. Keep every vocabulary reference lowercase.
+3. Align (a) Form, (b) Meaning, (c) Practice Form, (d) Practice Meaning, and Transform specifically to "${learningPointName}" (Profile: "${learningPointProfile}").
+${profileGuidance}
+${videoClips.length ? `4. Because this is a video 6-clip lesson, link each Comprehension question to a valid clip id (1..${videoClips.length}).` : ""}
+${blueprintPromptBlock}
+THEME: "${theme}"
+LEARNING POINT: "${learningPointName}"
+VOCABULARY (${enrichedVocab.length} words): ${enrichedVocab.map((v) => `${v.word} (${v.pos}: ${v.definition})`).join("; ")}
+MAIN TEXT PARAGRAPHS:
+${paragraphs.map((p, i) => `[P${i}] ${p}`).join("\n")}
+${videoClips.length ? `VIDEO CLIPS:\n${videoClips.map((c) => `Clip ${c.id} (${c.startLabel}-${c.stopLabel}): ${c.transcript}`).join("\n")}` : ""}
+
+Return STRICT JSON with these exact keys:
+{
+  "formSection": {
+    "profile": "${learningPointProfile}",
+    "headline": string,
+    "views": [
+      { "key": string, "label": string, "formula": string, "chips": [{ "text": string, "role": string }], "examples": [{ "word": string, "ipa": string, "cue": string }] }
+    ]
+  },
+  "meaningSection": {
+    "profile": "${learningPointProfile}",
+    "stops": [{ "label": string, "tense": string, "sentence": string, "note": string }],
+    "registerVariants": [string, string, string]
+  },
+  "practiceFormItems": [4 items: { "before": string, "answer": string, "after": string, "choices": [string, string, string], "why": string }],
+  "practiceMeaningCards": [4 items: { "sentence": string, "zoneA": string, "zoneB": string, "answer": "A" | "B", "why": string }],
+  "transforms": [3 items: { "cue": string, "before": [string], "after": [string], "changed": [number] }],
+  "comprehensionItems": [4 items: { "clip": number, "question": string, "options": [string, string, string, string], "correct": 0 | 1 | 2 | 3 }],
+  "quizItems": [4 items alternating "mcq" ({ "kind":"mcq", "prompt":string, "options":[string,string,string], "correct":0|1|2 }) and "dropdown" ({ "kind":"dropdown", "before":string, "options":[string,string,string], "answer":string, "after":string })],
+  "bridgeSteps": [4 items: { "before": string, "answer": string, "after": string, "choices": [string, string, string] }],
+  "unscrambleItems": [3 items: { "target": [string], "hint": string }],
+  "trueFalseItems": [4 items: { "statement": string, "answer": boolean, "explain": string }],
+  "discussionQuestions": [6 engaging CEFR ${cefrLevel} speaking questions],
+  "starterPhrases": [3 CEFR ${cefrLevel} speaking starter phrases ending with "…"],
+  "acousticQuizQuestions": [3 concise spoken questions answerable in <=10 seconds practicing "${learningPointName}" & "${theme}"]
+}`;
+
+      const aiRes = await generateStructuredJson({
+        model: GEMINI_MODELS.FLASH,
+        prompt: compilePrompt,
+        thinkingBudget: 0,
+        maxOutputTokens: isPartial ? 4096 : 8192,
+        temperature: 0.3
+      });
+      metrics.aiCalls.push({ model: aiRes.model, usageMetadata: aiRes.usageMetadata });
+
+      const gen = aiRes.data || {};
+
+      // D. Synthesize cached British English MP3s in parallel (Evocation + Listening + optional Acoustic Qs)
+      const evocationScript = `Welcome! Today's theme is ${theme}, and our language focus is ${learningPointName}. Let's begin.`;
+      const acousticQs = Array.isArray(gen.acousticQuizQuestions)
+        ? gen.acousticQuizQuestions.slice(0, 3)
+        : [
+            `What stands out most to you about ${theme}?`,
+            `Give one example sentence using ${learningPointName}.`,
+            `Describe a personal experience connected to ${theme}.`
+          ];
+
+      const [evocationTts, listenTts, acousticQuizItems] = await Promise.all([
+        synthesizeAndUploadTts(evocationScript, `lesson_audio/${newLessonRef.id}/evocation_uk.mp3`),
+        parentPayload?.listeningAudioUrl
+          ? Promise.resolve({ url: parentPayload.listeningAudioUrl, charsCount: 0 })
+          : synthesizeAndUploadTts(mainText.slice(0, 2400), `lesson_audio/${newLessonRef.id}/listening_uk.mp3`),
+        Promise.all(
+          acousticQs.map(async (q, qi) => {
+            if (!advancedAi.acousticQuizEnabled) {
+              return { id: qi + 1, question: q, audioUrl: null };
+            }
+            const qt = await synthesizeAndUploadTts(q, `lesson_audio/${newLessonRef.id}/acoustic_q${qi + 1}_uk.mp3`);
+            metrics.ttsChars += qt.charsCount;
+            return { id: qi + 1, question: q, audioUrl: qt.url };
+          })
+        )
+      ]);
+      metrics.ttsChars += evocationTts.charsCount + listenTts.charsCount;
+      const listeningAudioUrl = listenTts.url;
+
+      // E. Assemble clean final Layer 2 -> Layer 3 JSON contract
+      const compiledPayload = isPartial
+        ? {
+            ...parentPayload,
+            lessonId: newLessonRef.id,
+            TITLE: title,
+            CEFR_LEVEL: cefrLevel,
+            THEME: theme,
+            learningPointName,
+            learningPointProfile,
+            vocabulary: enrichedVocab,
+            enabledTabs,
+            evocation: {
+              studioBackdropUrl,
+              presenterClipIndex: Math.floor(Math.random() * 6),
+              welcomeAudioUrl: evocationTts.url,
+              welcomeScript: evocationScript
+            },
+            formSection: gen.formSection || parentPayload.formSection,
+            meaningSection: gen.meaningSection || parentPayload.meaningSection,
+            practiceFormItems: gen.practiceFormItems || parentPayload.practiceFormItems,
+            practiceMeaningCards: gen.practiceMeaningCards || parentPayload.practiceMeaningCards,
+            transforms: gen.transforms || parentPayload.transforms,
+            acousticQuizItems,
+            advancedAi: {
+              enabled: advancedAi.enabled,
+              acousticQuizEnabled: advancedAi.acousticQuizEnabled,
+              chatbotEnabled: advancedAi.chatbotEnabled,
+              mode: "lite"
+            }
+          }
+        : {
+            lessonId: newLessonRef.id,
+            TITLE: title,
+            CEFR_LEVEL: cefrLevel,
+            THEME: theme,
+            learningPointName,
+            learningPointProfile,
+            sourceMode,
+            sourceUrl,
+            youtubeVideoId,
+            lessonVideoUrl,
+            lessonImageUrl,
+            videoClips,
+            Main_Text: paragraphs,
+            vocabulary: enrichedVocab,
+            enabledTabs,
+            listeningAudioUrl,
+            evocation: {
+              studioBackdropUrl,
+              presenterClipIndex: Math.floor(Math.random() * 6),
+              welcomeAudioUrl: evocationTts.url,
+              welcomeScript: evocationScript
+            },
+            formSection: gen.formSection || { profile: learningPointProfile, headline: learningPointName, views: [] },
+            meaningSection: gen.meaningSection || { profile: learningPointProfile, stops: [], registerVariants: [] },
+            practiceFormItems: gen.practiceFormItems || [],
+            practiceMeaningCards: gen.practiceMeaningCards || [],
+            transforms: gen.transforms || [],
+            comprehensionItems: gen.comprehensionItems || [],
+            quizItems: gen.quizItems || [],
+            bridgeSteps: gen.bridgeSteps || [],
+            unscrambleItems: gen.unscrambleItems || [],
+            trueFalseItems: gen.trueFalseItems || [],
+            discussionQuestions: gen.discussionQuestions || [],
+            starterPhrases: gen.starterPhrases || ["From my perspective, …", "One example is …", "What matters most is …"],
+            acousticQuizItems,
+            advancedAi: {
+              enabled: advancedAi.enabled,
+              acousticQuizEnabled: advancedAi.acousticQuizEnabled,
+              chatbotEnabled: advancedAi.chatbotEnabled,
+              mode: "lite"
+            }
+          };
+
+      // F. Publish student-safe versioned JSON to Firebase Storage CDN
+      const cdn = await publishStudentCdnPayload(newLessonRef.id, 1, compiledPayload);
+
+      // G. Persist Source-of-Truth LESSON document in Firestore
+      await newLessonRef.set({
+        MODULETYPE: "LESSON",
+        ownerUid: uid,
+        TITLE: title,
+        CEFR_LEVEL: cefrLevel,
+        THEME: theme,
+        themeId,
+        learningPointId,
+        learningPointName,
+        learningPointProfile,
+        sourceMode,
+        sourceUrl,
+        youtubeVideoId,
+        lessonVideoUrl,
+        lessonImageUrl,
+        videoClips,
+        Main_Text: mainText,
+        vocabularyWords: words,
+        enabledTabs,
+        advancedAi,
+        compiled_json_payload: cdn.sanitized,
+        payloadVersion: 1,
+        cdnPayloadUrl: cdn.cdnApiUrl,
+        cdnStorageUrl: cdn.versionedUrl,
+        sessionUrl: cdn.sessionUrl,
+        clonedFromLessonId: sourceLessonId,
+        COURSE_ID: data?.courseId || null,
+        supportLanguage: data?.supportLanguage || null,
+        contentSafety: data?.contentSafety || "standard",
+        createdAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp()
+      });
+
+      await db.collection("users").doc(uid).set(
+        { lessonsCreatedCount: FieldValue.increment(1), updatedAt: FieldValue.serverTimestamp() },
+        { merge: true }
+      );
+
+      // H. Reconcile exact USD usage & refund any unused hold atomically
+      const billing = await reconcileUsage(uid, hold.holdId, metrics, {
+        lessonId: newLessonRef.id,
+        mode,
+        enrichedVocabCount: missingVocabImages
+      });
+
+      return {
+        success: true,
+        lessonId: newLessonRef.id,
+        sessionUrl: cdn.sessionUrl,
+        cdnPayloadUrl: cdn.cdnApiUrl,
+        mode,
+        billing
+      };
+    } catch (err) {
+      await refundHold(uid, hold.holdId, err.message);
+      functions.logger.error("compileLessonPayload failed; hold refunded 100%:", err);
+      throw new functions.https.HttpsError("internal", `Lesson compilation failed: ${err.message}`);
+    }
+  });

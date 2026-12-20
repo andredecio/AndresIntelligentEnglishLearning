@@ -1,0 +1,928 @@
+// functions/lessonStudio/classroomLessonSync.js
+// Course-Driven Google Classroom Publishing, Removal Guard, Roster Sync & Locked 1st-Attempt Grade Sync
+
+import crypto from "crypto";
+import { getApps, initializeApp } from "firebase-admin/app";
+import { getFirestore, FieldValue } from "firebase-admin/firestore";
+import { google } from "googleapis";
+import * as functions from "firebase-functions/v1";
+import { regionalFunctions } from "../config.js";
+
+if (!getApps().length) {
+  initializeApp();
+}
+
+const db = getFirestore();
+const HOSTING_ORIGIN = "https://enduring-victor-460703-a2.web.app";
+
+function getClassroomTokenKey() {
+  const secret = String(process.env.CLASSROOM_TOKEN_SECRET || "").trim();
+  if (!secret) {
+    throw new functions.https.HttpsError(
+      "failed-precondition",
+      "Server configuration missing CLASSROOM_TOKEN_SECRET."
+    );
+  }
+  return crypto.createHash("sha256").update(secret).digest();
+}
+
+export function encryptClassroomToken(payloadObj) {
+  const key = getClassroomTokenKey();
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+  const plaintext = Buffer.from(JSON.stringify(payloadObj), "utf8");
+  const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return Buffer.concat([iv, tag, ciphertext]).toString("base64url");
+}
+
+export function decryptClassroomToken(tokenStr) {
+  if (typeof tokenStr !== "string" || !tokenStr.trim()) return null;
+  const key = getClassroomTokenKey();
+  try {
+    const raw = Buffer.from(tokenStr.trim(), "base64url");
+    if (raw.length < 29) return null; // 12-byte IV + 16-byte authTag + >=1 byte ciphertext
+    const iv = raw.subarray(0, 12);
+    const tag = raw.subarray(12, 28);
+    const ciphertext = raw.subarray(28);
+    const decipher = crypto.createDecipheriv("aes-256-gcm", key, iv);
+    decipher.setAuthTag(tag);
+    const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString("utf8");
+    const parsed = JSON.parse(decrypted);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    return parsed;
+  } catch (_) {
+    return null;
+  }
+}
+
+function isClassroomNotFoundError(err) {
+  const code = err?.code ?? err?.status ?? err?.response?.status;
+  return Number(code) === 404;
+}
+
+function isClassroomAuthError(err) {
+  const code = Number(err?.code ?? err?.status ?? err?.response?.status ?? 0);
+  const msg = String(err?.message || "");
+  return code === 401 || /invalid credentials|unauthenticated|invalid_grant|token.*expired/i.test(msg);
+}
+
+async function fetchActiveCourseWorkIds(classroom, classroomCourseId) {
+  const activeIds = new Set();
+  let pageToken = undefined;
+  let pages = 0;
+
+  do {
+    const res = await classroom.courses.courseWork.list({
+      courseId: classroomCourseId,
+      courseWorkStates: ["PUBLISHED", "DRAFT"],
+      pageSize: 100,
+      ...(pageToken ? { pageToken } : {})
+    });
+    for (const cw of res.data?.courseWork || []) {
+      if (cw?.id && cw.state !== "DELETED") {
+        activeIds.add(String(cw.id).trim());
+      }
+    }
+    pageToken = res.data?.nextPageToken || undefined;
+    pages++;
+  } while (pageToken && pages < 5);
+
+  return activeIds;
+}
+
+function mergeStudentRoster(existingRoster, incomingEntries) {
+  const existing = Array.isArray(existingRoster) ? existingRoster : [];
+  const merged = existing.map((item) => ({
+    googleUserId: item?.googleUserId ? String(item.googleUserId).trim() : null,
+    email: String(item?.email || "").trim().toLowerCase(),
+    name: String(item?.name || "").trim(),
+    studentUid: item?.studentUid ? String(item.studentUid).trim() : null,
+    lastSeenAt: item?.lastSeenAt || null
+  }));
+
+  for (const raw of Array.isArray(incomingEntries) ? incomingEntries : []) {
+    const email = String(raw?.email || "").trim().toLowerCase();
+    const googleUserId = raw?.googleUserId ? String(raw.googleUserId).trim() : null;
+    const studentUid = raw?.studentUid ? String(raw.studentUid).trim() : null;
+    const name = String(raw?.name || "").trim();
+    const lastSeenAt = raw?.lastSeenAt || null;
+
+    if (!email && !googleUserId && !studentUid) continue;
+
+    const idx = merged.findIndex(
+      (m) =>
+        (email && m.email && m.email === email) ||
+        (googleUserId && m.googleUserId && m.googleUserId === googleUserId) ||
+        (studentUid && m.studentUid && m.studentUid === studentUid)
+    );
+
+    if (idx >= 0) {
+      const cur = merged[idx];
+      merged[idx] = {
+        googleUserId: googleUserId || cur.googleUserId || null,
+        email: email || cur.email || "",
+        name: name || cur.name || email || "Student",
+        studentUid: studentUid || cur.studentUid || null,
+        lastSeenAt: lastSeenAt || cur.lastSeenAt || null
+      };
+    } else {
+      merged.push({
+        googleUserId,
+        email,
+        name: name || email || "Student",
+        studentUid,
+        lastSeenAt
+      });
+    }
+  }
+
+  merged.sort((a, b) => (a.name || a.email || "").localeCompare(b.name || b.email || ""));
+  return merged;
+}
+
+async function fetchClassroomStudents(classroom, classroomCourseId) {
+  const out = [];
+  let pageToken = undefined;
+  let pages = 0;
+
+  do {
+    const res = await classroom.courses.students.list({
+      courseId: classroomCourseId,
+      pageSize: 100,
+      ...(pageToken ? { pageToken } : {})
+    });
+    for (const s of res.data?.students || []) {
+      const email = String(s.profile?.emailAddress || "").trim().toLowerCase();
+      const fullName = String(s.profile?.name?.fullName || email || "Student").trim();
+      out.push({
+        googleUserId: s.userId ? String(s.userId).trim() : null,
+        email,
+        name: fullName
+      });
+    }
+    pageToken = res.data?.nextPageToken || undefined;
+    pages++;
+  } while (pageToken && pages < 5);
+
+  return out;
+}
+
+function buildClassroomClient(accessToken) {
+  const authClient = new google.auth.OAuth2();
+  authClient.setCredentials({ access_token: accessToken });
+  return google.classroom({ version: "v1", auth: authClient });
+}
+
+export const publishLessonToClassroom = regionalFunctions.https.onCall(async (data, context) => {
+  if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
+    throw new functions.https.HttpsError("unauthenticated", "Teacher sign-in required.");
+  }
+
+  const uid = context.auth.uid;
+  const isAdmin = context.auth.token.admin === true;
+  const lessonId = String(data?.lessonId || "").trim();
+  const firestoreCourseId = String(data?.firestoreCourseId || "").trim();
+  const accessToken = String(data?.accessToken || "").trim();
+
+  if (!firestoreCourseId) {
+    throw new functions.https.HttpsError(
+      "failed-precondition",
+      "A saved Course is required to publish to Google Classroom."
+    );
+  }
+  if (!lessonId || !accessToken) {
+    throw new functions.https.HttpsError(
+      "invalid-argument",
+      "lessonId and Google Classroom accessToken are required."
+    );
+  }
+
+  const lessonRef = db.collection("LESSON").doc(lessonId);
+  const courseRef = db.collection("COURSE").doc(firestoreCourseId);
+  const [lessonSnap, courseSnap] = await Promise.all([lessonRef.get(), courseRef.get()]);
+
+  if (!lessonSnap.exists) {
+    throw new functions.https.HttpsError("not-found", "Lesson not found.");
+  }
+  if (!courseSnap.exists) {
+    throw new functions.https.HttpsError("not-found", "Course not found.");
+  }
+
+  const lesson = lessonSnap.data() || {};
+  const courseData = courseSnap.data() || {};
+
+  if (lesson.ownerUid !== uid && !isAdmin) {
+    throw new functions.https.HttpsError("permission-denied", "You can only publish your own lessons.");
+  }
+  if (courseData.ownerUid !== uid && !isAdmin) {
+    throw new functions.https.HttpsError("permission-denied", "You can only publish to your own Courses.");
+  }
+
+  if (!Array.isArray(courseData.lessonIds) || !courseData.lessonIds.includes(lessonId)) {
+    throw new functions.https.HttpsError(
+      "failed-precondition",
+      "Attach this lesson to the Course before publishing to Google Classroom."
+    );
+  }
+
+  // Duplicate Guard (Option A): return existing Course assignment without creating duplicates
+  const existingAssign = courseData.classroomAssignments?.[lessonId];
+  if (existingAssign?.courseWorkId) {
+    return {
+      success: true,
+      alreadyPublished: true,
+      firestoreCourseId,
+      classroomCourseId: courseData.classroomCourseId || existingAssign.classroomCourseId || null,
+      classroomCourseName: courseData.classroomCourseName || courseData.TITLE || "",
+      classroomAlternateLink: courseData.classroomAlternateLink || null,
+      ...existingAssign
+    };
+  }
+
+  // Fail fast before any Classroom API calls if server token secret is missing
+  getClassroomTokenKey();
+
+  const classroom = buildClassroomClient(accessToken);
+
+  try {
+    let classroomCourseId = courseData.classroomCourseId ? String(courseData.classroomCourseId).trim() : null;
+    let classroomCourseName = String(courseData.classroomCourseName || courseData.TITLE || "AI Learning Course").trim();
+    let classroomAlternateLink = courseData.classroomAlternateLink || null;
+
+    // Auto-create Google Classroom Class from COURSE.TITLE (no manual classroomCourseId override)
+    if (!classroomCourseId) {
+      const courseTitle = String(courseData.TITLE || "AI Learning Course").trim();
+      const created = await classroom.courses.create({
+        requestBody: {
+          name: courseTitle,
+          section: courseData.CEFR_LEVEL ? `CEFR ${courseData.CEFR_LEVEL} · AI Learning` : "AI Learning",
+          descriptionHeading: courseTitle,
+          description: courseData.DESCRIPTION || "Interactive ESL course powered by AI Learning.",
+          ownerId: "me",
+          // Google Classroom API requires PROVISIONED for non-admin personal/teacher accounts
+          courseState: "PROVISIONED"
+        }
+      });
+      classroomCourseId = created.data.id;
+      classroomCourseName = created.data.name || courseTitle;
+      classroomAlternateLink = created.data.alternateLink || null;
+
+      // Attempt to immediately activate PROVISIONED class so students can join & assignments post cleanly
+      if (created.data?.courseState === "PROVISIONED") {
+        try {
+          const activated = await classroom.courses.patch({
+            id: classroomCourseId,
+            updateMask: "courseState",
+            requestBody: { courseState: "ACTIVE" }
+          });
+          if (activated.data?.alternateLink) {
+            classroomAlternateLink = activated.data.alternateLink;
+          }
+        } catch (actErr) {
+          functions.logger.warn(
+            "Auto-activating PROVISIONED Classroom class skipped:",
+            actErr.message
+          );
+        }
+      }
+
+      await courseRef.update({
+        classroomCourseId,
+        classroomCourseName,
+        classroomAlternateLink,
+        updatedAt: FieldValue.serverTimestamp()
+      });
+    }
+
+    const assignKey = `a_${crypto.randomBytes(6).toString("hex")}`;
+    const ct = encryptClassroomToken({
+      c: firestoreCourseId,
+      g: classroomCourseId,
+      l: lessonId,
+      k: assignKey
+    });
+
+    const reqOrigin = typeof data?.hostingOrigin === "string" ? data.hostingOrigin.trim().replace(/\/$/, "") : "";
+    const safeOrigin = /^https:\/\/enduring-victor-460703-a2(--[a-z0-9-]+)?\.web\.app$/i.test(reqOrigin)
+      ? reqOrigin
+      : HOSTING_ORIGIN;
+    const sessionLink = `${safeOrigin}/session/${lessonId}?v=${lesson.payloadVersion || 1}&ct=${encodeURIComponent(ct)}`;
+
+    let cw;
+    try {
+      cw = await classroom.courses.courseWork.create({
+        courseId: classroomCourseId,
+        requestBody: {
+          title: lesson.TITLE || "Interactive ESL Lesson",
+          description: `Complete the interactive AI Learning activities for "${lesson.THEME || ""}"${lesson.learningPointName ? ` (${lesson.learningPointName})` : ""}, then submit your score at the top right.`,
+          workType: "ASSIGNMENT",
+          state: "PUBLISHED",
+          maxPoints: 100,
+          materials: [{ link: { url: sessionLink, title: lesson.TITLE || "Open Interactive Lesson" } }]
+        }
+      });
+    } catch (cwErr) {
+      if (isClassroomNotFoundError(cwErr)) {
+        await courseRef.update({
+          classroomCourseId: FieldValue.delete(),
+          classroomCourseName: FieldValue.delete(),
+          classroomAlternateLink: FieldValue.delete(),
+          classroomAssignments: {},
+          updatedAt: FieldValue.serverTimestamp()
+        });
+        throw new functions.https.HttpsError(
+          "failed-precondition",
+          "That Google Classroom class was deleted. This Course has been returned to unsynced (Amber) — click the Classroom icon again to create a new class."
+        );
+      }
+      const msg = String(cwErr?.message || "");
+      if (/CourseNotActive|PROVISIONED|not active/i.test(msg)) {
+        throw new functions.https.HttpsError(
+          "failed-precondition",
+          `Google Classroom created "${classroomCourseName}" in Provisioned state. Open the class in Google Classroom, click "Accept", then click Publish again.`
+        );
+      }
+      throw cwErr;
+    }
+
+    const assignmentEntry = {
+      assignKey,
+      classroomCourseId,
+      courseWorkId: cw.data.id,
+      alternateLink: cw.data.alternateLink || null,
+      publishedAt: new Date().toISOString()
+    };
+
+    // Non-blocking roster pull & merge (preserving any existing studentUid / lastSeenAt)
+    let mergedRoster = Array.isArray(courseData.studentRoster) ? courseData.studentRoster : [];
+    try {
+      const classroomStudents = await fetchClassroomStudents(classroom, classroomCourseId);
+      mergedRoster = mergeStudentRoster(mergedRoster, classroomStudents);
+    } catch (rosterErr) {
+      functions.logger.warn("publishLessonToClassroom roster sync skipped:", rosterErr.message);
+    }
+    const rosterCount = mergedRoster.length;
+
+    // Save assignment strictly onto COURSE/{firestoreCourseId} (never onto LESSON!)
+    await courseRef.update({
+      classroomCourseId,
+      classroomCourseName,
+      classroomAlternateLink,
+      [`classroomAssignments.${lessonId}`]: assignmentEntry,
+      studentRoster: mergedRoster,
+      updatedAt: FieldValue.serverTimestamp()
+    });
+
+    // Store teacher's Classroom token in server-only private subcollection
+    await db
+      .collection("users")
+      .doc(uid)
+      .collection("private")
+      .doc("classroom")
+      .set(
+        {
+          accessToken,
+          updatedAt: FieldValue.serverTimestamp()
+        },
+        { merge: true }
+      );
+
+    return {
+      success: true,
+      alreadyPublished: false,
+      firestoreCourseId,
+      classroomCourseId,
+      classroomCourseName,
+      classroomAlternateLink,
+      courseWorkId: cw.data.id,
+      alternateLink: cw.data.alternateLink || null,
+      assignKey,
+      rosterCount
+    };
+  } catch (err) {
+    if (err instanceof functions.https.HttpsError) throw err;
+    functions.logger.error("publishLessonToClassroom failed:", err);
+    throw new functions.https.HttpsError("internal", `Google Classroom publish failed: ${err.message}`);
+  }
+});
+
+export const verifyClassroomBeforeRemoval = regionalFunctions.https.onCall(async (data, context) => {
+  if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
+    throw new functions.https.HttpsError("unauthenticated", "Teacher sign-in required.");
+  }
+
+  const uid = context.auth.uid;
+  const isAdmin = context.auth.token.admin === true;
+  const firestoreCourseId = String(data?.firestoreCourseId || "").trim();
+  const lessonId = data?.lessonId ? String(data.lessonId).trim() : null;
+  const accessToken = String(data?.accessToken || "").trim();
+
+  if (!firestoreCourseId) {
+    throw new functions.https.HttpsError("invalid-argument", "firestoreCourseId is required.");
+  }
+
+  const courseRef = db.collection("COURSE").doc(firestoreCourseId);
+  const courseSnap = await courseRef.get();
+  if (!courseSnap.exists) {
+    throw new functions.https.HttpsError("not-found", "Course not found.");
+  }
+
+  const courseData = courseSnap.data() || {};
+  if (courseData.ownerUid !== uid && !isAdmin) {
+    throw new functions.https.HttpsError("permission-denied", "You can only manage your own Courses.");
+  }
+
+  // Case A: Detaching a single lesson from a Course
+  if (lessonId) {
+    const assign = courseData.classroomAssignments?.[lessonId];
+    if (!assign?.courseWorkId) {
+      return { canRemove: true, reason: "not_published" };
+    }
+    if (!accessToken) {
+      throw new functions.https.HttpsError(
+        "invalid-argument",
+        "Google Classroom accessToken is required to verify assignment status."
+      );
+    }
+
+    const classroom = buildClassroomClient(accessToken);
+    const targetCourseId = assign.classroomCourseId || courseData.classroomCourseId;
+
+    try {
+      const res = await classroom.courses.courseWork.get({
+        courseId: targetCourseId,
+        id: assign.courseWorkId
+      });
+      if (res.data?.state === "DELETED") {
+        await courseRef.update({
+          [`classroomAssignments.${lessonId}`]: FieldValue.delete(),
+          updatedAt: FieldValue.serverTimestamp()
+        });
+        return { canRemove: true, cleanedStale: true };
+      }
+      return {
+        canRemove: false,
+        reason: "assignment_exists",
+        alternateLink: assign.alternateLink || res.data?.alternateLink || null,
+        message:
+          "This lesson still has an active assignment in Google Classroom. Please delete the assignment in Google Classroom first before detaching."
+      };
+    } catch (err) {
+      if (isClassroomNotFoundError(err)) {
+        await courseRef.update({
+          [`classroomAssignments.${lessonId}`]: FieldValue.delete(),
+          updatedAt: FieldValue.serverTimestamp()
+        });
+        return { canRemove: true, cleanedStale: true };
+      }
+      functions.logger.error("verifyClassroomBeforeRemoval (lesson) failed:", err);
+      throw new functions.https.HttpsError("internal", `Could not verify Classroom assignment: ${err.message}`);
+    }
+  }
+
+  // Case B: Deleting an entire Course
+  if (!courseData.classroomCourseId) {
+    return { canRemove: true, reason: "not_linked" };
+  }
+  if (!accessToken) {
+    throw new functions.https.HttpsError(
+      "invalid-argument",
+      "Google Classroom accessToken is required to verify Class status."
+    );
+  }
+
+  const classroom = buildClassroomClient(accessToken);
+  const unlinkDeletedClass = async () => {
+    await courseRef.update({
+      classroomCourseId: FieldValue.delete(),
+      classroomCourseName: FieldValue.delete(),
+      classroomAlternateLink: FieldValue.delete(),
+      classroomAssignments: {},
+      updatedAt: FieldValue.serverTimestamp()
+    });
+  };
+  try {
+    const res = await classroom.courses.get({ id: courseData.classroomCourseId });
+    if (res.data?.courseState === "DELETED") {
+      await unlinkDeletedClass();
+      return { canRemove: true, cleanedStale: true };
+    }
+    return {
+      canRemove: false,
+      reason: "course_exists",
+      courseState: res.data?.courseState || "ACTIVE",
+      alternateLink: courseData.classroomAlternateLink || res.data?.alternateLink || null,
+      message: `This Course's Google Classroom Class still exists (${res.data?.courseState || "ACTIVE"}). Please archive and delete the Class in Google Classroom first before deleting this Course.`
+    };
+  } catch (err) {
+    if (isClassroomNotFoundError(err)) {
+      await unlinkDeletedClass();
+      return { canRemove: true, cleanedStale: true };
+    }
+    functions.logger.error("verifyClassroomBeforeRemoval (course) failed:", err);
+    throw new functions.https.HttpsError("internal", `Could not verify Classroom Class: ${err.message}`);
+  }
+});
+
+export const syncCourseClassroomRoster = regionalFunctions.https.onCall(async (data, context) => {
+  if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
+    throw new functions.https.HttpsError("unauthenticated", "Teacher sign-in required.");
+  }
+
+  const uid = context.auth.uid;
+  const isAdmin = context.auth.token.admin === true;
+  const firestoreCourseId = String(data?.firestoreCourseId || "").trim();
+  let accessToken = String(data?.accessToken || "").trim();
+
+  if (!firestoreCourseId) {
+    throw new functions.https.HttpsError("invalid-argument", "firestoreCourseId is required.");
+  }
+
+  const courseRef = db.collection("COURSE").doc(firestoreCourseId);
+  const privateClassroomRef = db.collection("users").doc(uid).collection("private").doc("classroom");
+  const [courseSnap, privateSnap] = await Promise.all([
+    courseRef.get(),
+    accessToken ? Promise.resolve(null) : privateClassroomRef.get()
+  ]);
+
+  if (!courseSnap.exists) {
+    throw new functions.https.HttpsError("not-found", "Course not found.");
+  }
+
+  const courseData = courseSnap.data() || {};
+  if (courseData.ownerUid !== uid && !isAdmin) {
+    throw new functions.https.HttpsError("permission-denied", "You can only sync your own Courses.");
+  }
+
+  const classroomCourseId = courseData.classroomCourseId ? String(courseData.classroomCourseId).trim() : null;
+  if (!classroomCourseId) {
+    return { success: true, status: "not_linked" };
+  }
+
+  if (!accessToken && privateSnap?.exists) {
+    accessToken = String(privateSnap.data()?.accessToken || "").trim();
+  }
+  if (!accessToken) {
+    return { success: false, status: "token_expired" };
+  }
+
+  const classroom = buildClassroomClient(accessToken);
+
+  const unlinkDeletedCourse = async () => {
+    await courseRef.update({
+      classroomCourseId: FieldValue.delete(),
+      classroomCourseName: FieldValue.delete(),
+      classroomAlternateLink: FieldValue.delete(),
+      classroomAssignments: {},
+      updatedAt: FieldValue.serverTimestamp()
+    });
+    return { success: true, status: "course_deleted" };
+  };
+
+  try {
+    let courseRes;
+    try {
+      courseRes = await classroom.courses.get({ id: classroomCourseId });
+    } catch (getErr) {
+      if (isClassroomNotFoundError(getErr)) {
+        return await unlinkDeletedCourse();
+      }
+      if (isClassroomAuthError(getErr)) {
+        return { success: false, status: "token_expired" };
+      }
+      throw getErr;
+    }
+
+    if (courseRes.data?.courseState === "DELETED") {
+      return await unlinkDeletedCourse();
+    }
+
+    const [classroomStudents, activeCourseWorkIds] = await Promise.all([
+      fetchClassroomStudents(classroom, classroomCourseId).catch((stErr) => {
+        if (isClassroomAuthError(stErr)) throw stErr;
+        functions.logger.warn("fetchClassroomStudents skipped during reconcile:", stErr.message);
+        return [];
+      }),
+      fetchActiveCourseWorkIds(classroom, classroomCourseId).catch((cwErr) => {
+        if (isClassroomAuthError(cwErr)) throw cwErr;
+        functions.logger.warn("fetchActiveCourseWorkIds skipped during reconcile:", cwErr.message);
+        return null;
+      })
+    ]);
+
+    const remoteClassName = String(courseRes.data?.name || "").trim();
+    const localTitle = String(courseData.TITLE || "").trim();
+    const nameMismatch = Boolean(remoteClassName && localTitle && remoteClassName !== localTitle);
+
+    // Reconcile deleted Google Classroom assignments -> remove from classroomAssignments & detach from Course lessonIds
+    const existingAssignments =
+      courseData.classroomAssignments && typeof courseData.classroomAssignments === "object"
+        ? { ...courseData.classroomAssignments }
+        : {};
+    let nextLessonIds = Array.isArray(courseData.lessonIds) ? [...courseData.lessonIds] : [];
+    const removedLessonIds = [];
+
+    if (activeCourseWorkIds instanceof Set) {
+      for (const [lid, assign] of Object.entries(existingAssignments)) {
+        const cwId = assign?.courseWorkId ? String(assign.courseWorkId).trim() : null;
+        if (cwId && !activeCourseWorkIds.has(cwId)) {
+          delete existingAssignments[lid];
+          removedLessonIds.push(lid);
+        }
+      }
+      if (removedLessonIds.length) {
+        const removedSet = new Set(removedLessonIds);
+        nextLessonIds = nextLessonIds.filter((lid) => !removedSet.has(lid));
+      }
+    }
+
+    const studentRoster = mergeStudentRoster(courseData.studentRoster, classroomStudents);
+    const rosterCount = studentRoster.length;
+
+    const patch = {
+      classroomCourseName: remoteClassName || courseData.classroomCourseName || localTitle,
+      classroomAlternateLink: courseRes.data?.alternateLink || courseData.classroomAlternateLink || null,
+      studentRoster,
+      rosterSyncedAt: new Date().toISOString(),
+      updatedAt: FieldValue.serverTimestamp()
+    };
+    if (removedLessonIds.length) {
+      patch.classroomAssignments = existingAssignments;
+      patch.lessonIds = nextLessonIds;
+    }
+
+    await courseRef.update(patch);
+
+    if (data?.accessToken) {
+      await privateClassroomRef.set(
+        {
+          accessToken,
+          updatedAt: FieldValue.serverTimestamp()
+        },
+        { merge: true }
+      );
+    }
+
+    return {
+      success: true,
+      status: "synced",
+      courseState: courseRes.data?.courseState || "ACTIVE",
+      removedLessonIds,
+      lessonIds: nextLessonIds,
+      classroomAssignments: existingAssignments,
+      rosterCount,
+      studentRoster,
+      remoteClassName,
+      nameMismatch
+    };
+  } catch (err) {
+    if (isClassroomNotFoundError(err)) {
+      return await unlinkDeletedCourse();
+    }
+    if (isClassroomAuthError(err)) {
+      return { success: false, status: "token_expired" };
+    }
+    if (err instanceof functions.https.HttpsError) throw err;
+    functions.logger.error("syncCourseClassroomRoster failed:", err);
+    throw new functions.https.HttpsError("internal", `Failed to sync Classroom roster: ${err.message}`);
+  }
+});
+
+export const submitLessonGradeToClassroom = regionalFunctions.https.onCall(async (data, context) => {
+  if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
+    throw new functions.https.HttpsError(
+      "unauthenticated",
+      "Please sign in with your Google account to submit your score."
+    );
+  }
+
+  const studentUid = context.auth.uid;
+  const studentEmail = String(context.auth.token.email || "").trim().toLowerCase();
+  const studentName = String(context.auth.token.name || studentEmail || "Student").trim();
+  const lessonId = String(data?.lessonId || "").trim();
+  const classroomToken = data?.classroomToken ? String(data.classroomToken).trim() : null;
+  const autoGradedScorePct = Math.min(100, Math.max(0, Number(data?.autoGradedScorePct ?? 0)));
+  const tabScores = data?.tabScores && typeof data.tabScores === "object" ? data.tabScores : {};
+  const skillBreakdown = data?.skillBreakdown && typeof data.skillBreakdown === "object" ? data.skillBreakdown : null;
+  const completedPct = Math.min(100, Math.max(0, Number(data?.completedPct ?? 0)));
+  const autoSubmitted = Boolean(data?.autoSubmitted);
+
+  if (!lessonId) {
+    throw new functions.https.HttpsError("invalid-argument", "lessonId is required.");
+  }
+
+  const lessonSnap = await db.collection("LESSON").doc(lessonId).get();
+  if (!lessonSnap.exists) {
+    throw new functions.https.HttpsError("not-found", "Lesson not found.");
+  }
+
+  let token = null;
+  let courseRef = null;
+  let courseData = null;
+  let assignment = null;
+
+  if (classroomToken) {
+    token = decryptClassroomToken(classroomToken);
+    if (!token || !token.c || !token.k || token.l !== lessonId) {
+      throw new functions.https.HttpsError(
+        "invalid-argument",
+        "Invalid or tampered Google Classroom assignment token."
+      );
+    }
+
+    courseRef = db.collection("COURSE").doc(String(token.c));
+    const courseSnap = await courseRef.get();
+    if (!courseSnap.exists) {
+      throw new functions.https.HttpsError("not-found", "Linked Course not found.");
+    }
+    courseData = courseSnap.data() || {};
+    assignment = courseData.classroomAssignments?.[lessonId] || null;
+    if (!assignment || assignment.assignKey !== token.k) {
+      throw new functions.https.HttpsError(
+        "invalid-argument",
+        "Classroom assignment token does not match an active Course assignment."
+      );
+    }
+
+    // Zero-overhead student roster upsert (transactional merge preserves googleUserId and peer entries)
+    try {
+      await db.runTransaction(async (tx) => {
+        const freshSnap = await tx.get(courseRef);
+        if (!freshSnap.exists) return;
+        const freshData = freshSnap.data() || {};
+        const mergedRoster = mergeStudentRoster(freshData.studentRoster, [
+          {
+            studentUid,
+            email: studentEmail,
+            name: studentName,
+            lastSeenAt: new Date().toISOString()
+          }
+        ]);
+        tx.update(courseRef, {
+          studentRoster: mergedRoster,
+          updatedAt: FieldValue.serverTimestamp()
+        });
+        courseData = { ...freshData, studentRoster: mergedRoster };
+      });
+    } catch (rosterErr) {
+      functions.logger.warn("Student roster upsert skipped:", rosterErr.message);
+    }
+  }
+
+  const subRef = token
+    ? db.collection("COURSE").doc(String(token.c)).collection("submissions").doc(`${lessonId}_${studentUid}`)
+    : db.collection("LESSON").doc(lessonId).collection("submissions").doc(studentUid);
+
+  const existingSubSnap = await subRef.get();
+  const existingSub = existingSubSnap.exists ? existingSubSnap.data() || {} : {};
+
+  // Check acoustic voice quiz score (saved on LESSON/{lessonId}/submissions/{studentUid})
+  let acousticScore = typeof existingSub.overallScore === "number" ? existingSub.overallScore : null;
+  if (acousticScore === null && token) {
+    const lessonSubSnap = await db.collection("LESSON").doc(lessonId).collection("submissions").doc(studentUid).get();
+    if (lessonSubSnap.exists && typeof lessonSubSnap.data()?.overallScore === "number") {
+      acousticScore = lessonSubSnap.data().overallScore;
+    }
+  }
+
+  const combinedScore =
+    acousticScore !== null
+      ? Math.round(autoGradedScorePct * 0.6 + acousticScore * 0.4)
+      : Math.round(autoGradedScorePct);
+
+  // Immutable 1st-Attempt Official Grade Lock
+  if (existingSub.locked === true && typeof existingSub.officialFirstScore === "number") {
+    await subRef.set(
+      {
+        latestScore: combinedScore,
+        practiceReplayCount: FieldValue.increment(1),
+        updatedAt: FieldValue.serverTimestamp()
+      },
+      { merge: true }
+    );
+
+    return {
+      success: true,
+      alreadyLocked: true,
+      officialFirstScore: existingSub.officialFirstScore,
+      combinedScore: existingSub.officialFirstScore,
+      classroomSynced: Boolean(existingSub.classroomSynced),
+      classroomNote: `Practice Replay — your official 1st-attempt grade (${existingSub.officialFirstScore}%) is locked.`
+    };
+  }
+
+  // First official submission
+  const classroomCourseId = assignment?.classroomCourseId || courseData?.classroomCourseId || token?.g || null;
+  const courseWorkId = assignment?.courseWorkId || null;
+
+  let classroomSynced = false;
+  let classroomNote = "Saved to teacher lesson report.";
+
+  if (classroomCourseId && courseWorkId && courseData?.ownerUid && studentEmail) {
+    try {
+      const privSnap = await db
+        .collection("users")
+        .doc(courseData.ownerUid)
+        .collection("private")
+        .doc("classroom")
+        .get();
+      const teacherToken = privSnap.exists ? privSnap.data()?.accessToken : null;
+
+      if (teacherToken) {
+        const classroom = buildClassroomClient(teacherToken);
+
+        // Prefer cached googleUserId from Course studentRoster; fall back to live Classroom roster query
+        let googleUserId =
+          (Array.isArray(courseData.studentRoster) ? courseData.studentRoster : []).find(
+            (r) =>
+              (studentEmail && String(r?.email || "").toLowerCase() === studentEmail) ||
+              (studentUid && r?.studentUid === studentUid)
+          )?.googleUserId || null;
+
+        if (!googleUserId) {
+          const studentsRes = await classroom.courses.students.list({
+            courseId: classroomCourseId,
+            pageSize: 100
+          });
+          const match = (studentsRes.data?.students || []).find(
+            (s) => String(s.profile?.emailAddress || "").trim().toLowerCase() === studentEmail
+          );
+          if (match?.userId) {
+            googleUserId = String(match.userId).trim();
+          }
+        }
+
+        if (googleUserId) {
+          const subsRes = await classroom.courses.courseWork.studentSubmissions.list({
+            courseId: classroomCourseId,
+            courseWorkId,
+            userId: googleUserId
+          });
+          const submission = subsRes.data?.studentSubmissions?.[0];
+          if (submission?.id) {
+            await classroom.courses.courseWork.studentSubmissions.patch({
+              courseId: classroomCourseId,
+              courseWorkId,
+              id: submission.id,
+              updateMask: "draftGrade,assignedGrade",
+              requestBody: {
+                draftGrade: combinedScore,
+                assignedGrade: combinedScore
+              }
+            });
+            classroomSynced = true;
+            classroomNote = "Synced to Google Classroom gradebook.";
+          } else {
+            classroomNote = "Saved locally; Classroom submission entry not yet initialized for this student.";
+          }
+        } else {
+          classroomNote = "Saved locally; student Google email not found on Classroom roster.";
+        }
+      } else {
+        classroomNote = "Saved locally; teacher Classroom authorization not found.";
+      }
+    } catch (clsErr) {
+      functions.logger.warn(
+        "Google Classroom grade patch skipped (token may need teacher refresh):",
+        clsErr.message
+      );
+      classroomNote = "Saved locally; teacher may need to refresh Classroom authorization to push grades.";
+    }
+  }
+
+  await subRef.set(
+    {
+      firestoreCourseId: token?.c || null,
+      lessonId,
+      classroomCourseId,
+      courseWorkId,
+      studentUid,
+      studentEmail,
+      studentName,
+      officialFirstScore: combinedScore,
+      latestScore: combinedScore,
+      autoGradedScorePct,
+      combinedScore,
+      tabScores,
+      skillBreakdown,
+      completedPct,
+      autoSubmitted,
+      locked: true,
+      classroomSynced,
+      classroomNote,
+      firstSubmittedAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp()
+    },
+    { merge: true }
+  );
+
+  return {
+    success: true,
+    alreadyLocked: false,
+    officialFirstScore: combinedScore,
+    combinedScore,
+    classroomSynced,
+    classroomNote
+  };
+});

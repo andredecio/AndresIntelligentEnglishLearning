@@ -1,111 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
-<!--     // Modified today 18/09/25 code deployed: v1.008a -->
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Firebase AI Module Generator</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="AdminSystem.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning</title>
+  <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye1" />
+  <script defer src="/js/brandEyeBlink.js?v=eye4"></script>
+  <script defer src="/js/teacherUiI18n.js?v=ti18n1"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/LessonBuilderModal.css?v=genie4" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #060914;
+      color: #f8fafc;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .marble-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("assets/marble-streaky-gold.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.30;
+      filter: saturate(1.12) contrast(1.06);
+      transition: opacity 0.6s ease;
+    }
+    .marble-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(65% 52% at 50% 44%, rgba(7, 11, 24, 0.28), rgba(6, 9, 20, 0.72) 100%),
+        radial-gradient(55% 45% at 16% 12%, rgba(56, 189, 248, 0.10), transparent 65%),
+        radial-gradient(50% 42% at 84% 16%, rgba(167, 139, 250, 0.09), transparent 65%);
+    }
+    .page-foreground {
+      position: relative;
+      z-index: 10;
+    }
+    .glass-card {
+      background: rgba(15, 20, 38, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+    }
+    .brand-eye-hero {
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.34), 0 12px 32px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(125, 211, 252, 0.32);
+    }
+    .brand-eye-sm {
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+    }
+    .luminous-btn {
+      background: linear-gradient(135deg, rgba(46, 148, 206, 0.82), rgba(92, 104, 214, 0.84) 58%, rgba(124, 92, 204, 0.82));
+      color: #f8fafc;
+      font-weight: 600;
+      border: 1px solid rgba(186, 230, 253, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 26px rgba(30, 64, 175, 0.28);
+      backdrop-filter: blur(12px);
+      transition: all 0.24s ease;
+    }
+    .luminous-btn:hover { transform: translateY(-2px); filter: brightness(1.09); border-color: rgba(186, 230, 253, 0.6); }
+    .secondary-pill-btn {
+      background: rgba(226, 232, 240, 0.16);
+      color: #f8fafc;
+      border: 1px solid rgba(203, 213, 225, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(14px);
+      transition: all 0.24s ease;
+    }
+    .secondary-pill-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(226, 232, 240, 0.24);
+      border-color: rgba(186, 230, 253, 0.55);
+    }
+    .spinner {
+      width: 34px; height: 34px; margin: 14px auto;
+      border: 3px solid rgba(125, 211, 252, 0.2);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none !important; }
+  </style>
 </head>
-<body>
-    <div id="globalAlertMessages" style="display:none; padding: 10px; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 5px; margin: 10px auto; max-width: 800px;">
-        <!-- Messages from ui-utilities.js will appear here -->
-    </div>
-    <div class="container">
-        <!-- Section for Authentication (Login Form) -->
-        <div id="authSection">
-            <h1>Admin Login</h1>
-            <form id="loginForm">
-                <label for="loginEmail">Email:</label>
-                <input type="email" id="loginEmail" required>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+  <div id="marbleBgLayer" class="marble-bg-layer" aria-hidden="true"></div>
+  <div class="marble-veil" aria-hidden="true"></div>
 
-                <label for="loginPassword">Password:</label>
-                <input type="password" id="loginPassword" required>
+  <div id="globalAlertMessages" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-rose-500/20 border border-rose-400/50 text-rose-100 text-sm backdrop-blur-md"></div>
 
-                <button type="submit">Log In</button>
-            </form>
-            <p id="loginError" class="error-message"></p>
-        </div>
-			
-        <!-- Section for Content Generator (Visible only after successful admin login) -->
-        <div id="generatorSection" style="display: none;"> <!-- Added style="display: none;" for initial hiding -->
-            <h1>Generate Modules </h1>
-            <button id="logoutButton" type="button">Log Out</button>
-			<button id="manageContentBtn" type="button">Manage Module Content</button>
-
-            <!-- NEW: Div for displaying user's payment status and balance -->
-            <div id="userPaymentStatus" class="user-status-info">
-                <!-- Content will be populated by AdminSystem_Generator.js -->
-            </div>
-
-            <form id="contentGeneratorForm">
-                <label for="cefrLevel">CEFR Level:</label>
-                <select id="cefrLevel" required>
-                    <option value="A1">A1</option>
-                    <option value="A2">A2</option>
-                    <option value="B1">B1</option>
-                    <option value="B2">B2</option>
-                    <option value="C1">C1</option>
-                    <option value="C2">C2</option>
-                </select>
-                <label for="ModuleType">Module Type:</label>
-                <select id="ModuleType" required>
-                    <option value="LESSON">LESSON</option>
-					<option value="VOCABULARY">VOCABULARY</option>
-                    <option value="GRAMMAR">GRAMMAR</option>
-                    <option value="CONVERSATION">CONVERSATION</option>
-                    <option value="LISTENINGSPEAKING">LISTENINGSPEAKING</option>
-                    <option value="READING-WRITING">READING-WRITING</option>
-                    <option value="GAME">GAME</option>
-                    <option value="EXAM">EXAM</option>
-		            <option value="QUIZ">QUIZ</option>
-			
-                </select>
-					<div class="input-pair">
-						<div>
-						<label for="numVItems">Number of Vocab Items:</label>
-						<input type="number" id="numVItems" value="5" min="0" max="100" required>
-						</div>
-						<div>
-						<label for="numGItems">Number of Grammar Items:</label>
-						<input type="number" id="numGItems" value="5" min="0" max="100" required>
-						</div>
-						<div>
-						<label for="numCItems">Number of Conversation Items:</label>
-						<input type="number" id="numCItems" value="3" min="0" max="100" required>
-						</div>
-						<div>
-						<label for="numRWItems">Number of Reading-Writing Items:</label>
-						<input type="number" id="numRWItems" value="2" min="0" max="100" required>
-						</div>
-						<div>
-						<label for="numLSItems">Number of ListeningSpeaking Items:</label>
-						<input type="number" id="numLSItems" value="2" min="0" max="100" required>
-						</div>
-
-					</div>
-                <label for="theme">Theme (e.g., Daily Life, Animals, Food):</label>
-                <input type="text" id="theme" value="Advanced English" required>
-
-                <button type="submit">Generate Content</button>
-            </form>
-			 <!-- The spinner element -->
-			<div id="loadingSpinner" class="spinner hidden"></div>
-			<p id="skippedWordsDisplay" class="loading"></p> 
-            <div id="loading" class="loading" style="display: none;">Generating content... This might take a moment.</div>
-            <div id="response" class="loading" ></div>
-        </div>
+  <!-- SIGN-IN SECTION (Centered compact card when signed out) -->
+  <section id="authSection" class="page-foreground w-full max-w-xl glass-card rounded-3xl p-8 sm:p-10 text-center space-y-6">
+    <div class="space-y-2.5">
+      <img src="/assets/brand/eye-open.webp?v=eye1" alt="AI Learning" class="w-16 h-16 mx-auto rounded-2xl object-cover brand-eye-hero" />
+      <h1 class="text-3xl font-extralight tracking-wide text-white">AI Learning</h1>
+      <p data-ti18n="signInSub" class="text-sm text-slate-400 font-light">Sign in to build English lessons with Inexpensive, Pay-As-You-Go billing</p>
     </div>
 
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button id="adminGoogleSignInBtn" data-ti18n="continueGoogle" type="button" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-semibold text-white transition">
+        Continue with Google
+      </button>
+      <button id="adminFacebookSignInBtn" data-ti18n="continueFacebook" type="button" class="py-3 px-4 rounded-2xl bg-blue-600/25 hover:bg-blue-600/35 border border-blue-400/40 text-sm font-semibold text-blue-100 transition">
+        Continue with Facebook
+      </button>
+    </div>
 
-    <!-- Your NEW custom modular JavaScript files -->
-    <script type="module" src="firebase-services.js"></script>
-    <script type="module" src="ui-utilities.js"></script>
-    <!-- Note: common.js is NOT included here as AdminSystem_Auth.js handles specific admin auth. -->
+    <div class="flex items-center gap-3 text-xs text-slate-500">
+      <div class="flex-1 h-px bg-white/10"></div><span data-ti18n="orEmailPass">or Email &amp; Password</span><div class="flex-1 h-px bg-white/10"></div>
+    </div>
 
-    <!-- Page-specific JavaScript for AdminSystem.html, now split -->
-    <script type="module" src="AdminSystem_Generator.js"></script> <!-- Handles content generation forms -->
-	<script type="module" src="AdminSystem_Auth.js"></script>      <!-- Handles login, logout, and admin claims -->
-</body> 
+    <form id="loginForm" class="space-y-3 text-left">
+      <div>
+        <label for="loginEmail" data-ti18n="emailLabel" class="block text-xs text-slate-400 mb-1">Email</label>
+        <input type="email" id="loginEmail" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950/75 border border-white/15 text-sm text-white outline-none focus:border-sky-400" />
+      </div>
+      <div>
+        <label for="loginPassword" data-ti18n="passwordLabel" class="block text-xs text-slate-400 mb-1">Password</label>
+        <input type="password" id="loginPassword" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950/75 border border-white/15 text-sm text-white outline-none focus:border-sky-400" />
+      </div>
+      <button type="submit" data-ti18n="signInBtn" class="luminous-btn w-full py-3 rounded-2xl text-sm">Sign In</button>
+    </form>
+    <p id="loginError" class="text-xs text-rose-300 min-h-[18px]"></p>
+    <p class="text-[11px] text-slate-400 leading-relaxed">
+      By signing in, you agree to our
+      <a href="/terms.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline underline-offset-2">Terms of Service</a>
+      (including Pay-As-You-Go AI &amp; voice micro-usage billing) and
+      <a href="/privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline underline-offset-2">Privacy Policy</a>.
+    </p>
+    <div id="loadingSpinner" class="spinner hidden"></div>
+  </section>
+
+  <!-- STUDIO LAUNCH HUB (Borderless, full-width open canvas when signed in) -->
+  <section id="generatorSection" style="display: none;" class="page-foreground w-full max-w-[1380px] min-h-[92vh] mx-auto px-4 sm:px-10 py-4 sm:py-6 flex flex-col justify-between text-center">
+    <!-- Expanded Top Bar: Left Brand · Center Eye Emblem · Right Wallet & Sign Out -->
+    <header class="grid grid-cols-1 md:grid-cols-3 items-center gap-5 w-full pt-1">
+      <!-- Top-Left: Eye Icon + AI Learning -->
+      <div class="flex items-center justify-center md:justify-start gap-3.5">
+        <img src="/assets/brand/eye-open.webp?v=eye1" alt="AI Learning" class="w-11 h-11 rounded-xl object-cover brand-eye-sm shrink-0" />
+        <div class="text-left">
+          <h1 class="text-lg sm:text-xl font-medium tracking-wide text-white leading-tight">AI Learning</h1>
+          <div id="userEmailBadge" class="text-xs sm:text-sm text-slate-400 font-light">Signed in</div>
+        </div>
+      </div>
+
+      <!-- Top-Center: User Eye Icon Emblem -->
+      <div class="flex items-center justify-center order-first md:order-none">
+        <img src="/assets/brand/eye-open.webp?v=eye1" alt="AI Learning Emblem" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover brand-eye-hero" />
+      </div>
+
+      <!-- Top-Right: Multi-Currency Wallet (+ Top Up), Language, Help Me & Sign Out -->
+      <div class="flex items-center justify-center md:justify-end gap-2.5 flex-wrap">
+        <button id="openWalletBtn" type="button" title="Open Wallet, Top Up &amp; Currency Settings" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-blue-600/30 hover:bg-blue-500/42 border border-blue-400/60 hover:border-blue-300/85 text-xs sm:text-sm font-semibold text-blue-50 shadow-[0_0_16px_rgba(37,99,235,0.24)] transition cursor-pointer">
+          <span>Wallet: <strong id="walletBalanceValue">$0.00 USD</strong></span>
+          <span class="ml-1 px-2.5 py-0.5 rounded-full bg-blue-500/45 border border-blue-300/60 text-white text-[11px] font-bold">+ Top Up</span>
+        </button>
+        <label class="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-2 rounded-full bg-white/8 hover:bg-sky-500/18 border border-sky-300/35 text-xs sm:text-sm font-semibold text-sky-100 transition cursor-pointer" title="Choose interface &amp; Help Guide language">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="shrink-0" style="display:block;">
+            <circle cx="12" cy="12" r="10.2" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.1"/>
+            <circle cx="10.5" cy="10.2" r="8.2" fill="#3b82f6" fill-opacity="0.62"/>
+            <path d="M6.4 7.2c1.1-.9 2.9-1.2 3.8-.4.6.6-.2 1.7.4 2.4.7.8 2.1.4 2.6 1.2.4.7-.6 1.8-.3 2.7.3.8 1.5 1.1 1.3 2.1-.2 1.2-1.8 2.4-2.8 2.1-.9-.3-.8-1.8-1.5-2.5-.8-.8-2.2-.8-2.7-1.8-.4-.8.1-2-.4-2.8-.6-.8-1.4-1.3-.4-3z" fill="#34d399"/>
+            <path d="M15.1 5.4c1.3.4 2.8 1.4 3.4 2.8.5 1.1-.2 2.4-1.1 2.7-.8.3-1.4-.6-2.1-.4-.8.2-1.3 1.4-2.1 1-.8-.4-.5-1.9.1-2.8.6-.9.8-2.2 1.8-3.3z" fill="#10b981"/>
+            <path d="M16.4 14.3c.9-.2 2 .4 2.2 1.3.2 1-.6 2.1-1.6 2.4-.9.2-1.7-.4-1.7-1.3 0-1 .3-2.2 1.1-2.4z" fill="#34d399"/>
+            <ellipse cx="9" cy="7.3" rx="3.4" ry="1.6" transform="rotate(-25 9 7.3)" fill="#ffffff" fill-opacity="0.25"/>
+          </svg>
+          <select id="hubLangSelect" data-teacher-lang-select aria-label="Choose language" class="bg-transparent text-sky-100 outline-none cursor-pointer pr-0.5">
+            <option value="en" style="background:#0f172a;color:#f8fafc;">EN</option>
+            <option value="th" style="background:#0f172a;color:#f8fafc;">ไทย</option>
+            <option value="zh" style="background:#0f172a;color:#f8fafc;">中文</option>
+            <option value="ar" style="background:#0f172a;color:#f8fafc;">العربية</option>
+          </select>
+        </label>
+        <button id="hubHelpMeBtn" data-ti18n="helpMe" type="button" title="Open step-by-step live Help Guide" class="px-4 py-2 rounded-full bg-white/8 hover:bg-sky-500/20 border border-sky-300/35 text-xs sm:text-sm font-semibold text-sky-100 transition cursor-pointer">? Help Me</button>
+        <button id="logoutButton" data-ti18n="signOut" type="button" class="px-5 py-2 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-slate-200 transition">Sign Out</button>
+      </div>
+    </header>
+
+    <!-- Spacious Center Hero -->
+    <main class="flex-1 flex flex-col items-center justify-center py-12 sm:py-16 space-y-7 max-w-4xl mx-auto w-full">
+      <div id="walletZeroNotice" class="hidden max-w-2xl p-4 rounded-2xl bg-amber-500/12 border border-amber-400/35 text-xs sm:text-sm text-amber-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span>Your Pay-As-You-Go wallet is currently <strong id="walletZeroAmount">$0.00</strong>. Browse Courses &amp; create <strong>$0.00 Tab-Only Clones</strong> anytime, or top up to generate new AI lessons.</span>
+        <button id="zeroNoticeTopUpBtn" data-ti18n="topUpNow" type="button" class="shrink-0 px-4 py-1.5 rounded-full bg-blue-600/40 hover:bg-blue-500/55 border border-blue-300/65 text-white text-xs font-bold transition">+ Top Up Now</button>
+      </div>
+
+      <h2 data-ti18n="hubHeadline" class="text-4xl sm:text-5xl lg:text-6xl font-extralight tracking-wide text-white leading-tight">
+        Build Your Next English Lesson
+      </h2>
+
+      <p data-ti18n="hubBody" class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
+        Create your own custom-built lesson using the latest articles or videos. Choose your own THEME, Learning Point, and Vocabulary, Quiz, Games, and more for an engaging student experience. Monitor and grade student performance on your Google Classroom. From Lesson Planning to Grading, AI Learning eases your workload.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-10 pt-4 w-full">
+        <button id="launchLessonBuilderBtn" data-ti18n="createNewLessonCta" type="button" class="luminous-btn px-10 py-4 sm:py-5 rounded-full text-base sm:text-lg min-w-[260px] w-full sm:w-auto">
+          ✦ Create New Lesson
+        </button>
+        <button id="manageContentBtn" data-ti18n="manageCoursesCta" type="button" class="secondary-pill-btn px-9 py-4 sm:py-5 rounded-full text-base sm:text-lg font-medium min-w-[260px] w-full sm:w-auto">
+          Manage Courses &amp; Lessons →
+        </button>
+      </div>
+    </main>
+
+    <footer class="pt-2 text-[11px] text-slate-400/80 flex items-center justify-center gap-3">
+      <a href="/guide.html" data-ti18n="userGuide" target="_blank" rel="noopener" class="hover:text-sky-200 underline underline-offset-2 transition">User Guide</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/terms.html" data-ti18n="terms" target="_blank" rel="noopener" class="hover:text-sky-200 underline underline-offset-2 transition">Terms of Service</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/privacy.html" data-ti18n="privacy" target="_blank" rel="noopener" class="hover:text-sky-200 underline underline-offset-2 transition">Privacy Policy</a>
+    </footer>
+  </section>
+
+  <script type="module" src="firebase-services.js"></script>
+  <script type="module" src="ui-utilities.js"></script>
+  <script type="module" src="AdminSystem_Auth.js?v=wallet4"></script>
+  <script type="module">
+    import { LessonBuilderModal } from "./js/LessonBuilderModal.js?v=wallet26";
+    import { bindHelpMeButton, setGuideContext, resumeGuideIfOpen } from "./js/guideBridge.js?v=avatar13";
+
+    setGuideContext({ screen: "hub", summary: "Launch Hub" });
+    bindHelpMeButton(document.getElementById("hubHelpMeBtn"));
+    resumeGuideIfOpen();
+    window.addEventListener("aiLearning:studioModalClosed", () => {
+      setGuideContext({ screen: "hub", summary: "Launch Hub" });
+    });
+
+    const modal = new LessonBuilderModal({
+      onSuccess: (res) => {
+        window.location.href = `ModuleContent.html?lessonId=${encodeURIComponent(res.lessonId)}`;
+      }
+    });
+    document.getElementById("launchLessonBuilderBtn")?.addEventListener("click", () => {
+      modal.open({ user: window.__currentStudioUser || null });
+    });
+  </script>
+</body>
 </html>

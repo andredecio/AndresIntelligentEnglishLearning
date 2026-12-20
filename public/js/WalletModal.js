@@ -1,0 +1,528 @@
+// public/js/WalletModal.js
+// Prestige AI Learning Multi-Currency Wallet, 3-Mode Top-Up Rules & Activity Modal
+// Shared across Layer 1 (AdminSystem.html), Layer 2 (ModuleContent.html), and Step 6 insufficient-funds banner.
+
+import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
+import { functions } from "../firebase-services.js";
+import { soundEngine } from "./soundEngine.js?v=perf7";
+import {
+  CURRENCY_META,
+  formatMoneyFromUsd,
+  formatLocalAmount,
+  usdToDisplay,
+  displayToUsd,
+  hydrateFxCache,
+  setDisplayCurrencyLocal,
+  getDisplayCurrency
+} from "./currencyHelper.js?v=wallet1";
+
+function esc(str) {
+  return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+export class WalletModal {
+  constructor({ onWalletUpdated = null } = {}) {
+    this.onWalletUpdated = onWalletUpdated;
+    this.getOverviewFn = httpsCallable(functions, "getWalletOverview", { timeout: 60000 });
+    this.updatePrefsFn = httpsCallable(functions, "updateWalletPreferences", { timeout: 60000 });
+    this.createCheckoutFn = httpsCallable(functions, "createTopUpCheckoutSession", { timeout: 60000 });
+    this.createCardSetupFn = httpsCallable(functions, "createCardSetupSession", { timeout: 60000 });
+
+    this.state = {
+      open: false,
+      loading: false,
+      saving: false,
+      redirecting: false,
+      tab: "topup", // "topup" | "rules" | "history"
+      currentBalanceUsd: 0,
+      displayCurrency: getDisplayCurrency(),
+      minTopUpUsd: 10,
+      selectedTopUpUsd: 20,
+      saveCardForAutoTopUp: false,
+      stripeReady: false,
+      savedCardSummary: null,
+      autoTopUp: {
+        mode: "manual",
+        thresholdUsd: 5,
+        topUpAmountUsd: 15,
+        monthlyCapCount: 2,
+        dayOfMonth: 1,
+        requireApprovalBeforeCharge: true
+      },
+      recentActivity: [],
+      statusMsg: "",
+      errorMsg: ""
+    };
+
+    this._mountDom();
+  }
+
+  _mountDom() {
+    if (document.getElementById("aiWalletModalOverlay")) {
+      this.overlay = document.getElementById("aiWalletModalOverlay");
+      return;
+    }
+    const el = document.createElement("div");
+    el.id = "aiWalletModalOverlay";
+    el.className = "fixed inset-0 z-[10050] hidden items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-md";
+    el.innerHTML = `<div id="aiWalletModalBox" class="w-full max-w-2xl max-h-[94dvh] overflow-y-auto subtle-scroll rounded-3xl border border-sky-300/35 shadow-[0_28px_70px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.22)] p-5 sm:p-6 text-slate-100 space-y-4 relative" style="background-image:linear-gradient(150deg, rgba(6,13,34,0.72), rgba(10,22,52,0.64) 50%, rgba(5,10,26,0.78)), url('/assets/marble-electric-cobalt-veins.jpg'); background-size:cover; background-position:center; scrollbar-width:thin; scrollbar-color:rgba(148,163,184,0.32) transparent;"></div>`;
+    el.addEventListener("click", (e) => {
+      if (e.target === el) this.close();
+    });
+    document.body.appendChild(el);
+    this.overlay = el;
+  }
+
+  async open({ initialTab = "topup", bannerMsg = "", bannerIsError = false } = {}) {
+    soundEngine.ensureContext();
+    soundEngine.playTap();
+    this.state.open = true;
+    this.state.tab = initialTab;
+    this.state.statusMsg = bannerIsError ? "" : bannerMsg;
+    this.state.errorMsg = bannerIsError ? bannerMsg : "";
+    this.state.loading = true;
+    this.state.redirecting = false;
+    this.overlay.classList.remove("hidden");
+    this.overlay.classList.add("flex");
+    this._render();
+
+    try {
+      const res = await this.getOverviewFn({});
+      const d = res.data || {};
+      hydrateFxCache(d.exchangeRates);
+      this.state.currentBalanceUsd = Number(d.currentBalanceUsd ?? 0);
+      this.state.displayCurrency = d.displayCurrency || getDisplayCurrency();
+      setDisplayCurrencyLocal(this.state.displayCurrency);
+      this.state.minTopUpUsd = Number(d.minTopUpUsd ?? 10);
+      this.state.stripeReady = Boolean(d.stripeReady);
+      this.state.savedCardSummary = d.savedCardSummary || null;
+      this.state.autoTopUp = { ...this.state.autoTopUp, ...(d.autoTopUp || {}) };
+      this.state.recentActivity = Array.isArray(d.recentActivity) ? d.recentActivity : [];
+      this.state.loading = false;
+      this._notifyParent();
+    } catch (err) {
+      this.state.loading = false;
+      this.state.errorMsg = err.message || "Could not load wallet details.";
+    }
+    this._render();
+  }
+
+  close() {
+    this.state.open = false;
+    this.overlay.classList.add("hidden");
+    this.overlay.classList.remove("flex");
+  }
+
+  _notifyParent() {
+    const detail = {
+      currentBalanceUsd: this.state.currentBalanceUsd,
+      displayCurrency: this.state.displayCurrency,
+      autoTopUp: this.state.autoTopUp
+    };
+    window.dispatchEvent(new CustomEvent("aiLearning:walletUpdated", { detail }));
+    if (typeof this.onWalletUpdated === "function") {
+      this.onWalletUpdated(detail);
+    }
+  }
+
+  _render() {
+    const box = this.overlay.querySelector("#aiWalletModalBox");
+    const s = this.state;
+    const cur = s.displayCurrency || "USD";
+    const formattedBal = formatMoneyFromUsd(s.currentBalanceUsd, cur);
+    const minLocal = formatMoneyFromUsd(s.minTopUpUsd, cur, { showCodeIfUsd: false });
+
+    box.innerHTML = `
+      <button id="wmCloseBtn" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-sm flex items-center justify-center transition">✕</button>
+
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pr-10">
+        <div>
+          <div class="text-xs uppercase tracking-widest text-sky-300 font-semibold">Pay-As-You-Go Wallet</div>
+          <div class="flex items-baseline gap-2.5 mt-0.5 flex-wrap">
+            <h2 class="text-2xl sm:text-3xl font-light text-white tracking-tight">${esc(formattedBal)}</h2>
+            ${cur !== "USD" ? `<span class="text-xs text-slate-400">(Ledger: $${s.currentBalanceUsd.toFixed(2)} USD)</span>` : ""}
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="wmCurrencySel" class="text-xs text-slate-400">Currency:</label>
+          <select id="wmCurrencySel" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-white/15 text-xs font-semibold text-white outline-none focus:border-sky-400">
+            ${CURRENCY_META.map((c) => `<option value="${c.code}" ${c.code === cur ? "selected" : ""}>${esc(c.label)}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="flex items-center gap-2 border-b border-white/10 pb-3 flex-wrap">
+        ${[
+          { id: "topup", label: "✦ Top Up Now" },
+          { id: "rules", label: "↻ Auto-Top-Up Options" },
+          { id: "history", label: "≡ Activity History" }
+        ].map((t) => `
+          <button type="button" data-wmtab="${t.id}" class="px-4 py-2 rounded-full text-xs font-semibold border transition ${s.tab === t.id ? "bg-sky-500/25 border-sky-400 text-white" : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10"}">
+            ${t.label}
+          </button>
+        `).join("")}
+      </div>
+
+      ${s.loading ? `
+        <div class="py-12 text-center text-sm text-slate-400">Loading your wallet &amp; live exchange rates…</div>
+      ` : s.tab === "topup" ? this._renderTopUpTab(cur, minLocal) : s.tab === "rules" ? this._renderRulesTab(cur) : this._renderHistoryTab(cur)}
+
+      ${s.statusMsg ? `<div class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-200 text-center">${esc(s.statusMsg)}</div>` : ""}
+      ${s.errorMsg ? `<div class="p-3 rounded-2xl bg-rose-500/15 border border-rose-400/40 text-xs text-rose-200 text-center">${esc(s.errorMsg)}</div>` : ""}
+    `;
+
+    box.querySelector("#wmCloseBtn").onclick = () => this.close();
+    box.querySelectorAll("[data-wmtab]").forEach((b) => {
+      b.onclick = () => {
+        soundEngine.playTap();
+        s.tab = b.dataset.wmtab;
+        s.statusMsg = "";
+        s.errorMsg = "";
+        this._render();
+      };
+    });
+
+    box.querySelector("#wmCurrencySel").onchange = async (e) => {
+      const nextCur = e.target.value;
+      s.displayCurrency = nextCur;
+      setDisplayCurrencyLocal(nextCur);
+      this._render();
+      try {
+        await this.updatePrefsFn({ displayCurrency: nextCur });
+        s.statusMsg = `Display currency saved as ${nextCur}.`;
+        this._notifyParent();
+      } catch (err) {
+        s.errorMsg = err.message || "Could not save currency preference.";
+      }
+      this._render();
+    };
+
+    if (!s.loading) {
+      if (s.tab === "topup") this._bindTopUpEvents(box, cur);
+      if (s.tab === "rules") this._bindRulesEvents(box, cur);
+    }
+  }
+
+  _renderTopUpTab(cur, minLocal) {
+    const s = this.state;
+    const presetsUsd = [10, 20, 50];
+    const customLocalVal = usdToDisplay(s.selectedTopUpUsd, cur);
+    const roundedCustom = ["JPY", "KRW"].includes(cur) ? Math.round(customLocalVal) : Number(customLocalVal.toFixed(2));
+    const estLessonsLow = Math.max(1, Math.floor(s.selectedTopUpUsd / 0.74));
+    const estLessonsHigh = Math.max(1, Math.floor(s.selectedTopUpUsd / 0.38));
+
+    return `
+      <div class="space-y-4">
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Pay strictly for what you build — zero monthly subscriptions, unlimited free student visits. Credit is added to your wallet immediately upon settled Stripe payment (minimum ${esc(minLocal)}).
+        </p>
+
+        <div class="grid grid-cols-3 gap-3">
+          ${presetsUsd.map((usd) => {
+            const active = Math.abs(s.selectedTopUpUsd - usd) < 0.05;
+            const localLbl = formatMoneyFromUsd(usd, cur, { showCodeIfUsd: false });
+            return `
+              <button type="button" data-preset="${usd}" class="p-4 rounded-2xl border text-center transition ${active ? "bg-sky-500/25 border-sky-400 text-white shadow-lg" : "bg-white/5 border-white/10 text-slate-200 hover:border-white/25"}">
+                <div class="text-lg sm:text-xl font-bold">${esc(localLbl)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${usd === 10 ? "Starter Pack" : usd === 20 ? "Popular" : "Best Value"}</div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+          <div class="flex-1">
+            <label for="wmCustomAmount" class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Custom Amount (${esc(cur)})</label>
+            <input id="wmCustomAmount" type="number" step="any" min="1" value="${roundedCustom}" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm font-bold text-white outline-none focus:border-sky-400" />
+          </div>
+          <div class="text-xs text-slate-300 sm:text-right space-y-0.5">
+            <div>Builds approx. <strong class="text-emerald-300">${estLessonsLow}–${estLessonsHigh} full lessons</strong></div>
+            <div class="text-[11px] text-slate-400">Settled credit: $${Number(s.selectedTopUpUsd).toFixed(2)} USD</div>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer px-1">
+          <input id="wmSaveCardChk" type="checkbox" ${s.saveCardForAutoTopUp ? "checked" : ""} class="w-4 h-4 accent-sky-400 cursor-pointer" />
+          <span>Save this payment method securely with Stripe for faster checkout or Auto-Top-Up</span>
+        </label>
+
+        <button id="wmProceedStripeBtn" type="button" ${s.redirecting ? "disabled" : ""} class="w-full py-3.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 hover:brightness-110 border border-sky-300/40 shadow-lg transition disabled:opacity-60">
+          ${s.redirecting
+            ? "Opening Secure Stripe Checkout…"
+            : s.stripeReady
+              ? `Continue to Secure Stripe Checkout (${esc(formatLocalAmount(roundedCustom, cur))}) →`
+              : `Continue to Secure Stripe Checkout (${esc(formatLocalAmount(roundedCustom, cur))}) →`}
+        </button>
+
+        <p class="text-[11px] text-slate-400 text-center">
+          Processed securely by Stripe &middot;
+          <a href="/terms.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline underline-offset-2">Terms of Service</a>
+          &amp;
+          <a href="/privacy.html" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline underline-offset-2">Privacy Policy</a>
+        </p>
+
+        ${!s.stripeReady ? `
+          <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs text-amber-100/90 leading-relaxed">
+            <strong>Stripe Keys Needed to Activate Checkout:</strong> All Stripe checkout &amp; webhook functions are deployed! Add <code>STRIPE_SECRET_KEY</code> and <code>STRIPE_WEBHOOK_SECRET</code> to your Firebase Functions environment to switch on live Test Mode cards.
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  _renderRulesTab(cur) {
+    const a = this.state.autoTopUp;
+    const thrLocal = Number(usdToDisplay(a.thresholdUsd, cur).toFixed(["JPY", "KRW"].includes(cur) ? 0 : 2));
+    const amtLocal = Number(usdToDisplay(a.topUpAmountUsd, cur).toFixed(["JPY", "KRW"].includes(cur) ? 0 : 2));
+
+    const modes = [
+      {
+        id: "manual",
+        title: "1. Manual One-Off Top-Ups Only",
+        desc: "You decide every time. No automatic charges will ever be initiated."
+      },
+      {
+        id: "threshold",
+        title: "2. Auto-Top-Up When Balance Hits Threshold",
+        desc: "Automatically tops up your chosen amount whenever your wallet drops below your floor (with a monthly safety cap)."
+      },
+      {
+        id: "monthly_threshold",
+        title: "3. Monthly Threshold Check Auto-Top-Up",
+        desc: "Once a month on your chosen day, checks if you are below your threshold. If yes, emails a 48h advance notice with a 1-click Skip/Pause link before topping up. If above threshold, $0 is charged."
+      }
+    ];
+
+    return `
+      <div class="space-y-4">
+        <div class="space-y-2.5">
+          ${modes.map((m) => `
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${a.mode === m.id ? "bg-sky-500/18 border-sky-400/70" : "bg-white/5 border-white/10 hover:border-white/25"}">
+              <input type="radio" name="wmAutoMode" value="${m.id}" ${a.mode === m.id ? "checked" : ""} class="mt-1 accent-sky-400" />
+              <div class="space-y-0.5">
+                <div class="text-sm font-semibold text-white">${m.title}</div>
+                <div class="text-xs text-slate-300 leading-relaxed">${m.desc}</div>
+              </div>
+            </label>
+          `).join("")}
+        </div>
+
+        ${a.mode !== "manual" ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-950/60 border border-white/10">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Low-Balance Threshold (${esc(cur)})</label>
+              <input id="wmThresholdInput" type="number" step="any" min="1" value="${thrLocal}" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Agreed Top-Up Amount (${esc(cur)}, min ${esc(formatMoneyFromUsd(10, cur, { showCodeIfUsd: false }))})</label>
+              <input id="wmTopUpAmtInput" type="number" step="any" min="1" value="${amtLocal}" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white outline-none focus:border-sky-400" />
+            </div>
+            ${a.mode === "threshold" ? `
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Monthly Safety Cap (Max Top-Ups / Mo)</label>
+                <input id="wmCapInput" type="number" min="1" max="10" value="${a.monthlyCapCount}" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white outline-none" />
+              </div>
+            ` : `
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Monthly Check Day (1–28)</label>
+                <input id="wmDayInput" type="number" min="1" max="28" value="${a.dayOfMonth}" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm text-white outline-none" />
+              </div>
+            `}
+            <div class="flex items-center gap-2.5 pt-2 sm:pt-5">
+              <input id="wmApprovalCheck" type="checkbox" ${a.requireApprovalBeforeCharge ? "checked" : ""} class="w-4 h-4 accent-sky-400 cursor-pointer" />
+              <label for="wmApprovalCheck" class="text-xs text-slate-200 cursor-pointer">Always email me for confirmation / 1-click skip before charging</label>
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+          <div class="text-xs">
+            <div class="uppercase tracking-wider text-slate-400 font-semibold text-[10px]">Saved Payment Card (for Auto-Top-Up)</div>
+            <div class="text-slate-100 font-semibold mt-0.5">
+              ${this.state.savedCardSummary?.last4
+                ? `${esc(String(this.state.savedCardSummary.brand || "Card").toUpperCase())} •••• ${esc(this.state.savedCardSummary.last4)}${this.state.savedCardSummary.expMonth ? ` (exp ${this.state.savedCardSummary.expMonth}/${this.state.savedCardSummary.expYear})` : ""}`
+                : "No card saved yet (required only for Mode 2 or Mode 3)"}
+            </div>
+          </div>
+          <button id="wmSetupCardBtn" type="button" ${s.redirecting ? "disabled" : ""} class="shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition">
+            ${s.redirecting ? "Opening Stripe…" : this.state.savedCardSummary?.last4 ? "Update Card" : "+ Save Card (No Charge)"}
+          </button>
+        </div>
+
+        <button id="wmSaveRulesBtn" type="button" ${s.saving ? "disabled" : ""} class="w-full py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r from-teal-500 to-sky-500 hover:brightness-110 transition">
+          ${s.saving ? "Saving Preferences…" : "Save Top-Up Preferences"}
+        </button>
+      </div>
+    `;
+  }
+
+  _renderHistoryTab(cur) {
+    const rows = this.state.recentActivity || [];
+    if (!rows.length) {
+      return `<div class="py-10 text-center text-sm text-slate-400">No wallet transactions recorded yet.</div>`;
+    }
+    return `
+      <div class="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+        ${rows.map((r) => {
+          const isCredit = r.amountUsd >= 0;
+          const dateStr = r.createdMs ? new Date(r.createdMs).toLocaleDateString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+          const amtText = `${isCredit ? "+" : "-"}${formatMoneyFromUsd(Math.abs(r.amountUsd), cur, { showCodeIfUsd: false })}`;
+          return `
+            <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-950/55 backdrop-blur-md border border-white/15 text-xs">
+              <div class="min-w-0">
+                <div class="font-semibold text-white truncate">${esc(r.operation)}</div>
+                <div class="text-[11px] text-slate-400">${esc(dateStr)} · ${esc(r.status)}</div>
+              </div>
+              <div class="font-bold shrink-0 ${isCredit ? "text-emerald-300" : "text-slate-200"}">${esc(amtText)}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  _bindTopUpEvents(box, cur) {
+    const s = this.state;
+    box.querySelectorAll("[data-preset]").forEach((b) => {
+      b.onclick = () => {
+        soundEngine.playTap();
+        s.selectedTopUpUsd = Number(b.dataset.preset);
+        s.errorMsg = "";
+        this._render();
+      };
+    });
+    const customInput = box.querySelector("#wmCustomAmount");
+    if (customInput) {
+      customInput.onchange = () => {
+        const localVal = Number(customInput.value);
+        if (!Number.isFinite(localVal) || localVal <= 0) return;
+        const asUsd = displayToUsd(localVal, cur);
+        if (asUsd < s.minTopUpUsd) {
+          s.errorMsg = `Minimum top-up is ${formatMoneyFromUsd(s.minTopUpUsd, cur)} so payment fees stay tiny.`;
+          s.selectedTopUpUsd = s.minTopUpUsd;
+        } else {
+          s.errorMsg = "";
+          s.selectedTopUpUsd = Number(asUsd.toFixed(2));
+        }
+        this._render();
+      };
+    }
+    const saveCardChk = box.querySelector("#wmSaveCardChk");
+    if (saveCardChk) {
+      saveCardChk.onchange = () => {
+        s.saveCardForAutoTopUp = Boolean(saveCardChk.checked);
+      };
+    }
+    const btn = box.querySelector("#wmProceedStripeBtn");
+    if (btn) {
+      btn.onclick = async () => {
+        soundEngine.ensureContext();
+        soundEngine.playTap();
+        if (s.selectedTopUpUsd < s.minTopUpUsd) {
+          s.errorMsg = `Minimum top-up is ${formatMoneyFromUsd(s.minTopUpUsd, cur)}.`;
+          this._render();
+          return;
+        }
+        s.redirecting = true;
+        s.errorMsg = "";
+        s.statusMsg = "";
+        this._render();
+        try {
+          const res = await this.createCheckoutFn({
+            amountUsd: s.selectedTopUpUsd,
+            displayCurrency: cur,
+            saveCardForAutoTopUp: s.saveCardForAutoTopUp,
+            origin: window.location.origin,
+            returnPath: window.location.pathname
+          });
+          if (res.data?.checkoutUrl) {
+            window.location.href = res.data.checkoutUrl;
+          } else {
+            throw new Error("Stripe Checkout URL was not returned.");
+          }
+        } catch (err) {
+          s.redirecting = false;
+          s.errorMsg = err.message || "Could not start Stripe Checkout.";
+          soundEngine.playGentleMiss();
+          this._render();
+        }
+      };
+    }
+  }
+
+  _bindRulesEvents(box, cur) {
+    const s = this.state;
+    box.querySelectorAll('input[name="wmAutoMode"]').forEach((r) => {
+      r.onchange = () => {
+        soundEngine.playTap();
+        s.autoTopUp.mode = r.value;
+        this._render();
+      };
+    });
+    const setupCardBtn = box.querySelector("#wmSetupCardBtn");
+    if (setupCardBtn) {
+      setupCardBtn.onclick = async () => {
+        soundEngine.ensureContext();
+        soundEngine.playTap();
+        s.redirecting = true;
+        s.errorMsg = "";
+        s.statusMsg = "";
+        this._render();
+        try {
+          const res = await this.createCardSetupFn({
+            displayCurrency: cur,
+            origin: window.location.origin,
+            returnPath: window.location.pathname
+          });
+          if (res.data?.setupUrl) {
+            window.location.href = res.data.setupUrl;
+          } else {
+            throw new Error("Stripe Card Setup URL was not returned.");
+          }
+        } catch (err) {
+          s.redirecting = false;
+          s.errorMsg = err.message || "Could not open Stripe card setup.";
+          soundEngine.playGentleMiss();
+          this._render();
+        }
+      };
+    }
+    const saveBtn = box.querySelector("#wmSaveRulesBtn");
+    if (saveBtn) {
+      saveBtn.onclick = async () => {
+        soundEngine.ensureContext();
+        const a = { ...s.autoTopUp };
+        if (a.mode !== "manual") {
+          const thrLocal = Number(box.querySelector("#wmThresholdInput")?.value);
+          const amtLocal = Number(box.querySelector("#wmTopUpAmtInput")?.value);
+          a.thresholdUsd = Math.max(1, Number(displayToUsd(thrLocal, cur).toFixed(2)));
+          a.topUpAmountUsd = Math.max(10, Number(displayToUsd(amtLocal, cur).toFixed(2)));
+          const capEl = box.querySelector("#wmCapInput");
+          if (capEl) a.monthlyCapCount = Math.max(1, Math.min(10, Number(capEl.value) || 2));
+          const dayEl = box.querySelector("#wmDayInput");
+          if (dayEl) a.dayOfMonth = Math.max(1, Math.min(28, Number(dayEl.value) || 1));
+          a.requireApprovalBeforeCharge = Boolean(box.querySelector("#wmApprovalCheck")?.checked);
+        }
+        s.saving = true;
+        s.errorMsg = "";
+        s.statusMsg = "";
+        this._render();
+        try {
+          await this.updatePrefsFn({ displayCurrency: cur, autoTopUp: a });
+          s.autoTopUp = a;
+          s.saving = false;
+          s.statusMsg = "Top-Up preferences saved cleanly!";
+          soundEngine.playCorrect(1);
+          this._notifyParent();
+        } catch (err) {
+          s.saving = false;
+          s.errorMsg = err.message || "Could not save preferences.";
+          soundEngine.playGentleMiss();
+        }
+        this._render();
+      };
+    }
+  }
+}

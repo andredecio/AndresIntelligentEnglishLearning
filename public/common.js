@@ -59,8 +59,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (loggedInUserEmailP) loggedInUserEmailP.textContent = user.isAnonymous ? 'Guest User' : user.email || 'N/A';
             if (currentUserEmailSpan) currentUserEmailSpan.textContent = user.isAnonymous ? 'Guest User' : user.email || 'N/A';
 
-            if (authSection) authSection.style.display = 'none';
-            if (loginInfoDiv) {
+            const isPreviewMode = new URLSearchParams(window.location.search).get('preview') === '1';
+
+            if (authSection && !isPreviewMode) authSection.style.display = 'none';
+            if (loginInfoDiv && !isPreviewMode) {
                 const userUid = document.getElementById('userUid');
                 const userEmail = document.getElementById('userEmail');
                 const userName = document.getElementById('userName');
@@ -75,9 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (signOutButtonIndex) signOutButtonIndex.style.display = 'block';
             if (signOutButtonMain) signOutButtonMain.style.display = 'block';
 
-            if (isIndexPage && isVerified) {
-                console.log("Verified user on index.html, redirecting to main.html");
-                window.location.assign('main.html');
+            if (isIndexPage && isVerified && !isPreviewMode) {
+                console.log("Verified user on index.html, redirecting to AdminSystem.html");
+                window.location.assign('AdminSystem.html');
             }
 
         } else {

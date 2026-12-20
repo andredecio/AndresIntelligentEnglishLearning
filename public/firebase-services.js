@@ -2,9 +2,19 @@
 
 // --- 1. Import ALL necessary modular Firebase SDK functions ---
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+import {
+    getAuth,
+    onAuthStateChanged,
+    signInWithEmailAndPassword,
+    signOut,
+    GoogleAuthProvider,
+    FacebookAuthProvider,
+    signInWithPopup,
+    linkWithCredential
+} from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
+import { getStorage } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
 
 // --- NEW: Centralized Region Configuration ---
 export const REGION = 'asia-east2'; // Change this once to update your entire frontend!
@@ -14,7 +24,7 @@ const firebaseConfig = {
     apiKey: "AIzaSyAPEIXnhZ7_CFU6mId54c3IBCFgzqye-3g",
     authDomain: "enduring-victor-460703-a2.firebaseapp.com",
     projectId: "enduring-victor-460703-a2",
-    storageBucket: "enduring-victor-460703-a2.appspot.com",
+    storageBucket: "enduring-victor-460703-a2.firebasestorage.app",
     messagingSenderId: "190391960875",
     appId: "1:190391960875:web:0585d07fcb53f52755316e",
     measurementId: "490452908"
@@ -25,9 +35,16 @@ export const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+export const storage = getStorage(app);
 
 // Specify your Cloud Functions region utilizing the centralized constant!
 export const functions = getFunctions(app, REGION);
+
+export const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
+
+export const facebookProvider = new FacebookAuthProvider();
+facebookProvider.addScope("email");
 
 // ... (Your existing Sections 4, 5, and 6 with Auth and Firestore helpers go here unchanged!)
 
@@ -55,19 +72,42 @@ export function observeAuthState(callback) {
 
         // Fetch user's profile document from Firestore
         console.log("DEBUG FS: Attempting to fetch user profile for UID:", user.uid);
-        const rawUserProfile = await getDocument('users', user.uid); // Fetch raw profile
+        let rawUserProfile = await getDocument('users', user.uid); // Fetch raw profile
+
+        // Auto-initialize USD wallet profile server-side for newly signed-in Google/Facebook/Email users
+        if (!rawUserProfile && !user.isAnonymous) {
+            try {
+                await callInitializeUserProfile({
+                    email: user.email || "",
+                    displayName: user.displayName || "",
+                    authProvider: user.providerData?.[0]?.providerId || "password"
+                });
+                rawUserProfile = await getDocument('users', user.uid);
+            } catch (initErr) {
+                console.warn("DEBUG FS: Server profile auto-init skipped or pending deploy:", initErr.message);
+            }
+        }
 
         // --- MAPPING LOGIC START ---
         if (rawUserProfile) {
             augmentedUser.profile = {
                 ...rawUserProfile, // Keep all other fields from the raw profile
-                // Map the Firestore field 'planid' to 'paymentPlanId' for application consistency
-                paymentPlanId: rawUserProfile.planid || null, // Use 'planid' from Firestore, default to null if not found
-                // Map the Firestore field 'Currency' to 'currency' for application consistency
-                currency: rawUserProfile.Currency || 'USD' // Use 'Currency' from Firestore, default to 'USD'
+                // Map the Firestore field 'planid' to 'paymentPlanId' for legacy compatibility
+                paymentPlanId: rawUserProfile.planid || null,
+                // Standardize on USD (checking lowercase currency first, then legacy Currency)
+                currency: rawUserProfile.currency || rawUserProfile.Currency || 'USD',
+                currentBalance: typeof rawUserProfile.currentBalance === 'number' ? rawUserProfile.currentBalance : 0,
+                lessonsCreatedCount: Number(rawUserProfile.lessonsCreatedCount ?? 0),
+                uiLanguage: rawUserProfile.uiLanguage || 'en'
             };
         } else {
-            augmentedUser.profile = null; // No raw profile, so augmented profile is null
+            augmentedUser.profile = {
+                currency: 'USD',
+                currentBalance: 0,
+                lessonsCreatedCount: 0,
+                uiLanguage: 'en',
+                paymentPlanId: null
+            };
         }
         // --- MAPPING LOGIC END ---
 
@@ -91,10 +131,27 @@ export function observeAuthState(callback) {
   });
 }
 
+let pendingLinkCredential = null;
+
+async function applyPendingLinkIfAny(user) {
+  if (!pendingLinkCredential || !user) return false;
+  const credToLink = pendingLinkCredential;
+  pendingLinkCredential = null;
+  try {
+    await linkWithCredential(user, credToLink);
+    console.log("Successfully linked additional OAuth provider to existing account:", user.email);
+    return true;
+  } catch (linkErr) {
+    console.warn("Pending provider link skipped/already linked:", linkErr.message);
+    return false;
+  }
+}
+
 export async function signInUserWithEmailAndPassword(email, password) {
   try {
     // Use the modular signInWithEmailAndPassword, passing the 'auth' instance
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    await applyPendingLinkIfAny(userCredential.user);
     console.log("Successfully signed in user:", userCredential.user.email);
     return userCredential.user;
   } catch (error) {
@@ -110,6 +167,68 @@ export async function signOutCurrentUser() {
     console.log("User signed out successfully.");
   } catch (error) {
     console.error("Error signing out:", error.message);
+    throw error;
+  }
+}
+
+export async function callInitializeUserProfile(payload = {}) {
+  const fn = httpsCallable(functions, "initializeUserProfile");
+  const res = await fn(payload);
+  return res.data;
+}
+
+export async function signInWithGoogle() {
+  try {
+    const cred = await signInWithPopup(auth, googleProvider);
+    await applyPendingLinkIfAny(cred.user);
+    try {
+      await callInitializeUserProfile({
+        email: cred.user.email || "",
+        displayName: cred.user.displayName || "",
+        authProvider: "google.com"
+      });
+    } catch (err) {
+      console.warn("initializeUserProfile post-Google sign-in note:", err.message);
+    }
+    return cred.user;
+  } catch (error) {
+    if (error?.code === "auth/account-exists-with-different-credential") {
+      pendingLinkCredential = GoogleAuthProvider.credentialFromError(error);
+      const email = error?.customData?.email || "";
+      const emailInput = document.getElementById("loginEmail");
+      if (emailInput && email) emailInput.value = email;
+      throw new Error(
+        `An account already exists for ${email || "this email"}. Sign in once with Email & Password or Facebook now — we'll automatically link Google to your existing wallet.`
+      );
+    }
+    throw error;
+  }
+}
+
+export async function signInWithFacebook() {
+  try {
+    const cred = await signInWithPopup(auth, facebookProvider);
+    await applyPendingLinkIfAny(cred.user);
+    try {
+      await callInitializeUserProfile({
+        email: cred.user.email || "",
+        displayName: cred.user.displayName || "",
+        authProvider: "facebook.com"
+      });
+    } catch (err) {
+      console.warn("initializeUserProfile post-Facebook sign-in note:", err.message);
+    }
+    return cred.user;
+  } catch (error) {
+    if (error?.code === "auth/account-exists-with-different-credential") {
+      pendingLinkCredential = FacebookAuthProvider.credentialFromError(error);
+      const email = error?.customData?.email || "";
+      const emailInput = document.getElementById("loginEmail");
+      if (emailInput && email) emailInput.value = email;
+      throw new Error(
+        `An account already exists for ${email || "this email"}. Sign in once with Google or Email & Password now — we'll automatically link Facebook to your existing account and USD wallet.`
+      );
+    }
     throw error;
   }
 }

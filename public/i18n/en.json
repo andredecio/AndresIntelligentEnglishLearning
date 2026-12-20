@@ -1,0 +1,47 @@
+{
+  "common": {
+    "appName": "AI Teaching System",
+    "walletBalance": "Wallet Balance",
+    "usd": "USD",
+    "signOut": "Sign Out",
+    "loading": "Loading…",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "previous": "Previous",
+    "next": "Next",
+    "stepProgress": "Step {current} of {total}",
+    "soundOn": "Sound On",
+    "soundOff": "Muted",
+    "projectorMode": "Projector",
+    "exitProjector": "Exit Projector",
+    "soloMode": "Solo",
+    "roomMode": "Room {code}"
+  },
+  "auth": {
+    "continueWithGoogle": "Continue with Google",
+    "continueWithFacebook": "Continue with Facebook",
+    "insufficientCredit": "Insufficient USD credit for AI generation. Please top up your wallet to continue.",
+    "zeroBalanceBrowseNotice": "Balance is $0.00 — you can browse, manage courses, and create free tab-only clones. Top up USD credit for AI lesson generation."
+  },
+  "builder": {
+    "titleNew": "Create New Lesson",
+    "titleClone": "Clone & Customize Lesson",
+    "guidedMode": "Guided Studio",
+    "expressMode": "Express Mode",
+    "cefrLabel": "CEFR Level",
+    "themeLabel": "Theme",
+    "learningPointLabel": "Learning Point",
+    "sourceLabel": "Main Text Source",
+    "latestInternet": "Latest on the Internet",
+    "vocabLabel": "Target Vocabulary (Max 6)",
+    "confirmGenerate": "Confirm & Compile Lesson",
+    "confirmCloneFree": "Create Tab-Only Clone ($0.00)"
+  },
+  "stages": {
+    "evocation": "1. Evocation",
+    "intake": "2. Intake",
+    "consolidation": "3. Consolidation",
+    "expansion": "4. Expansion"
+  }
+}

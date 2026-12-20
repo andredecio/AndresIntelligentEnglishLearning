@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>AI Learning — Interactive Lesson</title>
+  <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye1" />
+  <script defer src="/js/brandEyeBlink.js?v=eye4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: #060914; color: #f8fafc;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+
+    /* CEFR-Demarcated Marble Backdrop Layer (A1-A2 Teal Mist, B1-B2 Electric Cobalt, C1-C2 Obsidian Gold) */
+    #cefrMarbleLayer {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("/assets/marble-electric-cobalt-veins.jpg");
+      background-size: cover; background-position: center;
+      opacity: 0.26;
+      filter: saturate(1.12) contrast(1.06);
+      transition: background-image 0.7s ease, opacity 0.6s ease;
+    }
+
+    /* 4-Stage Ambient Colour Aura Veil (Blue -> Teal -> Warm Orange -> Solar Gold) */
+    #stageAuraVeil {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(70% 55% at 50% 18%, rgba(56, 189, 248, 0.14), rgba(6, 9, 20, 0.72) 100%);
+      transition: background 0.65s ease;
+    }
+    #stageAuraVeil[data-stage-aura="evocation"] {
+      background: radial-gradient(72% 56% at 50% 18%, rgba(56, 189, 248, 0.18), rgba(6, 9, 20, 0.72) 100%);
+    }
+    #stageAuraVeil[data-stage-aura="intake"] {
+      background: radial-gradient(72% 56% at 50% 18%, rgba(45, 212, 191, 0.17), rgba(6, 9, 20, 0.72) 100%);
+    }
+    #stageAuraVeil[data-stage-aura="consolidation"] {
+      background: radial-gradient(72% 56% at 50% 18%, rgba(251, 146, 60, 0.16), rgba(6, 9, 20, 0.74) 100%);
+    }
+    #stageAuraVeil[data-stage-aura="expansion"] {
+      background: radial-gradient(72% 56% at 50% 18%, rgba(250, 204, 21, 0.15), rgba(6, 9, 20, 0.74) 100%);
+    }
+
+    #bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 0.65; }
+
+    .brand-eye-sm {
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+    }
+
+    /* Brushed-Gold Carrara Medallion Surround for Focal Orbs (Play Welcome & Voice Quiz Mic) */
+    .medallion-orb {
+      background-image: linear-gradient(180deg, rgba(6, 10, 22, 0.42), rgba(6, 10, 22, 0.52)), url("/assets/button-surround-gold-medallion.jpg");
+      background-size: 146% 146%;
+      background-position: center;
+      border: 2px solid rgba(253, 230, 138, 0.72);
+      box-shadow: 0 0 36px rgba(251, 191, 36, 0.34), 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .medallion-orb:hover {
+      box-shadow: 0 0 46px rgba(251, 191, 36, 0.50), 0 18px 42px rgba(0, 0, 0, 0.7);
+      border-color: rgba(254, 240, 138, 0.92);
+    }
+
+    /* Carved Teal-Sapphire & Gold Marble Tile Accent (3D Flashcard backs & stone tiles) */
+    .stone-tile-card {
+      background-image: linear-gradient(155deg, rgba(8, 14, 30, 0.76), rgba(11, 22, 46, 0.72)), url("/assets/tile-teal-sapphire-gold-marble.jpg");
+      background-size: 185% 185%;
+      border: 1px solid rgba(253, 230, 138, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 38px rgba(3, 6, 18, 0.52);
+    }
+
+    .glass-panel {
+      background: rgba(13, 19, 36, 0.66);
+      border: 1px solid rgba(203, 213, 225, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 38px rgba(3, 6, 18, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .glass-pill {
+      background: rgba(226, 232, 240, 0.14);
+      border: 1px solid rgba(203, 213, 225, 0.30);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-pill:hover { border-color: rgba(186, 230, 253, 0.60); background: rgba(226, 232, 240, 0.22); transform: translateY(-1px); }
+    .glass-card {
+      background: linear-gradient(155deg, rgba(20, 29, 54, 0.74), rgba(10, 15, 31, 0.84));
+      border: 1px solid rgba(203, 213, 225, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 34px rgba(3, 6, 18, 0.40);
+      backdrop-filter: blur(10px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-soft { background: rgba(226, 232, 240, 0.08); border: 1px solid rgba(203, 213, 225, 0.18); transition: all 0.22s ease; }
+
+    .stage-btn { transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+    .stage-btn:hover { transform: translateY(-2px); }
+    .stage-btn[data-stage="evocation"].active { background: linear-gradient(145deg, rgba(37, 99, 235, 0.38), rgba(56, 189, 248, 0.22)); border-color: rgba(96, 165, 250, 0.80); box-shadow: 0 0 26px rgba(56, 189, 248, 0.24); }
+    .stage-btn[data-stage="intake"].active { background: linear-gradient(145deg, rgba(13, 148, 136, 0.38), rgba(45, 212, 191, 0.22)); border-color: rgba(45, 212, 191, 0.80); box-shadow: 0 0 26px rgba(20, 184, 166, 0.24); }
+    .stage-btn[data-stage="consolidation"].active { background: linear-gradient(145deg, rgba(234, 88, 12, 0.36), rgba(251, 146, 60, 0.22)); border-color: rgba(251, 146, 60, 0.80); box-shadow: 0 0 26px rgba(249, 115, 22, 0.24); }
+    .stage-btn[data-stage="expansion"].active { background: linear-gradient(145deg, rgba(234, 179, 8, 0.32), rgba(250, 204, 21, 0.18)); border-color: rgba(250, 204, 21, 0.80); box-shadow: 0 0 26px rgba(234, 179, 8, 0.24); }
+
+    #subtabBar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: smooth;
+    }
+    #subtabBar::-webkit-scrollbar { display: none; }
+
+    .subtab-btn {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      background: rgba(226, 232, 240, 0.14);
+      border: 1px solid rgba(203, 213, 225, 0.34);
+      color: #f1f5f9;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .subtab-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
+
+    /* Stage-matched sub-tab pills with higher contrast against dark marble */
+    .subtab-btn[data-stage="evocation"] {
+      background: rgba(37, 99, 235, 0.20);
+      border-color: rgba(96, 165, 250, 0.48);
+      color: #e0f2fe;
+    }
+    .subtab-btn[data-stage="evocation"].active {
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.62), rgba(56, 189, 248, 0.42));
+      border-color: rgba(147, 197, 253, 0.95);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.34);
+    }
+    .subtab-btn[data-stage="intake"] {
+      background: rgba(13, 148, 136, 0.20);
+      border-color: rgba(45, 212, 191, 0.48);
+      color: #ccfbf1;
+    }
+    .subtab-btn[data-stage="intake"].active {
+      background: linear-gradient(145deg, rgba(13, 148, 136, 0.62), rgba(45, 212, 191, 0.42));
+      border-color: rgba(94, 234, 212, 0.95);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(20, 184, 166, 0.34);
+    }
+    .subtab-btn[data-stage="consolidation"] {
+      background: rgba(234, 88, 12, 0.20);
+      border-color: rgba(251, 146, 60, 0.48);
+      color: #ffedd5;
+    }
+    .subtab-btn[data-stage="consolidation"].active {
+      background: linear-gradient(145deg, rgba(234, 88, 12, 0.62), rgba(251, 146, 60, 0.42));
+      border-color: rgba(253, 186, 116, 0.95);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.34);
+    }
+    .subtab-btn[data-stage="expansion"] {
+      background: rgba(202, 138, 4, 0.20);
+      border-color: rgba(250, 204, 21, 0.48);
+      color: #fef9c3;
+    }
+    .subtab-btn[data-stage="expansion"].active {
+      background: linear-gradient(145deg, rgba(202, 138, 4, 0.60), rgba(250, 204, 21, 0.40));
+      border-color: rgba(254, 240, 138, 0.95);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(234, 179, 8, 0.34);
+    }
+
+    .luminous-btn {
+      background: linear-gradient(135deg, rgba(46, 148, 206, 0.84), rgba(92, 104, 214, 0.86) 58%, rgba(124, 92, 204, 0.84));
+      color: #f8fafc;
+      font-weight: 600;
+      border: 1px solid rgba(186, 230, 253, 0.40);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 26px rgba(30, 64, 175, 0.28);
+      backdrop-filter: blur(12px);
+      transition: all 0.22s ease;
+    }
+    .luminous-btn:hover { transform: translateY(-1px); filter: brightness(1.08); border-color: rgba(186, 230, 253, 0.65); }
+
+    .pre-highlighted-vocab, .vocab-hit {
+      display: inline-block; padding: 0 7px; border-radius: 8px;
+      background: rgba(56, 189, 248, 0.16); border-bottom: 1.5px solid #38bdf8;
+      color: #bae6fd; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+    .pre-highlighted-vocab:hover, .vocab-hit:hover { background: rgba(56, 189, 248, 0.34); color: #ffffff; }
+
+    @keyframes glideIn { from { opacity: 0; transform: translateY(14px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .glide-in { animation: glideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes kenBurns { 0% { transform: scale(1.0) translate(0%, 0%); } 50% { transform: scale(1.06) translate(-0.7%, -0.5%); } 100% { transform: scale(1.015) translate(0.4%, 0.3%); } }
+    .ken-burns { animation: kenBurns 18s ease-in-out infinite alternate; }
+    @media (prefers-reduced-motion: reduce) {
+      .ken-burns { animation: none !important; }
+    }
+    @keyframes gentleSway { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+    .gentle-sway { animation: gentleSway 0.36s ease; }
+
+    .reading-para { transition: opacity 0.3s ease, transform 0.3s ease; }
+    .focus-ruler-on .reading-para { opacity: 0.3; }
+    .focus-ruler-on .reading-para.focused { opacity: 1; transform: scale(1.006); }
+    .blur-line { filter: blur(6.5px); opacity: 0.6; cursor: pointer; transition: all 0.34s ease; user-select: none; }
+    .blur-line.revealed { filter: none; opacity: 1; }
+
+    .flip-wrap { perspective: 1100px; cursor: pointer; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1); }
+    .flip-wrap.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+
+    .ws-cell { transition: all 0.15s ease; user-select: none; touch-action: none; }
+    .ws-cell.selected { background: rgba(56, 189, 248, 0.46); border-color: #7dd3fc; color: #fff; transform: scale(1.06); }
+    .ws-cell.found { background: rgba(52, 211, 153, 0.30); border-color: #34d399; color: #d1fae5; }
+    .ws-cell.found.selected { background: rgba(56, 189, 248, 0.56); border-color: #7dd3fc; color: #ffffff; box-shadow: 0 0 0 2px #34d399; transform: scale(1.08); }
+    .cw-cell { background: #f8fafc; color: #0f172a; border-color: #64748b; transition: background-color 0.15s ease, border-color 0.15s ease; }
+    .cw-cell.in-word { background: #e0f2fe !important; border-color: #38bdf8 !important; color: #0f172a !important; }
+    .cw-cell.active { background: #fef08a !important; border-color: #0284c7 !important; color: #0f172a !important; box-shadow: inset 0 0 0 2px #0284c7; }
+    .cw-cell.solved { background: #dcfce7 !important; border-color: #16a34a !important; color: #052e16 !important; }
+    .cw-cell.solved.active { background: #bbf7d0 !important; box-shadow: inset 0 0 0 2px #0284c7; }
+    .cw-cell.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+
+    body.projector-mode .main-stage-area { font-size: 1.12rem; }
+    body.projector-mode .hide-in-projector { display: none !important; }
+    .ipa-font {
+      font-family: "Noto Sans", "Doulos SIL", "Charis SIL", "Lucida Sans Unicode", "Segoe UI", sans-serif;
+      font-variant-ligatures: none;
+    }
+    /* Mobile & Short-Landscape Responsive Ergonomics (Phones 390x844 & 844x390) */
+    @media (max-width: 1023px), (max-height: 540px) {
+      .session-footer-bar {
+        position: static !important;
+        margin: 10px auto 4px auto !important;
+        left: auto !important;
+        bottom: auto !important;
+      }
+    }
+    @media (max-height: 520px) {
+      .hide-short-landscape { display: none !important; }
+      .session-top-header { border-radius: 1rem !important; padding: 5px 10px !important; }
+      #stageBar button { padding-top: 5px !important; padding-bottom: 5px !important; font-size: 11px !important; }
+      #subtabBar button { padding-top: 4px !important; padding-bottom: 4px !important; font-size: 11px !important; }
+      #wordPopoverCard { padding: 14px 16px !important; max-height: 94dvh !important; }
+      .pop-marble-wrap { max-width: 195px !important; padding: 8px !important; margin: 0 auto !important; }
+      #popWord { font-size: 1.5rem !important; line-height: 1.15 !important; }
+      #popDef { font-size: 0.875rem !important; line-height: 1.35 !important; }
+      #popExample { padding: 8px 12px !important; font-size: 0.75rem !important; }
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div id="cefrMarbleLayer" aria-hidden="true"></div>
+  <div id="stageAuraVeil" data-stage-aura="evocation" aria-hidden="true"></div>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="relative z-10 w-full max-w-[1520px] min-h-[100dvh] flex flex-col mx-auto px-2.5 sm:px-6 py-1.5 sm:py-2 pb-4 lg:pb-12 space-y-1.5 sm:space-y-2">
+    <!-- Top Shell Bar -->
+    <header class="session-top-header glass-panel rounded-2xl md:rounded-full px-3 sm:px-4 py-1.5 sm:py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-1.5 sm:gap-2.5">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0 w-full md:w-auto md:flex-1">
+        <img src="/assets/brand/eye-open.webp?v=eye1" alt="AI Learning" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover brand-eye-sm shrink-0" />
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <h1 id="lessonTitleHdr" class="text-xs sm:text-base font-medium tracking-wide truncate">Loading Lesson…</h1>
+            <span id="lessonCefrBadge" class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold text-center bg-amber-400/20 text-amber-100 border border-amber-300/40 shrink-0">—</span>
+          </div>
+          <p id="lessonSubtitleHdr" class="text-[11px] sm:text-xs text-slate-300 font-light hide-in-projector hide-short-landscape truncate">AI Learning Interactive Lesson</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 flex-wrap w-full md:w-auto shrink-0">
+        <button id="studentAuthBtn" type="button" class="hidden glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-sky-200">
+          Sign in (Google)
+        </button>
+        <button id="submitGradeBtn" type="button" class="hidden glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-emerald-300 border-emerald-400/40">
+          Submit (<span id="liveScorePct">0%</span>)
+        </button>
+        <button id="roomModeBtn" type="button" class="glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-emerald-300">
+          📱 <span id="roomModeLabel" class="ml-1">Solo</span>
+        </button>
+        <button id="projectorBtn" type="button" class="max-md:hidden inline-flex glass-pill items-center justify-center text-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-200">
+          🖥️ Projector
+        </button>
+        <button id="audioDrawerBtn" type="button" class="glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-sky-200">
+          ♪ <span id="audioDrawerLabelFull" class="max-sm:hidden ml-1">Voice &amp; Sound</span><span id="audioDrawerLabelShort" class="sm:hidden ml-1">Sound</span>
+        </button>
+        <label class="glass-pill inline-flex items-center gap-1.5 pl-2 pr-1.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-sky-100 cursor-pointer" title="Choose language for Help Guide &amp; interface">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="shrink-0" style="display:block;">
+            <circle cx="12" cy="12" r="10.2" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.1"/>
+            <circle cx="10.5" cy="10.2" r="8.2" fill="#3b82f6" fill-opacity="0.62"/>
+            <path d="M6.4 7.2c1.1-.9 2.9-1.2 3.8-.4.6.6-.2 1.7.4 2.4.7.8 2.1.4 2.6 1.2.4.7-.6 1.8-.3 2.7.3.8 1.5 1.1 1.3 2.1-.2 1.2-1.8 2.4-2.8 2.1-.9-.3-.8-1.8-1.5-2.5-.8-.8-2.2-.8-2.7-1.8-.4-.8.1-2-.4-2.8-.6-.8-1.4-1.3-.4-3z" fill="#34d399"/>
+            <path d="M15.1 5.4c1.3.4 2.8 1.4 3.4 2.8.5 1.1-.2 2.4-1.1 2.7-.8.3-1.4-.6-2.1-.4-.8.2-1.3 1.4-2.1 1-.8-.4-.5-1.9.1-2.8.6-.9.8-2.2 1.8-3.3z" fill="#10b981"/>
+            <path d="M16.4 14.3c.9-.2 2 .4 2.2 1.3.2 1-.6 2.1-1.6 2.4-.9.2-1.7-.4-1.7-1.3 0-1 .3-2.2 1.1-2.4z" fill="#34d399"/>
+            <ellipse cx="9" cy="7.3" rx="3.4" ry="1.6" transform="rotate(-25 9 7.3)" fill="#ffffff" fill-opacity="0.25"/>
+          </svg>
+          <select id="studentLangSelect" aria-label="Choose language" class="bg-transparent text-sky-100 outline-none cursor-pointer pr-0.5">
+            <option value="en" style="background:#0f172a;color:#f8fafc;">EN</option>
+            <option value="th" style="background:#0f172a;color:#f8fafc;">ไทย</option>
+            <option value="zh" style="background:#0f172a;color:#f8fafc;">中文</option>
+            <option value="ar" style="background:#0f172a;color:#f8fafc;">العربية</option>
+          </select>
+        </label>
+        <button id="studentHelpBtn" type="button" class="glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-amber-200 border-amber-300/40" aria-label="Open Student Help Guide" aria-pressed="false">
+          ? <span id="studentHelpLabel" class="ml-1">Help</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Ambient Momentum Bar -->
+    <div id="sessionToast" class="hidden glass-panel rounded-2xl px-4 py-2.5 text-xs text-center border-sky-400/40 text-sky-100"></div>
+    <div class="glass-panel rounded-2xl px-3.5 sm:px-4 py-1 sm:py-1.5 flex items-center justify-between gap-3 text-[11px] sm:text-xs hide-in-projector hide-short-landscape">
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="journeyLabel" class="text-slate-400 font-semibold uppercase tracking-wider">Journey</span>
+        <span id="momentumText" class="text-sky-300 font-bold">0 / 0</span>
+      </div>
+      <div class="flex-1 max-w-lg h-1.5 rounded-full bg-white/10 overflow-hidden">
+        <div id="momentumFill" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-teal-300 via-amber-400 to-violet-400 transition-all duration-700" style="width: 4%;"></div>
+      </div>
+      <div id="roomStandingsStrip" class="hidden md:flex items-center gap-1.5 text-xs text-emerald-300"></div>
+    </div>
+
+    <!-- Two-Level Springboard Navigation (Only stages with enabled tabs appear) -->
+    <nav class="space-y-1.5 sm:space-y-2">
+      <div id="stageBar" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2"></div>
+      <div id="subtabBar" class="flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5"></div>
+    </nav>
+
+    <!-- Main Stage Container (Flex-fills remaining viewport height cleanly with zero forced overflow) -->
+    <main id="tabStage" class="main-stage-area flex-1 rounded-3xl p-1 sm:p-2.5 pb-2 lg:pb-6 relative">
+      <div class="h-full flex items-center justify-center text-sm text-slate-400 py-24">Loading lesson from CDN…</div>
+    </main>
+
+    <!-- Compact Pagination (Fixed bottom-left on desktop; non-overlapping centered bar on phones & short landscape!) -->
+    <footer class="session-footer-bar fixed bottom-3 left-3 sm:left-5 z-20 w-auto max-w-[94vw] glass-panel rounded-full px-2.5 py-1.5 flex items-center gap-2.5">
+      <button id="prevTabBtn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 transition shrink-0">← Prev</button>
+      <div class="text-center min-w-0 px-1">
+        <div id="footerTabTitle" class="text-[11px] font-semibold text-slate-100 truncate"></div>
+        <div id="footerTabSpec" class="hidden"></div>
+      </div>
+      <button id="nextTabBtn" type="button" class="luminous-btn px-3 py-1 rounded-full text-xs shrink-0">Next →</button>
+    </footer>
+  </div>
+
+  <!-- Voice & Sound Settings Drawer -->
+  <aside id="settingsDrawer" class="fixed top-16 right-4 z-40 hidden w-[min(92vw,340px)] glass-panel rounded-3xl p-5 space-y-3.5 glide-in">
+    <div class="flex items-center justify-between">
+      <h3 class="text-base font-bold text-white">Voice &amp; Sound Studio</h3>
+      <button id="closeSettingsBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs">✕</button>
+    </div>
+    <div class="space-y-1.5">
+      <label for="voiceSelect" class="block text-xs font-semibold text-slate-300">Fallback Voice (British prioritized)</label>
+      <select id="voiceSelect" class="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-white/15 text-xs text-white outline-none"></select>
+    </div>
+    <div class="space-y-1">
+      <label for="rateSlider" class="block text-xs font-semibold text-slate-300">Speaking Pace: <strong id="rateValue" class="text-sky-300">0.94×</strong></label>
+      <input id="rateSlider" type="range" min="0.7" max="1.15" step="0.05" value="0.94" class="w-full accent-sky-400" />
+    </div>
+    <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10 text-xs">
+      <div><strong class="text-slate-100">Warm Acoustic Chimes</strong><p class="text-slate-400">Filtered marimba &amp; harp</p></div>
+      <input id="sfxToggle" type="checkbox" checked class="w-4 h-4 accent-sky-400 cursor-pointer" />
+    </div>
+    <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10 text-xs">
+      <div><strong class="text-slate-100">Gentle Twilight Music</strong><p class="text-slate-400">Auto-ducks for voice &amp; MP3</p></div>
+      <input id="ambientToggle" type="checkbox" class="w-4 h-4 accent-sky-400 cursor-pointer" />
+    </div>
+  </aside>
+
+  <!-- Global Instant Word, Syllable & Phoneme Inspector Popover -->
+  <div id="wordPopover" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 bg-slate-950/75 backdrop-blur-md">
+    <div id="wordPopoverCard" class="glass-panel rounded-3xl max-w-5xl w-full max-h-[94dvh] overflow-y-auto p-4 pt-12 sm:p-6 glide-in relative">
+      <button id="closePopoverBtn" type="button" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-white/20 border border-white/15 text-sm flex items-center justify-center transition z-20" aria-label="Close">✕</button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-center">
+        <!-- Large Hero Illustration (Framed in Black & Gold Prestige Marble) -->
+        <div class="md:col-span-5 lg:col-span-6 flex items-center justify-center">
+          <div class="pop-marble-wrap w-56 sm:w-72 md:w-full max-w-[340px] md:max-w-none rounded-3xl p-2.5 sm:p-4 border border-amber-300/35 shadow-2xl" style="background-image:url('/assets/marble-black-gold-prestige.jpg'); background-size:cover; background-position:center;">
+            <div id="popArt" class="w-full aspect-square rounded-2xl bg-slate-950 border border-amber-200/35 overflow-hidden flex items-center justify-center shadow-inner"></div>
+          </div>
+        </div>
+
+        <!-- Word Details, Audio & 3-Tier Phonology Explorer -->
+        <div class="md:col-span-7 lg:col-span-6 space-y-3 sm:space-y-4 pr-0 sm:pr-2">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap pr-8">
+              <h3 id="popWord" class="text-3xl sm:text-4xl font-bold tracking-tight text-white"></h3>
+              <span id="popPos" class="px-3 py-0.5 rounded-full text-xs font-medium italic bg-white/10 text-sky-200 border border-white/15"></span>
+            </div>
+            <div id="popIpa" class="ipa-font text-base text-emerald-300 font-semibold mt-1 tracking-wide"></div>
+          </div>
+
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button id="popSpeakBtn" type="button" class="luminous-btn px-5 py-2 rounded-full text-xs sm:text-sm">🔊 British Audio</button>
+            <button id="popSlowBtn" type="button" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/15 transition">🐢 Slow (0.58×)</button>
+          </div>
+
+          <p id="popDef" class="text-base sm:text-lg text-slate-100 leading-relaxed"></p>
+          <div id="popExample" class="p-4 rounded-2xl bg-white/5 border border-white/10 text-sm text-slate-300 leading-relaxed"></div>
+
+          <!-- Tier 2: Interactive Syllable Pills -->
+          <div id="popSyllablesSection" class="hidden pt-3 border-t border-white/10 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-teal-300">Syllables · Tap to Hear &amp; Explore</span>
+              <button id="popPlayAllSylBtn" type="button" class="px-3.5 py-1 rounded-full text-xs font-semibold bg-teal-500/20 hover:bg-teal-500/35 border border-teal-400/40 text-teal-100 transition whitespace-nowrap shrink-0">▶ Play All</button>
+            </div>
+            <div id="popSyllablesRow" class="ipa-font flex flex-wrap items-center justify-center md:justify-start gap-2"></div>
+
+            <!-- Tier 3: Interactive Phoneme Drill-Down Tray (opens when a syllable is selected) -->
+            <div id="popPhonemesTray" class="hidden rounded-2xl p-3.5 bg-slate-950/65 border border-amber-400/30 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="popPhonemesHeading" class="text-xs font-bold tracking-widest text-amber-300">Phonemes · Tap Each Sound</span>
+                <button id="popReplaySylBtn" type="button" class="text-xs font-semibold text-teal-300 hover:text-white transition">🔊 Replay Syllable</button>
+              </div>
+              <div id="popPhonemesRow" class="ipa-font flex flex-wrap items-center justify-center md:justify-start gap-2"></div>
+              <div id="popPhonemeDetail" class="ipa-font hidden text-center md:text-left text-xs text-amber-100/90 pt-1.5 border-t border-white/10"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/session/sessionApp.js?v=vocab47"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "LESSON",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "ownerUid", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "LESSON",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "ownerUid", "order": "ASCENDING" },
+        { "fieldPath": "CEFR_LEVEL", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "COURSE",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "ownerUid", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "Themes",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "custom", "order": "ASCENDING" },
+        { "fieldPath": "created_by_ID", "order": "ASCENDING" },
+        { "fieldPath": "name", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "learning_points",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "CEFR_LEVEL", "order": "ASCENDING" },
+        { "fieldPath": "custom", "order": "ASCENDING" },
+        { "fieldPath": "name", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

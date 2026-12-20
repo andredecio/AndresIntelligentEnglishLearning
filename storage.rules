@@ -1,0 +1,107 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.admin == true;
+    }
+
+    // -------------------------------------------------------------------------
+    // Public CDN-cached global media & sanitized student-safe lesson payloads.
+    // All writes are strictly Admin SDK / Cloud Functions only.
+    // -------------------------------------------------------------------------
+    match /vocabulary_images/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /vocabulary_audio/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /lesson_audio/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /lesson_cdn/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /theme_backdrops/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /evocation_videos/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Legacy generated module/vocab images remain readable, server-write only
+    match /module_images/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Teacher-approved lesson scene images & local video clips (copied server-side)
+    match /lesson_media/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Temporary teacher uploads for Step 4 Lesson Re-Invigoration Genie (deleted after extraction)
+    // Scoped strictly to authenticated teacher's UID, capped at 100 MB.
+    match /studio_uploads/{ownerUid}/{fileName} {
+      allow read, delete: if isSignedIn() && (request.auth.uid == ownerUid || isAdmin());
+
+      allow create, update: if isSignedIn()
+        && request.auth.uid == ownerUid
+        && fileName.size() > 0 && fileName.size() <= 160
+        && request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 100 * 1024 * 1024;
+    }
+
+    // -------------------------------------------------------------------------
+    // Acoustic Voice Quiz student audio uploads (auto-expired after 60 days).
+    // Strictly scoped to the authenticated student's own UID, audio MIME only,
+    // and capped at 3 MB per clip to prevent Storage abuse.
+    // Teachers play back recordings via server-issued signed URLs.
+    // -------------------------------------------------------------------------
+    match /lesson_submissions/{lessonId}/{studentUid}/{fileName} {
+      allow read: if isSignedIn() && (request.auth.uid == studentUid || isAdmin());
+
+      allow create, update: if isSignedIn()
+        && request.auth.uid == studentUid
+        && lessonId.size() > 0 && lessonId.size() <= 128
+        && fileName.size() > 0 && fileName.size() <= 120
+        && request.resource != null
+        && request.resource.size > 0
+        && request.resource.size < 3 * 1024 * 1024
+        && request.resource.contentType != null
+        && request.resource.contentType.matches('audio/(webm|mp4|mpeg|ogg|wav|x-m4a).*');
+
+      allow delete: if isSignedIn() && (request.auth.uid == studentUid || isAdmin());
+    }
+
+    // -------------------------------------------------------------------------
+    // Private teacher exports (PDF / PPTX) written via Cloud Functions only.
+    // -------------------------------------------------------------------------
+    match /exports/{ownerUid}/{allPaths=**} {
+      allow read: if isSignedIn() && (request.auth.uid == ownerUid || isAdmin());
+      allow write: if false;
+    }
+
+    // Catch-all deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
