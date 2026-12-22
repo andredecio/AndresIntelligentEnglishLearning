@@ -3,7 +3,8 @@
 
 import crypto from "crypto";
 import { getApps, initializeApp } from "firebase-admin/app";
-import { getFirestore, FieldValue } from "firebase-admin/firestore";
+import { getAuth } from "firebase-admin/auth";
+import { getFirestore, FieldValue, Timestamp } from "firebase-admin/firestore";
 import { google } from "googleapis";
 import * as functions from "firebase-functions/v1";
 import { regionalFunctions } from "../config.js";
@@ -173,6 +174,180 @@ function buildClassroomClient(accessToken) {
   authClient.setCredentials({ access_token: accessToken });
   return google.classroom({ version: "v1", auth: authClient });
 }
+
+function getAttemptBeaconSecret() {
+  return String(
+    process.env.CLASSROOM_TOKEN_SECRET ||
+    process.env.FIREBASE_CONFIG ||
+    "ai-learning-attempt-fallback"
+  );
+}
+
+export function signAttemptBeaconToken(attemptId, studentUid, { lessonId = null, classroomCourseId = null, ttlMs = 6 * 60 * 60 * 1000 } = {}) {
+  const payloadObj = {
+    a: String(attemptId || ""),
+    u: String(studentUid || ""),
+    l: lessonId ? String(lessonId) : null,
+    c: classroomCourseId ? String(classroomCourseId) : null,
+    exp: Date.now() + Math.max(60000, Number(ttlMs) || 6 * 60 * 60 * 1000)
+  };
+  const encoded = Buffer.from(JSON.stringify(payloadObj), "utf8").toString("base64url");
+  const sig = crypto
+    .createHmac("sha256", getAttemptBeaconSecret())
+    .update(encoded)
+    .digest("base64url");
+  return `${encoded}.${sig}`;
+}
+
+export function verifyAttemptBeaconToken(tokenStr, { expectedLessonId = null } = {}) {
+  if (typeof tokenStr !== "string") return null;
+  const parts = tokenStr.split(".");
+  if (parts.length !== 2) return null;
+  const [encoded, sig] = parts;
+  if (!encoded || !sig) return null;
+  const expectedSig = crypto
+    .createHmac("sha256", getAttemptBeaconSecret())
+    .update(encoded)
+    .digest("base64url");
+  try {
+    const a = Buffer.from(sig);
+    const b = Buffer.from(expectedSig);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+    const parsed = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8"));
+    if (!parsed || !parsed.a || !parsed.u || !parsed.exp || Date.now() > Number(parsed.exp)) {
+      return null;
+    }
+    if (expectedLessonId && parsed.l && String(parsed.l) !== String(expectedLessonId)) {
+      return null;
+    }
+    return {
+      attemptId: String(parsed.a),
+      studentUid: String(parsed.u),
+      lessonId: parsed.l ? String(parsed.l) : null,
+      classroomCourseId: parsed.c ? String(parsed.c) : null,
+      exp: Number(parsed.exp)
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+export function computeServer8020Score({ firstAttemptMasteryPct = 0, sequentialConformityPct = 100 } = {}) {
+  const m = Math.max(0, Math.min(100, Number(firstAttemptMasteryPct) || 0));
+  const c = Math.max(0, Math.min(100, Number(sequentialConformityPct) || 0));
+  return Math.round(m * 0.8 + c * 0.2);
+}
+
+function getOAuthCredentials() {
+  const clientId = String(
+    process.env.CLASSROOM_CLIENT_ID ||
+    process.env.GOOGLE_CLIENT_ID ||
+    "190391960875-g53jhbjrkbp0u42bg7bb9trufjjbmk1d.apps.googleusercontent.com"
+  ).trim();
+  const clientSecret = String(
+    process.env.CLASSROOM_CLIENT_SECRET ||
+    process.env.GOOGLE_CLIENT_SECRET ||
+    ""
+  ).trim();
+  return { clientId, clientSecret };
+}
+
+/**
+ * Returns an authorized Google Classroom client for a teacher, automatically
+ * exchanging a stored OAuth refresh_token whenever the short-lived accessToken is missing or stale.
+ */
+export async function getAuthorizedClassroomClient(teacherUid, explicitAccessToken = null) {
+  if (explicitAccessToken && String(explicitAccessToken).trim()) {
+    return { classroom: buildClassroomClient(String(explicitAccessToken).trim()), accessToken: String(explicitAccessToken).trim() };
+  }
+  if (!teacherUid) return null;
+
+  const privRef = db.collection("users").doc(teacherUid).collection("private").doc("classroom");
+  const snap = await privRef.get();
+  if (!snap.exists) return null;
+  const d = snap.data() || {};
+  const now = Date.now();
+  const cachedToken = String(d.accessToken || "").trim();
+  const expiresAtMs = Number(d.expiresAtMs || 0);
+
+  if (cachedToken && (!expiresAtMs || now < expiresAtMs - 60000)) {
+    return { classroom: buildClassroomClient(cachedToken), accessToken: cachedToken };
+  }
+
+  const rawStoredRefresh = String(d.refreshToken || "").trim();
+  const decryptedRefresh = rawStoredRefresh
+    ? (decryptClassroomToken(rawStoredRefresh)?.refreshToken || rawStoredRefresh)
+    : "";
+  const refreshToken = String(decryptedRefresh || "").trim();
+  const { clientId, clientSecret } = getOAuthCredentials();
+  if (!refreshToken || !clientId || !clientSecret) {
+    return cachedToken ? { classroom: buildClassroomClient(cachedToken), accessToken: cachedToken } : null;
+  }
+
+  const oauth2 = new google.auth.OAuth2(clientId, clientSecret, "postmessage");
+  oauth2.setCredentials({ refresh_token: refreshToken });
+  const refreshed = await oauth2.refreshAccessToken();
+  const creds = refreshed?.credentials || {};
+  if (!creds.access_token) return null;
+
+  await privRef.set(
+    {
+      accessToken: creds.access_token,
+      expiresAtMs: Number(creds.expiry_date || now + 55 * 60 * 1000),
+      updatedAt: FieldValue.serverTimestamp()
+    },
+    { merge: true }
+  );
+
+  return { classroom: google.classroom({ version: "v1", auth: oauth2 }), accessToken: creds.access_token };
+}
+
+/**
+ * Exchanges a Google Identity Services authorization code (initCodeClient)
+ * for an offline refresh_token stored exclusively in Admin-only private subcollection.
+ */
+export const exchangeClassroomAuthCode = regionalFunctions.https.onCall(async (data, context) => {
+  if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
+    throw new functions.https.HttpsError("unauthenticated", "Teacher sign-in required.");
+  }
+  const code = String(data?.code || "").trim();
+  if (!code) {
+    throw new functions.https.HttpsError("invalid-argument", "Authorization code is required.");
+  }
+
+  const { clientId, clientSecret } = getOAuthCredentials();
+  if (!clientSecret) {
+    throw new functions.https.HttpsError(
+      "failed-precondition",
+      "Server configuration missing CLASSROOM_CLIENT_SECRET for offline code exchange."
+    );
+  }
+
+  const oauth2 = new google.auth.OAuth2(clientId, clientSecret, "postmessage");
+  const { tokens } = await oauth2.getToken(code);
+  const patch = {
+    updatedAt: FieldValue.serverTimestamp()
+  };
+  if (tokens.access_token) patch.accessToken = tokens.access_token;
+  if (tokens.refresh_token) {
+    patch.refreshToken = encryptClassroomToken({ refreshToken: tokens.refresh_token });
+  }
+  if (tokens.expiry_date) patch.expiresAtMs = Number(tokens.expiry_date);
+  if (tokens.scope) patch.scope = String(tokens.scope);
+
+  await db
+    .collection("users")
+    .doc(context.auth.uid)
+    .collection("private")
+    .doc("classroom")
+    .set(patch, { merge: true });
+
+  return {
+    success: true,
+    hasRefreshToken: Boolean(tokens.refresh_token),
+    expiresAtMs: Number(tokens.expiry_date || Date.now() + 55 * 60 * 1000)
+  };
+});
 
 export const publishLessonToClassroom = regionalFunctions.https.onCall(async (data, context) => {
   if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
@@ -560,14 +735,12 @@ export const syncCourseClassroomRoster = regionalFunctions.https.onCall(async (d
     return { success: true, status: "not_linked" };
   }
 
-  if (!accessToken && privateSnap?.exists) {
-    accessToken = String(privateSnap.data()?.accessToken || "").trim();
-  }
-  if (!accessToken) {
+  const classroomClientRes = await getAuthorizedClassroomClient(uid, accessToken).catch(() => null);
+  if (!classroomClientRes) {
     return { success: false, status: "token_expired" };
   }
-
-  const classroom = buildClassroomClient(accessToken);
+  accessToken = classroomClientRes.accessToken;
+  const classroom = classroomClientRes.classroom;
 
   const unlinkDeletedCourse = async () => {
     await courseRef.update({
@@ -821,16 +994,10 @@ export const submitLessonGradeToClassroom = regionalFunctions.https.onCall(async
 
   if (classroomCourseId && courseWorkId && courseData?.ownerUid && studentEmail) {
     try {
-      const privSnap = await db
-        .collection("users")
-        .doc(courseData.ownerUid)
-        .collection("private")
-        .doc("classroom")
-        .get();
-      const teacherToken = privSnap.exists ? privSnap.data()?.accessToken : null;
+      const clsAuth = await getAuthorizedClassroomClient(courseData.ownerUid).catch(() => null);
 
-      if (teacherToken) {
-        const classroom = buildClassroomClient(teacherToken);
+      if (clsAuth?.classroom) {
+        const classroom = clsAuth.classroom;
 
         // Prefer cached googleUserId from Course studentRoster; fall back to live Classroom roster query
         let googleUserId =
@@ -926,3 +1093,244 @@ export const submitLessonGradeToClassroom = regionalFunctions.https.onCall(async
     classroomNote
   };
 });
+
+async function writeAttemptProgress({
+  attemptId,
+  studentUid,
+  studentEmail,
+  studentName,
+  lessonId,
+  classroomToken,
+  autoGradedScorePct,
+  firstAttemptMasteryPct,
+  sequentialConformityPct,
+  tabScores,
+  skillBreakdown,
+  completedPct
+}) {
+  let token = null;
+  if (classroomToken) {
+    token = decryptClassroomToken(classroomToken);
+  }
+  const attemptRef = db.collection("lessonAttempts").doc(attemptId);
+  const subRef = token?.c
+    ? db.collection("COURSE").doc(String(token.c)).collection("submissions").doc(`${lessonId}_${studentUid}`)
+    : db.collection("LESSON").doc(lessonId).collection("submissions").doc(studentUid);
+
+  const subSnap = await subRef.get();
+  if (subSnap.exists && subSnap.data()?.locked === true) {
+    return { locked: true };
+  }
+
+  const attemptSnap = await attemptRef.get();
+  if (attemptSnap.exists && attemptSnap.data()?.locked === true) {
+    return { locked: true };
+  }
+
+  const mPct = Number.isFinite(Number(firstAttemptMasteryPct)) ? Number(firstAttemptMasteryPct) : Number(autoGradedScorePct || 0);
+  const cPct = Number.isFinite(Number(sequentialConformityPct)) ? Number(sequentialConformityPct) : 100;
+  const computed8020 = computeServer8020Score({
+    firstAttemptMasteryPct: mPct,
+    sequentialConformityPct: cPct
+  });
+
+  await attemptRef.set(
+    {
+      attemptId,
+      lessonId,
+      studentUid,
+      studentEmail: studentEmail || null,
+      studentName: studentName || null,
+      firestoreCourseId: token?.c || null,
+      classroomCourseId: token?.g || null,
+      classroomToken: classroomToken || null,
+      status: "open",
+      locked: false,
+      firstAttemptMasteryPct: mPct,
+      sequentialConformityPct: cPct,
+      autoGradedScorePct: computed8020,
+      tabScores: tabScores && typeof tabScores === "object" ? tabScores : {},
+      skillBreakdown: skillBreakdown && typeof skillBreakdown === "object" ? skillBreakdown : null,
+      completedPct: Math.min(100, Math.max(0, Number(completedPct || 0))),
+      lastActivityAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp()
+    },
+    { merge: true }
+  );
+
+  return { locked: false, autoGradedScorePct: computed8020 };
+}
+
+export const saveLessonProgressCheckpoint = regionalFunctions.https.onCall(async (data, context) => {
+  if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
+    throw new functions.https.HttpsError("unauthenticated", "Sign-in is required.");
+  }
+  const studentUid = context.auth.uid;
+  const lessonId = String(data?.lessonId || "").trim();
+  if (!lessonId) {
+    throw new functions.https.HttpsError("invalid-argument", "lessonId is required.");
+  }
+  const attemptId = String(data?.attemptId || `${lessonId}_${studentUid}`).replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 128);
+  const result = await writeAttemptProgress({
+    attemptId,
+    studentUid,
+    studentEmail: String(context.auth.token.email || "").trim().toLowerCase(),
+    studentName: String(context.auth.token.name || "").trim(),
+    lessonId,
+    classroomToken: data?.classroomToken || null,
+    autoGradedScorePct: data?.autoGradedScorePct,
+    firstAttemptMasteryPct: data?.firstAttemptMasteryPct,
+    sequentialConformityPct: data?.sequentialConformityPct,
+    tabScores: data?.tabScores,
+    skillBreakdown: data?.skillBreakdown,
+    completedPct: data?.completedPct
+  });
+  const tokParsed = data?.classroomToken ? decryptClassroomToken(data.classroomToken) : null;
+  return {
+    ok: true,
+    attemptId,
+    attemptToken: signAttemptBeaconToken(attemptId, studentUid, {
+      lessonId,
+      classroomCourseId: tokParsed?.g || null
+    }),
+    ...result
+  };
+});
+
+export const beaconLessonProgress = regionalFunctions.https.onRequest(async (req, res) => {
+  res.set("Access-Control-Allow-Origin", "*");
+  res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  if (req.method === "OPTIONS") {
+    res.status(204).send("");
+    return;
+  }
+  if (req.method !== "POST") {
+    res.status(405).json({ error: "Method not allowed" });
+    return;
+  }
+
+  try {
+    const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+    const lessonId = String(body.lessonId || "").trim();
+    if (!lessonId) {
+      res.status(400).json({ error: "Missing lessonId" });
+      return;
+    }
+
+    let studentUid = null;
+    let studentEmail = "";
+    let studentName = "";
+    let verifiedAttemptId = null;
+
+    if (body.idToken && typeof body.idToken === "string") {
+      try {
+        const decoded = await getAuth().verifyIdToken(body.idToken);
+        studentUid = decoded.uid;
+        studentEmail = String(decoded.email || "").toLowerCase();
+        studentName = String(decoded.name || "").trim();
+      } catch (_) {}
+    }
+    if (!studentUid && body.attemptToken) {
+      const parsedToken = verifyAttemptBeaconToken(body.attemptToken, { expectedLessonId: lessonId });
+      if (parsedToken) {
+        studentUid = parsedToken.studentUid;
+        verifiedAttemptId = parsedToken.attemptId;
+      }
+    }
+    if (!studentUid) {
+      res.status(401).json({ error: "Unverified beacon payload" });
+      return;
+    }
+
+    const attemptId = verifiedAttemptId || String(body.attemptId || `${lessonId}_${studentUid}`).replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 128);
+    const outcome = await writeAttemptProgress({
+      attemptId,
+      studentUid,
+      studentEmail,
+      studentName,
+      lessonId,
+      classroomToken: body.classroomToken || null,
+      autoGradedScorePct: body.autoGradedScorePct,
+      firstAttemptMasteryPct: body.firstAttemptMasteryPct,
+      sequentialConformityPct: body.sequentialConformityPct,
+      tabScores: body.tabScores,
+      skillBreakdown: body.skillBreakdown,
+      completedPct: body.completedPct
+    });
+
+    if (outcome.locked) {
+      res.status(409).json({ ok: false, locked: true });
+      return;
+    }
+    res.status(200).json({ ok: true, ...outcome });
+  } catch (err) {
+    functions.logger.warn("beaconLessonProgress error:", err.message);
+    res.status(400).json({ error: "Invalid beacon payload" });
+  }
+});
+
+export const sweepTimedOutLessonAttempts = regionalFunctions.pubsub
+  .schedule("every 5 minutes")
+  .onRun(async () => {
+    const cutoff = Timestamp.fromMillis(Date.now() - 15 * 60 * 1000);
+    const staleSnap = await db
+      .collection("lessonAttempts")
+      .where("status", "==", "open")
+      .where("lastActivityAt", "<=", cutoff)
+      .limit(100)
+      .get();
+
+    if (staleSnap.empty) return null;
+
+    for (const docSnap of staleSnap.docs) {
+      const d = docSnap.data() || {};
+      const final8020 = computeServer8020Score({
+        firstAttemptMasteryPct: d.firstAttemptMasteryPct ?? d.autoGradedScorePct ?? 0,
+        sequentialConformityPct: d.sequentialConformityPct ?? 100
+      });
+
+      const subRef = d.firestoreCourseId
+        ? db.collection("COURSE").doc(String(d.firestoreCourseId)).collection("submissions").doc(`${d.lessonId}_${d.studentUid}`)
+        : db.collection("LESSON").doc(String(d.lessonId)).collection("submissions").doc(String(d.studentUid));
+
+      const subSnap = await subRef.get();
+      if (!subSnap.exists || subSnap.data()?.locked !== true) {
+        await subRef.set(
+          {
+            firestoreCourseId: d.firestoreCourseId || null,
+            lessonId: d.lessonId,
+            classroomCourseId: d.classroomCourseId || null,
+            studentUid: d.studentUid,
+            studentEmail: d.studentEmail || "",
+            studentName: d.studentName || "Student",
+            officialFirstScore: final8020,
+            latestScore: final8020,
+            autoGradedScorePct: final8020,
+            combinedScore: final8020,
+            tabScores: d.tabScores || {},
+            skillBreakdown: d.skillBreakdown || null,
+            completedPct: d.completedPct || 0,
+            autoSubmitted: true,
+            timedOutSweep: true,
+            locked: true,
+            firstSubmittedAt: FieldValue.serverTimestamp(),
+            updatedAt: FieldValue.serverTimestamp()
+          },
+          { merge: true }
+        );
+      }
+
+      await docSnap.ref.set(
+        {
+          status: "timed_out",
+          locked: true,
+          autoGradedScorePct: final8020,
+          closedAt: FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp()
+        },
+        { merge: true }
+      );
+    }
+    return null;
+  });

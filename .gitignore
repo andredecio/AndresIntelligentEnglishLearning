@@ -95,3 +95,8 @@ __pycache__/
 *.pyc
 search_results.txt
 
+# Raw unedited video recordings (keep optimized Videos/edited/ assets)
+Videos/*.mp4
+!Videos/edited/
+
+

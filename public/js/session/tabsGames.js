@@ -310,10 +310,12 @@ export function createGameRenderers(ctx) {
       `;
       const bc = document.getElementById("bridgeCanvas");
       const bctx = bc.getContext("2d");
-      const drawCanvas = () => {
+      const reducedMotion = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+      let bridgeActive = true;
+      const drawCanvasFrame = () => {
         bc.width = bc.clientWidth || 640;
         const W = bc.width, H = bc.height; t += 0.035;
-        boatX += (targetBoatX - boatX) * 0.065;
+        boatX += (targetBoatX - boatX) * (reducedMotion ? 1 : 0.065);
         bctx.clearRect(0, 0, W, H);
         const waterY = H * 0.68;
         const g = bctx.createLinearGradient(0, 0, 0, H);
@@ -327,14 +329,28 @@ export function createGameRenderers(ctx) {
           bctx.lineWidth = 2;
           bctx.beginPath(); bctx.roundRect(x + 5, waterY - 14, spanW - 10, 12, 6); bctx.fill(); bctx.stroke();
         }
-        const bx = 45 + boatX * (W - 90), by = waterY - 26 + Math.sin(t * 2) * 2.5;
+        const bx = 45 + boatX * (W - 90), by = waterY - 26 + (reducedMotion ? 0 : Math.sin(t * 2) * 2.5);
         const glow = bctx.createRadialGradient(bx, by, 2, bx, by, 30);
         glow.addColorStop(0, "rgba(125,211,252,0.95)"); glow.addColorStop(1, "rgba(56,189,248,0)");
         bctx.fillStyle = glow; bctx.beginPath(); bctx.arc(bx, by, 30, 0, Math.PI * 2); bctx.fill();
         bctx.fillStyle = "#e0f2fe";
         bctx.beginPath(); bctx.moveTo(bx, by - 9); bctx.lineTo(bx + 8, by); bctx.lineTo(bx, by + 9); bctx.lineTo(bx - 8, by); bctx.closePath(); bctx.fill();
+      };
+      const drawCanvas = () => {
+        if (!bridgeActive || document.hidden || reducedMotion) {
+          rafId = null;
+          drawCanvasFrame();
+          return;
+        }
+        drawCanvasFrame();
         rafId = requestAnimationFrame(drawCanvas);
       };
+      const onBridgeVis = () => {
+        if (!bridgeActive || reducedMotion) return;
+        if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        else if (!document.hidden && !rafId) { rafId = requestAnimationFrame(drawCanvas); }
+      };
+      document.addEventListener("visibilitychange", onBridgeVis);
       drawCanvas();
 
       const renderStep = () => {
@@ -363,6 +379,7 @@ export function createGameRenderers(ctx) {
               const vObj = vocab.find((v) => v.word === cur.answer);
               soundEngine.playAudioOrSpeak(vObj?.audioUrl || null, cur.answer);
               step++; targetBoatX = Math.min(0.96, step / steps.length);
+              if (reducedMotion) drawCanvasFrame();
               onRoomScore(step * 100);
               renderStep();
             } else {
@@ -373,7 +390,7 @@ export function createGameRenderers(ctx) {
         });
       };
       renderStep();
-      registerCleanup(() => { if (rafId) cancelAnimationFrame(rafId); });
+      registerCleanup(() => { bridgeActive = false; document.removeEventListener("visibilitychange", onBridgeVis); if (rafId) cancelAnimationFrame(rafId); });
     },
 
     // -------------------------------------------------------------------------
@@ -383,17 +400,21 @@ export function createGameRenderers(ctx) {
       const items = Array.isArray(payload.unscrambleItems) && payload.unscrambleItems.length
         ? payload.unscrambleItems
         : [{ target: (paragraphs[0] || "English learning is rewarding.").split(/\s+/).slice(0, 7), hint: "Build the natural sentence order." }];
-      let idx = 0, placed = [], pool = [];
+      let idx = 0, placed = [], pool = [], cleanTarget = [];
+      const stripUnscramblePeriods = (tokens) => (tokens || [])
+        .map((t) => String(t || "").trim().replace(/^\.+|\.+$/g, "").trim())
+        .filter((t) => t.length > 0 && t !== ".");
       const initItem = () => {
-        const target = items[idx % items.length].target || [];
+        const rawTarget = items[idx % items.length].target || [];
+        cleanTarget = stripUnscramblePeriods(rawTarget);
         placed = [];
-        pool = seededShuffle(target.map((w, i) => ({ id: i, w })), getRoomSeed(`unscr_${idx}`));
+        pool = seededShuffle(cleanTarget.map((w, i) => ({ id: i, w })), getRoomSeed(`unscr_${idx}`));
       };
       initItem();
 
       const draw = () => {
         const cur = items[idx % items.length];
-        const solved = placed.length === cur.target.length && placed.every((p, i) => p.w === cur.target[i]);
+        const solved = cleanTarget.length > 0 && placed.length === cleanTarget.length && placed.every((p, i) => p.w === cleanTarget[i]);
         stageEl.innerHTML = `
           <div class="glide-in max-w-3xl mx-auto space-y-4 text-center">
             <div class="flex items-center justify-end">
@@ -402,6 +423,7 @@ export function createGameRenderers(ctx) {
             <div class="text-xs text-sky-300">${esc(cur.hint || "")}</div>
             <div class="glass-card rounded-3xl p-6 min-h-[100px] flex flex-wrap items-center justify-center gap-2.5 ${solved ? "border-emerald-400/70" : ""}" dir="ltr">
               ${placed.length ? placed.map((p, i) => `<button type="button" data-unplace="${i}" class="px-4 py-2 rounded-2xl text-sm font-bold border ${solved ? "bg-emerald-500/25 border-emerald-400 text-emerald-100" : "bg-sky-500/20 border-sky-400/55 text-white"}">${esc(p.w)}</button>`).join("") : `<span class="text-xs text-slate-500">Tap word tiles below in order…</span>`}
+              ${placed.length ? `<span id="unFixedPeriod" class="text-2xl font-extrabold text-slate-200 select-none self-end pb-0.5" aria-hidden="true">.</span>` : ""}
             </div>
             <div class="flex flex-wrap justify-center gap-2.5" dir="ltr">
               ${pool.map((p, i) => `<button type="button" data-place="${i}" class="glass-pill px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-100 text-center">${esc(p.w)}</button>`).join("")}
@@ -417,7 +439,7 @@ export function createGameRenderers(ctx) {
           b.onclick = () => {
             soundEngine.ensureContext();
             placed.push(pool.splice(Number(b.dataset.place), 1)[0]);
-            const done = placed.length === cur.target.length && placed.every((p, i) => p.w === cur.target[i]);
+            const done = cleanTarget.length > 0 && placed.length === cleanTarget.length && placed.every((p, i) => p.w === cleanTarget[i]);
             if (done) {
               const isSetEnd = (idx % items.length) === items.length - 1;
               recordScore("j_unscramble", idx % items.length, true, items.length);
@@ -426,8 +448,8 @@ export function createGameRenderers(ctx) {
               } else {
                 soundEngine.playCorrect(3); bgFx.sparkle("#34d399");
               }
-              soundEngine.speak(cur.target.join(" "));
-            } else if (placed.length === cur.target.length) {
+              soundEngine.speak(`${cleanTarget.join(" ")}.`);
+            } else if (placed.length === cleanTarget.length) {
               soundEngine.playGentleMiss();
             } else soundEngine.playTap();
             draw();
@@ -440,11 +462,11 @@ export function createGameRenderers(ctx) {
         const rv = document.getElementById("unRevealBtn");
         if (rv) rv.onclick = () => {
           soundEngine.ensureContext();
-          placed = cur.target.map((w, i) => ({ id: i, w }));
+          placed = cleanTarget.map((w, i) => ({ id: i, w }));
           pool = [];
           recordScore("j_unscramble", idx % items.length, false, items.length, null, { revealed: true });
           soundEngine.playTap();
-          soundEngine.speak(cur.target.join(" "));
+          soundEngine.speak(`${cleanTarget.join(" ")}.`);
           draw();
         };
         const nb = document.getElementById("unNextBtn");
@@ -711,7 +733,11 @@ export function createGameRenderers(ctx) {
 
       loadRound(0);
       let last = performance.now();
+      let llActive = true;
+      const reducedMotionLl = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
       const tick = (now) => {
+        if (!llActive) { rafId = null; return; }
+        if (document.hidden) { rafId = null; return; }
         const dt = Math.min((now - last) / 1000, 0.05); last = now; t += dt;
         const W = canvas.clientWidth || 620, H = canvas.height;
         if (canvas.width !== W) canvas.width = W;
@@ -791,8 +817,15 @@ export function createGameRenderers(ctx) {
           ctx2d.save(); ctx2d.globalAlpha = Math.max(0, p.life); ctx2d.fillStyle = p.col;
           ctx2d.beginPath(); ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx2d.fill(); ctx2d.restore();
         }
+        if (reducedMotionLl) { rafId = null; return; }
         rafId = requestAnimationFrame(tick);
       };
+      const onLlVis = () => {
+        if (!llActive || reducedMotionLl) return;
+        if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        else if (!document.hidden && !rafId) { last = performance.now(); rafId = requestAnimationFrame(tick); }
+      };
+      document.addEventListener("visibilitychange", onLlVis);
       rafId = requestAnimationFrame(tick);
 
       const hitTest = (cx, cy) => {
@@ -805,7 +838,7 @@ export function createGameRenderers(ctx) {
         return -1;
       };
       canvas.onpointermove = (e) => { const h = hitTest(e.clientX, e.clientY); if (h !== hovered) { hovered = h; if (h >= 0) { targetBoatX = lanterns[h].x; soundEngine.playHover(); } } };
-      canvas.onpointerdown = (e) => { const h = hitTest(e.clientX, e.clientY); if (h >= 0) choose(h); };
+      canvas.onpointerdown = (e) => { const h = hitTest(e.clientX, e.clientY); if (h >= 0) { choose(h); if (reducedMotionLl) tick(performance.now()); } };
       const onKey = (e) => {
         if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
         if (e.key === "1") choose(0); else if (e.key === "2") choose(1); else if (e.key === "3") choose(2);
@@ -813,7 +846,7 @@ export function createGameRenderers(ctx) {
       window.addEventListener("keydown", onKey);
       document.getElementById("llSpeak").onclick = () => soundEngine.playAudioOrSpeak(order[roundIdx]?.audioUrl || null, order[roundIdx]?.word || "");
       document.getElementById("llSlow").onclick = () => soundEngine.playAudioOrSpeak(order[roundIdx]?.audioUrl || null, order[roundIdx]?.word || "", { slow: true });
-      registerCleanup(() => { if (rafId) cancelAnimationFrame(rafId); if (roundTimer) clearTimeout(roundTimer); window.removeEventListener("keydown", onKey); });
+      registerCleanup(() => { llActive = false; document.removeEventListener("visibilitychange", onLlVis); if (rafId) cancelAnimationFrame(rafId); if (roundTimer) clearTimeout(roundTimer); window.removeEventListener("keydown", onKey); });
     },
 
     // -------------------------------------------------------------------------
@@ -1248,6 +1281,9 @@ export function createGameRenderers(ctx) {
       };
 
       let wordIdx = 0, guessed = new Set(), misses = 0, activePhase = null, disposed = false;
+      const wordBankOrder = [...vocab].map((v) => String(v?.word || "").trim()).filter(Boolean);
+      const solvedCipherWords = new Set();
+      const missedCipherWords = new Set();
       const maxMisses = 6;
       const blobUrls = {};
 
@@ -1265,8 +1301,8 @@ export function createGameRenderers(ctx) {
                 <img id="cipherPoster" src="${STAGES.calm.poster}" alt="Splash Cipher Studio Stage" class="absolute inset-0 w-full h-full object-cover" />
                 <video id="cipherVid" poster="${STAGES.calm.poster}" muted playsinline preload="none"
                   class="absolute inset-0 w-full h-full object-cover"></video>
-                <div id="cipherWordBadge" class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 sm:py-1 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-bold text-slate-200"></div>
-                <div id="cipherDangerBadge" class="absolute top-2.5 right-2.5 z-10 px-3 py-0.5 sm:py-1 rounded-full bg-slate-950/75 backdrop-blur-md border text-[11px] sm:text-xs font-bold"></div>
+                <div id="cipherWordBadge" class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 sm:py-1 rounded-full bg-slate-950/90 border border-white/15 text-[11px] sm:text-xs font-bold text-slate-200"></div>
+                <div id="cipherDangerBadge" class="absolute top-2.5 right-2.5 z-10 px-3 py-0.5 sm:py-1 rounded-full bg-slate-950/90 border text-[11px] sm:text-xs font-bold"></div>
                 <div class="absolute bottom-2.5 left-3 right-3 z-10 h-1.5 rounded-full bg-slate-950/70 overflow-hidden border border-white/10">
                   <div id="cipherMeterFill" class="h-full transition-all duration-300 bg-sky-400" style="width:0%;"></div>
                 </div>
@@ -1341,6 +1377,7 @@ export function createGameRenderers(ctx) {
         guessed.add(letter);
         if (letters.includes(letter)) {
           if (letters.every((ch) => guessed.has(ch))) {
+            solvedCipherWords.add(String(item.word || "").toLowerCase());
             recordScore("r_cipher", wordIdx % pool.length, true, pool.length);
             if (celebrateActivityComplete) celebrateActivityComplete();
             else { soundEngine.playCelebration(); bgFx.sparkle("#34d399"); }
@@ -1351,6 +1388,7 @@ export function createGameRenderers(ctx) {
         } else {
           misses++;
           if (misses >= maxMisses) {
+            missedCipherWords.add(String(item.word || "").toLowerCase());
             recordScore("r_cipher", wordIdx % pool.length, false, pool.length);
             bgFx.coolDown();
           } else {
@@ -1377,7 +1415,7 @@ export function createGameRenderers(ctx) {
 
         if (wordBadge) wordBadge.textContent = `Word ${(wordIdx % pool.length) + 1} / ${pool.length}`;
         if (dangerBadge) {
-          dangerBadge.className = `absolute top-3 right-3 z-10 px-3.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border text-xs font-bold ${lost ? "border-sky-400/60 text-sky-200" : won ? "border-emerald-400/60 text-emerald-200" : misses >= 4 ? "border-rose-400/60 text-rose-200" : "border-amber-300/40 text-amber-200"}`;
+          dangerBadge.className = `absolute top-3 right-3 z-10 px-3.5 py-1 rounded-full bg-slate-950/90 border text-xs font-bold ${lost ? "border-sky-400/60 text-sky-200" : won ? "border-emerald-400/60 text-emerald-200" : misses >= 4 ? "border-rose-400/60 text-rose-200" : "border-amber-300/40 text-amber-200"}`;
           dangerBadge.textContent = lost ? "💦 SPLASH! Soaked!" : won ? "✦ Dry & Safe!" : `Danger: ${misses} / ${maxMisses}`;
         }
         if (meterFill) {
@@ -1400,6 +1438,16 @@ export function createGameRenderers(ctx) {
           const tileGapCls = wLen <= 10 ? "gap-1.5" : wLen <= 14 ? "gap-1" : "gap-0.5";
 
           controls.innerHTML = `
+            ${wordBankOrder.length ? `
+              <div id="cipherWordBank" class="flex flex-wrap items-center justify-center gap-1.5 pb-1" dir="ltr" aria-label="Target Word Bank">
+                ${wordBankOrder.map((w) => {
+                  const low = w.toLowerCase();
+                  const isSolved = solvedCipherWords.has(low);
+                  const isMissed = missedCipherWords.has(low);
+                  return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${isSolved ? "bg-emerald-500/20 border-emerald-400/60 text-emerald-200" : isMissed ? "bg-rose-500/20 border-rose-400/55 text-rose-200" : "bg-white/5 border-white/15 text-slate-300"}">${isSolved ? "✓ " : isMissed ? "✕ " : ""}${esc(w)}</span>`;
+                }).join("")}
+              </div>
+            ` : ""}
             <div class="p-2.5 sm:p-3.5 rounded-2xl glass-soft text-xs sm:text-sm md:text-base text-slate-100 leading-snug">
               <strong class="text-sky-300">Clue (${esc(item.pos || "word")}):</strong> ${esc(item.definition)}
             </div>
@@ -1491,17 +1539,9 @@ export function createGameRenderers(ctx) {
       const wc = document.getElementById("wheelCanvas"), wx = wc.getContext("2d");
       const colors = ["#38bdf8", "#818cf8", "#34d399", "#fb7185", "#fbbf24", "#a78bfa"];
       const slice = (Math.PI * 2) / qs.length;
-      const drawWheel = () => {
-        if (vel > 0.002) {
-          angle += vel; vel *= 0.978;
-          const seg = Math.floor((((Math.PI * 1.5 - angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / slice);
-          if (seg !== lastSeg) { lastSeg = seg; soundEngine.playSoftTick(); }
-          if (vel <= 0.002) {
-            vel = 0; selectedQ = qs[seg];
-            document.getElementById("wheelQuestion").textContent = selectedQ;
-            soundEngine.playCorrect(2); bgFx.sparkle("#fde68a");
-          }
-        }
+      const reducedMotionWheel = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+      let wheelActive = true;
+      const paintWheel = () => {
         wx.clearRect(0, 0, 280, 280);
         wx.save(); wx.translate(140, 140);
         for (let i = 0; i < qs.length; i++) {
@@ -1513,14 +1553,54 @@ export function createGameRenderers(ctx) {
         wx.fillStyle = "#0b1124"; wx.beginPath(); wx.arc(0, 0, 24, 0, Math.PI * 2); wx.fill(); wx.strokeStyle = "#fde68a"; wx.stroke();
         wx.restore();
         wx.fillStyle = "#fde68a"; wx.beginPath(); wx.moveTo(140, 22); wx.lineTo(131, 4); wx.lineTo(149, 4); wx.closePath(); wx.fill();
-        rafId = requestAnimationFrame(drawWheel);
       };
-      drawWheel();
-      const spin = () => { soundEngine.ensureContext(); vel = 0.28 + Math.random() * 0.16; soundEngine.playTap(); };
+      const drawWheel = () => {
+        if (!wheelActive || document.hidden) { rafId = null; return; }
+        if (vel > 0.002) {
+          angle += vel; vel *= 0.978;
+          const seg = Math.floor((((Math.PI * 1.5 - angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / slice);
+          if (seg !== lastSeg) { lastSeg = seg; soundEngine.playSoftTick(); }
+          if (vel <= 0.002) {
+            vel = 0; selectedQ = qs[seg];
+            document.getElementById("wheelQuestion").textContent = selectedQ;
+            soundEngine.playCorrect(2); bgFx.sparkle("#fde68a");
+            soundEngine.speak(selectedQ);
+          }
+        }
+        paintWheel();
+        if (vel > 0) {
+          rafId = requestAnimationFrame(drawWheel);
+        } else {
+          rafId = null;
+        }
+      };
+      const onWheelVis = () => {
+        if (!wheelActive) return;
+        if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        else if (!document.hidden && vel > 0 && !rafId) { rafId = requestAnimationFrame(drawWheel); }
+      };
+      document.addEventListener("visibilitychange", onWheelVis);
+      paintWheel();
+      const spin = () => {
+        soundEngine.ensureContext();
+        soundEngine.playTap();
+        if (reducedMotionWheel) {
+          angle += 1.4 + Math.random() * 4.2;
+          const seg = Math.floor((((Math.PI * 1.5 - angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / slice);
+          selectedQ = qs[seg];
+          document.getElementById("wheelQuestion").textContent = selectedQ;
+          paintWheel();
+          soundEngine.playCorrect(2);
+          soundEngine.speak(selectedQ);
+          return;
+        }
+        vel = 0.28 + Math.random() * 0.16;
+        if (!rafId) rafId = requestAnimationFrame(drawWheel);
+      };
       document.getElementById("spinBtn").onclick = spin; wc.onclick = spin;
       document.getElementById("wheelSpeakBtn").onclick = () => soundEngine.speak(selectedQ);
       stageEl.querySelectorAll("[data-sp]").forEach((b) => { b.onclick = () => soundEngine.speak(b.dataset.sp.replace("…", "")); });
-      registerCleanup(() => { if (rafId) cancelAnimationFrame(rafId); });
+      registerCleanup(() => { wheelActive = false; document.removeEventListener("visibilitychange", onWheelVis); if (rafId) cancelAnimationFrame(rafId); });
     },
 
     // -------------------------------------------------------------------------

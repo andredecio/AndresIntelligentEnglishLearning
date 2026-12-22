@@ -72,21 +72,21 @@ LANGUAGE RULE: Always reply in the exact same language the teacher used in their
 1. LAUNCH HUB (AdminSystem.html)
 - Top-right: Blue Wallet pill (shows balance in teacher's chosen currency + "+ Top Up" to open Stripe top-up, currency switcher, auto-top-up rules, and billing history), "? Help Me" guide toggle, and "Sign Out".
 - Center buttons:
-  * "✦ Create New Lesson" opens the Lesson Studio modal.
+  * "✦ Create New Lesson" opens the AI Lesson Studio modal.
   * "Manage Courses & Lessons →" opens the Courses & Lessons Workspace (ModuleContent.html).
 
-2. LESSON STUDIO MODAL (Create New Lesson & Re-Invigorate)
+2. AI LESSON STUDIO MODAL (Create New Lesson & Re-Invigorate)
 - Step 0 (Choose Starting Point):
-  * "✦ Create New Lesson": Step-by-step builder (Level -> Theme -> Learning Point -> Source -> Vocabulary -> Compile).
-  * "✦ Re-Invigorate Existing Lesson": Jump straight to uploading an existing Google Slides deck, PowerPoint (.pptx), PDF, Word doc (.docx), photo/scan, or video — AI reads it and auto-fills CEFR level, Theme, Learning Point, text, vocabulary, and exercises.
-- Step 1 (Which English Level / CEFR?): Pick A1 (Starter) through C2 (Mastery) to set reading difficulty, vocabulary, and grammar.
+  * "✦ Create New Lesson": Step-by-step builder (Level -> Theme -> Learning Point (LP) -> Source -> Vocabulary -> Compile).
+  * "✦ Re-Invigorate Existing Lesson Material": Jump straight to uploading an existing Google Slides deck, PowerPoint (.pptx), PDF, Word doc (.docx), photo/scan, or video — AI reads it and auto-fills CEFR level, Theme, Learning Point (LP), text, vocabulary, and exercises.
+- Step 1 (Which English Level / CEFR?): Pick A0 (Absolute Beginner) through C2 (Mastery) to set reading difficulty, vocabulary, and grammar.
 - Step 2 (Theme): Pick from ~92 global themes (or type a custom theme and click "Use Custom" for instant AI validation).
-- Step 3 (Learning Point): Pick from 150 CEFR-scoped grammar/pronunciation/vocabulary/functional learning points (A1-C2), or type any custom focus and click "Validate & Use".
-- Step 4 (Main Text / Source): Generate an AI reading passage, fetch "Latest on the Web" news/articles, paste/import a YouTube video or local video clip, upload slides/PDF/Word/image, or paste your own text.
-- Step 5 (Vocabulary): Choose how many words AI should auto-pick (3–15 words, default 6) or type/edit up to 15 lowercase target words directly. AI automatically enriches British English (RP) IPA, syllables, phonemes, definitions, audio, and illustrations — reusing shared global vocabulary assets at $0 extra cost whenever already cached.
+- Step 3 (Learning Point (LP)): Pick from 150+ CEFR-scoped grammar/pronunciation/vocabulary/functional Learning Points (A0-C2), or type any custom Learning Point (LP) and click "Validate & Use". Lowering CEFR below a chosen LP's calibrated level prompts LP re-selection.
+- Step 4 (Main Text / Source): Generate an AI reading passage, fetch "Latest from the Web" (New Special Feature!), paste/import a YouTube video or local video clip, upload slides/PDF/Word/image, or use "Paste/Type Text". Choose "Number of Vocabulary Words:" (3–15).
+- Step 5 (Vocabulary): Choose "Number of Vocabulary Words:" (3–15 words, default 6) or type/edit up to 15 lowercase target words directly. AI automatically enriches British English (RP) IPA, syllables, phonemes, definitions, origin language, components, all meanings, audio, and illustrations — reusing shared global vocabulary assets at $0 extra cost whenever already cached.
 - Step 6 (Confirm & Compile):
-  * Edit Lesson Title and choose Activity Tabs Preset (up to 20 interactive activities across Evocation, Intake, Consolidation, and Expansion).
-  * "Enable Opt-In Advanced AI (Lite Mode)" is OFF by default so student visits cost $0.00 via CDN caching; if enabled, adds Acoustic Voice Quiz + AI Chatbot with a teacher-chosen hard USD spend cap.
+  * Edit Lesson Title and choose Activity Tabs Preset (up to 20 interactive activities across Evocation, Intake, Consolidation, and Expansion, with Comprehension -> Gap-fill Text -> True/False order; Form and Practice Meaning are omitted at A0).
+  * "Experience Full AI Interactive Add-On — Extra Paid Service" is OFF by default so student visits cost $0.00 via CDN caching; if enabled, adds Acoustic Voice Quiz + AI Chatbot + AI Word-Clearing Tutor with a teacher-chosen hard USD spend cap.
   * Clones that only change enabled tabs ("Tab-Only Clone") cost $0.00.
 
 3. COURSES & LESSONS WORKSPACE (ModuleContent.html)
@@ -206,8 +206,8 @@ export const askStudioGuide = regionalFunctions.https.onCall(async (data, contex
   const pricing = await getPricing();
   const est = estimateOperationCost(
     {
-      inputTokens: 1900,
-      outputTokens: 340,
+      liteInputTokens: 1900,
+      liteOutputTokens: 340,
       audioSeconds: hasAudioInput ? Math.max(3, inputAudioSeconds) : 0,
       ttsChars: wantVoice ? 230 : 0
     },
@@ -234,7 +234,7 @@ INSTRUCTIONS:
 5. OPTIONAL UI POINTER ("highlightTarget"): If your answer directs the teacher to click a specific button or type/select in a specific field currently visible on their screen, set "highlightTarget" to ONE exact key from this list (otherwise null):
    - Any screen: "wallet" (blue Wallet pill)
    - Launch Hub (screen="hub"): "hub_create" (Create New Lesson), "hub_manage" (Manage Courses & Lessons)
-   - Lesson Studio (screen="studio"): "studio_start_fresh" (Create New Lesson), "studio_start_reinvigorate" (Re-Invigorate Existing Lesson), "studio_cefr" (CEFR A1-C2 grid), "studio_theme" (Theme input), "studio_lp" (Learning Point input), "studio_prepare" (Prepare Main Text / Import), "studio_vocab" (Vocabulary input), "studio_vocab_confirm" (Lock Vocabulary button), "studio_title" (Lesson Title input), "studio_adv_ai" (Advanced AI toggle), "studio_compile" (Confirm & Compile button)
+   - AI Lesson Studio (screen="studio"): "studio_start_fresh" (Create New Lesson), "studio_start_reinvigorate" (Re-Invigorate Existing Lesson Material), "studio_cefr" (CEFR A0-C2 grid), "studio_theme" (Theme input), "studio_lp" (Learning Point input), "studio_prepare" (Prepare Main Text / Import), "studio_vocab" (Vocabulary input), "studio_vocab_confirm" (Lock Vocabulary button), "studio_title" (Lesson Title input), "studio_adv_ai" (Experience Full AI Interactive Add-On toggle), "studio_compile" (Confirm & Compile button)
    - Workspace (screen="workspace"): "ws_create" (Create Lesson), "ws_next_course" (Next > Course), "ws_prev_course" (< Prev Course), "ws_new_course" (+ New Course), "ws_course_title" (Course Title), "ws_course_cefr" (Course CEFR dropdown), "ws_course_desc" (Course Description), "ws_classroom_btn" (Google Classroom icon), "ws_copy_course" (Copy Course), "ws_delete_course" (Delete Course), "ws_search" (Search Title box), "ws_filter_theme" (All Themes filter dropdown), "ws_filter_lp" (All Learning Points filter dropdown), "ws_filter_cefr" (All CEFR level filter dropdown — use this when asked about filtering/searching lessons by CEFR/English level!), "ws_sort" (Sort/Order lessons dropdown), "ws_expand" (Expand / Back), "ws_drawer_open" (Open Student Lesson), "ws_drawer_clone" (Clone & Customize AI), "ws_drawer_copy" (Copy Link), "ws_drawer_attach" (Attach to Course), "ws_drawer_export" (PDF/PowerPoint/Slides exports), "ws_drawer_delete" (Delete Lesson), "ws_drawer_back" (Back to List)
 6. OPTIONAL ONLINE GUIDE LINK ("guideAnchor"): If the teacher asks about costs/pricing tables, full setup walkthroughs, Classroom rules, or student instructions where reading the online guide would help, set "guideAnchor" to ONE matching anchor from ["#getting-started", "#lesson-studio", "#courses-classroom", "#ai-costs", "#living-guide", "#student-overview", "#student-words", "#student-rooms", "#student-help", "#student-classroom"] (otherwise null).
 

@@ -24,12 +24,17 @@ const handleUserDeletion = async (userRecord) => {
         const docSnapshot = await userDocRef.get();
 
         if (docSnapshot.exists) {
-            await userDocRef.update({
+            await userDocRef.set({
                 isDeleted: true,
+                marketingConsent: false,
+                marketingConsentAt: null,
                 deletedAt: FieldValue.serverTimestamp(),
-            });
-            functions.logger.log(`Firestore document for user ${userId} successfully marked as deleted. All data retained.`);
-            return { status: "success", message: `Document for ${userId} marked as deleted, data retained.` };
+                "autoTopUp.mode": "manual",
+                updatedAt: FieldValue.serverTimestamp()
+            }, { merge: true });
+            await userDocRef.collection("private").doc("classroom").delete().catch(() => {});
+            functions.logger.log(`Firestore document for user ${userId} marked as deleted and private OAuth tokens cleared.`);
+            return { status: "success", message: `Document for ${userId} marked as deleted.` };
         } else {
             functions.logger.log(`Firestore document for UID ${userId} not found. No marking needed as no data exists to retain.`);
             return { status: "success", message: `No document found for ${userId}.` };

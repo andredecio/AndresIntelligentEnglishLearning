@@ -76,8 +76,24 @@ Every student-facing Layer 3 screen (and teacher studio screen) must run smoothl
   - **Mandatory Cleanup & Pruning:** Every tab, canvas, or modal must tear down its timers, `requestAnimationFrame` loops, `window` listeners, and `blob:` URLs via `registerCleanup()` on exit; immediately prune replaced code and unused assets rather than letting dead weight accumulate.
   - **Pre-Launch Diet Gate:** Before promoting preview to live production, run a final optimisation pass (WebP conversion of static `public/assets/` images + replacing the runtime `cdn.tailwindcss.com` JIT script with pre-compiled static CSS).
 
-## 8. Living Documentation & Guide Sync Rule (Mandatory on Feature Changes)
+## 10. Living Documentation & Guide Sync Rule (Mandatory on Feature Changes)
 - Whenever user-facing functionality, UI controls, pricing/limits, or workflows are added or changed, update **all three** in the same release before declaring done:
   1. `public/guide.html` (Teacher Guide & Student Guide sections + cost tables).
   2. Server-side AI Guide knowledge bases & pointer/anchor catalogs (`functions/lessonStudio/studioGuideAi.js` and `functions/lessonStudio/studentGuideAi.js`).
   3. Client-side step guidance, pointer target selectors, and (if a step script meaningfully changed) pre-recorded EN/TH clips in `public/js/StudioGuide.js` and `public/js/session/StudentGuide.js`.
+
+## 11. Core Learning Psychology & Deep Vocabulary Mastery Axioms (Pedagogical Constitution)
+Every lesson generator prompt, activity design, vocabulary card, and Living Teacher-Avatar interaction MUST actively prevent the **4 fundamental barriers** that cause students to stop, get stuck, or give up:
+1. **The Misunderstood Word (Wrongly Understood or Not Understood at All — "Clear It There and Then"):** The moment a learner passes a misunderstood word, perceptual alertness and mood drop and reactive discouragement sets in. **A student must NEVER bypass a misunderstood word.** Design Layer 3 so *any* word across the lesson (reading, listening, questions, instructions) can be tapped right there and then to clear it instantly without leaving the screen — showing CEFR-calibrated plain-English meaning, **all common meanings** (highlighting the in-context sense), British RP audio, 1-tap L1 gloss, morphology/etymology, and an optional "Save / Practice Word" bookmark. Back this with our global shared `vocabulary/{wordId}` cache so once cleared anywhere, every future lookup is instant and `$0.00`.
+2. **Lack of Tangible / Perceptible Physical Reality (Sensory Input):** Purely abstract text causes fatigue and detachment. Anchor concepts in concrete sensory reality — rich editorial/photorealistic imagery, authentic British RP audio, real-world demonstrations, and (as we expand) interactive visual sketching or manipulable **3D / digital-clay object models** students can inspect and turn.
+3. **Too Steep a Gradient:** Learners only retain material delivered at a pace matching their current footing. Enforce strict **CEFR A1–C2 gradient discipline** across reading texts, clues, instructions, and **Living Teacher-Avatar spoken/written explanations** (especially A1/beginners: short high-frequency words, concise sentences, zero unexplained idioms).
+4. **Skipped / Missed Stage:** You cannot jump straight from a Reliant Robin into a Formula 1 car. Sequence learning strictly step-by-step so each stage builds on prerequisites mastered in the previous stage (Recognition → Discovery → Guided Practice → Production/Creation, stepping cleanly through every sub-pill without silently skipping foundations).
+
+### The 6-Step Deep Vocabulary Retention Method (Target Blueprint for Vocabulary Studio)
+To lock vocabulary into permanent active recall, evolve the Vocabulary experience (`vocabulary/{wordId}` reusable JIT-once schema + Layer 3 Word Inspector) to support all 6 mastery steps:
+1. **Clear Dictionary Meaning:** Learner-level definition calibrated to CEFR.
+2. **ALL Common Meanings:** Surface every everyday sense of the word so alternate meanings never ambush the learner later.
+3. **Speak & Write 3 Sentences per Meaning:** Active oral + written sentence creation using each meaning.
+4. **Tangible Sensory Representation:** Hold, view, hear, sketch, or manipulate a concrete visual / drawing / interactive 3D ("digital clay") representation of the word.
+5. **Word Components (Morphology):** Break the word cleanly into **prefix, root/infix, and suffix**.
+6. **Word Origins (Etymology):** Reveal the root origins (e.g., `pre-` = Latin *before*) so mastering one root unlocks entire families of English words.

@@ -512,6 +512,44 @@ class StudioSoundEngine {
     this.playActivityComplete();
   }
 
+  // Soft Concert-Hall orchestral rainbow boom for Lesson Generation Finale (A4 #17)
+  playRainbowBoom() {
+    this._orchTimpani(130.81, 0.0, 1.35, 0.24);
+    this._orchString(261.63, 0.04, 2.0, 0.095, { pan: 0.35, cutoff: 1450, attack: 0.14 });
+    this._orchString(329.63, 0.06, 2.0, 0.088, { pan: -0.32, cutoff: 1650, attack: 0.14 });
+    this._orchHorn(392.00, 0.08, 1.75, 0.084, 0.04);
+    this._orchFluteGlow(523.25, 0.14, 1.65, 0.072, -0.18);
+    this._orchFluteGlow(659.25, 0.22, 1.55, 0.058, 0.22);
+    [261.63, 329.63, 392.00, 493.88, 587.33, 783.99].forEach((f, idx) => {
+      this._orchHarp(f, 0.06 + idx * 0.052, 1.7, 0.082, -0.32 + idx * 0.13);
+    });
+  }
+
+  // 4 distinct Concert-Hall Orchestral signature motifs on AI Learning Sequence stage entry (A3)
+  playStageMotif(stageId) {
+    if (!this.sfxEnabled) return;
+    if (stageId === "evocation") {
+      // Stage 1 (Blue): Warm Welcome Lift (C5 -> E5 -> G5 soft harp + strings)
+      this._orchString(261.63, 0.0, 1.15, 0.06, { pan: 0.2, cutoff: 1350, attack: 0.10 });
+      [392.0, 523.25, 659.25].forEach((f, i) => this._orchHarp(f, i * 0.07, 1.0, 0.065, -0.2 + i * 0.2));
+    } else if (stageId === "intake") {
+      // Stage 2 (Turquoise): Discovery Harmonics (D5 -> F#5 -> A5 flute + harp)
+      this._orchString(293.66, 0.0, 1.1, 0.058, { pan: -0.2, cutoff: 1500, attack: 0.09 });
+      this._orchFluteGlow(587.33, 0.08, 1.05, 0.055, 0.15);
+      [440.0, 587.33, 739.99].forEach((f, i) => this._orchHarp(f, i * 0.065, 1.0, 0.062, -0.15 + i * 0.15));
+    } else if (stageId === "consolidation") {
+      // Stage 3 (Orange): Practice Rhythm Pulse (G4 -> B4 -> D5 horn + gentle timpani + harp)
+      this._orchTimpani(98.0, 0.0, 0.65, 0.14);
+      this._orchHorn(196.0, 0.02, 0.95, 0.06, 0.0);
+      [392.0, 493.88, 587.33].forEach((f, i) => this._orchHarp(f, 0.04 + i * 0.06, 0.95, 0.068, -0.2 + i * 0.2));
+    } else if (stageId === "expansion") {
+      // Stage 4 (Yellow): Expansion Fanfare Glow (F4 -> A4 -> C5 -> G5 bright strings + flute)
+      this._orchString(349.23, 0.0, 1.25, 0.068, { pan: 0.25, cutoff: 1650, attack: 0.09 });
+      this._orchFluteGlow(698.46, 0.1, 1.15, 0.06, -0.15);
+      [349.23, 440.0, 523.25, 783.99].forEach((f, i) => this._orchHarp(f, i * 0.06, 1.1, 0.068, -0.24 + i * 0.16));
+    }
+  }
+
   startAmbientPad() {
     if (this.ambientRunning || !this.ambientEnabled) return;
     const ctx = this.ctx;

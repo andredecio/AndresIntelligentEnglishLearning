@@ -44,17 +44,17 @@ export const DEFAULT_ENABLED_TABS = [
   "first",
   "a_form",
   "b_meaning",
+  "transform",
   "c_prac_form",
   "d_prac_meaning",
-  "transform",
   "e_reading",
   "f_listening",
   "g_comp",
+  "k_gap_text",
+  "l_true_false",
   "h_quiz",
   "i_gap_sent",
   "j_unscramble",
-  "k_gap_text",
-  "l_true_false",
   "n_flashcards",
   "o_img_match",
   "p_wordsearch",
@@ -62,6 +62,30 @@ export const DEFAULT_ENABLED_TABS = [
   "r_cipher",
   "m_wheel"
 ];
+
+export const VALID_CEFR_LEVELS = new Set(["A0", "A1", "A2", "B1", "B2", "C1", "C2"]);
+
+export function sanitizeEnabledTabsForCefr(tabs, cefrLevel) {
+  const lvl = String(cefrLevel || "B1").toUpperCase();
+  const base = Array.isArray(tabs) && tabs.length ? tabs.map((t) => String(t)) : [...DEFAULT_ENABLED_TABS];
+  if (lvl === "A0") {
+    return base.filter((t) => t !== "a_form" && t !== "d_prac_meaning");
+  }
+  return base;
+}
+
+export function sanitizeUnscrambleItems(items) {
+  if (!Array.isArray(items)) return [];
+  return items.map((item) => {
+    const cleanTarget = (Array.isArray(item?.target) ? item.target : [])
+      .map((tok) => String(tok || "").trim().replace(/^\.+|\.+$/g, "").trim())
+      .filter((tok) => tok.length > 0 && tok !== ".");
+    return {
+      ...item,
+      target: cleanTarget
+    };
+  }).filter((item) => item.target.length > 0);
+}
 
 const VALID_PROFILES = new Set([
   "grammar_tense",
@@ -130,18 +154,27 @@ async function ensureGlobalVocabularyEnriched(words, cefrLevel, metricsTracker) 
       let sentence = existing.exampleSentence || existing.sentence || "";
       let tip = existing.tip || "";
       let syllables = existing.syllables || "";
+      let originLanguage = existing.originLanguage || "";
+      let etymologyNote = existing.etymologyNote || "";
+      let components = existing.components && typeof existing.components === "object"
+        ? existing.components
+        : null;
+      let allMeanings = Array.isArray(existing.allMeanings) && existing.allMeanings.length
+        ? existing.allMeanings
+        : null;
       let imageUrl = existing.IMAGEURL || existing.imageUrl || null;
       let audioUrl = existing.audioUrl || existing.AUDIOURL || existing.ukAudioUrl || null;
 
       const patch = { word, updatedAt: FieldValue.serverTimestamp() };
       let needsSave = !snap.exists;
 
-      // 1. Metadata enrichment if missing definition, IPA, or dot-delimited syllable IPA for a multi-syllable word
+      // 1. Metadata enrichment if missing definition, IPA, syllable IPA, or origins/components/allMeanings
       const needsSyllableIpaRefresh =
         !ipa ||
         (!existingModuleIdArray.length && !/[.ˈˌ]/.test(ipa) && word.length >= 6);
+      const needsDeepMorphology = !originLanguage || !etymologyNote || !components || !allMeanings;
 
-      if (!definition || !sentence || needsSyllableIpaRefresh) {
+      if (!definition || !sentence || needsSyllableIpaRefresh || needsDeepMorphology) {
         const metaPrompt = `Provide concise ESL learner metadata for the English word "${word}" (lowercase, CEFR ${cefrLevel}).
 Return STRICT JSON:
 {
@@ -149,16 +182,27 @@ Return STRICT JSON:
   "ttsRespelling": string (hyphen-separated phonetic respelling matching the exact syllable count, e.g. "en-dor-finz", "op-ti-mi-zum"),
   "pos": "noun" | "verb" | "adjective" | "adverb" | "phrase",
   "syllables": "dot-separated spelling syllables e.g. en·dor·phins",
-  "definition": string (clear learner-friendly definition, max 16 words),
+  "definition": string (clear learner-friendly definition calibrated to CEFR ${cefrLevel}, max 16 words),
   "exampleSentence": string (one natural sentence with _____ replacing the target word),
   "tip": string (short collocation or pronunciation hint, max 18 words),
+  "originLanguage": string (primary etymological source language, e.g. "Old English", "Latin", "Greek", "French"),
+  "etymologyNote": string (short learner-friendly root origin note, max 20 words, e.g. "From Latin prae- ('before') + videre ('to see')"),
+  "components": {
+    "prefix": string | null,
+    "root": string,
+    "infix": string | null,
+    "suffix": string | null
+  },
+  "allMeanings": [
+    { "pos": string, "definition": string (max 16 words), "example": string, "isPrimary": boolean }
+  ] (1 to 3 common everyday meanings of "${word}"),
   "imagePrompt": string (vivid concrete visual scene description with NO text or letters for illustrating "${word}")
 }`;
         const metaRes = await generateStructuredJson({
           model: GEMINI_MODELS.FLASH_LITE,
           prompt: metaPrompt,
           thinkingBudget: 0,
-          maxOutputTokens: 340,
+          maxOutputTokens: 540,
           temperature: 0.2
         });
         metricsTracker.aiCalls.push({ model: metaRes.model, usageMetadata: metaRes.usageMetadata });
@@ -171,6 +215,28 @@ Return STRICT JSON:
         syllables = m.syllables || syllables;
         sentence = sentence || m.exampleSentence || `We learned the word _____ today.`;
         tip = tip || m.tip || "";
+        originLanguage = originLanguage || String(m.originLanguage || "English").trim();
+        etymologyNote = etymologyNote || String(m.etymologyNote || "").trim();
+        if (!components) {
+          const mc = m.components && typeof m.components === "object" ? m.components : {};
+          components = {
+            prefix: mc.prefix ? String(mc.prefix).trim() : null,
+            root: String(mc.root || word).trim(),
+            infix: mc.infix ? String(mc.infix).trim() : null,
+            suffix: mc.suffix ? String(mc.suffix).trim() : null
+          };
+        }
+        if (!allMeanings) {
+          const rawMeanings = Array.isArray(m.allMeanings) && m.allMeanings.length
+            ? m.allMeanings
+            : [{ pos, definition, example: sentence.replace("_____", word), isPrimary: true }];
+          allMeanings = rawMeanings.slice(0, 4).map((item, idx) => ({
+            pos: String(item?.pos || pos).trim(),
+            definition: String(item?.definition || definition).trim(),
+            example: String(item?.example || "").trim(),
+            isPrimary: typeof item?.isPrimary === "boolean" ? item.isPrimary : idx === 0
+          }));
+        }
 
         Object.assign(patch, {
           definition,
@@ -182,6 +248,10 @@ Return STRICT JSON:
           syllables,
           exampleSentence: sentence,
           tip,
+          originLanguage,
+          etymologyNote,
+          components,
+          allMeanings,
           imagePrompt: m.imagePrompt || existing.imagePrompt || ""
         });
         needsSave = true;
@@ -266,6 +336,10 @@ Return STRICT JSON:
         definition,
         sentence,
         tip,
+        originLanguage: originLanguage || "English",
+        etymologyNote: etymologyNote || "",
+        components: components || { prefix: null, root: word, infix: null, suffix: null },
+        allMeanings: allMeanings || [{ pos, definition, example: sentence.replace("_____", word), isPrimary: true }],
         imageUrl,
         audioUrl
       };
@@ -374,16 +448,15 @@ export const compileLessonPayload = regionalFunctions
     const uid = context.auth.uid;
     const mode = String(data?.mode || "new"); // new | clone_tabs_only | clone_partial | clone_full
     const sourceLessonId = data?.sourceLessonId ? String(data.sourceLessonId).trim() : null;
-    const enabledTabs =
-      Array.isArray(data?.enabledTabs) && data.enabledTabs.length > 0
-        ? data.enabledTabs.map((t) => String(t))
-        : DEFAULT_ENABLED_TABS;
+    const rawCefrForTabs = String(data?.cefrLevel || "B1").toUpperCase();
+    const enabledTabs = sanitizeEnabledTabsForCefr(data?.enabledTabs, rawCefrForTabs);
 
     const advancedAiInput = data?.advancedAi || {};
     const advancedAi = {
       enabled: Boolean(advancedAiInput.enabled),
       acousticQuizEnabled: Boolean(advancedAiInput.enabled && advancedAiInput.acousticQuizEnabled),
       chatbotEnabled: Boolean(advancedAiInput.enabled && advancedAiInput.chatbotEnabled),
+      wordClearingAiEnabled: Boolean(advancedAiInput.enabled && advancedAiInput.wordClearingAiEnabled !== false),
       mode: "lite",
       maxBudgetUsd: Math.min(50, Math.max(0.1, Number(advancedAiInput.maxBudgetUsd ?? 0.5))),
       spendUsd: 0
@@ -409,15 +482,18 @@ export const compileLessonPayload = regionalFunctions
         ? JSON.parse(parent.compiled_json_payload)
         : (parent.compiled_json_payload || {});
 
+      const clonedCefr = String(parent.CEFR_LEVEL || "B1").toUpperCase();
+      const effectiveCloneTabs = sanitizeEnabledTabsForCefr(enabledTabs, clonedCefr);
       const clonedPayload = {
         ...basePayload,
         lessonId: newRef.id,
         TITLE: newTitle,
-        enabledTabs,
+        enabledTabs: effectiveCloneTabs,
         advancedAi: {
           enabled: advancedAi.enabled,
           acousticQuizEnabled: advancedAi.acousticQuizEnabled,
           chatbotEnabled: advancedAi.chatbotEnabled,
+          wordClearingAiEnabled: advancedAi.wordClearingAiEnabled,
           mode: "lite"
         }
       };
@@ -442,7 +518,7 @@ export const compileLessonPayload = regionalFunctions
         videoClips: parent.videoClips || [],
         Main_Text: parent.Main_Text || "",
         vocabularyWords: parent.vocabularyWords || [],
-        enabledTabs,
+        enabledTabs: effectiveCloneTabs,
         advancedAi,
         compiled_json_payload: cdn.sanitized,
         payloadVersion: 1,
@@ -482,7 +558,9 @@ export const compileLessonPayload = regionalFunctions
       }
     }
 
-    const cefrLevel = String(data?.cefrLevel || parentData?.CEFR_LEVEL || "B1").toUpperCase();
+    const rawCefr = String(data?.cefrLevel || parentData?.CEFR_LEVEL || "B1").toUpperCase();
+    const cefrLevel = VALID_CEFR_LEVELS.has(rawCefr) ? rawCefr : "B1";
+    const effectiveEnabledTabs = sanitizeEnabledTabsForCefr(enabledTabs, cefrLevel);
     const theme = String(data?.theme || parentData?.THEME || "Everyday English").trim();
     const themeId = data?.themeId || parentData?.themeId || null;
     const learningPointName = String(data?.learningPointName || parentData?.learningPointName || "Present Simple").trim();
@@ -491,6 +569,13 @@ export const compileLessonPayload = regionalFunctions
     const title = String(data?.title || `${theme} — ${learningPointName}`).trim().slice(0, 180);
     const sourceMode = String(data?.sourceMode || parentData?.sourceMode || "paste");
     const sourceUrl = String(data?.sourceUrl || parentData?.sourceUrl || "");
+    const sourceTitle = String(data?.sourceTitle || parentData?.sourceTitle || "").trim().slice(0, 180);
+    const citations = Array.isArray(data?.citations)
+      ? data.citations
+          .filter((c) => c && (c.url || c.uri || c.title))
+          .slice(0, 5)
+          .map((c) => ({ title: String(c.title || c.url || c.uri || "").slice(0, 140), uri: String(c.url || c.uri || "").slice(0, 400) }))
+      : (Array.isArray(parentData?.citations) ? parentData.citations : []);
     const youtubeVideoId = data?.youtubeVideoId || parentData?.youtubeVideoId || null;
     const lessonVideoUrl = data?.lessonVideoUrl || parentData?.lessonVideoUrl || null;
     const lessonImageUrl = data?.lessonImageUrl || parentData?.lessonImageUrl || null;
@@ -584,10 +669,18 @@ ${teacherBlueprint.quizQuestions?.length ? `- Teacher's Quiz Items & Notes (inco
 ${teacherBlueprint.discussionPrompts?.length ? `- Teacher's Speaking Scenarios & Prompts (incorporate into discussionQuestions & acousticQuizQuestions): ${teacherBlueprint.discussionPrompts.join(" | ")}` : ""}\n`
         : "";
 
+      const isA0 = cefrLevel === "A0";
+      const a0CalibrationBlock = isA0
+        ? `\nSTRICT A0 ABSOLUTE BEGINNER CALIBRATION:
+- Use ONLY Top 300-500 concrete, high-frequency everyday words (zero out-of-reach words or idioms).
+- Every sentence, question, and option MUST be 4 to 7 words long.
+- Quiz/comprehension items: 3 simple choices max (no complex distractors).
+- Transforms: 2 ultra-simple 2-5 word concrete transforms max.\n`
+        : "";
       const compilePrompt = isPartial
         ? `You are adapting an existing CEFR ${cefrLevel} ESL lesson to a NEW Learning Point: "${learningPointName}" (Profile: "${learningPointProfile}").
 Reuse the passage and vocabulary below, and regenerate ONLY the learning-point-specific tabs so they adapt intelligently to "${learningPointName}".
-${profileGuidance}
+${a0CalibrationBlock}${profileGuidance}
 ${blueprintPromptBlock}
 PASSAGE:
 ${mainText}
@@ -617,7 +710,8 @@ CRITICAL RULES:
 1. NEVER put HTML tags, highlight spans, or inline IPA/phonetic brackets like [t], [d], [ɪd] inside Main_Text or reading sentences (the frontend highlights target vocabulary automatically).
 2. Keep every vocabulary reference lowercase.
 3. Align (a) Form, (b) Meaning, (c) Practice Form, (d) Practice Meaning, and Transform specifically to "${learningPointName}" (Profile: "${learningPointProfile}").
-${profileGuidance}
+4. For unscrambleItems, NEVER put standalone "." periods in the "target" token array (strip trailing "." from the final word too).
+${a0CalibrationBlock}${profileGuidance}
 ${videoClips.length ? `4. Because this is a video 6-clip lesson, link each Comprehension question to a valid clip id (1..${videoClips.length}).` : ""}
 ${blueprintPromptBlock}
 THEME: "${theme}"
@@ -666,7 +760,7 @@ Return STRICT JSON with these exact keys:
       const gen = aiRes.data || {};
 
       // D. Synthesize cached British English MP3s in parallel (Evocation + Listening + optional Acoustic Qs)
-      const evocationScript = `Welcome! Today's theme is ${theme}, and our language focus is ${learningPointName}. Let's begin.`;
+      const evocationScript = `Welcome! Today's theme is ${theme}, and our learning point is ${learningPointName}. Let's begin.`;
       const acousticQs = Array.isArray(gen.acousticQuizQuestions)
         ? gen.acousticQuizQuestions.slice(0, 3)
         : [
@@ -695,6 +789,7 @@ Return STRICT JSON with these exact keys:
       const listeningAudioUrl = listenTts.url;
 
       // E. Assemble clean final Layer 2 -> Layer 3 JSON contract
+      const cleanUnscramble = sanitizeUnscrambleItems(gen.unscrambleItems || []);
       const compiledPayload = isPartial
         ? {
             ...parentPayload,
@@ -704,8 +799,10 @@ Return STRICT JSON with these exact keys:
             THEME: theme,
             learningPointName,
             learningPointProfile,
+            sourceTitle: sourceTitle || parentPayload.sourceTitle || "",
+            citations: citations.length ? citations : (parentPayload.citations || []),
             vocabulary: enrichedVocab,
-            enabledTabs,
+            enabledTabs: effectiveEnabledTabs,
             evocation: {
               studioBackdropUrl,
               presenterClipIndex: Math.floor(Math.random() * 6),
@@ -722,6 +819,7 @@ Return STRICT JSON with these exact keys:
               enabled: advancedAi.enabled,
               acousticQuizEnabled: advancedAi.acousticQuizEnabled,
               chatbotEnabled: advancedAi.chatbotEnabled,
+              wordClearingAiEnabled: advancedAi.wordClearingAiEnabled,
               mode: "lite"
             }
           }
@@ -734,13 +832,15 @@ Return STRICT JSON with these exact keys:
             learningPointProfile,
             sourceMode,
             sourceUrl,
+            sourceTitle,
+            citations,
             youtubeVideoId,
             lessonVideoUrl,
             lessonImageUrl,
             videoClips,
             Main_Text: paragraphs,
             vocabulary: enrichedVocab,
-            enabledTabs,
+            enabledTabs: effectiveEnabledTabs,
             listeningAudioUrl,
             evocation: {
               studioBackdropUrl,
@@ -756,7 +856,7 @@ Return STRICT JSON with these exact keys:
             comprehensionItems: gen.comprehensionItems || [],
             quizItems: gen.quizItems || [],
             bridgeSteps: gen.bridgeSteps || [],
-            unscrambleItems: gen.unscrambleItems || [],
+            unscrambleItems: cleanUnscramble,
             trueFalseItems: gen.trueFalseItems || [],
             discussionQuestions: gen.discussionQuestions || [],
             starterPhrases: gen.starterPhrases || ["From my perspective, …", "One example is …", "What matters most is …"],
@@ -765,6 +865,7 @@ Return STRICT JSON with these exact keys:
               enabled: advancedAi.enabled,
               acousticQuizEnabled: advancedAi.acousticQuizEnabled,
               chatbotEnabled: advancedAi.chatbotEnabled,
+              wordClearingAiEnabled: advancedAi.wordClearingAiEnabled,
               mode: "lite"
             }
           };
@@ -785,13 +886,15 @@ Return STRICT JSON with these exact keys:
         learningPointProfile,
         sourceMode,
         sourceUrl,
+        sourceTitle,
+        citations,
         youtubeVideoId,
         lessonVideoUrl,
         lessonImageUrl,
         videoClips,
         Main_Text: mainText,
         vocabularyWords: words,
-        enabledTabs,
+        enabledTabs: effectiveEnabledTabs,
         advancedAi,
         compiled_json_payload: cdn.sanitized,
         payloadVersion: 1,

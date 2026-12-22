@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "flags": {
+    "wordClearingEnabled": true,
+    "placementTestEnabled": true,
+    "starterLibraryEnabled": true,
+    "referralsEnabled": true,
+    "magazineExportsEnabled": true,
+    "classroomOfflineSyncEnabled": true
+  }
+}

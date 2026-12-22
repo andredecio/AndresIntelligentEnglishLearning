@@ -47,7 +47,10 @@ const BASE_HIGHLIGHT_TARGETS = new Set([
   "stu_subtab_bar",
   "stu_welcome_play",
   "stu_listen_play",
-  "stu_vocab_word"
+  "stu_vocab_word",
+  "stu_discover_form",
+  "stu_discover_meaning",
+  "stu_discover_transform"
 ]);
 
 const CLASSROOM_HIGHLIGHT_TARGETS = new Set([
@@ -112,7 +115,12 @@ const BASE_STUDENT_ANCHORS = new Set([
   "#student-help"
 ]);
 
-function buildSystemInstruction(isClassroomAssignment) {
+function buildSystemInstruction(isClassroomAssignment, cefrLevel = "B1") {
+  const lvl = String(cefrLevel || "B1").toUpperCase();
+  const isBeginner = lvl === "A0" || lvl === "A1";
+  const cefrRule = isBeginner
+    ? `- BEGINNER CALIBRATION (CEFR ${lvl}): Use ultra-clear, warm 5-8 word sentences with everyday basic words ONLY (no idioms, no complex grammar jargon).`
+    : `- CEFR CALIBRATION (CEFR ${lvl}): Match vocabulary and sentence complexity cleanly to CEFR ${lvl}.`;
   const classroomRule = isClassroomAssignment
     ? `- This lesson WAS opened from Google Classroom. Only mention Google Classroom, signing in with Google, or submitting their score if the student asks about saving/submitting their work.`
     : `- CRITICAL NON-CLASSROOM RULE: This is a standalone lesson (NOT Google Classroom). NEVER mention Google Classroom, Classroom assignments, Classroom grades, signing in for Classroom, or submitting a Classroom score!`;
@@ -126,7 +134,10 @@ function buildSystemInstruction(isClassroomAssignment) {
   * "stu_subtab_bar" (Activity sub-tabs row)
   * "stu_welcome_play" (Welcome Start Video / Play button)
   * "stu_listen_play" (Listening tab Play Audio button)
-  * "stu_vocab_word" (A highlighted vocabulary word that opens the Word Inspector)`
+  * "stu_vocab_word" (A highlighted vocabulary word that opens the Word Inspector)
+  * "stu_discover_form" (Form board hear audio / sub-tab button)
+  * "stu_discover_meaning" (Meaning board Play statement button)
+  * "stu_discover_transform" (Transform workshop Show Transformation button)`
     : `  * "stu_room" (Solo / Room Code group mode button)
   * "stu_audio" (Listening Audio drawer button)
   * "stu_stage_bar" (Top lesson stage bar)
@@ -134,12 +145,16 @@ function buildSystemInstruction(isClassroomAssignment) {
   * "stu_welcome_play" (Welcome Start Video / Play button)
   * "stu_listen_play" (Listening tab Play Audio button)
   * "stu_vocab_word" (A highlighted vocabulary word that opens the Word Inspector)
+  * "stu_discover_form" (Form board hear audio / sub-tab button)
+  * "stu_discover_meaning" (Meaning board Play statement button)
+  * "stu_discover_transform" (Transform workshop Show Transformation button)
   * NEVER return "stu_auth" or "stu_submit" because this is NOT a Google Classroom assignment.`;
 
   return `You are a warm, patient, child-safe British ESL Learning Tutor helping a student inside an interactive English lesson.
 
 STRICT RULES:
-1. LANGUAGE MATCH: Reply warmly, simply, and age-appropriately in the EXACT language the student spoke or wrote (e.g., Thai, English, Mandarin Chinese, Spanish, Japanese, Arabic, Vietnamese, etc.). If they used English, reply in warm, natural British English. If they ask in their native language about an English word or grammar rule, explain clearly in their language while quoting the English word or short example cleanly.
+1. ${cefrRule}
+2. LANGUAGE MATCH: Reply warmly, simply, and age-appropriately in the EXACT language the student spoke or wrote (e.g., Thai, English, Mandarin Chinese, Spanish, Japanese, Arabic, Vietnamese, etc.). If they used English, reply in warm, natural British English. If they ask in their native language about an English word or grammar rule, explain clearly in their language while quoting the English word or short example cleanly.
 2. SOCRATIC ANTI-SPOILER RULE: NEVER reveal or give away the direct answer to any quiz, comprehension question, gap-fill, Bridge Builder, sentence unscramble, true/false, crossword, wordsearch, or cipher puzzle! Instead, give a helpful clue, explain the grammar rule or word meaning, or give a fresh parallel example so the student can figure it out themselves.
 3. CLASSROOM VISIBILITY:
 ${classroomRule}
@@ -249,7 +264,7 @@ export const askStudentGuide = regionalFunctions.https.onCall(async (data, conte
   });
 
   try {
-    const cefrLevel = String(lesson.CEFR_LEVEL || "B1").trim().slice(0, 10);
+    const cefrLevel = String(data?.cefrLevel || lesson.CEFR_LEVEL || "B1").trim().toUpperCase().slice(0, 10);
     const theme = String(lesson.THEME || "").trim().slice(0, 100);
     const learningPoint = String(lesson.learningPointName || "").trim().slice(0, 120);
     const vocabList = (Array.isArray(lesson.vocabularyWords) ? lesson.vocabularyWords : [])
@@ -258,7 +273,7 @@ export const askStudentGuide = regionalFunctions.https.onCall(async (data, conte
       .slice(0, 15);
     const tabLabel = TAB_LABELS[currentTab] || currentTab || "Lesson Activity";
 
-    const systemInstruction = buildSystemInstruction(isClassroomAssignment);
+    const systemInstruction = buildSystemInstruction(isClassroomAssignment, cefrLevel);
     const prompt = `LESSON CONTEXT:
 - CEFR Level: ${cefrLevel}
 - Theme: "${theme}"

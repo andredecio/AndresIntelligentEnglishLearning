@@ -12,11 +12,12 @@ export { setAdminClaims } from "./helpers/setAdminClaims.js";
 export { markUserAsDeletedInFirestore } from "./triggers/markUserAsDeletedInFirestore.js";
 export { recalculateCustomerPrices } from "./triggers/recalculateCustomerPrices.js";
 
-// --- USD Pay-As-You-Go Wallet, FX Rates & Stripe Payment Functions ---
+// --- USD Pay-As-You-Go Wallet, FX Rates, Referrals, Account Closure & Stripe Payment Functions ---
 export {
   initializeUserProfile,
   getWalletOverview,
   updateWalletPreferences,
+  savePlacementProfile,
   adminCreditWallet,
   seedUsdPricing
 } from "./billing/walletFunctions.js";
@@ -28,22 +29,39 @@ export {
   handleTopUpAction,
   processScheduledTopUps
 } from "./billing/stripePayments.js";
+export {
+  setAdvocateTier,
+  creditReferralEarnings,
+  convertEarningsToWallet,
+  requestReferralPayout,
+  createConnectOnboardingLink
+} from "./billing/referralFunctions.js";
+export {
+  requestAccountClosure,
+  cancelAccountClosure,
+  processAccountClosures
+} from "./billing/accountClosure.js";
 
-// --- Layer 1 & Layer 2 Lesson Studio, Genie & CDN Functions ---
+// --- Layer 1 & Layer 2 Lesson Studio, Genie, Word-Clearing & CDN Functions ---
 export { validateCustomCurriculumItem } from "./lessonStudio/validateCustomItem.js";
 export { prepareMainText } from "./lessonStudio/prepareMainText.js";
 export { inspectVocabulary } from "./lessonStudio/inspectVocabulary.js";
 export { compileLessonPayload } from "./lessonStudio/compileLessonPayload.js";
 export { getLessonPayloadCdn } from "./lessonStudio/getLessonPayloadCdn.js";
 export { askStudioGuide } from "./lessonStudio/studioGuideAi.js";
+export { lookupWordClearing, evaluateWordClearingSentence } from "./lessonStudio/wordClearing.js";
 
-// --- Layer 3 Advanced AI, Google Classroom Sync & Lesson Exports ---
+// --- Layer 3 Advanced AI, Google Classroom Sync, Grading Sweeper & Lesson Exports ---
 export { gradeAcousticQuiz, lessonChatTurn } from "./lessonStudio/advancedAiFunctions.js";
 export { askStudentGuide } from "./lessonStudio/studentGuideAi.js";
 export {
   publishLessonToClassroom,
   verifyClassroomBeforeRemoval,
   syncCourseClassroomRoster,
-  submitLessonGradeToClassroom
+  submitLessonGradeToClassroom,
+  exchangeClassroomAuthCode,
+  saveLessonProgressCheckpoint,
+  beaconLessonProgress,
+  sweepTimedOutLessonAttempts
 } from "./lessonStudio/classroomLessonSync.js";
 export { exportLessonPdf, exportLessonPptx, exportLessonGoogleSlides } from "./lessonStudio/exportLessonFunctions.js";

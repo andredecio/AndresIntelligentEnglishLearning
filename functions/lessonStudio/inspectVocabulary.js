@@ -80,7 +80,11 @@ export const inspectVocabulary = regionalFunctions.https.onCall(async (data, con
     const hold = await reserveCredit(uid, est.maxHoldUsd, { operation: "select_lesson_vocab" });
 
     try {
+      const a0Rule = cefrLevel === "A0"
+        ? "STRICT A0 ABSOLUTE BEGINNER RULE: Select ONLY Top 300-500 concrete, tangible, everyday high-frequency words (NO abstract/out-of-reach vocabulary)."
+        : "";
       const prompt = `Select exactly ${targetCount} high-value, distinct, concrete, visually illustratable target English vocabulary words from this CEFR ${cefrLevel} passage (Theme: "${theme}", Learning Point: "${learningPointName}").
+${a0Rule}
 CRITICAL RULE: Return EVERY word in strictly LOWERCASE base/lemma form (no uppercase letters, no punctuation, no duplicates). If the passage is short, you may include closely related CEFR ${cefrLevel} words for this exact theme to reach ${targetCount} total words.
 PASSAGE:
 ${mainText.slice(0, 2600)}
@@ -139,6 +143,10 @@ Return STRICT JSON:
       audioUrl,
       ipa: d?.ipa || d?.IPA || d?.phonetic || "",
       definition: d?.definition || d?.DEFINITION || "",
+      originLanguage: d?.originLanguage || null,
+      etymologyNote: d?.etymologyNote || null,
+      components: d?.components || null,
+      allMeanings: Array.isArray(d?.allMeanings) ? d.allMeanings : null,
       estimatedEnrichUsd: hasCore ? 0 : roundUsd(singleWordImageCost, 4)
     };
   });

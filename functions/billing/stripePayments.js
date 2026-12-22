@@ -292,6 +292,7 @@ async function creditSettledStripeTopUp({
     };
     if (bonusUsd > 0) {
       userPatch.welcomeBonusGranted = true;
+      userPatch.promoCreditBalanceUsd = FieldValue.increment(bonusUsd);
     }
     if (isAutoTopUp) {
       const monthKey = new Date().toISOString().slice(0, 7);
@@ -360,6 +361,11 @@ async function creditSettledStripeTopUp({
     newBalanceUsd: result.finalBalanceUsd,
     isAutoTopUp
   });
+
+  // Non-blocking Give-3/Get-3 referral credit check on first settled >= $10 top-up
+  import("./referralFunctions.js")
+    .then((m) => m.grantGive3Get3OnFirstTopUp?.(uid, safeCreditUsd))
+    .catch(() => {});
 
   return { credited: true, ...result };
 }
@@ -663,6 +669,25 @@ export const stripeWebhook = regionalFunctions.https.onRequest(async (req, res) 
         const uid = si.metadata?.uid;
         if (uid && si.payment_method) {
           await savePaymentMethodSummary(stripe, uid, si.payment_method);
+        }
+        break;
+      }
+
+      case "account.updated": {
+        const acct = event.data.object;
+        const acctId = acct?.id;
+        if (acctId) {
+          const enabled = Boolean(acct.charges_enabled && acct.payouts_enabled);
+          const snap = await db.collection("users").where("stripeConnectAccountId", "==", acctId).limit(1).get();
+          if (!snap.empty) {
+            await snap.docs[0].ref.set(
+              {
+                stripeConnectChargesEnabled: enabled,
+                updatedAt: FieldValue.serverTimestamp()
+              },
+              { merge: true }
+            );
+          }
         }
         break;
       }

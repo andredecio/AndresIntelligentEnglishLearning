@@ -1,0 +1,693 @@
+{
+  "version": "1.0.0",
+  "lessons": {
+    "starter_a0": {
+      "lessonId": "starter_a0",
+      "TITLE": "Morning Tea with Maya",
+      "CEFR_LEVEL": "A0",
+      "THEME": "Daily Home & Warm Drinks",
+      "learningPointName": "Subject + is / has",
+      "learningPointProfile": "grammar_tense",
+      "sourceMode": "starter",
+      "sourceTitle": "AI Learning Starter Library (A0)",
+      "citations": [{ "title": "AI Learning A0 Starter Curriculum", "uri": "https://ailearning.world/starter-library" }],
+      "Main_Text": [
+        "Maya is at home. It is morning. She has a warm cup of tea and a soft roll on the table.",
+        "Her little cat sits near the window. Maya smiles and gives the cat clean water in a small bowl."
+      ],
+      "enabledTabs": ["first", "b_meaning", "transform", "c_prac_form", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
+      "evocation": {
+        "welcomeScript": "Hello! Today we visit Maya at home. Listen, tap words, and learn step by step.",
+        "studioBackdropUrl": "/assets/evocation-teachers-default.jpg"
+      },
+      "formSection": { "profile": "grammar_tense", "headline": "Subject + is / has", "views": [] },
+      "meaningSection": {
+        "profile": "grammar_tense",
+        "stops": [
+          { "label": "Who & Where", "tense": "is", "sentence": "Maya is at home.", "note": "Use 'is' for one person or thing." },
+          { "label": "Possession", "tense": "has", "sentence": "She has a warm cup.", "note": "Use 'has' to show what she holds." },
+          { "label": "Morning Fact", "tense": "Present", "sentence": "The water is clean.", "note": "Simple facts right now." }
+        ],
+        "registerVariants": [
+          "Maya is at home.",
+          "She has warm tea.",
+          "The cat sits by the window."
+        ]
+      },
+      "practiceFormItems": [
+        { "before": "Maya", "answer": "is", "after": "at home.", "choices": ["is", "are", "am"], "why": "Use 'is' with one name like Maya." },
+        { "before": "She", "answer": "has", "after": "a warm cup.", "choices": ["has", "have", "is"], "why": "Use 'has' with 'she'." },
+        { "before": "The water", "answer": "is", "after": "clean.", "choices": ["is", "has", "are"], "why": "'Water' uses 'is'." },
+        { "before": "Her cat", "answer": "has", "after": "a small bowl.", "choices": ["has", "are", "am"], "why": "One cat takes 'has'." }
+      ],
+      "practiceMeaningCards": [],
+      "transforms": [
+        { "cue": "Change 'Maya' to 'She'", "before": ["Maya", "is", "home"], "after": ["She", "is", "home"], "changed": [0] },
+        { "cue": "Add 'warm' before 'tea'", "before": ["She", "has", "tea"], "after": ["She", "has", "warm", "tea"], "changed": [2] }
+      ],
+      "comprehensionItems": [
+        { "clip": 1, "question": "Where is Maya?", "options": ["At home", "At a train station", "In a museum", "On a boat"], "correct": 0 },
+        { "clip": 1, "question": "What does Maya have?", "options": ["Warm tea", "Cold soup", "Two bikes", "A big drum"], "correct": 0 },
+        { "clip": 1, "question": "Where is her cat?", "options": ["Near the window", "Under the bed", "In the garden", "On the bus"], "correct": 0 },
+        { "clip": 1, "question": "What is in the small bowl?", "options": ["Clean water", "Hot coffee", "Yellow paint", "Green apples"], "correct": 0 }
+      ],
+      "quizItems": [
+        { "kind": "mcq", "prompt": "Which sentence is true?", "options": ["Maya has warm tea.", "Maya is at school.", "The cat drinks milk."], "correct": 0 },
+        { "kind": "dropdown", "before": "Maya gives the cat clean", "options": ["water", "window", "morning"], "answer": "water", "after": "." },
+        { "kind": "mcq", "prompt": "What is on the table?", "options": ["A cup and a soft roll", "A blue hat", "Three pens"], "correct": 0 },
+        { "kind": "dropdown", "before": "It is", "options": ["morning", "bowl", "smile"], "answer": "morning", "after": "." }
+      ],
+      "bridgeSteps": [
+        { "before": "It", "answer": "is", "after": "morning.", "choices": ["is", "are", "am"] },
+        { "before": "Maya has a", "answer": "warm", "after": "cup.", "choices": ["warm", "window", "clean"] },
+        { "before": "The cat sits near the", "answer": "window", "after": ".", "choices": ["window", "tea", "home"] },
+        { "before": "She gives the cat", "answer": "clean", "after": "water.", "choices": ["clean", "morning", "table"] }
+      ],
+      "unscrambleItems": [
+        { "target": ["Maya", "is", "at", "home"], "hint": "Where is Maya?" },
+        { "target": ["She", "has", "warm", "tea"], "hint": "What is in her cup?" },
+        { "target": ["Water", "is", "clean"], "hint": "About the cat's drink" }
+      ],
+      "trueFalseItems": [
+        { "statement": "Maya is at home in the morning.", "answer": true, "explain": "The story begins: 'Maya is at home. It is morning.'" },
+        { "statement": "Maya has cold coffee.", "answer": false, "explain": "She has a warm cup of tea." },
+        { "statement": "Her cat sits near the window.", "answer": true, "explain": "Yes, the cat sits near the window." },
+        { "statement": "Maya gives the cat clean water.", "answer": true, "explain": "Yes, in a small bowl." }
+      ],
+      "discussionQuestions": [
+        "What do you drink in the morning?",
+        "Do you have a cat or dog?",
+        "Is your home quiet in the morning?",
+        "Do you like tea or water?"
+      ],
+      "starterPhrases": ["I drink …", "At home, I have …", "In the morning, I …"],
+      "vocabulary": [
+        {
+          "word": "morning",
+          "pos": "noun",
+          "ipa": "mɔːnɪŋ",
+          "definition": "The early part of the day after sunrise.",
+          "exampleSentence": "It is quiet in the _____.",
+          "originLanguage": "Old English",
+          "etymologyNote": "From Old English morgen, related to dawn.",
+          "components": { "prefix": null, "root": "morn", "infix": null, "suffix": "-ing" },
+          "allMeanings": [{ "pos": "noun", "definition": "The early part of the day.", "example": "Good morning, Maya!", "isPrimary": true }]
+        },
+        {
+          "word": "warm",
+          "pos": "adjective",
+          "ipa": "wɔːm",
+          "definition": "Comfortably hot, not cold.",
+          "exampleSentence": "She holds a _____ cup of tea.",
+          "originLanguage": "Old English",
+          "etymologyNote": "From Germanic wearm, meaning gentle heat.",
+          "components": { "prefix": null, "root": "warm", "infix": null, "suffix": null },
+          "allMeanings": [
+            { "pos": "adjective", "definition": "Having pleasant gentle heat.", "example": "The tea is warm.", "isPrimary": true },
+            { "pos": "adjective", "definition": "Kind and friendly.", "example": "Maya has a warm smile.", "isPrimary": false }
+          ]
+        },
+        {
+          "word": "window",
+          "pos": "noun",
+          "ipa": "wɪndəʊ",
+          "definition": "A glass opening in a wall to see outside.",
+          "exampleSentence": "The cat looks through the _____.",
+          "originLanguage": "Old Norse",
+          "etymologyNote": "From vindauga: 'wind eye', an opening that let air and light into a home.",
+          "components": { "prefix": null, "root": "wind", "infix": null, "suffix": "-ow" },
+          "allMeanings": [{ "pos": "noun", "definition": "An opening with glass in a wall.", "example": "Open the window.", "isPrimary": true }]
+        },
+        {
+          "word": "clean",
+          "pos": "adjective",
+          "ipa": "kliːn",
+          "definition": "Free from dirt; fresh and pure.",
+          "exampleSentence": "Drink _____ water every day.",
+          "originLanguage": "Old English",
+          "etymologyNote": "From clǣne meaning pure and spotless.",
+          "components": { "prefix": null, "root": "clean", "infix": null, "suffix": null },
+          "allMeanings": [
+            { "pos": "adjective", "definition": "Not dirty.", "example": "The bowl is clean.", "isPrimary": true },
+            { "pos": "verb", "definition": "To wash or remove dirt.", "example": "Please clean the table.", "isPrimary": false }
+          ]
+        }
+      ]
+    },
+    "starter_a1": {
+      "lessonId": "starter_a1",
+      "TITLE": "Sunday Bread at the Corner Bakery",
+      "CEFR_LEVEL": "A1",
+      "THEME": "Neighbourhood & Everyday Routines",
+      "learningPointName": "Present Simple Routines",
+      "learningPointProfile": "grammar_tense",
+      "sourceMode": "starter",
+      "sourceTitle": "AI Learning Starter Library (A1)",
+      "citations": [{ "title": "AI Learning A1 Starter Curriculum", "uri": "https://ailearning.world/starter-library" }],
+      "Main_Text": [
+        "Every Sunday at seven o'clock, Lina walks to the small bakery near her street. The baker greets her with a friendly smile and hands her a paper bag of fresh bread.",
+        "After breakfast, Lina takes a quiet bus across town to visit her grandmother. They sit together in the garden and share sweet fruit."
+      ],
+      "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
+      "evocation": { "welcomeScript": "Welcome! Today we follow Lina's Sunday routine. Notice verbs that show regular habits.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "formSection": {
+        "profile": "grammar_tense",
+        "headline": "Present Simple: I walk vs. She walks",
+        "views": [
+          { "key": "affirm", "label": "Affirmative", "formula": "He/She + verb + -s", "chips": [{ "text": "Lina", "role": "subj" }, { "text": "walks", "role": "verb" }, { "text": "to the bakery.", "role": "obj" }], "examples": [] },
+          { "key": "neg", "label": "Negative", "formula": "doesn't + base verb", "chips": [{ "text": "Lina", "role": "subj" }, { "text": "doesn't take", "role": "verb" }, { "text": "a taxi.", "role": "obj" }], "examples": [] },
+          { "key": "q", "label": "Question", "formula": "Does + subject + base verb?", "chips": [{ "text": "Does", "role": "aux" }, { "text": "Lina", "role": "subj" }, { "text": "visit her grandmother?", "role": "verb" }], "examples": [] }
+        ]
+      },
+      "meaningSection": {
+        "profile": "grammar_tense",
+        "stops": [
+          { "label": "Weekly Habit", "tense": "Present Simple", "sentence": "Lina walks to the bakery every Sunday.", "note": "Used for actions that repeat regularly." },
+          { "label": "Friendly Action", "tense": "Present Simple", "sentence": "The baker greets her with a smile.", "note": "Add -s for he/she/the baker." },
+          { "label": "Shared Time", "tense": "Present Simple", "sentence": "They sit together in the garden.", "note": "'They' uses the base verb 'sit'." }
+        ],
+        "registerVariants": ["Lina walks over every Sunday.", "She visits her grandmother each week.", "Mrs Chen greets her neighbours warmly."]
+      },
+      "practiceFormItems": [
+        { "before": "Lina", "answer": "walks", "after": "to the bakery.", "choices": ["walks", "walk", "walking"], "why": "Third-person singular takes -s." },
+        { "before": "The baker", "answer": "greets", "after": "every customer.", "choices": ["greets", "greet", "greeted"], "why": "'The baker' is singular." },
+        { "before": "They", "answer": "share", "after": "sweet fruit.", "choices": ["share", "shares", "sharing"], "why": "'They' keeps the base verb." },
+        { "before": "Does Lina", "answer": "take", "after": "a quiet bus?", "choices": ["take", "takes", "took"], "why": "After 'Does', use the base verb." }
+      ],
+      "practiceMeaningCards": [
+        { "sentence": "Every Sunday, Lina buys warm bread.", "zoneA": "Repeated Habit", "zoneB": "Happening Once Only", "answer": "A", "why": "'Every Sunday' signals a regular routine." },
+        { "sentence": "The sun rises in the east.", "zoneA": "Repeated Habit", "zoneB": "General Truth", "answer": "B", "why": "Present simple also states timeless facts." },
+        { "sentence": "They sit in the garden each afternoon.", "zoneA": "Repeated Habit", "zoneB": "Finished Past", "answer": "A", "why": "'Each afternoon' shows repetition." },
+        { "sentence": "Fresh bread smells wonderful.", "zoneA": "Repeated Habit", "zoneB": "General Truth", "answer": "B", "why": "Describes a normal fact." }
+      ],
+      "transforms": [
+        { "cue": "Change 'I' to 'Lina'", "before": ["I", "walk", "to", "town"], "after": ["Lina", "walks", "to", "town"], "changed": [0, 1] },
+        { "cue": "Make this sentence negative", "before": ["She", "takes", "a", "train"], "after": ["She", "does", "not", "take", "a", "train"], "changed": [1, 2, 3] },
+        { "cue": "Turn into a question", "before": ["Lina", "visits", "her", "grandmother"], "after": ["Does", "Lina", "visit", "her", "grandmother?"], "changed": [0, 2] }
+      ],
+      "comprehensionItems": [
+        { "clip": 1, "question": "What time does Lina go to the bakery?", "options": ["Seven o'clock", "Nine o'clock", "Noon", "Midnight"], "correct": 0 },
+        { "clip": 1, "question": "How does Lina travel across town?", "options": ["By bus", "By plane", "By bicycle", "By boat"], "correct": 0 },
+        { "clip": 1, "question": "Who does Lina visit?", "options": ["Her grandmother", "Her teacher", "Her cousin", "Her doctor"], "correct": 0 },
+        { "clip": 1, "question": "Where do they sit?", "options": ["In the garden", "At a cinema", "In a library", "On a roof"], "correct": 0 }
+      ],
+      "quizItems": [
+        { "kind": "mcq", "prompt": "What does the baker give Lina?", "options": ["Fresh bread in a paper bag", "A glass of juice", "A newspaper"], "correct": 0 },
+        { "kind": "dropdown", "before": "Lina visits her grandmother every", "options": ["Sunday", "Tuesday", "Friday"], "answer": "Sunday", "after": "." },
+        { "kind": "mcq", "prompt": "What do Lina and her grandmother share?", "options": ["Sweet fruit", "Hot soup", "Cheese sandwiches"], "correct": 0 },
+        { "kind": "dropdown", "before": "The baker always has a friendly", "options": ["smile", "bus", "garden"], "answer": "smile", "after": "." }
+      ],
+      "bridgeSteps": [
+        { "before": "Lina", "answer": "walks", "after": "to the small bakery.", "choices": ["walks", "walk", "woke"] },
+        { "before": "The baker greets her with a", "answer": "friendly", "after": "smile.", "choices": ["friendly", "empty", "noisy"] },
+        { "before": "She takes a", "answer": "quiet", "after": "bus across town.", "choices": ["quiet", "heavy", "broken"] },
+        { "before": "They sit together in the", "answer": "garden", "after": ".", "choices": ["garden", "bakery", "street"] }
+      ],
+      "unscrambleItems": [
+        { "target": ["Lina", "walks", "to", "the", "bakery"], "hint": "Her morning trip" },
+        { "target": ["She", "buys", "fresh", "bread"], "hint": "Inside the paper bag" },
+        { "target": ["They", "sit", "in", "the", "garden"], "hint": "With her grandmother" }
+      ],
+      "trueFalseItems": [
+        { "statement": "Lina visits the bakery on Sundays.", "answer": true, "explain": "She goes every Sunday at seven." },
+        { "statement": "The baker looks angry.", "answer": false, "explain": "He greets her with a friendly smile." },
+        { "statement": "Lina drives a fast car across town.", "answer": false, "explain": "She takes a quiet bus." },
+        { "statement": "They enjoy sweet fruit in the garden.", "answer": true, "explain": "Yes, after breakfast." }
+      ],
+      "discussionQuestions": [
+        "What is your favourite Sunday routine?",
+        "Is there a bakery near your home?",
+        "How do you travel across your town?",
+        "Who do you like visiting at weekends?"
+      ],
+      "starterPhrases": ["Every Sunday, I usually …", "Near my street, there is …", "I like visiting … because …"],
+      "vocabulary": [
+        { "word": "bakery", "pos": "noun", "ipa": "ˈbeɪkəri", "definition": "A shop that bakes and sells bread and cakes.", "exampleSentence": "Fresh loaves smell wonderful in the _____.", "originLanguage": "Old English + French", "etymologyNote": "Root 'bake' from Old English bacan plus '-ery' place suffix.", "components": { "prefix": null, "root": "bake", "infix": null, "suffix": "-ery" }, "allMeanings": [{ "pos": "noun", "definition": "A shop selling fresh bread and pastries.", "example": "We bought rolls at the bakery.", "isPrimary": true }] },
+        { "word": "friendly", "pos": "adjective", "ipa": "ˈfrendli", "definition": "Kind, welcoming, and pleasant to others.", "exampleSentence": "A _____ smile makes visitors feel welcome.", "originLanguage": "Old English", "etymologyNote": "From freond ('friend') + -lic ('having the quality of').", "components": { "prefix": null, "root": "friend", "infix": null, "suffix": "-ly" }, "allMeanings": [{ "pos": "adjective", "definition": "Warm and kind toward people.", "example": "Our neighbours are very friendly.", "isPrimary": true }] },
+        { "word": "quiet", "pos": "adjective", "ipa": "ˈkwaɪət", "definition": "Making very little noise; peaceful.", "exampleSentence": "Early Sunday mornings are calm and _____.", "originLanguage": "Latin", "etymologyNote": "From Latin quietus meaning at rest or calm.", "components": { "prefix": null, "root": "quiet", "infix": null, "suffix": null }, "allMeanings": [{ "pos": "adjective", "definition": "Calm with little noise.", "example": "The library is quiet.", "isPrimary": true }, { "pos": "verb", "definition": "To make calmer or softer.", "example": "Music helped quiet the room.", "isPrimary": false }] },
+        { "word": "share", "pos": "verb", "ipa": "ʃeə", "definition": "To divide or enjoy something together with someone.", "exampleSentence": "Good friends _____ food and stories.", "originLanguage": "Old English", "etymologyNote": "From scearu, meaning a portion or cut piece.", "components": { "prefix": null, "root": "share", "infix": null, "suffix": null }, "allMeanings": [{ "pos": "verb", "definition": "To enjoy or split something with others.", "example": "Let's share the fruit.", "isPrimary": true }, { "pos": "noun", "definition": "One person's portion of a whole.", "example": "Everyone got a fair share.", "isPrimary": false }] }
+      ]
+    },
+    "starter_a2": {
+      "lessonId": "starter_a2",
+      "TITLE": "The Coastal Museum Garden",
+      "CEFR_LEVEL": "A2",
+      "THEME": "Travel, Museums & Contrast",
+      "learningPointName": "Although & Comparatives",
+      "learningPointProfile": "grammar_syntax",
+      "sourceMode": "starter",
+      "sourceTitle": "AI Learning Starter Library (A2)",
+      "citations": [{ "title": "AI Learning A2 Starter Curriculum", "uri": "https://ailearning.world/starter-library" }],
+      "Main_Text": [
+        "The coastal road to the town museum is narrower than the main highway, yet travellers prefer it because the sea breeze feels fresher and the cliffs look dramatic.",
+        "Although the museum's upper gallery is closed for repairs until Friday, visitors can still wander through the sculpture garden free of charge and sketch beside old olive trees."
+      ],
+      "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
+      "evocation": { "welcomeScript": "Welcome! Notice how we compare two routes and balance good news with a small obstacle using 'although'.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "formSection": {
+        "profile": "grammar_syntax",
+        "headline": "Contrast & Comparison Blueprint",
+        "views": [
+          { "key": "comp", "label": "Comparative (-er + than)", "formula": "adj + -er + than", "chips": [{ "text": "The coastal road is", "role": "subj" }, { "text": "narrower than", "role": "verb" }, { "text": "the highway.", "role": "obj" }], "examples": [] },
+          { "key": "although", "label": "Although Clause", "formula": "Although [obstacle], [positive result]", "chips": [{ "text": "Although", "role": "aux" }, { "text": "the gallery is closed,", "role": "subj" }, { "text": "the garden is open.", "role": "obj" }], "examples": [] }
+        ]
+      },
+      "meaningSection": {
+        "profile": "grammar_syntax",
+        "stops": [
+          { "label": "Comparing Roads", "tense": "Comparative", "sentence": "The sea road is narrower than the highway.", "note": "Balances two qualities directly." },
+          { "label": "Unexpected Contrast", "tense": "Although", "sentence": "Although the gallery is closed, the garden is free.", "note": "Signals a pleasant surprise after a limitation." },
+          { "label": "Travel Choice", "tense": "Because", "sentence": "Travellers prefer the cliff route.", "note": "Explains preference clearly." }
+        ],
+        "registerVariants": ["Though it's closed inside, the garden is open.", "Although the upper hall is shut, outside access remains free.", "Despite interior repairs, guests may enjoy the grounds."]
+      },
+      "practiceFormItems": [
+        { "before": "The coastal lane is", "answer": "narrower", "after": "than the highway.", "choices": ["narrower", "narrowest", "narrow"], "why": "Comparing two roads uses '-er than'." },
+        { "before": "", "answer": "Although", "after": "it rained, we enjoyed the garden.", "choices": ["Although", "Because", "Than"], "why": "'Although' introduces a contrast." },
+        { "before": "The ocean air feels", "answer": "fresher", "after": "near the cliffs.", "choices": ["fresher", "fresh", "more fresh"], "why": "One-syllable adjectives take '-er'." },
+        { "before": "Visitors can enter", "answer": "free", "after": "of charge.", "choices": ["free", "freely", "freeness"], "why": "Fixed phrase: 'free of charge'." }
+      ],
+      "practiceMeaningCards": [
+        { "sentence": "Although tickets usually cost £10, today the garden is free.", "zoneA": "Surprising Contrast", "zoneB": "Direct Cause", "answer": "A", "why": "'Although' contrasts the usual price with today's free entry." },
+        { "sentence": "Travellers choose this road because the cliffs are lovely.", "zoneA": "Surprising Contrast", "zoneB": "Direct Reason", "answer": "B", "why": "'Because' gives the reason." },
+        { "sentence": "The garden feels calmer than the busy street.", "zoneA": "Comparison", "zoneB": "Past Event", "answer": "A", "why": "Compares calmness of two places." },
+        { "sentence": "Repairs will continue until Friday.", "zoneA": "Time Limit", "zoneB": "Comparison", "answer": "A", "why": "'Until Friday' marks when repairs end." }
+      ],
+      "transforms": [
+        { "cue": "Compare the two roads with 'narrower'", "before": ["The", "coastal", "road", "is", "narrow"], "after": ["The", "coastal", "road", "is", "narrower", "than", "the", "highway"], "changed": [4, 5, 6, 7] },
+        { "cue": "Start with 'Although'", "before": ["The", "hall", "is", "closed,", "the", "garden", "is", "open"], "after": ["Although", "the", "hall", "is", "closed,", "the", "garden", "is", "open"], "changed": [0] },
+        { "cue": "Make 'fresh' comparative", "before": ["The", "breeze", "is", "fresh"], "after": ["The", "breeze", "is", "fresher"], "changed": [3] }
+      ],
+      "comprehensionItems": [
+        { "clip": 1, "question": "Why do travellers like the coastal road?", "options": ["Fresher sea breeze and cliff views", "Faster speed limit", "More petrol stations", "Shorter tunnels"], "correct": 0 },
+        { "clip": 1, "question": "When do repairs finish?", "options": ["Friday", "Monday", "Saturday", "Next year"], "correct": 0 },
+        { "clip": 1, "question": "How much does the sculpture garden cost right now?", "options": ["Nothing (free)", "Five pounds", "Ten pounds", "Half price"], "correct": 0 },
+        { "clip": 1, "question": "What trees grow in the garden?", "options": ["Olive trees", "Pine trees", "Bamboo", "Apple trees"], "correct": 0 }
+      ],
+      "quizItems": [
+        { "kind": "mcq", "prompt": "Which part of the museum is closed?", "options": ["The upper gallery", "The ticket gate", "The sculpture garden"], "correct": 0 },
+        { "kind": "dropdown", "before": "The coastal road is", "options": ["narrower", "wider", "heavier"], "answer": "narrower", "after": "than the highway." },
+        { "kind": "mcq", "prompt": "What can guests do beside the trees?", "options": ["Sketch artwork", "Drive cars", "Paint walls"], "correct": 0 },
+        { "kind": "dropdown", "before": "Visitors wander through the", "options": ["sculpture", "highway", "repair"], "answer": "sculpture", "after": "garden." }
+      ],
+      "bridgeSteps": [
+        { "before": "The coastal road is", "answer": "narrower", "after": "than the highway.", "choices": ["narrower", "cheaper", "louder"] },
+        { "before": "Travellers enjoy the", "answer": "dramatic", "after": "cliffs.", "choices": ["dramatic", "broken", "plastic"] },
+        { "before": "The gallery is closed for", "answer": "repairs", "after": "until Friday.", "choices": ["repairs", "concerts", "dinners"] },
+        { "before": "Guests may enter free of", "answer": "charge", "after": ".", "choices": ["charge", "clock", "bridge"] }
+      ],
+      "unscrambleItems": [
+        { "target": ["Although", "closed", "the", "garden", "stays", "open"], "hint": "Contrast clause" },
+        { "target": ["The", "sea", "breeze", "feels", "fresher"], "hint": "Coastal air" },
+        { "target": ["Visitors", "sketch", "beside", "olive", "trees"], "hint": "Activity outside" }
+      ],
+      "trueFalseItems": [
+        { "statement": "The coastal road is wider than the highway.", "answer": false, "explain": "It is narrower than the highway." },
+        { "statement": "The upper gallery is being repaired.", "answer": true, "explain": "Repairs last until Friday." },
+        { "statement": "Guests must pay extra for the sculpture garden.", "answer": false, "explain": "It is free of charge." },
+        { "statement": "People can draw pictures in the garden.", "answer": true, "explain": "Yes, they can sketch beside olive trees." }
+      ],
+      "discussionQuestions": [
+        "Do you prefer fast highways or scenic coastal roads?",
+        "What outdoor places in your city are free to visit?",
+        "Have you ever visited a museum garden?",
+        "What makes a place feel peaceful?"
+      ],
+      "starterPhrases": ["Although it takes longer, I prefer …", "Compared to the highway, …", "Visitors can … without paying."],
+      "vocabulary": [
+        { "word": "narrow", "pos": "adjective", "ipa": "ˈnærəʊ", "definition": "Measuring a small distance from one side to the other.", "exampleSentence": "Old village lanes are often very _____.", "originLanguage": "Old English", "etymologyNote": "From Old English nearu, meaning tight or confined.", "components": { "prefix": null, "root": "narrow", "infix": null, "suffix": null }, "allMeanings": [{ "pos": "adjective", "definition": "Not wide.", "example": "A narrow path.", "isPrimary": true }, { "pos": "verb", "definition": "To become less wide or focused.", "example": "Narrow your search choices.", "isPrimary": false }] },
+        { "word": "sculpture", "pos": "noun", "ipa": "ˈskʌlptʃə", "definition": "A three-dimensional artwork carved or shaped from stone, wood, or metal.", "exampleSentence": "A bronze _____ stands near the fountain.", "originLanguage": "Latin", "etymologyNote": "From Latin sculpere ('to carve') + -tura ('result of').", "components": { "prefix": null, "root": "sculpt", "infix": null, "suffix": "-ure" }, "allMeanings": [{ "pos": "noun", "definition": "3D carved or shaped art.", "example": "We admired the marble sculpture.", "isPrimary": true }] },
+        { "word": "repair", "pos": "noun", "ipa": "rɪˈpeə", "definition": "Work done to fix something broken or worn.", "exampleSentence": "The roof needed urgent _____ after the storm.", "originLanguage": "Latin + Old French", "etymologyNote": "From Latin re- ('back/again') + parare ('make ready').", "components": { "prefix": "re-", "root": "pair", "infix": null, "suffix": null }, "allMeanings": [{ "pos": "noun", "definition": "The act of fixing something.", "example": "Closed for repairs.", "isPrimary": true }, { "pos": "verb", "definition": "To mend or restore.", "example": "Can you repair this chair?", "isPrimary": false }] },
+        { "word": "wander", "pos": "verb", "ipa": "ˈwɒndə", "definition": "To walk slowly in a relaxed way without hurrying.", "exampleSentence": "On Sundays we like to _____ through the park.", "originLanguage": "Old English", "etymologyNote": "From wandrian, related to turning or winding paths.", "components": { "prefix": null, "root": "wander", "infix": null, "suffix": null }, "allMeanings": [{ "pos": "verb", "definition": "To stroll casually.", "example": "Tourists wander past the stalls.", "isPrimary": true }, { "pos": "verb", "definition": "To lose focus mentally.", "example": "My thoughts began to wander.", "isPrimary": false }] }
+      ]
+    },
+    "starter_b1": {
+      "lessonId": "starter_b1",
+      "TITLE": "Balancing Work and Life Outdoors",
+      "CEFR_LEVEL": "B1",
+      "THEME": "Modern Work & Wellbeing",
+      "learningPointName": "Second Conditional (Hypothetical)",
+      "learningPointProfile": "grammar_tense",
+      "sourceMode": "starter",
+      "sourceTitle": "AI Learning Starter Library (B1)",
+      "citations": [{ "title": "AI Learning B1 Starter Curriculum", "uri": "https://ailearning.world/starter-library" }],
+      "Main_Text": [
+        "Remote work initially promised extra leisure hours, yet surveys suggest many staff actually log longer evenings because the boundary between home and office becomes unclear.",
+        "If more companies designed strict log-off rules, employees would protect their rest, reduce burnout, and spend genuine energy on hobbies, exercise, and local community projects."
+      ],
+      "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
+      "evocation": { "welcomeScript": "Welcome! Today we explore work-life balance and use the second conditional to imagine healthier workplace habits.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "formSection": {
+        "profile": "grammar_tense",
+        "headline": "Second Conditional: If + Past Simple, would + base verb",
+        "views": [
+          { "key": "hyp", "label": "Imaginary Rule", "formula": "If + subject + past simple, subject + would + verb", "chips": [{ "text": "If companies designed", "role": "aux" }, { "text": "log-off rules,", "role": "subj" }, { "text": "staff would rest.", "role": "verb" }], "examples": [] },
+          { "key": "neg", "label": "Negative Condition", "formula": "If + didn't + verb, wouldn't + verb", "chips": [{ "text": "If boundaries didn't blur,", "role": "subj" }, { "text": "people wouldn't overwork.", "role": "verb" }], "examples": [] }
+        ]
+      },
+      "meaningSection": {
+        "profile": "grammar_tense",
+        "stops": [
+          { "label": "Current Reality", "tense": "Present", "sentence": "Work and home boundaries often blur.", "note": "What happens right now." },
+          { "label": "Imagined Change", "tense": "If + Past Simple", "sentence": "If employers set strict log-off times…", "note": "Past tense here expresses an imaginary condition, not past time!" },
+          { "label": "Expected Benefit", "tense": "would + verb", "sentence": "…workers would reduce burnout.", "note": "Shows the likely result of that change." }
+        ],
+        "registerVariants": ["If they cut emails at six, we'd relax.", "If employers enforced cut-off hours, staff would recover better.", "Were organisations to institute strict disconnection policies, burnout would decline."]
+      },
+      "practiceFormItems": [
+        { "before": "If I", "answer": "had", "after": "more time, I would join a rowing club.", "choices": ["had", "have", "would have"], "why": "The 'if' clause takes past simple." },
+        { "before": "Workers", "answer": "would protect", "after": "their evenings if calls stopped.", "choices": ["would protect", "protected", "protect"], "why": "The result clause takes 'would + verb'." },
+        { "before": "If boundaries", "answer": "were", "after": "clearer, stress would drop.", "choices": ["were", "are", "be"], "why": "'Were' is standard in second conditional." },
+        { "before": "What would you", "answer": "do", "after": "with an extra hour daily?", "choices": ["do", "did", "done"], "why": "After 'would', keep the base verb." }
+      ],
+      "practiceMeaningCards": [
+        { "sentence": "If offices banned late emails, teams would sleep better.", "zoneA": "Hypothetical Result", "zoneB": "Habitual Past", "answer": "A", "why": "Imagining a policy that does not yet exist." },
+        { "sentence": "Last year, our team finished at five every Friday.", "zoneA": "Hypothetical Result", "zoneB": "Real Past", "answer": "B", "why": "'Last year' describes an actual past routine." },
+        { "sentence": "If I lived near the coast, I would swim daily.", "zoneA": "Hypothetical Now", "zoneB": "Real Past", "answer": "A", "why": "Imaginary present situation." },
+        { "sentence": "Clear schedules reduce avoidable fatigue.", "zoneA": "General Principle", "zoneB": "Hypothetical", "answer": "A", "why": "A factual observation without 'if/would'." }
+      ],
+      "transforms": [
+        { "cue": "Make this a hypothetical second conditional", "before": ["Firms", "set", "rules,", "so", "staff", "relax"], "after": ["If", "firms", "set", "rules,", "staff", "would", "relax"], "changed": [0, 3, 5] },
+        { "cue": "Swap 'will' for 'would' in imaginary tone", "before": ["If", "we", "leave", "early,", "we", "will", "walk"], "after": ["If", "we", "left", "early,", "we", "would", "walk"], "changed": [2, 5] },
+        { "cue": "Make the result negative", "before": ["Employees", "would", "feel", "burnout"], "after": ["Employees", "would", "not", "feel", "burnout"], "changed": [2] }
+      ],
+      "comprehensionItems": [
+        { "clip": 1, "question": "Why did remote workers sometimes work longer?", "options": ["Home and work boundaries blurred", "Offices had no desks", "Electricity failed daily", "Transport disappeared"], "correct": 0 },
+        { "clip": 1, "question": "What could reduce employee burnout?", "options": ["Strict log-off rules", "Longer Friday meetings", "Smaller screens", "More night shifts"], "correct": 0 },
+        { "clip": 1, "question": "What might healthier employees invest energy into?", "options": ["Hobbies, exercise, and community projects", "Extra overtime", "Deleting calendars", "Moving cities"], "correct": 0 },
+        { "clip": 1, "question": "What did remote work originally promise?", "options": ["Extra leisure hours", "Free flights", "Three-day weeks", "Longer commutes"], "correct": 0 }
+      ],
+      "quizItems": [
+        { "kind": "mcq", "prompt": "What does 'boundary' mean here?", "options": ["A clear dividing line between work and private life", "A metal office desk", "An extra holiday bonus"], "correct": 0 },
+        { "kind": "dropdown", "before": "Strict rules help workers", "options": ["reduce", "increase", "ignore"], "answer": "reduce", "after": "burnout." },
+        { "kind": "mcq", "prompt": "When did the problem arise?", "options": ["As remote work grew common", "Before computers existed", "Only during winter"], "correct": 0 },
+        { "kind": "dropdown", "before": "If companies protected rest, staff would", "options": ["spend", "spent", "spending"], "answer": "spend", "after": "time outdoors." }
+      ],
+      "bridgeSteps": [
+        { "before": "Surveys show home and office", "answer": "boundaries", "after": "often blur.", "choices": ["boundaries", "suitcases", "recipes"] },
+        { "before": "Clear rest periods help", "answer": "reduce", "after": "daily stress.", "choices": ["reduce", "multiply", "invent"] },
+        { "before": "If employers acted, workers would", "answer": "protect", "after": "their evenings.", "choices": ["protect", "forget", "scatter"] },
+        { "before": "People have more", "answer": "genuine", "after": "energy for hobbies.", "choices": ["genuine", "fragile", "silent"] }
+      ],
+      "unscrambleItems": [
+        { "target": ["Boundaries", "between", "home", "and", "work", "blur"], "hint": "Modern remote challenge" },
+        { "target": ["Clear", "rules", "would", "protect", "rest"], "hint": "Conditional result" },
+        { "target": ["Staff", "could", "join", "local", "projects"], "hint": "Community outcome" }
+      ],
+      "trueFalseItems": [
+        { "statement": "Remote work always guarantees shorter hours.", "answer": false, "explain": "Many workers actually log longer evenings." },
+        { "statement": "Clear log-off rules could help prevent burnout.", "answer": true, "explain": "Yes, protecting rest lowers burnout." },
+        { "statement": "Hobbies and exercise are part of genuine rest.", "answer": true, "explain": "The passage recommends both." },
+        { "statement": "The author bans all computers at home.", "answer": false, "explain": "The focus is on balanced rules, not bans." }
+      ],
+      "discussionQuestions": [
+        "If your job had a strict 6 p.m. cut-off, how would you spend the evening?",
+        "Why is separating study space from rest space helpful?",
+        "Would you prefer hybrid work or full-time office work?"
+      ],
+      "starterPhrases": ["If I had an extra hour each evening, I would …", "In my experience, blurred boundaries cause …", "One practical rule might be …"],
+      "vocabulary": [
+        { "word": "boundary", "pos": "noun", "ipa": "ˈbaʊndri", "definition": "A line or limit marking where one area or role ends.", "exampleSentence": "Setting a clear _____ keeps evenings restful.", "originLanguage": "Old French + Latin", "etymologyNote": "From Medieval Latin bodina ('limit') via Anglo-French bounde.", "components": { "prefix": null, "root": "bound", "infix": null, "suffix": "-ary" }, "allMeanings": [{ "pos": "noun", "definition": "A physical border or personal limit.", "example": "Respect time boundaries.", "isPrimary": true }] },
+        { "word": "reduce", "pos": "verb", "ipa": "rɪˈdjuːs", "definition": "To make smaller in size, amount, or intensity.", "exampleSentence": "Walking daily can _____ stress levels.", "originLanguage": "Latin", "etymologyNote": "From Latin re- ('back') + ducere ('lead/bring').", "components": { "prefix": "re-", "root": "duce", "infix": null, "suffix": null }, "allMeanings": [{ "pos": "verb", "definition": "To lower or decrease something.", "example": "Reduce waste at school.", "isPrimary": true }] },
+        { "word": "leisure", "pos": "noun", "ipa": "ˈleʒə", "definition": "Free time spent away from work or required duties.", "exampleSentence": "Reading novels is my favourite _____ activity.", "originLanguage": "Latin + Old French", "etymologyNote": "From Latin licere ('to be permitted'), via French leisir.", "components": { "prefix": null, "root": "leis", "infix": null, "suffix": "-ure" }, "allMeanings": [{ "pos": "noun", "definition": "Unstructured free time for enjoyment.", "example": "We need time for leisure.", "isPrimary": true }] },
+        { "word": "genuine", "pos": "adjective", "ipa": "ˈdʒenjuɪn", "definition": "Real, authentic, and sincerely felt.", "exampleSentence": "He showed _____ interest in helping neighbours.", "originLanguage": "Latin", "etymologyNote": "From Latin genuinus, meaning natural or innate.", "components": { "prefix": null, "root": "genu", "infix": null, "suffix": "-ine" }, "allMeanings": [{ "pos": "adjective", "definition": "Authentic and sincere.", "example": "A genuine smile.", "isPrimary": true }] }
+      ]
+    },
+    "starter_b2": {
+      "lessonId": "starter_b2",
+      "TITLE": "Clarity in the Age of Outrage",
+      "CEFR_LEVEL": "B2",
+      "THEME": "Media Literacy & Public Debate",
+      "learningPointName": "Negative Inversion (Not only…)",
+      "learningPointProfile": "grammar_syntax",
+      "sourceMode": "starter",
+      "sourceTitle": "AI Learning Starter Library (B2)",
+      "citations": [{ "title": "AI Learning B2 Starter Curriculum", "uri": "https://ailearning.world/starter-library" }],
+      "Main_Text": [
+        "Media critics argue that algorithmic feeds optimise for rapid outrage rather than nuance, inadvertently elevating polarising voices while quietly sidelining measured, evidence-based debate.",
+        "Not only did independent community newsletters regain reader trust, but they also demonstrated that lucid journalism can thrive without manipulative clickbait."
+      ],
+      "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
+      "evocation": { "welcomeScript": "Welcome! Today we examine attention-driven media and practise formal negative inversion such as 'Not only did…'.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "formSection": {
+        "profile": "grammar_syntax",
+        "headline": "Negative Inversion Blueprint",
+        "views": [
+          { "key": "not_only", "label": "Not only + Aux + Subject", "formula": "Not only + did/do/have + subject + verb, but also…", "chips": [{ "text": "Not only", "role": "aux" }, { "text": "did newsletters", "role": "subj" }, { "text": "regain trust,", "role": "verb" }, { "text": "but they also thrived.", "role": "obj" }], "examples": [] },
+          { "key": "seldom", "label": "Rarely / Seldom", "formula": "Rarely + auxiliary + subject + base verb", "chips": [{ "text": "Rarely", "role": "aux" }, { "text": "do loud feeds", "role": "subj" }, { "text": "reward patience.", "role": "verb" }], "examples": [] }
+        ]
+      },
+      "meaningSection": {
+        "profile": "grammar_syntax",
+        "stops": [
+          { "label": "Standard Order", "tense": "Neutral", "sentence": "Newsletters regained trust and proved sustainable.", "note": "Clear everyday statement." },
+          { "label": "Fronted Emphasis", "tense": "Inversion", "sentence": "Not only did newsletters regain trust, but they thrived.", "note": "Inverting subject and auxiliary adds dramatic punch." },
+          { "label": "Editorial Tone", "tense": "Rhetoric", "sentence": "Seldom have readers valued lucid reporting more.", "note": "Highlights contrast in essays and journalism." }
+        ],
+        "registerVariants": ["They regained trust and made money too.", "Not only did they earn trust, they proved viable.", "Rarely has lucid local journalism mattered more."]
+      },
+      "practiceFormItems": [
+        { "before": "Not only", "answer": "did they meet", "after": "the deadline, but costs stayed low.", "choices": ["did they meet", "they met", "met they"], "why": "After fronted 'Not only', invert auxiliary + subject." },
+        { "before": "Rarely", "answer": "do headlines", "after": "capture subtle context.", "choices": ["do headlines", "headlines do", "are headlines"], "why": "'Rarely' at the front triggers inversion." },
+        { "before": "Little", "answer": "did readers", "after": "realise how feeds ranked posts.", "choices": ["did readers", "readers did", "had readers"], "why": "'Little did [subject] realise' is a classic inversion." },
+        { "before": "Her essay was remarkably", "answer": "lucid", "after": "and balanced.", "choices": ["lucid", "lucidly", "elucidate"], "why": "Adjective required after 'was'." }
+      ],
+      "practiceMeaningCards": [
+        { "sentence": "Not only did engagement fall, it fragmented.", "zoneA": "Inverted Emphasis", "zoneB": "Standard Order", "answer": "A", "why": "Fronted negative adverbial emphasises dual impact." },
+        { "sentence": "Measured voices often lose visibility in fast feeds.", "zoneA": "Inverted Emphasis", "zoneB": "Standard Statement", "answer": "B", "why": "Normal subject-verb order." },
+        { "sentence": "Seldom has calm analysis felt so refreshing.", "zoneA": "Inverted Emphasis", "zoneB": "Question", "answer": "A", "why": "Inversion here is a rhetorical statement, not a question." },
+        { "sentence": "Readers subscribe for depth rather than noise.", "zoneA": "Standard Reason", "zoneB": "Inverted Emphasis", "answer": "A", "why": "Subject precedes verb normally." }
+      ],
+      "transforms": [
+        { "cue": "Invert with 'Not only' at the start", "before": ["Newsletters", "rebuilt", "trust", "and", "grew"], "after": ["Not", "only", "did", "newsletters", "rebuild", "trust,", "they", "grew"], "changed": [0, 1, 2, 3, 4] },
+        { "cue": "Invert with 'Rarely'", "before": ["Feeds", "reward", "patient", "nuance", "rarely"], "after": ["Rarely", "do", "feeds", "reward", "patient", "nuance"], "changed": [0, 1] },
+        { "cue": "Replace 'clear' with 'lucid'", "before": ["Lucid", "writing", "builds", "trust"], "after": ["Lucid", "journalism", "earns", "trust"], "changed": [1, 2] }
+      ],
+      "comprehensionItems": [
+        { "clip": 1, "question": "What do algorithmic feeds tend to reward?", "options": ["Rapid outrage", "Silent archives", "Long footnotes", "Offline mail"], "correct": 0 },
+        { "clip": 1, "question": "Which voices get pushed aside?", "options": ["Measured, evidence-based debate", "Breaking sports alerts", "Weather forecasts", "Paid advertisements"], "correct": 0 },
+        { "clip": 1, "question": "What succeeded without clickbait?", "options": ["Community newsletters", "Loud pop-ups", "Autoplay rumours", "Anonymous polls"], "correct": 0 },
+        { "clip": 1, "question": "What style wins back reader trust?", "options": ["Lucid journalism", "Vague sensationalism", "All-caps headlines", "Hidden citations"], "correct": 0 }
+      ],
+      "quizItems": [
+        { "kind": "mcq", "prompt": "What does 'sidelining' suggest?", "options": ["Pushing something out of main attention", "Printing thicker paper", "Drawing blue margins"], "correct": 0 },
+        { "kind": "dropdown", "before": "Not only did writers regain", "options": ["trust", "outrage", "noise"], "answer": "trust", "after": ", but readers stayed loyal." },
+        { "kind": "mcq", "prompt": "If journalism is 'lucid', it is:", "options": ["Clear and easy to follow", "Deliberately confusing", "Secretly sponsored"], "correct": 0 },
+        { "kind": "dropdown", "before": "Complex issues require", "options": ["nuance", "clickbait", "panic"], "answer": "nuance", "after": "rather than slogans." }
+      ],
+      "bridgeSteps": [
+        { "before": "Outrage steals space from quiet", "answer": "nuance", "after": ".", "choices": ["nuance", "traffic", "batteries"] },
+        { "before": "Polarising clips risk", "answer": "sidelining", "after": "careful experts.", "choices": ["sidelining", "decorating", "printing"] },
+        { "before": "Readers welcome", "answer": "lucid", "after": "explanations.", "choices": ["lucid", "muddy", "noisy"] },
+        { "before": "Not only did trust grow, it", "answer": "thrived", "after": ".", "choices": ["thrived", "vanished", "stalled"] }
+      ],
+      "unscrambleItems": [
+        { "target": ["Not", "only", "did", "trust", "return"], "hint": "Inversion opening" },
+        { "target": ["Lucid", "journalism", "avoids", "cheap", "outrage"], "hint": "Core theme" },
+        { "target": ["Measured", "debate", "requires", "patient", "nuance"], "hint": "Balanced discussion" }
+      ],
+      "trueFalseItems": [
+        { "statement": "Algorithmic feeds always prioritise subtle nuance.", "answer": false, "explain": "Critics note they optimise for outrage." },
+        { "statement": "Independent newsletters proved clarity can still succeed.", "answer": true, "explain": "They rebuilt trust without clickbait." },
+        { "statement": "Inversion changes 'Not only newsletters rebuilt' into 'Not only did newsletters rebuild'.", "answer": true, "explain": "Auxiliary precedes subject." },
+        { "statement": "Sidelining means promoting to the front page.", "answer": false, "explain": "It means pushing aside." }
+      ],
+      "discussionQuestions": [
+        "How can readers spot outrage bait before sharing an article?",
+        "What qualities make journalism feel trustworthy to you?",
+        "Do shorter posts help or hurt nuanced topics?"
+      ],
+      "starterPhrases": ["Not only does clear writing clarify facts, but …", "In digital feeds, nuance often …", "Rather than chasing clicks, …"],
+      "vocabulary": [
+        { "word": "nuance", "pos": "noun", "ipa": "ˈnjuːɑːns", "definition": "A subtle difference in meaning, tone, or detail.", "exampleSentence": "Good translators capture every _____ of the speech.", "originLanguage": "Latin + French", "etymologyNote": "From French nuer ('to shade colours'), ultimately Latin nubes ('cloud').", "components": { "prefix": null, "root": "nu", "infix": null, "suffix": "-ance" }, "allMeanings": [{ "pos": "noun", "definition": "Subtle shade of meaning or expression.", "example": "Political debates need nuance.", "isPrimary": true }] },
+        { "word": "lucid", "pos": "adjective", "ipa": "ˈluːsɪd", "definition": "Expressed clearly so complex ideas become easy to grasp.", "exampleSentence": "She offered a _____ summary of tax reform.", "originLanguage": "Latin", "etymologyNote": "From Latin lucidus ('bright, shining, clear'), root lux ('light').", "components": { "prefix": null, "root": "luc", "infix": null, "suffix": "-id" }, "allMeanings": [{ "pos": "adjective", "definition": "Crystal clear in expression or thought.", "example": "Lucid prose.", "isPrimary": true }] },
+        { "word": "polarise", "pos": "verb", "ipa": "ˈpəʊləraɪz", "definition": "To divide people into two sharply opposing camps.", "exampleSentence": "Sensational claims can _____ neighbours overnight.", "originLanguage": "Greek + Latin", "etymologyNote": "From Greek polos ('axis/pole') + -ise ('make into').", "components": { "prefix": null, "root": "polar", "infix": null, "suffix": "-ise" }, "allMeanings": [{ "pos": "verb", "definition": "To split opinion into opposite extremes.", "example": "The debate polarised voters.", "isPrimary": true }] },
+        { "word": "inadvertently", "pos": "adverb", "ipa": "ˌɪnədˈvɜːtəntli", "definition": "Unintentionally; without realising the side effect.", "exampleSentence": "A hurried reply _____ offended a colleague.", "originLanguage": "Latin", "etymologyNote": "in- ('not') + ad- ('toward') + vertere ('turn'): without turning attention.", "components": { "prefix": "in-", "root": "advert", "infix": "-ent-", "suffix": "-ly" }, "allMeanings": [{ "pos": "adverb", "definition": "By accident rather than plan.", "example": "He inadvertently locked the keys inside.", "isPrimary": true }] }
+      ]
+    },
+    "starter_c1": {
+      "lessonId": "starter_c1",
+      "TITLE": "Vernacular Architecture & Passive Cooling",
+      "CEFR_LEVEL": "C1",
+      "THEME": "Sustainable Cities & Engineering",
+      "learningPointName": "Inverted Conditionals (Should / Were)",
+      "learningPointProfile": "grammar_syntax",
+      "sourceMode": "starter",
+      "sourceTitle": "AI Learning Starter Library (C1)",
+      "citations": [{ "title": "AI Learning C1 Starter Curriculum", "uri": "https://ailearning.world/starter-library" }],
+      "Main_Text": [
+        "While vernacular courtyard houses often appear modest beside steel towers, their limewashed walls and wind-catching chimneys embody centuries of empirical climate adaptation.",
+        "Should municipal planners incorporate those passive-cooling geometries into contemporary housing, urban districts could curb peak electricity demand without exacerbating heat-island stress."
+      ],
+      "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
+      "evocation": { "welcomeScript": "Welcome! Explore passive climate design while mastering formal inverted conditionals with 'Should' and 'Were'.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "formSection": {
+        "profile": "grammar_syntax",
+        "headline": "Formal Inverted Conditionals",
+        "views": [
+          { "key": "should", "label": "Should + Subject + Verb", "formula": "Should [subject] + [base verb], [result]", "chips": [{ "text": "Should planners", "role": "aux" }, { "text": "adopt passive vents,", "role": "verb" }, { "text": "energy bills drop.", "role": "obj" }], "examples": [] },
+          { "key": "were", "label": "Were + Subject + to + Verb", "formula": "Were [subject] + to [verb], [would + verb]", "chips": [{ "text": "Were towers", "role": "aux" }, { "text": "to copy courtyards,", "role": "verb" }, { "text": "shade would improve.", "role": "obj" }], "examples": [] }
+        ]
+      },
+      "meaningSection": {
+        "profile": "grammar_syntax",
+        "stops": [
+          { "label": "Policy Possibility", "tense": "Should + V", "sentence": "Should planners adapt these vents, peak load falls.", "note": "Formal replacement for 'If planners happen to adapt'." },
+          { "label": "Strategic Design", "tense": "Were to", "sentence": "Were cities to prioritise shade, streets would cool.", "note": "Elevated hypothetical framing for proposals." },
+          { "label": "Counterfactual", "tense": "Had + S + V3", "sentence": "Had glass facades not replaced courtyards, heat stress would be milder.", "note": "Reflects on past urban choices." }
+        ],
+        "registerVariants": ["If city teams copy old vents, they save power.", "Should planners adopt passive chimneys, demand would ease.", "Were municipalities to reinstate vernacular shading, ambient heat would decline."]
+      },
+      "practiceFormItems": [
+        { "before": "", "answer": "Should", "after": "funding be approved, trials start next spring.", "choices": ["Should", "If should", "Had"], "why": "Omit 'if' and invert 'Should + subject + base verb'." },
+        { "before": "Were architects", "answer": "to widen", "after": "courtyards, airflow would improve.", "choices": ["to widen", "widening", "widened"], "why": "Pattern: 'Were + subject + to-infinitive'." },
+        { "before": "", "answer": "Had", "after": "builders kept thick walls, rooms stayed cool.", "choices": ["Had", "Should", "Were"], "why": "Third conditional inversion uses 'Had'." },
+        { "before": "Poor ventilation merely", "answer": "exacerbates", "after": "summer discomfort.", "choices": ["exacerbates", "pacifies", "verifies"], "why": "'Exacerbates' means worsens an existing problem." }
+      ],
+      "practiceMeaningCards": [
+        { "sentence": "Should temperatures climb further, passive shafts remain vital.", "zoneA": "Formal Possible Future", "zoneB": "Past Regret", "answer": "A", "why": "'Should + verb' signals a plausible future contingency." },
+        { "sentence": "Had planners preserved breezes, fewer units would need chillers.", "zoneA": "Formal Future", "zoneB": "Past Counterfactual", "answer": "B", "why": "'Had + past participle' reflects on what was not done." },
+        { "sentence": "Were new estates to include shaded colonnades, pedestrians would linger.", "zoneA": "Formal Hypothetical", "zoneB": "Direct Command", "answer": "A", "why": "'Were + subject + to' is a formal hypothetical." },
+        { "sentence": "Empirical measurements confirm a four-degree drop inside.", "zoneA": "Observed Evidence", "zoneB": "Pure Guess", "answer": "A", "why": "'Empirical' denotes tested real-world evidence." }
+      ],
+      "transforms": [
+        { "cue": "Invert 'If planners adopt' into formal C1 style", "before": ["If", "planners", "adopt", "courtyards,", "cities", "cool"], "after": ["Should", "planners", "adopt", "courtyards,", "cities", "cool"], "changed": [0] },
+        { "cue": "Invert with 'Were'", "before": ["If", "towers", "used", "shade,", "streets", "would", "cool"], "after": ["Were", "towers", "to", "use", "shade,", "streets", "would", "cool"], "changed": [0, 2, 3] },
+        { "cue": "Replace 'make worse' with 'exacerbate'", "before": ["Glass", "makes", "heat", "worse"], "after": ["Glass", "exacerbates", "heat"], "changed": [1, 3] }
+      ],
+      "comprehensionItems": [
+        { "clip": 1, "question": "What do wind-catching chimneys represent?", "options": ["Centuries of empirical climate adaptation", "Decorative Victorian fashion", "Short-term steel scaffolding", "Subway ventilation errors"], "correct": 0 },
+        { "clip": 1, "question": "What benefit follows adopting passive geometries?", "options": ["Curbing peak electricity demand", "Increasing glass glare", "Removing courtyards", "Doubling cooling bills"], "correct": 0 },
+        { "clip": 1, "question": "Why might vernacular homes look deceptive at first?", "options": ["Their modest exterior conceals sophisticated cooling", "They lack roofs", "They have no walls", "They forbid windows"], "correct": 0 },
+        { "clip": 1, "question": "What urban hazard is mentioned?", "options": ["Heat-island stress", "Tidal erosion", "Snow drifts", "Traffic tunnels"], "correct": 0 }
+      ],
+      "quizItems": [
+        { "kind": "mcq", "prompt": "What does 'vernacular' architecture refer to?", "options": ["Local traditional building styles shaped by climate and materials", "Experimental space stations", "Temporary plastic tents"], "correct": 0 },
+        { "kind": "dropdown", "before": "Testing prototypes provides", "options": ["empirical", "imaginary", "fragile"], "answer": "empirical", "after": "data rather than guesswork." },
+        { "kind": "mcq", "prompt": "Which verb means 'to restrain or reduce'?", "options": ["curb", "exacerbate", "amplify"], "correct": 0 },
+        { "kind": "dropdown", "before": "Poorly shaded glass can", "options": ["exacerbate", "relieve", "quiet"], "answer": "exacerbate", "after": "afternoon heat." }
+      ],
+      "bridgeSteps": [
+        { "before": "Traditional builders refined", "answer": "vernacular", "after": "courtyard homes.", "choices": ["vernacular", "electronic", "portable"] },
+        { "before": "Centuries of trial yielded", "answer": "empirical", "after": "wisdom.", "choices": ["empirical", "accidental", "fictional"] },
+        { "before": "Smart shading helps", "answer": "curb", "after": "power spikes.", "choices": ["curb", "worsen", "ignore"] },
+        { "before": "Dense concrete can", "answer": "exacerbate", "after": "night heat.", "choices": ["exacerbate", "decorate", "freeze"] }
+      ],
+      "unscrambleItems": [
+        { "target": ["Should", "planners", "adopt", "passive", "cooling"], "hint": "Formal conditional start" },
+        { "target": ["Courtyards", "embody", "empirical", "climate", "wisdom"], "hint": "Key insight" },
+        { "target": ["Cities", "can", "curb", "peak", "demand"], "hint": "Energy outcome" }
+      ],
+      "trueFalseItems": [
+        { "statement": "Vernacular designs ignore local climate conditions.", "answer": false, "explain": "They embody centuries of climate adaptation." },
+        { "statement": "Passive cooling can reduce peak electricity demand.", "answer": true, "explain": "Yes, without worsening heat islands." },
+        { "statement": "'Should funding arrive' means the same as 'If funding should arrive'.", "answer": true, "explain": "Formal C1 inversion drops 'if'." },
+        { "statement": "Exacerbate means to soothe or heal.", "answer": false, "explain": "It means to make worse." }
+      ],
+      "discussionQuestions": [
+        "What traditional building features in your country handle heat or rain cleverly?",
+        "Should modern architects blend vernacular methods with new materials?",
+        "How do shaded streets change daily life in summer?"
+      ],
+      "starterPhrases": ["Should urban planners rethink …, cities could …", "Were designers to prioritise passive airflow, …", "Empirical evidence from vernacular homes suggests …"],
+      "vocabulary": [
+        { "word": "vernacular", "pos": "adjective", "ipa": "vəˈnækjʊlə", "definition": "Native or traditional to a region, especially in speech or architecture.", "exampleSentence": "Stone cottages are fine examples of _____ building.", "originLanguage": "Latin", "etymologyNote": "From Latin vernaculus ('domestic, native'), from verna ('home-born').", "components": { "prefix": null, "root": "vernacul", "infix": null, "suffix": "-ar" }, "allMeanings": [{ "pos": "adjective", "definition": "Characteristic of a local everyday tradition.", "example": "Vernacular architecture.", "isPrimary": true }, { "pos": "noun", "definition": "The everyday language spoken by ordinary people.", "example": "Poems written in the vernacular.", "isPrimary": false }] },
+        { "word": "empirical", "pos": "adjective", "ipa": "ɪmˈpɪrɪkəl", "definition": "Based on observation and practical experience rather than pure theory.", "exampleSentence": "Planners relied on _____ temperature logs.", "originLanguage": "Greek", "etymologyNote": "From Greek empeirikos ('experienced'), en- ('in') + peira ('trial').", "components": { "prefix": "em-", "root": "pir", "infix": null, "suffix": "-ical" }, "allMeanings": [{ "pos": "adjective", "definition": "Verified through real observation or experiment.", "example": "Empirical evidence.", "isPrimary": true }] },
+        { "word": "exacerbate", "pos": "verb", "ipa": "ɪɡˈzæsəbeɪt", "definition": "To make a problem, conflict, or discomfort noticeably worse.", "exampleSentence": "Dark roofs can _____ summer heat.", "originLanguage": "Latin", "etymologyNote": "From Latin ex- ('thoroughly') + acerbus ('harsh, bitter').", "components": { "prefix": "ex-", "root": "acerb", "infix": null, "suffix": "-ate" }, "allMeanings": [{ "pos": "verb", "definition": "To intensify an existing difficulty.", "example": "Delays exacerbated frustration.", "isPrimary": true }] },
+        { "word": "curb", "pos": "verb", "ipa": "kɜːb", "definition": "To restrain, limit, or keep something under control.", "exampleSentence": "Trees help _____ traffic noise.", "originLanguage": "Latin + French", "etymologyNote": "From Old French courber ('to bend/check'), Latin curvare.", "components": { "prefix": null, "root": "curb", "infix": null, "suffix": null }, "allMeanings": [{ "pos": "verb", "definition": "To hold back or limit.", "example": "Curb energy spikes.", "isPrimary": true }, { "pos": "noun", "definition": "A check or restriction.", "example": "Price curbs.", "isPrimary": false }] }
+      ]
+    },
+    "starter_c2": {
+      "lessonId": "starter_c2",
+      "TITLE": "The Paradox of Exhaustive Archives",
+      "CEFR_LEVEL": "C2",
+      "THEME": "History, Memory & Epistemology",
+      "learningPointName": "Concessive Idioms & Rhetoric",
+      "learningPointProfile": "grammar_syntax",
+      "sourceMode": "starter",
+      "sourceTitle": "AI Learning Starter Library (C2)",
+      "citations": [{ "title": "AI Learning C2 Starter Curriculum", "uri": "https://ailearning.world/starter-library" }],
+      "Main_Text": [
+        "Paradoxically, an archive's very completeness can induce a quiet epistemic vertigo: surrounded by exhaustive ledgers, modern readers struggle to discern which unrecorded silence mattered most.",
+        "Be that as it may, a meticulous historian pairs statistical rigour with an urbane curiosity, treating marginalia not as trivia but as vital clues to everyday human agency."
+      ],
+      "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
+      "evocation": { "welcomeScript": "Welcome to C2 Mastery. Today we navigate archival paradoxes alongside refined concessive phrasing such as 'Be that as it may'.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "formSection": {
+        "profile": "grammar_syntax",
+        "headline": "Concessive Structures at C2",
+        "views": [
+          { "key": "be_that", "label": "Fixed Subjunctive Concession", "formula": "Be that as it may, [pivotal counterclaim]", "chips": [{ "text": "Be that as it may,", "role": "aux" }, { "text": "marginalia remain", "role": "subj" }, { "text": "indispensable.", "role": "obj" }], "examples": [] },
+          { "key": "adj_as", "label": "Fronted Adjective + as/though", "formula": "[Adjective] + as/though + [clause], [contrast]", "chips": [{ "text": "Exhaustive as", "role": "aux" }, { "text": "the ledgers are,", "role": "subj" }, { "text": "silences persist.", "role": "verb" }], "examples": [] }
+        ]
+      },
+      "meaningSection": {
+        "profile": "grammar_syntax",
+        "stops": [
+          { "label": "Acknowledging Complexity", "tense": "Adj + as", "sentence": "Complete as the archive looks, gaps endure.", "note": "Concedes strength before revealing nuance." },
+          { "label": "Measured Pivot", "tense": "Subjunctive Idiom", "sentence": "Be that as it may, historians read closely.", "note": "Grants the prior point without surrendering the thesis." },
+          { "label": "Refined Synthesis", "tense": "Balance", "sentence": "Statistical rigour pairs with humane curiosity.", "note": "Elevates academic tone cleanly." }
+        ],
+        "registerVariants": ["Even so, small notes still tell us a lot.", "Be that as it may, marginalia offer vital testimony.", "Notwithstanding archival abundance, subtle omissions remain telling."]
+      },
+      "practiceFormItems": [
+        { "before": "Be that", "answer": "as", "after": "it may, the letters survived intact.", "choices": ["as", "though", "which"], "why": "Fixed concessive idiom: 'Be that as it may'." },
+        { "before": "", "answer": "Exhaustive", "after": "though the catalogue is, personal voices fade.", "choices": ["Exhaustive", "Exhaustively", "Exhaust"], "why": "Fronted adjective precedes 'though/as'." },
+        { "before": "Her essays combine precision with", "answer": "urbane", "after": "restraint.", "choices": ["urbane", "urban", "querulous"], "why": "'Urbane' means poised, polished, and courteous." },
+        { "before": "Careful scholars try to", "answer": "discern", "after": "patterns beneath noise.", "choices": ["discern", "obscure", "discard"], "why": "'Discern' means to perceive subtly." }
+      ],
+      "practiceMeaningCards": [
+        { "sentence": "Be that as it may, eyewitness diaries challenge official totals.", "zoneA": "Concessive Pivot", "zoneB": "Direct Cause", "answer": "A", "why": "Acknowledges the earlier claim before advancing the main point." },
+        { "sentence": "Plentiful as the data are, motives stay elusive.", "zoneA": "Concessive Contrast", "zoneB": "Time Sequence", "answer": "A", "why": "Contrasts abundance of data with elusiveness of motive." },
+        { "sentence": "Handwritten marginalia betray quiet dissent.", "zoneA": "Evidence Claim", "zoneB": "Concession", "answer": "A", "why": "States what tiny annotations reveal." },
+        { "sentence": "An archive preserves receipts yet omits whispers.", "zoneA": "Archival Paradox", "zoneB": "Hypothetical Condition", "answer": "A", "why": "Highlights selective preservation." }
+      ],
+      "transforms": [
+        { "cue": "Elevate with fronted 'Complete as…'", "before": ["Although", "the", "index", "is", "complete,", "gaps", "persist"], "after": ["Complete", "as", "the", "index", "is,", "gaps", "persist"], "changed": [0, 1, 4] },
+        { "cue": "Open with 'Be that as it may,'", "before": ["Still,", "small", "notes", "guide", "research"], "after": ["Be", "that", "as", "it", "may,", "small", "notes", "guide", "research"], "changed": [0] },
+        { "cue": "Replace 'notice' with 'discern'", "before": ["Readers", "notice", "silences"], "after": ["Readers", "discern", "silences"], "changed": [1] }
+      ],
+      "comprehensionItems": [
+        { "clip": 1, "question": "Why might an overly complete archive cause vertigo?", "options": ["Overwhelming detail obscures which omissions mattered", "All pages were burned", "Ink faded overnight", "Historians dislike paper"], "correct": 0 },
+        { "clip": 1, "question": "How does a meticulous historian treat marginalia?", "options": ["As clues to everyday human agency", "As useless ink blots", "As modern forgeries", "As printing mistakes"], "correct": 0 },
+        { "clip": 1, "question": "What qualities work together in the second paragraph?", "options": ["Statistical rigour and urbane curiosity", "Haste and loud outrage", "Secrecy and guesswork", "Silence and denial"], "correct": 0 },
+        { "clip": 1, "question": "What does 'Be that as it may' do in argument?", "options": ["Grants a difficulty before pivoting forward", "Ends the essay abruptly", "Asks for missing pages", "Rejects all statistics"], "correct": 0 }
+      ],
+      "quizItems": [
+        { "kind": "mcq", "prompt": "What are 'marginalia'?", "options": ["Handwritten notes jotted in page margins", "Broken book bindings", "Royal decrees"], "correct": 0 },
+        { "kind": "dropdown", "before": "It takes skill to", "options": ["discern", "delete", "inflate"], "answer": "discern", "after": "meaning in faint clues." },
+        { "kind": "mcq", "prompt": "An 'exhaustive' inventory is:", "options": ["Thorough and leaving nothing out", "Tiringly brief", "Written from memory"], "correct": 0 },
+        { "kind": "dropdown", "before": "Her", "options": ["urbane", "clumsy", "harsh"], "answer": "urbane", "after": "prose disarms even strict sceptics." }
+      ],
+      "bridgeSteps": [
+        { "before": "Libraries hold", "answer": "exhaustive", "after": "shipping ledgers.", "choices": ["exhaustive", "fragile", "accidental"] },
+        { "before": "Close readers", "answer": "discern", "after": "unspoken assumptions.", "choices": ["discern", "overlook", "misplace"] },
+        { "before": "Pencil", "answer": "marginalia", "after": "reveal private reactions.", "choices": ["marginalia", "skyscrapers", "turbines"] },
+        { "before": "Scholarly work balances rigour with", "answer": "urbane", "after": "wit.", "choices": ["urbane", "noisy", "hasty"] }
+      ],
+      "unscrambleItems": [
+        { "target": ["Be", "that", "as", "it", "may"], "hint": "Concessive idiom" },
+        { "target": ["Complete", "archives", "still", "hold", "silences"], "hint": "Archival paradox" },
+        { "target": ["Marginalia", "reveal", "everyday", "human", "agency"], "hint": "Historian's clue" }
+      ],
+      "trueFalseItems": [
+        { "statement": "Larger collections automatically answer every historical question.", "answer": false, "explain": "Excess detail can obscure decisive silences." },
+        { "statement": "Handwritten notes in margins can reveal human agency.", "answer": true, "explain": "Historians value marginalia as clues." },
+        { "statement": "'Be that as it may' uses a fixed subjunctive form.", "answer": true, "explain": "Yes, a classic C2 concessive transition." },
+        { "statement": "'Urbane' simply means living near shops.", "answer": false, "explain": "'Urban' means city-related; 'urbane' means refined and poised." }
+      ],
+      "discussionQuestions": [
+        "When does having too much information make clear judgement harder?",
+        "What everyday objects from today will intrigue future historians?",
+        "How do tone and concession strengthen persuasive essays?"
+      ],
+      "starterPhrases": ["Be that as it may, closer scrutiny reveals …", "Exhaustive as modern data appear, …", "Between statistical rigour and narrative nuance lies …"],
+      "vocabulary": [
+        { "word": "exhaustive", "pos": "adjective", "ipa": "ɪɡˈzɔːstɪv", "definition": "Comprehensive and thorough, covering every relevant detail.", "exampleSentence": "The committee compiled an _____ report.", "originLanguage": "Latin", "etymologyNote": "From ex- ('out') + haurire ('draw water'), literally drawing every last drop.", "components": { "prefix": "ex-", "root": "haust", "infix": null, "suffix": "-ive" }, "allMeanings": [{ "pos": "adjective", "definition": "Complete and leaving no aspect unexamined.", "example": "Exhaustive research.", "isPrimary": true }] },
+        { "word": "discern", "pos": "verb", "ipa": "dɪˈsɜːn", "definition": "To perceive, distinguish, or recognise something subtle with care.", "exampleSentence": "Experienced sailors _____ weather shifts early.", "originLanguage": "Latin", "etymologyNote": "From dis- ('apart') + cernere ('sift, separate').", "components": { "prefix": "dis-", "root": "cern", "infix": null, "suffix": null }, "allMeanings": [{ "pos": "verb", "definition": "To detect or distinguish clearly.", "example": "Discern subtle irony.", "isPrimary": true }] },
+        { "word": "urbane", "pos": "adjective", "ipa": "ɜːˈbeɪn", "definition": "Courteous, refined, and effortlessly poised in manner or wit.", "exampleSentence": "Her _____ reply calmed the tense room.", "originLanguage": "Latin", "etymologyNote": "From Latin urbanus ('refined in manners'), cognate with urbs ('city').", "components": { "prefix": null, "root": "urb", "infix": null, "suffix": "-ane" }, "allMeanings": [{ "pos": "adjective", "definition": "Polished, gracious, and witty.", "example": "Urbane prose.", "isPrimary": true }] },
+        { "word": "marginalia", "pos": "noun", "ipa": "ˌmɑːdʒɪˈneɪlɪə", "definition": "Notes, comments, or doodles written in the margins of a book or manuscript.", "exampleSentence": "Coleridge's _____ turned blank edges into miniature essays.", "originLanguage": "Latin", "etymologyNote": "From Latin margo ('edge/border') + neuter plural -alia ('things pertaining to').", "components": { "prefix": null, "root": "margin", "infix": null, "suffix": "-alia" }, "allMeanings": [{ "pos": "noun", "definition": "Written notes beside the main printed text.", "example": "Archival marginalia.", "isPrimary": true }] }
+      ]
+    }
+  }
+}

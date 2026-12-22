@@ -33,8 +33,8 @@
     "themeLabel": "Theme",
     "learningPointLabel": "Learning Point",
     "sourceLabel": "Main Text Source",
-    "latestInternet": "Latest on the Internet",
-    "vocabLabel": "Target Vocabulary (Max 6)",
+    "latestInternet": "Latest from the Web",
+    "vocabLabel": "Number of Vocabulary Words (3–15)",
     "confirmGenerate": "Confirm & Compile Lesson",
     "confirmCloneFree": "Create Tab-Only Clone ($0.00)"
   },

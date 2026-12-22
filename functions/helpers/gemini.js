@@ -14,11 +14,17 @@ const getTextGenModel = () => wrapModel(GEMINI_MODELS.FLASH);
 const getReadingWritingTextGenModel = () => wrapModel(GEMINI_MODELS.FLASH);
 const getFlashLiteModel = () => wrapModel(GEMINI_MODELS.FLASH_LITE);
 
-const ai = new GoogleGenAI({
-  vertexai: true,
-  project: process.env.GOOGLE_CLOUD_PROJECT || process.env.GCLOUD_PROJECT,
-  location: 'global'
-});
+let _ai = null;
+function getAiClient() {
+  if (!_ai) {
+    _ai = new GoogleGenAI({
+      vertexai: true,
+      project: process.env.GOOGLE_CLOUD_PROJECT || process.env.GCLOUD_PROJECT,
+      location: 'global'
+    });
+  }
+  return _ai;
+}
 
 const wrapModel = (modelName) => ({
   generateContent: async (req) => {
@@ -26,7 +32,7 @@ const wrapModel = (modelName) => ({
     try {
       // For Gemini Image models, intercept and route through generateContent with responseModalities
       if (modelName.includes('image')) {
-        const res = await ai.models.generateContent({
+        const res = await getAiClient().models.generateContent({
           model: modelName,
           contents: prompt,
           config: {
@@ -51,7 +57,7 @@ const wrapModel = (modelName) => ({
       }
 
       // Default text generation
-      const res = await ai.models.generateContent({ model: modelName, contents: prompt });
+      const res = await getAiClient().models.generateContent({ model: modelName, contents: prompt });
       return {
         text: () => res.text || "",
         get text() { return res.text || ""; },
@@ -135,7 +141,7 @@ export async function generateStructuredJson({
   let activeModel = model;
   const invokeModel = async (cfg) => {
     try {
-      return await ai.models.generateContent({
+      return await getAiClient().models.generateContent({
         model: activeModel,
         contents: contents || prompt,
         config: cfg
@@ -145,7 +151,7 @@ export async function generateStructuredJson({
       if (isNotFound && activeModel !== "gemini-2.5-flash") {
         logger.warn(`Model ${activeModel} returned 404; falling back to gemini-2.5-flash.`);
         activeModel = "gemini-2.5-flash";
-        return await ai.models.generateContent({
+        return await getAiClient().models.generateContent({
           model: activeModel,
           contents: contents || prompt,
           config: cfg
@@ -225,7 +231,7 @@ export async function generateHighResImage({ prompt, aspectRatio = "1:1" }) {
     config.imageConfig = { aspectRatio };
   }
 
-  const res = await ai.models.generateContent({
+  const res = await getAiClient().models.generateContent({
     model: GEMINI_MODELS.IMAGE,
     contents: prompt,
     config

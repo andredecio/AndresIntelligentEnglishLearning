@@ -37,7 +37,7 @@ import {
   downloadDriveMediaToTempStorage
 } from "./documentParser.js";
 
-const VALID_CEFR = new Set(["A1", "A2", "B1", "B2", "C1", "C2"]);
+const VALID_CEFR = new Set(["A0", "A1", "A2", "B1", "B2", "C1", "C2"]);
 const VALID_PROFILES = new Set([
   "grammar_tense",
   "grammar_syntax",
@@ -45,6 +45,17 @@ const VALID_PROFILES = new Set([
   "functional",
   "vocabulary"
 ]);
+
+function buildCefrCalibrationRule(cefrLevel) {
+  const lvl = String(cefrLevel || "B1").toUpperCase();
+  if (lvl === "A0") {
+    return "STRICT A0 ABSOLUTE BEGINNER CALIBRATION: Use ONLY Top 300-500 concrete, high-frequency everyday English words (zero abstract/idiomatic/out-of-reach words). Keep every sentence 4 to 7 words long, clear, and concrete.";
+  }
+  if (lvl === "A1") {
+    return "STRICT A1 BEGINNER CALIBRATION: Use short, simple sentences and high-frequency everyday words only; avoid idioms and complex subordinate clauses.";
+  }
+  return `Calibrate vocabulary, sentence length, and tone naturally to CEFR ${lvl}.`;
+}
 
 const PLAIN_PROSE_RULE =
   "CRITICAL: Output clean, natural, readable English prose ONLY. NEVER include HTML tags, markdown links, inline highlighting spans, or phonetic/IPA brackets like [t], [d], or [ɪd] inside Main_Text paragraphs.";
@@ -59,6 +70,7 @@ function splitParagraphs(text) {
 function normalizeCefr(val, fallback = "B1") {
   const s = String(val || "").toUpperCase().trim();
   if (VALID_CEFR.has(s)) return s;
+  if (/ABSOLUTE\s*BEGINNER|\bA0\b/i.test(s)) return "A0";
   if (/PRE[- ]?INTERMEDIATE|ELEMENTARY/i.test(s)) return "A2";
   if (/BEGINNER|STARTER/i.test(s)) return "A1";
   if (/UPPER[- ]?INTERMEDIATE/i.test(s)) return "B2";
@@ -164,7 +176,8 @@ async function promoteTempMediaToPublicCdn(storagePath, uid, mimeType, fileName)
  */
 async function runLatestWebSearchPass({ cefrLevel, theme, learningPointName }) {
   const prompt = `Search for an interesting, positive, classroom-safe recent real-world story or development related to the THEME "${theme}".
-Write a fresh, engaging CEFR ${cefrLevel} ESL reading passage (4 concise paragraphs, ~170-250 words total) based on what you find, naturally incorporating multiple clear examples of "${learningPointName}".
+Write a fresh, engaging CEFR ${cefrLevel} ESL reading passage (4 concise paragraphs, ~${cefrLevel === "A0" ? "70-120" : "170-250"} words total) based on what you find, naturally incorporating multiple clear examples of "${learningPointName}".
+${buildCefrCalibrationRule(cefrLevel)}
 ${PLAIN_PROSE_RULE}
 Output STRICT JSON ONLY (no markdown fences):
 {
@@ -322,10 +335,10 @@ export const prepareMainText = regionalFunctions
 
       try {
         const brickPrompt = materialFirst
-          ? `Also infer the ideal CEFR level (A1..C2), concise ESL Theme, concise ESL Learning Point, learningPointProfile ("grammar_tense"|"grammar_syntax"|"pronunciation_phonology"|"functional"|"vocabulary"), and 6 lowercase single-word target ESL vocabulary words from the passage.`
-          : `Strictly target CEFR ${cefrLevel}, THEME "${theme}", and naturally weave in examples of "${learningPointName}".`;
+          ? `Also infer the ideal CEFR level (A0..C2), concise ESL Theme, concise ESL Learning Point, learningPointProfile ("grammar_tense"|"grammar_syntax"|"pronunciation_phonology"|"functional"|"vocabulary"), and 6 lowercase single-word target ESL vocabulary words from the passage.`
+          : `Strictly target CEFR ${cefrLevel}, THEME "${theme}", and naturally weave in examples of "${learningPointName}". ${buildCefrCalibrationRule(cefrLevel)}`;
 
-        const prompt = `Adapt the following real webpage article into a clean, engaging ESL reading passage (3 to 4 crisp paragraphs, ~150-240 words total).
+        const prompt = `Adapt the following real webpage article into a clean, engaging ESL reading passage (3 to 4 crisp paragraphs, ~${cefrLevel === "A0" ? "70-120" : "150-240"} words total).
 ${brickPrompt}
 ${PLAIN_PROSE_RULE}
 
@@ -337,7 +350,7 @@ Return STRICT JSON:
 {
   "titleSuggestion": string,
   "paragraphs": [string, string, string]${materialFirst ? `,
-  "inferredCefr": "A1"|"A2"|"B1"|"B2"|"C1"|"C2",
+  "inferredCefr": "A0"|"A1"|"A2"|"B1"|"B2"|"C1"|"C2",
   "inferredTheme": string,
   "inferredLearningPoint": string,
   "inferredLearningPointProfile": "grammar_tense"|"grammar_syntax"|"pronunciation_phonology"|"functional"|"vocabulary",
@@ -430,8 +443,8 @@ Return STRICT JSON:
 
       try {
         const brickInstruction = materialFirst
-          ? `Infer the ideal CEFR level (A1..C2), concise ESL Theme, concise ESL Learning Point, learningPointProfile, and 6 lowercase single-word target vocabulary words from this video.`
-          : `Target CEFR Level: ${cefrLevel}\nTheme: "${theme}"\nLearning Point: "${learningPointName}"`;
+          ? `Infer the ideal CEFR level (A0..C2), concise ESL Theme, concise ESL Learning Point, learningPointProfile, and 6 lowercase single-word target vocabulary words from this video.`
+          : `Target CEFR Level: ${cefrLevel}\nTheme: "${theme}"\nLearning Point: "${learningPointName}"\n${buildCefrCalibrationRule(cefrLevel)}`;
 
         const commonOutputSpec = `Return STRICT JSON:
 {
@@ -447,7 +460,7 @@ Return STRICT JSON:
       "paraIdx": number (0..3)
     }
   ]${materialFirst ? `,
-  "inferredCefr": "A1"|"A2"|"B1"|"B2"|"C1"|"C2",
+  "inferredCefr": "A0"|"A1"|"A2"|"B1"|"B2"|"C1"|"C2",
   "inferredTheme": string,
   "inferredLearningPoint": string,
   "inferredLearningPointProfile": "grammar_tense"|"grammar_syntax"|"pronunciation_phonology"|"functional"|"vocabulary",
@@ -782,7 +795,7 @@ ${commonOutputSpec}`;
           const precedenceBlock = materialFirst
             ? `PRECEDENCE: MATERIAL-FIRST MODE.
 Analyze this uploaded material and determine the ideal ESL curriculum bricks:
-- "inferredCefr": exact CEFR level ("A1"|"A2"|"B1"|"B2"|"C1"|"C2") — e.g. Pre-Intermediate = A2/B1.
+- "inferredCefr": exact CEFR level ("A0"|"A1"|"A2"|"B1"|"B2"|"C1"|"C2") — e.g. Pre-Intermediate = A2/B1.
 - "inferredTheme": concise, engaging lesson Theme (2–6 words).
 - "inferredLearningPoint": exact grammar, functional, or pronunciation Learning Point taught or best showcased by this material.
 - "inferredLearningPointProfile": one of "grammar_tense"|"grammar_syntax"|"pronunciation_phonology"|"functional"|"vocabulary".
@@ -792,6 +805,7 @@ The teacher has explicitly locked:
 - CEFR Level: ${cefrLevel}
 - Theme: "${theme}"
 - Learning Point: "${learningPointName}"
+${buildCefrCalibrationRule(cefrLevel)}
 These teacher choices ALWAYS WIN over any conflicting grammar point or level in the source material. Rewrite/adapt the reading passage so it aligns strictly to CEFR ${cefrLevel}, Theme "${theme}", and naturally showcases "${learningPointName}".`;
 
           const blueprintInstruction = adoptDeckPedagogy
@@ -824,7 +838,7 @@ Return STRICT JSON:
   "titleSuggestion": string,
   "paragraphs": [string, string, string, string],
   ${hasTimedVideo ? `"videoClips": [{ "id": 1, "startSec": number, "endSec": number, "title": string, "transcript": string, "paraIdx": number }],` : ""}
-  ${materialFirst ? `"inferredCefr": "A1"|"A2"|"B1"|"B2"|"C1"|"C2",
+  ${materialFirst ? `"inferredCefr": "A0"|"A1"|"A2"|"B1"|"B2"|"C1"|"C2",
   "inferredTheme": string,
   "inferredLearningPoint": string,
   "inferredLearningPointProfile": "grammar_tense"|"grammar_syntax"|"pronunciation_phonology"|"functional"|"vocabulary",
@@ -885,7 +899,7 @@ Return STRICT JSON:
             };
           }
           if (materialFirst) {
-            schemaProps.inferredCefr = { type: "STRING", enum: ["A1", "A2", "B1", "B2", "C1", "C2"] };
+            schemaProps.inferredCefr = { type: "STRING", enum: ["A0", "A1", "A2", "B1", "B2", "C1", "C2"] };
             schemaProps.inferredTheme = { type: "STRING" };
             schemaProps.inferredLearningPoint = { type: "STRING" };
             schemaProps.inferredLearningPointProfile = {

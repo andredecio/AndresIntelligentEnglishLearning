@@ -76,7 +76,7 @@ export function createCoreRenderers(ctx) {
       const fallbackBackdropUrl = ev.studioBackdropUrl || "/assets/evocation-teachers-default.jpg";
       const welcomeScript =
         ev.welcomeScript ||
-        `Welcome! Today's theme is ${payload.THEME || "English Discovery"}, and our focus is ${payload.learningPointName || "Core Expression"}. Let's begin.`;
+        `Welcome! Today's theme is ${payload.THEME || "English Discovery"}, and our learning point is ${payload.learningPointName || "Core Expression"}. Let's begin.`;
 
       const themeText = payload.THEME || payload.TITLE || "English Discovery";
       const focusText = payload.learningPointName || "Core English";
@@ -456,7 +456,7 @@ export function createCoreRenderers(ctx) {
     },
 
     // -------------------------------------------------------------------------
-    // STAGE 2 · (b) MEANING — SCRUBBABLE LIVING TIMELINE & REGISTER DIAL
+    // STAGE 2 · (b) MEANING — TAP-TO-HEAR STATEMENTS & REGISTER CARDS (ZERO SLIDERS/RAF)
     // -------------------------------------------------------------------------
     b_meaning() {
       const mSec = payload.meaningSection || {};
@@ -464,104 +464,71 @@ export function createCoreRenderers(ctx) {
         ? mSec.stops
         : [
             { label: "Past", tense: "Past Reference", sentence: paragraphs[0] || payload.TITLE, note: "Completed context." },
-            { label: "Present Focus", tense: payload.learningPointName, sentence: paragraphs[1] || paragraphs[0] || "", note: "Core lesson usage." },
-            { label: "General Truth", tense: "Broad Use", sentence: paragraphs[2] || paragraphs[0] || "", note: "Ongoing pattern." }
+            { label: "Present", tense: payload.learningPointName, sentence: paragraphs[1] || paragraphs[0] || "", note: "Core lesson usage." },
+            { label: "General", tense: "Broad Use", sentence: paragraphs[2] || paragraphs[0] || "", note: "Ongoing pattern." }
           ];
       const rawRegs = Array.isArray(mSec.registerVariants) && mSec.registerVariants.length >= 3
         ? mSec.registerVariants
         : ["Casual: Everyday friendly phrasing.", "Neutral: Clear standard British English.", "Formal: Polite professional expression."];
-      // Auto-align register variants to slider order [0=Casual/Informal, 1=Neutral, 2=Formal]
       const cleanRegText = (s) => String(s || "").replace(/^\s*(casual|informal|neutral|standard|formal|polite)\s*:\s*/i, "").replace(/^['"“”]+|['"“”]+$/g, "").trim();
       const findReg = (re, fallbackIdx) => {
         const hit = rawRegs.find((r) => re.test(String(r || "")));
         return cleanRegText(hit || rawRegs[fallbackIdx] || "");
       };
       const regs = [
-        findReg(/^\s*(casual|informal)\b/i, 0),
-        findReg(/^\s*(neutral|standard)\b/i, 1),
-        findReg(/^\s*(formal|polite)\b/i, 2)
+        { tag: "Casual", cls: "border-teal-400/40 text-teal-200", text: findReg(/^\s*(casual|informal)\b/i, 0) },
+        { tag: "Neutral", cls: "border-sky-400/40 text-sky-200", text: findReg(/^\s*(neutral|standard)\b/i, 1) },
+        { tag: "Formal", cls: "border-amber-400/40 text-amber-200", text: findReg(/^\s*(formal|polite)\b/i, 2) }
       ];
-      let posIdx = Math.min(1, stops.length - 1);
-      let orbX = 0.5;
-      let targetOrbX = 0.5;
-      let rafId = null;
-      const stopColors = ["#a78bfa", "#38bdf8", "#34d399"];
 
       stageEl.innerHTML = `
-        <div class="glide-in max-w-4xl mx-auto space-y-3.5 text-center">
+        <div class="glide-in max-w-4xl mx-auto space-y-4 text-center">
           <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3.5">
-            <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-2">
-              <h2 id="tlTense" class="text-base sm:text-lg font-bold text-teal-300 uppercase tracking-wide sm:text-left"></h2>
-              <div class="flex justify-center">
-                <span id="tlLabel" class="px-5 py-1.5 rounded-full text-sm sm:text-base font-bold bg-teal-500/22 border border-teal-300/50 text-teal-50 shadow-md"></span>
-              </div>
-              <div class="hidden sm:block"></div>
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h2 class="text-sm sm:text-base font-bold text-teal-300 uppercase tracking-wider">When &amp; How We Use It · Tap Any Statement to Hear</h2>
+              <span class="text-xs text-slate-400">British Audio</span>
             </div>
-            <div class="px-4 py-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5" dir="ltr">
-              <p id="tlSentence" class="text-2xl sm:text-3xl font-bold text-white leading-snug"></p>
-              <p id="tlNote" class="text-sm text-slate-300"></p>
-            </div>
-            <canvas id="timelineCanvas" height="60" class="w-full rounded-2xl bg-slate-950/60 border border-white/10"></canvas>
-            <input id="tlSlider" type="range" min="0" max="${Math.max(0, stops.length - 1)}" step="1" value="${posIdx}" class="w-full cursor-pointer accent-teal-400" />
-            <div class="flex justify-between text-xs font-medium text-slate-300">
-              ${stops.map((s) => `<span>${esc(s.label)}</span>`).join("")}
+            <div class="grid grid-cols-1 gap-3 text-left">
+              ${stops.map((s, i) => `
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-teal-300/50 transition flex items-start justify-between gap-3">
+                  <div class="space-y-1 flex-1 min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-teal-500/20 border border-teal-300/45 text-teal-100">${esc(s.label || `Example ${i + 1}`)}</span>
+                      ${s.tense ? `<span class="text-xs font-semibold text-sky-300">${esc(s.tense)}</span>` : ""}
+                    </div>
+                    <p class="text-lg sm:text-xl font-bold text-white leading-snug pt-1" dir="ltr">${highlightVocabClientSide(s.sentence || "", vocab)}</p>
+                    ${s.note ? `<p class="text-xs sm:text-sm text-slate-300">${esc(s.note)}</p>` : ""}
+                  </div>
+                  <button type="button" data-meaning-play="${esc(s.sentence || "")}" class="glass-pill px-3.5 py-2 rounded-full text-xs font-bold text-teal-100 shrink-0 cursor-pointer" aria-label="Play British audio">🔊 Play</button>
+                </div>
+              `).join("")}
             </div>
           </div>
 
           <div class="glass-card rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Register Tone Dial · Casual ↔ Formal</span>
-              <span id="regTag" class="px-3 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 border border-sky-400/40 text-sky-100">Neutral</span>
-            </div>
-            <p id="regSentence" class="text-lg sm:text-xl font-semibold text-white py-1.5 leading-snug" dir="ltr">“${esc(regs[1])}”</p>
-            <input id="regSlider" type="range" min="0" max="2" step="1" value="1" class="w-full cursor-pointer accent-sky-400" />
-            <div class="flex justify-between text-xs font-medium text-slate-400">
-              <span>Casual</span><span>Neutral</span><span>Formal</span>
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-300">Tone &amp; Register · Tap to Compare</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+              ${regs.map((r) => `
+                <div class="glass-soft rounded-2xl p-3.5 border ${r.cls} flex flex-col justify-between gap-2.5">
+                  <div class="space-y-1">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 ${r.cls}">${esc(r.tag)}</span>
+                    <p class="text-sm sm:text-base font-semibold text-white leading-snug pt-1" dir="ltr">“${esc(r.text)}”</p>
+                  </div>
+                  <button type="button" data-meaning-play="${esc(r.text)}" class="glass-pill self-start px-3 py-1 rounded-full text-xs font-semibold text-sky-100 cursor-pointer">🔊 Hear ${esc(r.tag)}</button>
+                </div>
+              `).join("")}
             </div>
           </div>
         </div>
       `;
 
-      const tc = document.getElementById("timelineCanvas");
-      const tctx = tc.getContext("2d");
-      const drawCanvas = () => {
-        tc.width = tc.clientWidth || 640;
-        const W = tc.width, H = tc.height;
-        orbX += (targetOrbX - orbX) * 0.1;
-        tctx.clearRect(0, 0, W, H);
-        const grad = tctx.createLinearGradient(40, 0, W - 40, 0);
-        grad.addColorStop(0, "#a78bfa"); grad.addColorStop(0.5, "#38bdf8"); grad.addColorStop(1, "#34d399");
-        tctx.strokeStyle = grad; tctx.lineWidth = 3;
-        tctx.beginPath(); tctx.moveTo(44, H * 0.5); tctx.lineTo(W - 44, H * 0.5); tctx.stroke();
-
-        const ox = 44 + orbX * (W - 88);
-        const col = stopColors[posIdx % stopColors.length];
-        const halo = tctx.createRadialGradient(ox, H * 0.5, 2, ox, H * 0.5, 34);
-        halo.addColorStop(0, col); halo.addColorStop(1, "rgba(0,0,0,0)");
-        tctx.fillStyle = halo; tctx.beginPath(); tctx.arc(ox, H * 0.5, 34, 0, Math.PI * 2); tctx.fill();
-        tctx.fillStyle = "#ffffff"; tctx.beginPath(); tctx.arc(ox, H * 0.5, 8, 0, Math.PI * 2); tctx.fill();
-        rafId = requestAnimationFrame(drawCanvas);
-      };
-      drawCanvas();
-
-      const updateStop = (i) => {
-        posIdx = i;
-        targetOrbX = stops.length > 1 ? 0.08 + (i / (stops.length - 1)) * 0.84 : 0.5;
-        const s = stops[i];
-        document.getElementById("tlTense").textContent = s.tense || "";
-        document.getElementById("tlLabel").textContent = s.label || "";
-        document.getElementById("tlSentence").innerHTML = highlightVocabClientSide(s.sentence || "", vocab);
-        document.getElementById("tlNote").textContent = s.note || "";
-      };
-      updateStop(posIdx);
-      document.getElementById("tlSlider").oninput = (e) => { soundEngine.ensureContext(); soundEngine.playTap(); updateStop(Number(e.target.value)); };
-      document.getElementById("regSlider").oninput = (e) => {
-        const v = Number(e.target.value);
-        soundEngine.ensureContext(); soundEngine.playTap();
-        document.getElementById("regTag").textContent = ["Casual", "Neutral", "Formal"][v];
-        document.getElementById("regSentence").textContent = `“${regs[v] || ""}”`;
-      };
-      registerCleanup(() => { if (rafId) cancelAnimationFrame(rafId); });
+      stageEl.querySelectorAll("[data-meaning-play]").forEach((btn) => {
+        btn.onclick = () => {
+          soundEngine.ensureContext();
+          soundEngine.playTap();
+          soundEngine.speak(btn.dataset.meaningPlay || "");
+        };
+      });
     },
 
     // -------------------------------------------------------------------------
@@ -688,12 +655,20 @@ export function createCoreRenderers(ctx) {
     },
 
     // -------------------------------------------------------------------------
-    // TRANSFORM — KINETIC MORPH WORKSHOP
+    // TRANSFORM — KINETIC MORPH WORKSHOP (LARGER TILES ALL LEVELS + SIMPLE A0)
     // -------------------------------------------------------------------------
     transform() {
-      const list = Array.isArray(payload.transforms) && payload.transforms.length
+      const isA0 = String(payload.CEFR_LEVEL || "").toUpperCase() === "A0";
+      const rawList = Array.isArray(payload.transforms) && payload.transforms.length
         ? payload.transforms
-        : [{ cue: "Transform the sentence", before: ["We", "study", "English."], after: ["We", "are", "studying", "English."], changed: [1, 2] }];
+        : [{ cue: "Transform the sentence", before: isA0 ? ["I", "play."] : ["We", "study", "English."], after: isA0 ? ["I", "play", "now."] : ["We", "are", "studying", "English."], changed: isA0 ? [2] : [1, 2] }];
+      const list = isA0
+        ? rawList.slice(0, 2).map((item) => ({
+            ...item,
+            before: Array.isArray(item.before) ? item.before.slice(0, 5) : ["I", "see."],
+            after: Array.isArray(item.after) ? item.after.slice(0, 5) : ["I", "see", "it."]
+          }))
+        : rawList;
       let idx = 0, morphed = false;
       const draw = () => {
         const t = list[idx % list.length];
@@ -703,16 +678,19 @@ export function createCoreRenderers(ctx) {
             <div class="flex items-center justify-end">
               <span class="text-xs text-slate-400">${(idx % list.length) + 1} / ${list.length}</span>
             </div>
-            <div class="p-4 rounded-2xl bg-sky-500/12 border border-sky-400/30 text-sm font-semibold text-sky-100">◈ ${esc(formatTransformCue(t.cue))}</div>
-            <div class="glass-card rounded-3xl p-7 flex flex-wrap justify-center gap-2.5 min-h-[120px] items-center" dir="ltr">
+            <div class="p-4 rounded-2xl bg-sky-500/12 border border-sky-400/30 text-base sm:text-lg font-semibold text-sky-100">◈ ${esc(formatTransformCue(t.cue))}</div>
+            ${isA0 && morphed ? `
+              <div class="text-xs font-semibold text-slate-400" dir="ltr">Before: ${(t.before || []).map((w) => esc(w)).join(" ")} → After:</div>
+            ` : ""}
+            <div class="glass-card rounded-3xl p-7 flex flex-wrap justify-center gap-3 min-h-[128px] items-center" dir="ltr">
               ${words.map((w, i) => {
                 const isDiff = morphed && (t.changed || []).includes(i);
-                return `<span class="px-3.5 py-2 rounded-xl text-base font-bold border transition-all duration-500 ${isDiff ? "bg-emerald-400/25 border-emerald-300 text-emerald-100 scale-105" : "bg-white/5 border-white/15 text-slate-100"}">${esc(w)}</span>`;
+                return `<span class="px-4 py-2.5 rounded-xl text-xl sm:text-2xl font-bold border transition-all duration-500 ${isDiff ? "bg-emerald-400/25 border-emerald-300 text-emerald-100 scale-105" : "bg-white/5 border-white/15 text-slate-100"}">${esc(w)}</span>`;
               }).join("")}
             </div>
             <div class="flex justify-center gap-3 flex-wrap">
-              <button id="morphBtn" type="button" class="luminous-btn px-5 py-2.5 rounded-full text-xs">${morphed ? "↺ Original" : "✦ Show Transformation"}</button>
-              <button id="nextMorphBtn" type="button" class="glass-pill px-4 py-2.5 rounded-full text-xs font-semibold text-slate-200">Next →</button>
+              <button id="morphBtn" type="button" class="luminous-btn px-6 py-2.5 rounded-full text-xs sm:text-sm">${morphed ? "↺ Original" : "✦ Show Transformation"}</button>
+              <button id="nextMorphBtn" type="button" class="glass-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-200">Next →</button>
             </div>
           </div>
         `;
@@ -790,7 +768,24 @@ export function createCoreRenderers(ctx) {
                 </p>
               `).join("")}
             </div>
-            <div class="text-xs text-slate-400 text-center pt-1">Tap any <span class="vocab-hit text-xs">highlighted word</span> for its high-res illustration &amp; British pronunciation.</div>
+            <div class="text-xs text-slate-400 text-center pt-1">Tap any <span class="vocab-hit text-xs">highlighted word</span> (or double-click any word) to clear its meaning, syllables &amp; origin.</div>
+            ${(() => {
+              const citeList = Array.isArray(payload.citations) ? payload.citations : [];
+              const sUrl = payload.sourceUrl && /^https?:\/\//i.test(payload.sourceUrl) ? payload.sourceUrl : null;
+              const sTitle = payload.sourceTitle || (citeList[0]?.title) || (sUrl ? sUrl : "");
+              if (!sTitle && !sUrl && !citeList.length) return "";
+              return `
+                <footer id="readingSourceCitation" class="mt-3 pt-3 border-t border-white/10 text-xs text-slate-300 flex flex-wrap items-center justify-center gap-2 text-center">
+                  <span class="uppercase tracking-wider text-amber-300/90 font-semibold">Source:</span>
+                  ${sUrl
+                    ? `<a href="${esc(sUrl)}" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-sky-200 underline underline-offset-2">${esc(sTitle || sUrl)}</a>`
+                    : `<span>${esc(sTitle)}</span>`}
+                  ${citeList.slice(0, 3).map((c) => c?.uri && /^https?:\/\//i.test(c.uri) && c.uri !== sUrl
+                    ? `<a href="${esc(c.uri)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-sky-300 hover:text-white">${esc(c.title || c.uri)}</a>`
+                    : "").join("")}
+                </footer>
+              `;
+            })()}
           </div>
         `;
 

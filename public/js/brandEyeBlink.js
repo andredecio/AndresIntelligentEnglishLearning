@@ -300,4 +300,5 @@
   } else {
     boot();
   }
+  window.initBrandEyeBlink = boot;
 })();

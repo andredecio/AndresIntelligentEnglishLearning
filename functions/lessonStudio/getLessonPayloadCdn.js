@@ -3,6 +3,9 @@
 // Behind Firebase Hosting rewrite: /api/lesson-payload/**
 // Students #2 through #10,000 hit Firebase Hosting's global CDN edge with ZERO Firestore reads!
 
+import { readFileSync } from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import { getApps, initializeApp } from "firebase-admin/app";
 import { getStorage } from "firebase-admin/storage";
 import { getFirestore } from "firebase-admin/firestore";
@@ -14,6 +17,20 @@ if (!getApps().length) {
 }
 
 const db = getFirestore();
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+let _starterCache = null;
+function getStarterLesson(lessonId) {
+  if (!/^starter_(a0|a1|a2|b1|b2|c1|c2)$/i.test(String(lessonId || ""))) return null;
+  if (!_starterCache) {
+    try {
+      const raw = readFileSync(path.join(__dirname, "starter_library.json"), "utf8");
+      _starterCache = JSON.parse(raw)?.lessons || {};
+    } catch (_) {
+      _starterCache = {};
+    }
+  }
+  return _starterCache[String(lessonId).toLowerCase()] || null;
+}
 
 export const getLessonPayloadCdn = regionalFunctions.https.onRequest(async (req, res) => {
   res.set("Access-Control-Allow-Origin", "*");
@@ -46,6 +63,15 @@ export const getLessonPayloadCdn = regionalFunctions.https.onRequest(async (req,
     : `lesson_cdn/${lessonId}/latest.json`;
 
   try {
+    // Fast path: Curated zero-cost Starter Library lesson (starter_a0 .. starter_c2)
+    const starterPayload = getStarterLesson(lessonId);
+    if (starterPayload) {
+      res.set("Content-Type", "application/json; charset=utf-8");
+      res.set("Cache-Control", "public, max-age=3600, s-maxage=86400");
+      res.status(200).json(starterPayload);
+      return;
+    }
+
     const bucket = getStorage().bucket();
     const file = bucket.file(storagePath);
     const [exists] = await file.exists();
@@ -60,6 +86,15 @@ export const getLessonPayloadCdn = regionalFunctions.https.onRequest(async (req,
           : "public, max-age=300, s-maxage=3600"
       );
       res.status(200).send(contents);
+      return;
+    }
+
+    // Check tombstone marker written on GDPR private-lesson erasure
+    const tombstoneFile = bucket.file(`lesson_cdn/${lessonId}/deleted.json`);
+    const [tombExists] = await tombstoneFile.exists();
+    if (tombExists) {
+      res.set("Cache-Control", "public, max-age=3600");
+      res.status(410).json({ error: "This lesson is no longer available." });
       return;
     }
 

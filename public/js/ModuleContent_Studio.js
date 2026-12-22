@@ -35,7 +35,7 @@ import { bindHelpMeButton, setGuideContext, resumeGuideIfOpen } from "./guideBri
 const CLASSROOM_SCOPES =
   "https://www.googleapis.com/auth/classroom.courses https://www.googleapis.com/auth/classroom.coursework.students https://www.googleapis.com/auth/classroom.rosters.readonly https://www.googleapis.com/auth/classroom.profile.emails";
 const CLASSROOM_TOKEN_TTL_MS = 50 * 60 * 1000; // 50 minutes in-memory reuse
-const CEFR_ORDER = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+const CEFR_ORDER = { A0: 0, A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
 
 const state = {
   user: null,
@@ -691,8 +691,8 @@ function compareLessons(a, b, sortBy, q) {
   }
 
   if (sortBy === "cefr") {
-    const ra = CEFR_ORDER[String(a.CEFR_LEVEL || "").trim().toUpperCase()] || 99;
-    const rb = CEFR_ORDER[String(b.CEFR_LEVEL || "").trim().toUpperCase()] || 99;
+    const ra = CEFR_ORDER[String(a.CEFR_LEVEL || "").trim().toUpperCase()] ?? 99;
+    const rb = CEFR_ORDER[String(b.CEFR_LEVEL || "").trim().toUpperCase()] ?? 99;
     if (ra !== rb) return ra - rb;
     const da = getTimestampMs(a.createdAt);
     const dbMs = getTimestampMs(b.createdAt);
@@ -1133,7 +1133,41 @@ function clearCachedClassroomToken() {
   state.cachedClassroomTokenAt = 0;
 }
 
-async function getClassroomAccessToken({ forceRefresh = false } = {}) {
+const exchangeClassroomCodeFn = httpsCallable(functions, "exchangeClassroomAuthCode", { timeout: 30000 });
+function requestClassroomOfflineAuthCode(scope) {
+  return new Promise((resolve) => {
+    if (!window.google?.accounts?.oauth2?.initCodeClient) {
+      resolve(null);
+      return;
+    }
+    try {
+      const codeClient = window.google.accounts.oauth2.initCodeClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope,
+        ux_mode: "popup",
+        select_account: false,
+        callback: async (resp) => {
+          if (!resp?.code) {
+            resolve(null);
+            return;
+          }
+          try {
+            const res = await exchangeClassroomCodeFn({ code: resp.code });
+            resolve(res?.data || null);
+          } catch (_) {
+            resolve(null);
+          }
+        },
+        error_callback: () => resolve(null)
+      });
+      codeClient.requestCode();
+    } catch (_) {
+      resolve(null);
+    }
+  });
+}
+
+async function getClassroomAccessToken({ forceRefresh = false, requestOffline = false } = {}) {
   const now = Date.now();
   if (
     !forceRefresh &&
@@ -1145,6 +1179,10 @@ async function getClassroomAccessToken({ forceRefresh = false } = {}) {
   const token = await requestGoogleToken(CLASSROOM_SCOPES);
   state.cachedClassroomToken = token;
   state.cachedClassroomTokenAt = Date.now();
+  if (requestOffline && !state.offlineClassroomGranted) {
+    state.offlineClassroomGranted = true;
+    requestClassroomOfflineAuthCode(CLASSROOM_SCOPES).catch(() => {});
+  }
   return token;
 }
 

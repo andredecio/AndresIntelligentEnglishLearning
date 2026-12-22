@@ -164,6 +164,18 @@ service cloud.firestore {
           (data.nativeLanguage is string &&
            data.nativeLanguage.size() >= 1 &&
            data.nativeLanguage.size() <= 64)) &&
+        (!('country' in data) ||
+          data.country == null ||
+          (data.country is string && data.country.size() <= 80)) &&
+        (!('role' in data) ||
+          (data.role is string && data.role in ['material_creator', 'student', 'both', 'teacher'])) &&
+        (!('learnerGroup' in data) ||
+          (data.learnerGroup is string && data.learnerGroup in ['adult', 'young_learner', 'teacher', 'tutor'])) &&
+        (!('usesGoogleClassroom' in data) || data.usesGoogleClassroom is bool) &&
+        (!('marketingConsent' in data) || data.marketingConsent is bool) &&
+        (!('marketingConsentAt' in data) ||
+          data.marketingConsentAt == null ||
+          data.marketingConsentAt is timestamp) &&
         (!('preferredTheme' in data) ||
           (data.preferredTheme is string && data.preferredTheme in ['dark', 'light'])) &&
         (!('soundEnabled' in data) || data.soundEnabled is bool);
@@ -176,6 +188,12 @@ service cloud.firestore {
           'displayName',
           'uiLanguage',
           'nativeLanguage',
+          'country',
+          'role',
+          'learnerGroup',
+          'usesGoogleClassroom',
+          'marketingConsent',
+          'marketingConsentAt',
           'preferredTheme',
           'soundEnabled',
           'authProvider',
@@ -194,6 +212,12 @@ service cloud.firestore {
           'displayName',
           'uiLanguage',
           'nativeLanguage',
+          'country',
+          'role',
+          'learnerGroup',
+          'usesGoogleClassroom',
+          'marketingConsent',
+          'marketingConsentAt',
           'preferredTheme',
           'soundEnabled',
           'updatedAt'
@@ -261,6 +285,7 @@ service cloud.firestore {
           'TITLE',
           'COURSE_ID',
           'archived',
+          'eternalised',
           'updatedAt'
         ]) &&
         'TITLE' in data &&
@@ -271,6 +296,7 @@ service cloud.firestore {
           data.COURSE_ID == null ||
           (data.COURSE_ID is string && data.COURSE_ID.size() <= 128)) &&
         (!('archived' in data) || data.archived is bool) &&
+        (!('eternalised' in data) || data.eternalised is bool) &&
         isValidUpdatedAtOnUpdate();
     }
 
@@ -288,6 +314,11 @@ service cloud.firestore {
       match /billingLedger/{txId} {
         allow read: if isOwner(userId) || isAdmin();
         allow write: if false; // Server-managed billing ledger only
+      }
+
+      match /earningsLedger/{entryId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow write: if false; // Server-managed referral/profit-share ledger only
       }
 
       match /private/{docId} {
@@ -430,6 +461,24 @@ service cloud.firestore {
       allow read: if isSignedIn() && (
         isAdmin() ||
         resource.data.ownerUid == request.auth.uid
+      );
+      allow write: if false;
+    }
+
+    // 6b. Referral Payouts & Student Lesson Attempts (Admin SDK write only)
+    match /referralPayouts/{payoutId} {
+      allow read: if isSignedIn() && (
+        isAdmin() ||
+        resource.data.uid == request.auth.uid
+      );
+      allow write: if false;
+    }
+
+    match /lessonAttempts/{attemptId} {
+      allow read: if isSignedIn() && (
+        isAdmin() ||
+        resource.data.studentUid == request.auth.uid ||
+        resource.data.teacherUid == request.auth.uid
       );
       allow write: if false;
     }

@@ -1,0 +1,203 @@
+{
+  "version": "1.0.0",
+  "title": "What's My Level? (A0–C2 Diagnostic)",
+  "cefrScale": ["A0", "A1", "A2", "B1", "B2", "C1", "C2"],
+  "questions": [
+    {
+      "id": "q_a0_1",
+      "level": "A0",
+      "skill": "vocab",
+      "prompt": "Look at the sentence: 'I drink ___ every morning.' Which word means water or a warm drink?",
+      "options": ["tea", "table", "chair", "shoe"],
+      "answerIndex": 0,
+      "feedback": "A0 Everyday noun: tea is a warm drink."
+    },
+    {
+      "id": "q_a0_2",
+      "level": "A0",
+      "skill": "grammar",
+      "prompt": "Choose the right word: 'Hello! My name ___ Maya.'",
+      "options": ["are", "is", "am", "be"],
+      "answerIndex": 1,
+      "feedback": "Use 'is' with 'My name'."
+    },
+    {
+      "id": "q_a0_3",
+      "level": "A0",
+      "skill": "readingListening",
+      "passage": "Sam has one red bag and two blue pens.",
+      "prompt": "How many pens does Sam have?",
+      "options": ["One", "Two", "Three", "Red"],
+      "answerIndex": 1,
+      "feedback": "The short sentence says 'two blue pens'."
+    },
+    {
+      "id": "q_a1_1",
+      "level": "A1",
+      "skill": "vocab",
+      "prompt": "Which word completes the sentence? 'The train leaves from ___ 4 at nine o'clock.'",
+      "options": ["platform", "blanket", "kitchen", "feather"],
+      "answerIndex": 0,
+      "feedback": "Trains depart from a platform."
+    },
+    {
+      "id": "q_a1_2",
+      "level": "A1",
+      "skill": "grammar",
+      "prompt": "Choose the correct past form: 'Yesterday we ___ to the park after lunch.'",
+      "options": ["go", "goes", "went", "going"],
+      "answerIndex": 2,
+      "feedback": "'Went' is the irregular past simple form of 'go'."
+    },
+    {
+      "id": "q_a1_3",
+      "level": "A1",
+      "skill": "readingListening",
+      "passage": "The bakery opens at 7 a.m. Every Sunday, Lina buys warm bread there before visiting her grandmother.",
+      "prompt": "When does Lina visit her grandmother?",
+      "options": ["Every Monday", "Every Sunday", "At midnight", "Only in winter"],
+      "answerIndex": 1,
+      "feedback": "Lina buys bread every Sunday before visiting her grandmother."
+    },
+    {
+      "id": "q_a2_1",
+      "level": "A2",
+      "skill": "vocab",
+      "prompt": "Select the best match: 'Please ___ your seatbelt before the plane takes off.'",
+      "options": ["fasten", "borrow", "whisper", "invent"],
+      "answerIndex": 0,
+      "feedback": "'Fasten' means to close or fix something securely."
+    },
+    {
+      "id": "q_a2_2",
+      "level": "A2",
+      "skill": "grammar",
+      "prompt": "Complete the comparison: 'This coastal road is ___ than the highway, but the view is better.'",
+      "options": ["narrow", "narrower", "narrowest", "more narrowest"],
+      "answerIndex": 1,
+      "feedback": "Short adjectives like 'narrow' form comparatives with '-er' + 'than'."
+    },
+    {
+      "id": "q_a2_3",
+      "level": "A2",
+      "skill": "readingListening",
+      "passage": "Although the museum's main gallery is closed for repairs until Friday, visitors can still explore the sculpture garden free of charge.",
+      "prompt": "What can visitors do right now?",
+      "options": ["Visit the sculpture garden for free", "Buy tickets for the main gallery", "Help repair the roof", "Wait until next month"],
+      "answerIndex": 0,
+      "feedback": "The sculpture garden remains open and free while the main gallery is repaired."
+    },
+    {
+      "id": "q_b1_1",
+      "level": "B1",
+      "skill": "vocab",
+      "prompt": "Choose the accurate word: 'The local council launched an initiative to ___ food waste across schools.'",
+      "options": ["reduce", "explode", "pretend", "hesitate"],
+      "answerIndex": 0,
+      "feedback": "'Reduce' means to make smaller in amount or size."
+    },
+    {
+      "id": "q_b1_2",
+      "level": "B1",
+      "skill": "grammar",
+      "prompt": "Select the correct structure: 'If I ___ more free time this term, I would join the robotics club.'",
+      "options": ["have", "had", "will have", "would have"],
+      "answerIndex": 1,
+      "feedback": "Second conditional uses past simple in the 'if' clause for hypothetical present situations."
+    },
+    {
+      "id": "q_b1_3",
+      "level": "B1",
+      "skill": "readingListening",
+      "passage": "Remote work initially promised extra leisure hours, yet surveys reveal many employees actually log longer evenings because home and office boundaries blur.",
+      "prompt": "Why do many remote workers end up working later?",
+      "options": ["Offices ban morning meetings", "The separation between home and work becomes unclear", "Home internet is slower", "Managers forbid breaks"],
+      "answerIndex": 1,
+      "feedback": "Blurred boundaries between home and office lead to longer evening hours."
+    },
+    {
+      "id": "q_b2_1",
+      "level": "B2",
+      "skill": "vocab",
+      "prompt": "Which word fits best? 'Her explanation was so ___ that even first-year students grasped the theory immediately.'",
+      "options": ["lucid", "ambiguous", "tedious", "fragile"],
+      "answerIndex": 0,
+      "feedback": "'Lucid' means expressed clearly and easy to understand."
+    },
+    {
+      "id": "q_b2_2",
+      "level": "B2",
+      "skill": "grammar",
+      "prompt": "Choose the formal inversion: 'Not only ___ the deadline, but the team also delivered below budget.'",
+      "options": ["they met", "did they meet", "they did meet", "met they"],
+      "answerIndex": 1,
+      "feedback": "Negative adverbials like 'Not only' at the start trigger subject-auxiliary inversion ('did they meet')."
+    },
+    {
+      "id": "q_b2_3",
+      "level": "B2",
+      "skill": "readingListening",
+      "passage": "Critics contend that algorithmic feeds optimise for outrage rather than nuance, inadvertently rewarding polarising voices while sidelining measured debate.",
+      "prompt": "What concern do critics raise about algorithmic feeds?",
+      "options": ["They favour provocative content over balanced discussion", "They delete all news articles", "They charge users per click", "They remove video captions"],
+      "answerIndex": 0,
+      "feedback": "Optimising for outrage rewards polarising voices and sidelines measured debate."
+    },
+    {
+      "id": "q_c1_1",
+      "level": "C1",
+      "skill": "vocab",
+      "prompt": "Identify the most precise verb: 'Rather than solving the dispute, the vague memo merely ___ existing tensions.'",
+      "options": ["exacerbated", "pacified", "reimbursed", "corroborated"],
+      "answerIndex": 0,
+      "feedback": "'Exacerbated' means made a problem or negative feeling worse."
+    },
+    {
+      "id": "q_c1_2",
+      "level": "C1",
+      "skill": "grammar",
+      "prompt": "Select the nuanced clause: '___ the funding be approved tomorrow, field trials could commence next quarter.'",
+      "options": ["Should", "If should", "Had", "Were to"],
+      "answerIndex": 0,
+      "feedback": "'Should + subject + bare infinitive' expresses a formal conditional possibility."
+    },
+    {
+      "id": "q_c1_3",
+      "level": "C1",
+      "skill": "readingListening",
+      "passage": "While vernacular architecture often appears modest, its passive cooling chimneys embody centuries of empirical climate adaptation rarely matched by glass towers.",
+      "prompt": "What does the author imply about vernacular architecture?",
+      "options": ["Its simple look conceals sophisticated environmental engineering", "Glass towers cool better naturally", "Passive chimneys are purely decorative", "Traditional builders avoided climate concerns"],
+      "answerIndex": 0,
+      "feedback": "Despite modest appearance, it embodies centuries of empirical climate adaptation."
+    },
+    {
+      "id": "q_c2_1",
+      "level": "C2",
+      "skill": "vocab",
+      "prompt": "Choose the exact word: 'His scholarship balances encyclopaedic rigour with an ___ wit that disarms even staunch sceptics.'",
+      "options": ["urbane", "obtuse", "querulous", "derivative"],
+      "answerIndex": 0,
+      "feedback": "'Urbane' describes courteous, refined, and effortlessly poised wit."
+    },
+    {
+      "id": "q_c2_2",
+      "level": "C2",
+      "skill": "grammar",
+      "prompt": "Complete the C2 sentence: 'Be that ___ it may, the treatise remains indispensable for historians of trade.'",
+      "options": ["as", "though", "which", "so"],
+      "answerIndex": 0,
+      "feedback": "The fixed concessive idiom is 'Be that as it may'."
+    },
+    {
+      "id": "q_c2_3",
+      "level": "C2",
+      "skill": "readingListening",
+      "passage": "Paradoxically, the archive's very completeness induces an epistemic vertigo: surrounded by exhaustive footnotes, modern readers struggle to discern which silence mattered most.",
+      "prompt": "Why does the author mention 'epistemic vertigo'?",
+      "options": ["Overwhelming detail can obscure what was historically significant or omitted", "The archive lost most of its pages", "Readers dislike footnotes altogether", "Historians prefer fictional summaries"],
+      "answerIndex": 0,
+      "feedback": "Exhaustive records can paradoxically obscure which omissions mattered most."
+    }
+  ]
+}

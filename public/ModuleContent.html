@@ -201,7 +201,7 @@
       background: rgba(226, 232, 240, 0.14);
       color: #f1f5f9;
       border: 1px solid rgba(203, 213, 225, 0.32);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
       transition: all 0.2s ease;
     }
     .frosted-pill:hover { background: rgba(226, 232, 240, 0.22); border-color: rgba(186, 230, 253, 0.55); color: #ffffff; }
@@ -328,7 +328,7 @@
               <label for="courseCefrSelect" data-ti18n="cefrLevelLabel" class="block text-xs text-slate-300 mb-0.5">CEFR Level</label>
               <select id="courseCefrSelect" class="w-[72px] px-2.5 py-1.5 rounded-2xl bg-slate-950/65 border border-slate-300/20 text-sm text-white outline-none focus:border-sky-400">
                 <option value="">All</option>
-                <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
+                <option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
                 <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
               </select>
             </div>
@@ -407,13 +407,13 @@
             </select>
             <select id="lessonCefrFilter" aria-label="Filter by CEFR level" class="px-3 py-2 rounded-2xl bg-slate-950/65 border border-slate-300/20 text-xs text-white outline-none focus:border-sky-400">
               <option value="ALL">All CEFR</option>
-              <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
+              <option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
               <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
             </select>
             <select id="lessonSortSelect" aria-label="Order lessons by" class="px-3 py-2 rounded-2xl bg-slate-950/65 border border-slate-300/20 text-xs text-white outline-none focus:border-sky-400">
               <option value="date">Date Created (Newest)</option>
               <option value="title">Title (A&ndash;Z)</option>
-              <option value="cefr">CEFR Level (A1 &rarr; C2)</option>
+              <option value="cefr">CEFR Level (A0 &rarr; C2)</option>
             </select>
           </div>
 

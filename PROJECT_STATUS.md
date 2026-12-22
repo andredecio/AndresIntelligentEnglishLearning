@@ -79,11 +79,19 @@
 
 ## 3. Immediate Next Actions & Open Polish Items
 
-1. **Two Tiny Optional Polish Items (Non-Blocking):**
+1. **[P0 — DO-OR-DIE] CEFR A1 / Beginner Comprehension Calibration (Real-World QA Finding):**
+   - Observed firsthand watching an **A1 child/beginner** go through a lesson: beginners disengage rapidly if they cannot follow the thread.
+   - **Required fixes:** Strictly grade generated lesson vocabulary, clues, instructions, and reading sentences to shorter, simpler high-frequency A1 words & concise structures — **AND** calibrate the Living Teacher-Avatar's spoken/written guidance (`StudentGuide.js`, `askStudentGuide`, and lesson prompts) to match the student's CEFR level (short, clear, encouraging A1 phrasing rather than B2/C1 idioms, paired with effortless native-language toggle when stuck).
+2. **Incident, Problem & Customer Feedback Management Loop:**
+   - Lightweight, zero-clutter in-app **"Report Issue / Suggest Improvement"** flow + structured admin triage queue feeding directly into version-controlled fixes and UX upgrades.
+3. **Two Tiny Optional Polish Items (Non-Blocking):**
    - Case-insensitively deduplicate mixed-case Learning Points in `#lessonLpFilter` (`public/js/ModuleContent_Studio.js`).
    - Silence the 12 verbose `DEBUG FS:` console logs in `public/firebase-services.js`.
-2. **Server-Side Classroom Offline OAuth (`refresh_token`):** Zero-clutter permanent background roster/class reconciliation without needing periodic popup re-auth.
-3. **Parked Companion Project (`C:\Users\ACER\.gemini\antigravity\scratch\living-avatar-engine`):** Next-generation Perceptive Teacher-Avatar & Living Archive Sanctuary blueprint parked and ready to resume when opened as an active workspace.
+4. **Server-Side Classroom Offline OAuth (`refresh_token`):** Zero-clutter permanent background roster/class reconciliation without needing periodic popup re-auth.
+5. **Parked Companion Projects:**
+   - `C:\Users\ACER\.gemini\antigravity\scratch\living-avatar-engine` — Next-generation Perceptive Teacher-Avatar & Living Archive Sanctuary blueprint.
+   - `C:\Users\ACER\.gemini\antigravity\scratch\Marketing Engine` — Subject-independent omnichannel growth & institutional acquisition engine (Tenant #1: AI Learning).
+   - `C:\Users\ACER\.gemini\antigravity\scratch\Problem Management Engine` — Standardized, product-agnostic reliability, incident/problem detection, contingency, versioning, fix promulgation, and executive ops engine (Tenant #1: AI Learning).
 
 ---
 
@@ -92,5 +100,9 @@
 - **Milestone 2 — Multi-Language Layer 3 Content Overlays:** Extend beyond the 4-language `$0.00` UI & Guide packs already live to per-lesson immutable Flash-Lite explanation/definition overlays + localized cultural Welcome studio casts.
 - **Milestone 3 — Student Accounts & Teacher Review Holding Area:** Classroom students get full `users/{uid}` accounts (including native language preference) and can submit lessons to a teacher's Holding Area for approval or Global nomination.
 - **Milestone 4 — Global & Country "World-Wide Lessons" Directory + Periodic Voting.**
-- **Milestone 5 — 2-Tier Profit-Share Referral Rewards** (strictly capped at 10% Tier 1 + 1% Tier 2 of actual net profit).
+- **Milestone 5 — 2-Tier Profit-Share Referral Rewards** (strictly capped at 10% Tier 1 + 1% Tier 2 of actual net profit) & **Income-Generation Initiatives** (e.g. downloadable PDF/print packs, creator marketplace).
+- **Future Product Frontiers (Post-MVP):**
+  - **Personal AI Teacher** (persistent adaptive 1-on-1 companion aligned to each student's CEFR level & memory, bridging into `living-avatar-engine`).
+  - **Live Zoom & Google Meet Integration** (seamless co-teaching companion mode for live online tutors without forcing a heavy proprietary desktop app).
+  - **High-Craft 3D Interactive Interface Elements** (genuinely polished, GPU-disciplined 3D learning environments — miles beyond basic 3D demos).
 - **Pre-Launch Diet Gate & Phase 4 UK Ltd Go-Live:** Convert remaining oversized images to WebP, replace runtime Tailwind CDN with pre-compiled static CSS, switch to UK Ltd live Stripe keys + Resend domain email + USD Cloud Billing, and promote `studio-preview` → production hosting (`enduring-victor-460703-a2.web.app`).

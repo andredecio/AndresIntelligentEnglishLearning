@@ -56,7 +56,10 @@ const POINTER_TARGETS = {
   stu_subtab_bar: { sel: "#subtabBar", preferDir: "up" },
   stu_welcome_play: { sel: "#evocPlayBtn, #evocToggleBtn", preferDir: "right" },
   stu_listen_play: { sel: "#playAudioBtn", preferDir: "right" },
-  stu_vocab_word: { sel: ".vocab-trigger, .pre-highlighted-vocab, [data-vocab]", preferDir: "down" }
+  stu_vocab_word: { sel: ".vocab-trigger, .pre-highlighted-vocab, [data-vocab]", preferDir: "down" },
+  stu_discover_form: { sel: "#speakFormBtn, [data-vidx]", preferDir: "down" },
+  stu_discover_meaning: { sel: "[data-meaning-play]", preferDir: "down" },
+  stu_discover_transform: { sel: "#morphBtn", preferDir: "down" }
 };
 
 // Built-in $0.00 Quick-Help FAQs paired with pre-recorded Chirp 3 HD MP3 clips (EN / TH / ZH / AR)
@@ -85,17 +88,17 @@ const TAB_GUIDANCE = {
   },
   a_form: {
     clipId: "a_form",
-    target: null,
+    target: "stu_discover_form",
     text: "Here is the Form board. Explore the tabs to see how this English pattern is built, and tap any word chip to hear clear British pronunciation."
   },
   b_meaning: {
     clipId: "b_meaning",
-    target: null,
-    text: "This is the Meaning board. Slide along the timeline or tap the cards to see when and how native speakers use this pattern in real life."
+    target: "stu_discover_meaning",
+    text: "This is the Meaning board. Tap any statement card or speaker button to hear how native speakers use this pattern in real life."
   },
   transform: {
     clipId: "transform",
-    target: null,
+    target: "stu_discover_transform",
     text: "Welcome to the Transform workshop! Watch how sentences change step by step, and notice the highlighted words that shift."
   },
   c_prac_form: {
@@ -190,20 +193,47 @@ const TAB_GUIDANCE = {
   }
 };
 
+const A0_SIMPLE_GUIDANCE = {
+  first: "Tap Play to start your lesson!",
+  b_meaning: "Tap Play to hear each sentence.",
+  transform: "Tap the button to change words.",
+  c_prac_form: "Tap the best word to fit.",
+  e_reading: "Tap any blue word for help.",
+  f_listening: "Tap Play to listen slowly.",
+  g_comp: "Tap the best answer.",
+  k_gap_text: "Tap a word to fill the gap.",
+  l_true_false: "Tap True or False.",
+  h_quiz: "Pick the best answer.",
+  i_gap_sent: "Pick the missing word.",
+  j_unscramble: "Tap words in order.",
+  n_flashcards: "Tap a card to flip and hear.",
+  o_img_match: "Look at the picture. Tap the word.",
+  p_wordsearch: "Find each hidden word.",
+  q_crossword: "Tap a square and type.",
+  r_cipher: "Pick letters to save the bucket.",
+  m_wheel: "Spin the wheel and speak!",
+  ai_chat: "Write a short English reply!",
+  acoustic_quiz: "Tap the mic and speak!"
+};
+
 function buildTabGuidance(ctx, langMode = "en", isMale = false) {
   const tabId = ctx?.tabId || "first";
   const base = TAB_GUIDANCE[tabId] || TAB_GUIDANCE.first;
+  const cefr = String(ctx?.cefrLevel || "").toUpperCase();
   const chips = ["faq_word_inspector"];
   if (ctx?.isClassroomAssignment === true) {
     chips.push("faq_classroom_submit");
   }
   const localizedPack = STUDENT_TAB_PACKS[langMode];
-  const text =
+  let text =
     localizedPack && localizedPack[base.clipId]
       ? adaptPoliteText(localizedPack[base.clipId], langMode, isMale)
       : base.text;
+  if (langMode === "en" && cefr === "A0" && A0_SIMPLE_GUIDANCE[tabId]) {
+    text = A0_SIMPLE_GUIDANCE[tabId];
+  }
   return {
-    key: `tab:${tabId}:${langMode}`,
+    key: `tab:${tabId}:${langMode}:${cefr === "A0" ? "A0" : "std"}`,
     clipId: base.clipId,
     target: base.target || null,
     text,
@@ -355,10 +385,9 @@ function injectStudentGuideStyles() {
       pointer-events: auto;
       padding: 10px 12px;
       border-radius: 16px;
-      background: rgba(10, 17, 34, 0.90);
+      background: rgba(10, 17, 34, 0.96);
       border: 1px solid rgba(125, 211, 252, 0.36);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.56);
     }
     .stg-ribbon-head {
       display: flex;
@@ -401,10 +430,9 @@ function injectStudentGuideStyles() {
       gap: 6px;
       padding: 5px 6px;
       border-radius: 9999px;
-      background: rgba(10, 17, 34, 0.92);
+      background: rgba(10, 17, 34, 0.96);
       border: 1px solid rgba(147, 197, 253, 0.34);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
     }
     .stg-command.hidden { display: none !important; }
     .stg-signin-bar {
@@ -414,10 +442,9 @@ function injectStudentGuideStyles() {
       justify-content: center;
       padding: 6px 10px;
       border-radius: 9999px;
-      background: rgba(10, 17, 34, 0.92);
+      background: rgba(10, 17, 34, 0.96);
       border: 1px solid rgba(251, 191, 36, 0.45);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
     }
     .stg-signin-bar.hidden { display: none !important; }
     .stg-signin-btn {
@@ -483,10 +510,9 @@ function injectStudentGuideStyles() {
       max-height: min(240px, calc(100dvh - 410px));
       padding: 9px 11px;
       border-radius: 16px;
-      background: rgba(9, 15, 30, 0.94);
+      background: rgba(9, 15, 30, 0.96);
       border: 1px solid rgba(147, 197, 253, 0.30);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.58);
-      backdrop-filter: blur(10px);
       overflow: hidden;
     }
     .stg-drawer.hidden { display: none !important; }
@@ -680,6 +706,7 @@ class StudentGuideMedallion {
     this.lastContext = {
       lessonId: null,
       tabId: "first",
+      cefrLevel: "B1",
       isClassroomAssignment: false,
       advancedAiEnabled: false,
       isVideoTab: true,
@@ -723,6 +750,16 @@ class StudentGuideMedallion {
     window.addEventListener("resize", this._onResize);
     window.addEventListener("scroll", this._onPointerReposition, { passive: true, capture: true });
     window.addEventListener("pagehide", this._onPageHide);
+    window.addEventListener("aiLearning:avatarNudge", (ev) => {
+      const text = String(ev?.detail?.text || "").trim();
+      const targetKey = ev?.detail?.target || "stu_subtab_bar";
+      if (!text) return;
+      if (!this.isOpen) this.open(this.lastContext);
+      this._setRibbonText(text);
+      if (targetKey && this._canPointTo(targetKey)) {
+        requestAnimationFrame(() => this._pointToTarget(targetKey));
+      }
+    });
   }
 
   _readVoicePref() {
@@ -974,7 +1011,7 @@ class StudentGuideMedallion {
       const data = buffer.getChannelData(0);
       const step = Math.max(1, Math.floor(buffer.sampleRate * 0.002));
       for (let i = 0; i < data.length; i += step) {
-        if (Math.abs(data[i]) > 0.018) return i / buffer.sampleRate;
+        if (Math.abs(data[i]) > 0.015) return i / buffer.sampleRate;
       }
     } catch (_) {}
     return 0;
@@ -988,11 +1025,11 @@ class StudentGuideMedallion {
     const canAnimateNow = () => Boolean(this.videoEl && !this.lastContext.isVideoTab && !reducedMotion());
     const wave = this.el?.querySelector("#stgWave");
 
-    // Pre-roll the talking clip ~200ms ahead of the first loud audio sample so decoder spin-up
-    // and the natural 0.0s->0.18s mouth-opening ramp land FLUSH with the very first word.
-    const PRE_ROLL_MS = 200;
+    // Pre-roll the talking clip ~155ms ahead of the first loud audio sample so decoder spin-up
+    // and the 180ms DAC lead-in land FLUSH with syllable #1.
+    const PRE_ROLL_MS = 155;
     const preRollWaitMs = Math.max(0, firstWordDelayMs - PRE_ROLL_MS);
-    const activeGuardUntil = Date.now() + firstWordDelayMs + 140;
+    const activeGuardUntil = Date.now() + firstWordDelayMs + 110;
     let silentTicks = 0;
 
     if (canAnimateNow()) {
@@ -1032,12 +1069,12 @@ class StudentGuideMedallion {
       const rms = Math.sqrt(sumSq / buf.length);
       const animateNow = canAnimateNow();
 
-      if (rms > 0.012) {
+      if (rms > 0.015) {
         silentTicks = 0;
         if (wave) wave.classList.add("is-active");
         if (animateNow) {
           try {
-            this.videoEl.playbackRate = Math.min(1.12, Math.max(0.95, 0.95 + rms * 1.35));
+            this.videoEl.playbackRate = Math.min(1.14, Math.max(0.96, 0.96 + rms * 1.45));
           } catch (_) {}
           if (this.videoEl.paused) {
             this.videoEl.play().catch(() => {});
@@ -1045,26 +1082,23 @@ class StudentGuideMedallion {
         }
       } else if (Date.now() >= activeGuardUntil) {
         silentTicks++;
-        if (silentTicks <= 4) {
-          // Brief consonant/syllable beat (<=160ms): keep silky forward motion
+        if (silentTicks <= 3) {
           if (animateNow) {
-            try { this.videoEl.playbackRate = 0.86; } catch (_) {}
+            try { this.videoEl.playbackRate = 0.84; } catch (_) {}
           }
-        } else if (silentTicks <= 8) {
-          // Short comma/breath (160-320ms): smoothly decelerate without jumping currentTime
+        } else if (silentTicks <= 7) {
           if (wave) wave.classList.remove("is-active");
           if (animateNow) {
-            try { this.videoEl.playbackRate = 0.48; } catch (_) {}
+            try { this.videoEl.playbackRate = 0.45; } catch (_) {}
           }
         } else {
-          // Sustained pause (>=360ms): pause gently in place (zero head-angle teleportation)
           if (wave) wave.classList.remove("is-active");
           if (animateNow && !this.videoEl.paused) {
             try { this.videoEl.pause(); } catch (_) {}
           }
         }
       }
-    }, 40);
+    }, 30);
   }
 
   _cleanupPlayCtx() {
@@ -1906,11 +1940,13 @@ class StudentGuideMedallion {
       kind: "step_clip"
     });
     if (guidance.target) {
-      setTimeout(() => {
-        if (this.isOpen && this.lastGuidanceKey === guidance.key) {
-          this._pointToTarget(guidance.target);
-        }
-      }, 140);
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          if (this.isOpen && this.lastGuidanceKey === guidance.key) {
+            this._pointToTarget(guidance.target);
+          }
+        }, 160);
+      });
     } else {
       this._hidePointer();
     }
@@ -2103,6 +2139,7 @@ class StudentGuideMedallion {
         audioMimeType,
         audioSeconds,
         currentTab: this.lastContext.tabId,
+        cefrLevel: this.lastContext.cefrLevel || "B1",
         isClassroomAssignment: Boolean(this.lastContext.isClassroomAssignment),
         history: this._recentTutorHistory(),
         wantVoice: Boolean(this.voiceOn),
@@ -2132,6 +2169,7 @@ class StudentGuideMedallion {
         lessonId: this.lastContext.lessonId,
         question,
         currentTab: this.lastContext.tabId,
+        cefrLevel: this.lastContext.cefrLevel || "B1",
         isClassroomAssignment: Boolean(this.lastContext.isClassroomAssignment),
         history: this._recentTutorHistory(),
         wantVoice: Boolean(this.voiceOn),

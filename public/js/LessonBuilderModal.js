@@ -6,10 +6,11 @@ import { db, functions, storage, auth, GOOGLE_CLIENT_ID } from "../firebase-serv
 import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { ref as storageRef, uploadBytesResumable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
-import { soundEngine } from "./soundEngine.js?v=perf7";
+import { soundEngine } from "./soundEngine.js?v=perf9";
 import { ensureFxRatesLoaded, formatMoneyFromUsd, setDisplayCurrencyLocal } from "./currencyHelper.js?v=wallet1";
 import { WalletModal } from "./WalletModal.js?v=wallet4";
 import { bindHelpMeButton, setGuideContext } from "./guideBridge.js?v=avatar13";
+import { validateCefrChangeForLp } from "./cefrLpValidation.js?v=1";
 
 const MAX_UPLOAD_MB = 100;
 const MAX_MEDIA_DURATION_SEC = 600; // 10 minutes
@@ -52,11 +53,21 @@ const STUDIO_SPOTLIGHTS = [
   }
 ];
 
+const TECHNO_BABBLE_LINES = [
+  "Reticulating British RP phoneme splines…",
+  "Spinning up the Wordsearch constellation matrix…",
+  "Polishing obsidian marble light-shaders…",
+  "Calibrating CEFR syntax magnets for instant snapping…",
+  "Tuning Concert-Hall harp harmonics & reverb tails…",
+  "Weaving syllable-by-syllable IPA treasure maps…",
+  "Sealing high-speed global CDN lesson capsules…"
+];
+
 function getBusyStagesForContext(step, busyText, isFreeClone) {
   const txt = String(busyText || "").toLowerCase();
   if (step === 6 && !isFreeClone) {
     return {
-      stepMs: 5200,
+      stepMs: 2400,
       stages: [
         { short: "Grammar & Form", detail: "Structuring CEFR Form, Meaning & Transform boards…" },
         { short: "Reading & Quizzes", detail: "Crafting Reading, Listening, Comprehension & Gap-Fill tasks…" },
@@ -64,7 +75,8 @@ function getBusyStagesForContext(step, busyText, isFreeClone) {
         { short: "Vocabulary Art", detail: "Painting bespoke high-resolution vocabulary illustrations…" },
         { short: "Interactive Games", detail: "Assembling Lantern Lexicon, Wordsearch, Crossword & Splash Cipher…" },
         { short: "Global CDN Publish", detail: "Packaging and publishing your ultra-fast student lesson to CDN…" }
-      ]
+      ],
+      technoBabble: TECHNO_BABBLE_LINES
     };
   }
   if (txt.includes("youtube") || txt.includes("video")) {
@@ -261,6 +273,7 @@ async function requestPrivateGoogleSlidesToken() {
 }
 
 const CEFR_LEVELS = [
+  { id: "A0", label: "Absolute Beginner" },
   { id: "A1", label: "Starter" },
   { id: "A2", label: "Elementary" },
   { id: "B1", label: "Intermediate" },
@@ -273,10 +286,10 @@ export const TAB_PRESETS = {
   full: {
     label: "Full Set of Activities (20)",
     tabs: [
-      "first", "a_form", "b_meaning", "c_prac_form", "d_prac_meaning", "transform",
-      "e_reading", "f_listening", "g_comp", "h_quiz", "i_gap_sent", "j_unscramble",
-      "k_gap_text", "l_true_false", "n_flashcards", "o_img_match", "p_wordsearch",
-      "q_crossword", "r_cipher", "m_wheel"
+      "first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning",
+      "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false",
+      "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match",
+      "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"
     ]
   },
   vocab_games: {
@@ -374,12 +387,15 @@ export class LessonBuilderModal {
       themeSearch: "",
       learningPointId: cloneSource?.learningPointId || null,
       learningPointName: cloneSource?.learningPointName || "",
+      learningPointCefr: cloneSource?.CEFR_LEVEL || "",
       learningPointProfile: cloneSource?.learningPointProfile || "",
       lpSearch: "",
       latestOnInternet: false, // Always defaults OFF per spec
       materialFirst: false,
       sourceMode: cloneSource?.sourceMode || "upload",
       sourceUrl: cloneSource?.sourceUrl || "",
+      sourceTitle: cloneSource?.sourceTitle || "",
+      citations: Array.isArray(cloneSource?.citations) ? cloneSource.citations : [],
       youtubeVideoId: cloneSource?.youtubeVideoId || null,
       lessonVideoUrl: cloneSource?.lessonVideoUrl || null,
       lessonImageUrl: cloneSource?.lessonImageUrl || null,
@@ -412,9 +428,11 @@ export class LessonBuilderModal {
       advancedAiEnabled: Boolean(cloneSource?.advancedAi?.enabled),
       acousticQuizEnabled: Boolean(cloneSource?.advancedAi?.acousticQuizEnabled),
       chatbotEnabled: Boolean(cloneSource?.advancedAi?.chatbotEnabled),
+      wordClearingAiEnabled: Boolean(cloneSource?.advancedAi?.enabled && cloneSource?.advancedAi?.wordClearingAiEnabled !== false),
       maxBudgetUsd: Number(cloneSource?.advancedAi?.maxBudgetUsd ?? 0.5),
       busy: false,
       busyText: "",
+      showFinale: false,
       errorMsg: ""
     };
   }
@@ -552,16 +570,22 @@ export class LessonBuilderModal {
     this._busySignature = "";
   }
 
-  _updateBusyStageDom(stages) {
+  _updateBusyStageDom(stages, technoBabble = null) {
     if (!this.overlay) return;
-    const activeStage = stages[Math.min(this._busyStageIndex, stages.length - 1)];
+    const activeStage = stages[this._busyStageIndex % stages.length];
     const detailEl = this.overlay.querySelector("#lbmBusyStageDetail");
-    if (detailEl && activeStage) detailEl.textContent = activeStage.detail;
+    if (detailEl && activeStage) {
+      const babble = Array.isArray(technoBabble) && technoBabble.length
+        ? technoBabble[this._busyBabbleIndex % technoBabble.length]
+        : null;
+      detailEl.textContent = babble || activeStage.detail;
+    }
     const listEl = this.overlay.querySelector("#lbmBusyStageList");
     if (listEl) {
+      const curIdx = this._busyStageIndex % stages.length;
       listEl.innerHTML = stages.map((st, idx) => {
-        const cls = idx < this._busyStageIndex ? "done" : idx === this._busyStageIndex ? "active" : "";
-        const icon = idx < this._busyStageIndex ? "✓" : idx === this._busyStageIndex ? "◉" : "○";
+        const cls = idx < curIdx ? "done" : idx === curIdx ? "active" : "";
+        const icon = idx < curIdx ? "✓" : idx === curIdx ? "◉" : "○";
         return `<span class="lbm-stage-pill ${cls}"><span>${icon}</span><span>${this._esc(st.short)}</span></span>`;
       }).join("");
     }
@@ -606,7 +630,7 @@ export class LessonBuilderModal {
     const bricks = [];
     if (this.state.cefrLevel) bricks.push({ step: 1, key: "CEFR", val: this.state.cefrLevel });
     if (this.state.theme) bricks.push({ step: 2, key: "Theme", val: this.state.theme });
-    if (this.state.learningPointName) bricks.push({ step: 3, key: "Focus", val: this.state.learningPointName });
+    if (this.state.learningPointName) bricks.push({ step: 3, key: "LP", val: this.state.learningPointName });
     if (this.state.mainText) {
       const sm = this.state.sourceMode;
       const label =
@@ -655,9 +679,9 @@ export class LessonBuilderModal {
     this.overlay.querySelector("#lbmHeading").textContent = s.isClone
       ? "Clone & Customize Lesson"
       : s.step === 0
-        ? "Lesson Studio"
+        ? "AI Lesson Studio"
         : s.materialFirst
-          ? "Re-Invigorate Existing Lesson"
+          ? "Re-Invigorate Existing Lesson Material"
           : "Create New Lesson";
     this.overlay.querySelector("#lbmStepLabel").textContent =
       s.step === 0
@@ -676,7 +700,7 @@ export class LessonBuilderModal {
         theme: s.theme,
         learningPoint: s.learningPointName,
         materialFirst: Boolean(s.materialFirst),
-        summary: `Lesson Studio Step ${s.step}`
+        summary: `AI Lesson Studio Step ${s.step}`
       });
     }
 
@@ -686,9 +710,21 @@ export class LessonBuilderModal {
     this._renderWall();
     const body = this.overlay.querySelector("#lbmBody");
 
+    if (s.showFinale) {
+      this._clearBusyTimers();
+      body.innerHTML = `
+        <div class="lbm-finale-screen">
+          <div style="font-size:2.4rem; margin-bottom:10px;">✦</div>
+          <h2 style="font-size:clamp(1.75rem,3.4vw,2.5rem); font-weight:300; color:#ffffff; margin:0 0 8px; letter-spacing:0.02em;">Your Lesson Is Generated!</h2>
+          <p style="font-size:0.95rem; color:#bae6fd; margin:0;">Opening your lesson workspace now…</p>
+        </div>
+      `;
+      return;
+    }
+
     if (s.busy) {
       const isFreeClone = this._computeCompileMode() === "clone_tabs_only";
-      const { stepMs, stages } = getBusyStagesForContext(s.step, s.busyText, isFreeClone);
+      const { stepMs, stages, technoBabble } = getBusyStagesForContext(s.step, s.busyText, isFreeClone);
       const sig = `${s.step}|${s.busyText}`;
       const isUploadBar = s.uploadProgressPct > 0 && s.uploadProgressPct < 100;
 
@@ -696,12 +732,13 @@ export class LessonBuilderModal {
         this._clearBusyTimers();
         this._busySignature = sig;
         this._busyStageIndex = 0;
+        this._busyBabbleIndex = 0;
         this._busyStageTimer = setInterval(() => {
           if (!this.state.busy) { this._clearBusyTimers(); return; }
-          if (this._busyStageIndex < stages.length - 1) {
-            this._busyStageIndex += 1;
-            this._updateBusyStageDom(stages);
-          }
+          // Sequential accumulating pill glow repeating smoothly while waiting
+          this._busyStageIndex = (this._busyStageIndex + 1) % stages.length;
+          this._busyBabbleIndex = (this._busyBabbleIndex || 0) + 1;
+          this._updateBusyStageDom(stages, technoBabble);
         }, stepMs);
         this._busyTipTimer = setInterval(() => {
           if (!this.state.busy) { this._clearBusyTimers(); return; }
@@ -710,8 +747,13 @@ export class LessonBuilderModal {
         }, 7200);
       }
 
-      const activeStage = stages[Math.min(this._busyStageIndex, stages.length - 1)];
+      const curIdx = this._busyStageIndex % stages.length;
+      const activeStage = stages[curIdx];
+      const activeDetail = (Array.isArray(technoBabble) && technoBabble.length)
+        ? technoBabble[(this._busyBabbleIndex || 0) % technoBabble.length]
+        : activeStage.detail;
       const tip = STUDIO_SPOTLIGHTS[this._busyTipIndex % STUDIO_SPOTLIGHTS.length];
+      const reduceMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
       body.innerHTML = `
         <div class="lbm-card">
@@ -721,13 +763,15 @@ export class LessonBuilderModal {
               <div class="lbm-disc-ring-outer"></div>
               <div class="lbm-disc-ring-mid"></div>
               <div class="lbm-disc-medallion">
-                <img src="/android-chrome-192x192.png" alt="" class="lbm-disc-eye" />
+                ${reduceMotion
+                  ? `<img src="/assets/brand/eye-waiting-poster.webp" alt="" class="lbm-disc-eye" />`
+                  : `<video src="/assets/brand/eye-waiting-living.mp4" poster="/assets/brand/eye-waiting-poster.webp" autoplay loop muted playsinline class="lbm-disc-eye"></video>`}
               </div>
             </div>
 
-            <div>
+            <div class="lbm-busy-commentary">
               <p class="lbm-ai-prompt" style="margin-bottom:4px;">${this._esc(s.busyText || "Generating your Lesson")}</p>
-              <p id="lbmBusyStageDetail" class="lbm-ai-sub" style="margin-bottom:0; color:#bae6fd;">${this._esc(activeStage.detail)}</p>
+              <p id="lbmBusyStageDetail" class="lbm-ai-sub" style="color:#bae6fd;">${this._esc(activeDetail)}</p>
             </div>
 
             ${isUploadBar ? `
@@ -738,8 +782,8 @@ export class LessonBuilderModal {
             ` : `
               <div id="lbmBusyStageList" class="lbm-stage-list">
                 ${stages.map((st, idx) => {
-                  const cls = idx < this._busyStageIndex ? "done" : idx === this._busyStageIndex ? "active" : "";
-                  const icon = idx < this._busyStageIndex ? "✓" : idx === this._busyStageIndex ? "◉" : "○";
+                  const cls = idx < curIdx ? "done" : idx === curIdx ? "active" : "";
+                  const icon = idx < curIdx ? "✓" : idx === curIdx ? "◉" : "○";
                   return `<span class="lbm-stage-pill ${cls}"><span>${icon}</span><span>${this._esc(st.short)}</span></span>`;
                 }).join("")}
               </div>
@@ -784,14 +828,17 @@ export class LessonBuilderModal {
       <div class="lbm-card" id="lbmActiveCard">
         <p class="lbm-ai-prompt">How would you like to build your lesson?</p>
         <p class="lbm-ai-sub">Start fresh step by step, or transform an existing lesson file, deck, image, or video.</p>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-top:8px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; align-items:stretch; margin-top:8px;">
           <button type="button" id="lbmStartFreshBtn" class="lbm-cefr-btn" style="text-align:left; align-items:flex-start; padding:20px 18px; gap:8px;">
             <strong style="font-size:1.05rem; color:#e0f2fe;">✦ Create New Lesson</strong>
             <span style="font-size:0.82rem; color:#cbd5e1; line-height:1.45;">Choose your English level (CEFR), theme, learning point, and source step by step.</span>
           </button>
+          <div style="display:flex; align-items:center; justify-content:center;">
+            <span class="lbm-or-divider" aria-hidden="true">OR</span>
+          </div>
           <button type="button" id="lbmStartReinvigorateBtn" class="lbm-cefr-btn" style="text-align:left; align-items:flex-start; padding:20px 18px; gap:8px;">
-            <strong style="font-size:1.05rem; color:#fde68a;">✦ Re-Invigorate Existing Lesson</strong>
-            <span style="font-size:0.82rem; color:#cbd5e1; line-height:1.45;">Upload Google Slides, PowerPoint, PDF, Word doc, photo, or video to auto-fill CEFR, theme, grammar &amp; exercises.</span>
+            <strong style="font-size:1.05rem; color:#fde68a;">✦ Re-Invigorate Existing Lesson Material</strong>
+            <span style="font-size:0.82rem; color:#cbd5e1; line-height:1.45;">Upload Google Slides, PowerPoint, PDF, Word doc, photo, or video to auto-fill CEFR, theme, learning point &amp; exercises.</span>
           </button>
         </div>
       </div>
@@ -836,8 +883,23 @@ export class LessonBuilderModal {
     `;
     body.querySelectorAll("[data-cefr]").forEach((btn) => {
       btn.onclick = () => {
-        this.state.cefrLevel = btn.dataset.cefr;
+        const nextCefr = btn.dataset.cefr;
+        const check = validateCefrChangeForLp(nextCefr, this.state.learningPointCefr, this.state.learningPointName);
+        this.state.cefrLevel = nextCefr;
         this.state.materialFirst = false;
+        if (!check.allowed) {
+          this.state.learningPointId = null;
+          this.state.learningPointName = "";
+          this.state.learningPointCefr = "";
+          this.state.learningPointProfile = "";
+          this.state.errorMsg = check.message;
+          soundEngine.playGentleMiss();
+          this.state.step = 3;
+          this._render();
+          shakeErrorCard(this.overlay.querySelector("#lbmActiveCard"));
+          return;
+        }
+        this.state.errorMsg = "";
         soundEngine.playStepConfirm(1);
         this.state.step = 2;
         this._render();
@@ -935,10 +997,10 @@ export class LessonBuilderModal {
   _renderStep3LearningPoint(body) {
     body.innerHTML = `
       <div class="lbm-card" id="lbmActiveCard">
-        <p class="lbm-ai-prompt">What is the core Learning Point?</p>
-        <p class="lbm-ai-sub">Pick a CEFR ${this._esc(this.state.cefrLevel)} grammar/language focus, or type your own (e.g., pronunciation rules for "-ed" endings).</p>
+        <p class="lbm-ai-prompt">What is the core Learning Point (LP)?</p>
+        <p class="lbm-ai-sub">Pick a CEFR ${this._esc(this.state.cefrLevel)} Learning Point (LP), or type your own (e.g., pronunciation rules for "-ed" endings).</p>
         <div style="display:flex; gap:8px;">
-          <input id="lbmLpInput" class="lbm-input" type="text" value="${this._esc(this.state.lpSearch)}" placeholder="Search or type a custom Learning Point…" />
+          <input id="lbmLpInput" class="lbm-input" type="text" value="${this._esc(this.state.lpSearch)}" placeholder="Search or type a custom Learning Point (LP)…" />
           <button id="lbmLpCustomBtn" type="button" class="lbm-primary-btn" style="white-space:nowrap;">Validate &amp; Use</button>
         </div>
         <div class="lbm-chip-list" id="lbmLpChipList"></div>
@@ -956,12 +1018,13 @@ export class LessonBuilderModal {
         .filter((l) => (!this.state.cefrLevel || !l.cefr || l.cefr === this.state.cefrLevel) && (!q || l.name.toLowerCase().includes(q)))
         .slice(0, 60);
       chipList.innerHTML = list.length
-        ? list.map((l) => `<button type="button" class="lbm-chip ${this.state.learningPointName === l.name ? "active" : ""}" data-lid="${this._esc(l.id)}" data-lname="${this._esc(l.name)}" data-lprof="${this._esc(l.profile)}">${this._esc(l.name)}</button>`).join("")
-        : `<span style="font-size:0.8rem; color:#94a3b8;">Type any grammar, pronunciation, or functional focus above and click "Validate &amp; Use".</span>`;
+        ? list.map((l) => `<button type="button" class="lbm-chip ${this.state.learningPointName === l.name ? "active" : ""}" data-lid="${this._esc(l.id)}" data-lname="${this._esc(l.name)}" data-lcefr="${this._esc(l.cefr || this.state.cefrLevel)}" data-lprof="${this._esc(l.profile)}">${this._esc(l.name)}</button>`).join("")
+        : `<span style="font-size:0.8rem; color:#94a3b8;">Type any grammar, pronunciation, or functional Learning Point (LP) above and click "Validate &amp; Use".</span>`;
       chipList.querySelectorAll("[data-lname]").forEach((btn) => {
         btn.onclick = () => {
           this.state.learningPointId = btn.dataset.lid;
           this.state.learningPointName = btn.dataset.lname;
+          this.state.learningPointCefr = btn.dataset.lcefr || this.state.cefrLevel;
           this.state.learningPointProfile = btn.dataset.lprof || "";
           this.state.errorMsg = "";
           soundEngine.playStepConfirm(3);
@@ -1004,6 +1067,7 @@ export class LessonBuilderModal {
         }
         this.state.learningPointId = res.data.id;
         this.state.learningPointName = res.data.name;
+        this.state.learningPointCefr = this.state.cefrLevel;
         this.state.learningPointProfile = res.data.profile || "";
         this.state.errorMsg = "";
         if (res.data.billing?.finalBalanceUsd !== undefined) this.state.walletBalanceUsd = res.data.billing.finalBalanceUsd;
@@ -1078,6 +1142,7 @@ export class LessonBuilderModal {
       }
       if (ib.learningPointName) {
         s.learningPointName = ib.learningPointName;
+        s.learningPointCefr = ib.cefrLevel || s.cefrLevel || "";
         s.learningPointProfile = ib.learningPointProfile || "";
         const matchL = this.learningPoints.find((l) => l.name.toLowerCase() === ib.learningPointName.toLowerCase());
         s.learningPointId = matchL ? matchL.id : null;
@@ -1085,6 +1150,8 @@ export class LessonBuilderModal {
     }
 
     s.sourceMode = data.sourceMode || s.sourceMode;
+    s.sourceTitle = data.titleSuggestion || "";
+    s.citations = Array.isArray(data.citations) ? data.citations : [];
     s.mainText = data.mainText || "";
     s.paragraphs = data.paragraphs || [];
     s.videoClips = data.videoClips || [];
@@ -1135,8 +1202,8 @@ export class LessonBuilderModal {
         <div style="display:flex; justify-content:center; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
           <button type="button" class="lbm-chip ${activeTab === "upload" ? "active" : ""}" data-tab="upload">Upload File, Deck, Image or Video</button>
           <button type="button" class="lbm-chip ${activeTab === "url" ? "active" : ""}" data-tab="url">Google Slides / YouTube / Web URL</button>
-          <button type="button" class="lbm-chip ${activeTab === "paste" ? "active" : ""}" data-tab="paste">Paste / Type Text ($0)</button>
-          ${!s.materialFirst ? `<button type="button" class="lbm-chip ${activeTab === "latest_news" ? "active" : ""}" data-tab="latest_news">✦ Latest on the Web</button>` : ""}
+          <button type="button" class="lbm-chip ${activeTab === "paste" ? "active" : ""}" data-tab="paste">Paste/Type Text</button>
+          ${!s.materialFirst ? `<button type="button" class="lbm-chip lbm-latest-web-chip ${activeTab === "latest_news" ? "active" : ""}" data-tab="latest_news">✦ Latest from the Web <span class="lbm-special-badge">New Special Feature!</span></button>` : ""}
         </div>
 
         ${activeTab === "upload" ? `
@@ -1179,7 +1246,7 @@ export class LessonBuilderModal {
             <div class="lbm-opt-bar">
               <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
                 <input type="checkbox" id="lbmGenieWebRefreshChk" ${s.refreshWithLatestWeb ? "checked" : ""} style="accent-color:#fbbf24;" />
-                <span><strong>✦ Refresh with “Latest on the Web”</strong> (keep deck syllabus &amp; rules, update story with live web news)</span>
+                <span><strong>✦ Refresh with “Latest from the Web”</strong> (keep deck syllabus &amp; rules, update story with live web news)</span>
               </label>
               ${!s.materialFirst ? `
                 <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer; color:#e2e8f0;">
@@ -1205,7 +1272,7 @@ export class LessonBuilderModal {
             <div class="lbm-opt-bar">
               <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
                 <input type="checkbox" id="lbmGenieWebRefreshChk" ${s.refreshWithLatestWeb ? "checked" : ""} style="accent-color:#fbbf24;" />
-                <span><strong>✦ Refresh with “Latest on the Web”</strong> (keep deck syllabus &amp; rules, update story with live web news)</span>
+                <span><strong>✦ Refresh with “Latest from the Web”</strong> (keep deck syllabus &amp; rules, update story with live web news)</span>
               </label>
               ${!s.materialFirst ? `
                 <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer; color:#e2e8f0;">
@@ -1244,7 +1311,7 @@ export class LessonBuilderModal {
             </div>
             <div style="margin-top:14px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px;">
               <label style="display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.32); font-size:0.8rem; color:#cbd5e1;">
-                <span>Words:</span>
+                <span>Number of Vocabulary Words:</span>
                 <select id="lbmStep4VocabCount" aria-label="Number of vocabulary words to auto-select" style="background:transparent; color:#f8fafc; font-weight:600; border:none; outline:none; cursor:pointer;">
                   ${Array.from({ length: 13 }, (_, i) => i + 3).map((n) => `<option value="${n}" style="background:#0f172a; color:#f8fafc;" ${Number(s.vocabCount) === n ? "selected" : ""}>${n}</option>`).join("")}
                 </select>
@@ -1274,6 +1341,9 @@ export class LessonBuilderModal {
         s.sourceMode = "latest_news";
         s.mainText = res.data.mainText || "";
         s.paragraphs = res.data.paragraphs || [];
+        s.sourceTitle = res.data.titleSuggestion || "";
+        s.citations = Array.isArray(res.data.citations) ? res.data.citations : [];
+        s.sourceUrl = res.data.sourceUrl || s.sourceUrl || "";
         s.title = res.data.titleSuggestion || `${s.theme} — ${s.learningPointName}`;
         s.videoClips = [];
         s.youtubeVideoId = null;
@@ -1693,7 +1763,7 @@ export class LessonBuilderModal {
 
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin-bottom:10px;">
           <label style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.32); font-size:0.8rem; color:#cbd5e1;">
-            <span>Auto-Pick Count:</span>
+            <span>Number of Vocabulary Words:</span>
             <select id="lbmVocabCountSelect" aria-label="Number of vocabulary words to auto-pick" style="background:transparent; color:#f8fafc; font-weight:600; border:none; outline:none; cursor:pointer;">
               ${Array.from({ length: 13 }, (_, i) => i + 3).map((n) => `<option value="${n}" style="background:#0f172a; color:#f8fafc;" ${currentCount === n ? "selected" : ""}>${n} words</option>`).join("")}
             </select>
@@ -1776,13 +1846,7 @@ export class LessonBuilderModal {
     body.innerHTML = `
       <div class="lbm-card" id="lbmActiveCard">
         <p class="lbm-ai-prompt">${s.isClone ? "Customize Cloned Lesson & Tabs" : "Final Review & Launch"}</p>
-        <p class="lbm-ai-sub">
-          ${isFreeClone
-            ? "Tab-only clone detected — reuses compiled content at <strong>$0.00 AI cost</strong>."
-            : mode === "clone_partial"
-              ? "Smart Partial Clone — adapts grammar/practice tabs to your new Learning Point while reusing Main Text &amp; media."
-              : "All exercises, CDN payload, and any missing vocabulary art will compile now."}
-        </p>
+        ${isFreeClone ? `<p class="lbm-ai-sub">Tab-only clone detected — reuses compiled content at <strong>$0.00 AI cost</strong>.</p>` : mode === "clone_partial" ? `<p class="lbm-ai-sub">Smart Partial Clone — adapts grammar/practice tabs to your new Learning Point (LP) while reusing Main Text &amp; media.</p>` : ""}
 
         <div style="margin-bottom:14px;">
           <input id="lbmTitleInput" class="lbm-input" type="text" value="${this._esc(s.title)}" placeholder="Lesson Title" />
@@ -1811,20 +1875,22 @@ export class LessonBuilderModal {
 
         <!-- Opt-In Advanced AI Add-On (Defaults OFF) -->
         <div style="padding:14px; border-radius:16px; background:rgba(234,179,8,0.08); border:1px solid rgba(250,204,21,0.28); margin-bottom:16px; text-align:center;">
-          <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem;">
+          <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem;" title="Optional interactive AI suite: unlocks live Acoustic Voice Pronunciation Quiz, AI Conversation Partner, and AI sentence feedback inside Recursive Word-Clearing—strictly bounded by your Hard Lesson Spend Cap.">
             <input type="checkbox" id="lbmAdvAiToggle" ${s.advancedAiEnabled ? "checked" : ""} style="width:17px; height:17px; accent-color:#facc15;" />
-            <span><strong>Enable Opt-In Advanced AI (Lite Mode)</strong> — ~$0.0035/student</span>
+            <span><strong>Experience Full AI Interactive Add-On — Extra Paid Service</strong></span>
+            <span title="Optional: adds Acoustic Voice Quiz, AI Chatbot, and live AI Word-Clearing sentence evaluation, capped by your Hard Lesson Spend Cap. Leave unchecked for standard CDN lessons." style="display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:999px; background:rgba(250,204,21,0.20); border:1px solid rgba(250,204,21,0.55); color:#fef08a; font-size:0.72rem; font-weight:700;">?</span>
           </label>
           ${s.advancedAiEnabled ? `
             <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:0.8rem;">
               <label><input type="checkbox" id="lbmAcqToggle" ${s.acousticQuizEnabled ? "checked" : ""} /> Acoustic Voice Quiz (3 Qs ≤10s)</label>
               <label><input type="checkbox" id="lbmChatToggle" ${s.chatbotEnabled ? "checked" : ""} /> AI Chatbot (4 Turns)</label>
+              <label><input type="checkbox" id="lbmWcAiToggle" ${s.wordClearingAiEnabled ? "checked" : ""} /> AI Word-Clearing Tutor</label>
             </div>
             <div style="margin-top:10px; font-size:0.78rem; color:#fde68a;">
               Hard Lesson Spend Cap: <strong id="lbmCapValue">${this._esc(formatMoneyFromUsd(s.maxBudgetUsd))}</strong>
               <input id="lbmCapSlider" type="range" min="0.25" max="5" step="0.25" value="${s.maxBudgetUsd}" style="width:200px; vertical-align:middle; margin-left:8px;" />
             </div>
-          ` : `<div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">OFF by default so student visits cost ${this._esc(formatMoneyFromUsd(0))} via CDN caching.</div>`}
+          ` : ""}
         </div>
 
         ${insufficient ? `
@@ -1854,9 +1920,10 @@ export class LessonBuilderModal {
 
     body.querySelector("#lbmAdvAiToggle").onchange = (e) => {
       s.advancedAiEnabled = e.target.checked;
-      if (s.advancedAiEnabled && !s.acousticQuizEnabled && !s.chatbotEnabled) {
+      if (s.advancedAiEnabled && !s.acousticQuizEnabled && !s.chatbotEnabled && !s.wordClearingAiEnabled) {
         s.acousticQuizEnabled = true;
         s.chatbotEnabled = true;
+        s.wordClearingAiEnabled = true;
       }
       this._render();
     };
@@ -1864,6 +1931,8 @@ export class LessonBuilderModal {
     if (acq) acq.onchange = (e) => { s.acousticQuizEnabled = e.target.checked; };
     const chat = body.querySelector("#lbmChatToggle");
     if (chat) chat.onchange = (e) => { s.chatbotEnabled = e.target.checked; };
+    const wcAi = body.querySelector("#lbmWcAiToggle");
+    if (wcAi) wcAi.onchange = (e) => { s.wordClearingAiEnabled = e.target.checked; };
     const cap = body.querySelector("#lbmCapSlider");
     if (cap) cap.oninput = (e) => {
       s.maxBudgetUsd = Number(e.target.value);
@@ -1898,6 +1967,8 @@ export class LessonBuilderModal {
           learningPointProfile: s.learningPointProfile,
           sourceMode: s.sourceMode,
           sourceUrl: s.sourceUrl,
+          sourceTitle: s.sourceTitle,
+          citations: s.citations,
           youtubeVideoId: s.youtubeVideoId,
           lessonVideoUrl: s.lessonVideoUrl,
           lessonImageUrl: s.lessonImageUrl,
@@ -1911,18 +1982,24 @@ export class LessonBuilderModal {
             enabled: s.advancedAiEnabled,
             acousticQuizEnabled: s.acousticQuizEnabled,
             chatbotEnabled: s.chatbotEnabled,
+            wordClearingAiEnabled: s.wordClearingAiEnabled,
             maxBudgetUsd: s.maxBudgetUsd
           }
         });
 
         s.busy = false;
-        soundEngine.playCelebration();
-        this.close();
-        if (typeof this.onSuccess === "function") {
-          this.onSuccess(res.data);
-        } else {
-          window.location.href = `ModuleContent.html?lessonId=${encodeURIComponent(res.data.lessonId)}`;
-        }
+        s.showFinale = true;
+        this._render();
+        soundEngine.playRainbowBoom();
+        setTimeout(() => {
+          s.showFinale = false;
+          this.close();
+          if (typeof this.onSuccess === "function") {
+            this.onSuccess(res.data);
+          } else {
+            window.location.href = `ModuleContent.html?lessonId=${encodeURIComponent(res.data.lessonId)}`;
+          }
+        }, 2150);
       } catch (err) {
         s.busy = false;
         s.errorMsg = err.message || "Compilation failed. Any pre-authorized hold was automatically refunded.";

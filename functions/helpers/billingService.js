@@ -177,9 +177,16 @@ export function computeUsageCost(metrics, pricing) {
     ? Number(pricing.lessonPlatformFeeUsd ?? DEFAULT_USD_PRICING.lessonPlatformFeeUsd)
     : Number(metrics?.platformFeeUsd || 0);
 
+  const promoCreditUsedUsd = Math.max(0, Number(metrics?.promoCreditUsedUsd || 0));
   const customerChargeUsd = roundUsd(rawGoogleCostUsd * multiplier + platformFeeUsd, 6);
   const roundedRaw = roundUsd(rawGoogleCostUsd, 6);
   const profitMarginUsd = roundUsd(customerChargeUsd - roundedRaw, 6);
+  const commissionableNetProfitUsd = calculateCommissionableNetProfitUsd({
+    customerChargeUsd,
+    rawGoogleCostUsd: roundedRaw,
+    topUpCostFactor: topUp,
+    promoCreditUsedUsd
+  });
 
   return {
     currency: "USD",
@@ -187,6 +194,8 @@ export function computeUsageCost(metrics, pricing) {
     platformFeeUsd: roundUsd(platformFeeUsd, 6),
     customerChargeUsd,
     profitMarginUsd,
+    promoCreditUsedUsd: roundUsd(promoCreditUsedUsd, 6),
+    commissionableNetProfitUsd,
     breakdown: {
       totalInputTokens,
       totalOutputTokens,
@@ -196,6 +205,23 @@ export function computeUsageCost(metrics, pricing) {
       searchQueries
     }
   };
+}
+
+/**
+ * Pure net-profit formula separating TopUpCostFactor overhead and promo credits from commissionable profit:
+ * max(0, customerChargeUsd - rawGoogleCostUsd * TopUpCostFactor - promoCreditUsedUsd)
+ */
+export function calculateCommissionableNetProfitUsd({
+  customerChargeUsd = 0,
+  rawGoogleCostUsd = 0,
+  topUpCostFactor = DEFAULT_USD_PRICING.TopUpCostFactor,
+  promoCreditUsedUsd = 0
+} = {}) {
+  const charge = Math.max(0, Number(customerChargeUsd) || 0);
+  const raw = Math.max(0, Number(rawGoogleCostUsd) || 0);
+  const overheadFactor = Number(topUpCostFactor) > 0 ? Number(topUpCostFactor) : DEFAULT_USD_PRICING.TopUpCostFactor;
+  const promo = Math.max(0, Number(promoCreditUsedUsd) || 0);
+  return Math.max(0, roundUsd(charge - raw * overheadFactor - promo, 6));
 }
 
 /**
@@ -334,16 +360,29 @@ export async function reconcileUsage(uid, holdId, actualMetrics, extraMeta = {})
     }
 
     const holdAmount = Number(ledger.holdAmountUsd || 0);
-    const currentBalance = Number(userSnap.data()?.currentBalance ?? 0);
+    const userData = userSnap.data() || {};
+    const currentBalance = Number(userData.currentBalance ?? 0);
+    const promoRemaining = Math.max(0, Number(userData.promoCreditBalanceUsd ?? 0));
+    const promoUsedThisCall = roundUsd(Math.min(promoRemaining, cost.customerChargeUsd), 6);
+    const commissionableNetProfitUsd = calculateCommissionableNetProfitUsd({
+      customerChargeUsd: cost.customerChargeUsd,
+      rawGoogleCostUsd: cost.rawGoogleCostUsd,
+      topUpCostFactor: Number(pricing.TopUpCostFactor ?? DEFAULT_USD_PRICING.TopUpCostFactor),
+      promoCreditUsedUsd: promoUsedThisCall
+    });
     const delta = roundUsd(holdAmount - cost.customerChargeUsd, 6);
     // Positive delta -> refund unused hold; negative delta -> deduct tiny overage (clamped >= 0)
     const finalBalance = roundUsd(Math.max(0, currentBalance + delta), 6);
 
-    tx.update(userRef, {
+    const userUpdate = {
       currentBalance: finalBalance,
       currency: "USD",
       updatedAt: FieldValue.serverTimestamp()
-    });
+    };
+    if (promoUsedThisCall > 0) {
+      userUpdate.promoCreditBalanceUsd = roundUsd(Math.max(0, promoRemaining - promoUsedThisCall), 6);
+    }
+    tx.update(userRef, userUpdate);
 
     tx.update(ledgerRef, {
       type: "usage_charge",
@@ -351,6 +390,8 @@ export async function reconcileUsage(uid, holdId, actualMetrics, extraMeta = {})
       rawGoogleCostUsd: cost.rawGoogleCostUsd,
       customerChargeUsd: cost.customerChargeUsd,
       profitMarginUsd: cost.profitMarginUsd,
+      promoCreditUsedUsd: promoUsedThisCall,
+      commissionableNetProfitUsd,
       refundedHoldUsd: delta > 0 ? delta : 0,
       overageDeductedUsd: delta < 0 ? Math.abs(delta) : 0,
       finalBalanceUsd: finalBalance,
@@ -361,17 +402,24 @@ export async function reconcileUsage(uid, holdId, actualMetrics, extraMeta = {})
 
     return {
       ...cost,
+      promoCreditUsedUsd: promoUsedThisCall,
+      commissionableNetProfitUsd,
       holdAmountUsd: holdAmount,
       refundedHoldUsd: delta > 0 ? delta : 0,
       finalBalanceUsd: finalBalance
     };
   });
 
-  // Non-blocking Mode 2 (Threshold Auto-Top-Up) check if balance dropped below floor
+  // Non-blocking Mode 2 (Threshold Auto-Top-Up) & Referral Profit-Share Ledger check
   if (typeof settled?.finalBalanceUsd === "number" && !settled.alreadySettled) {
     import("../billing/stripePayments.js")
       .then((m) => m.maybeTriggerThresholdAutoTopUp?.(uid, settled.finalBalanceUsd))
       .catch(() => {});
+    if (settled.commissionableNetProfitUsd > 0) {
+      import("../billing/referralFunctions.js")
+        .then((m) => m.recordCommissionOnSettlement?.(uid, holdId, settled.commissionableNetProfitUsd))
+        .catch(() => {});
+    }
   }
 
   return settled;
@@ -499,7 +547,7 @@ export async function reconcileLessonAiSpend(lessonId, teacherUid, holdId, actua
   const teacherRef = db.collection("users").doc(teacherUid);
   const ledgerRef = teacherRef.collection("billingLedger").doc(holdId);
 
-  return db.runTransaction(async (tx) => {
+  const settled = await db.runTransaction(async (tx) => {
     const [lessonSnap, teacherSnap, ledgerSnap] = await Promise.all([
       tx.get(lessonRef),
       tx.get(teacherRef),
@@ -510,14 +558,27 @@ export async function reconcileLessonAiSpend(lessonId, teacherUid, holdId, actua
     }
 
     const holdAmount = Number(ledgerSnap.data().holdAmountUsd || 0);
+    const teacherData = teacherSnap.data() || {};
+    const curBal = Number(teacherData.currentBalance ?? 0);
+    const promoRemaining = Math.max(0, Number(teacherData.promoCreditBalanceUsd ?? 0));
+    const promoUsedThisCall = roundUsd(Math.min(promoRemaining, cost.customerChargeUsd), 6);
+    const commissionableNetProfitUsd = calculateCommissionableNetProfitUsd({
+      customerChargeUsd: cost.customerChargeUsd,
+      rawGoogleCostUsd: cost.rawGoogleCostUsd,
+      topUpCostFactor: Number(pricing.TopUpCostFactor ?? DEFAULT_USD_PRICING.TopUpCostFactor),
+      promoCreditUsedUsd: promoUsedThisCall
+    });
     const delta = roundUsd(holdAmount - cost.customerChargeUsd, 6);
-    const curBal = Number(teacherSnap.data()?.currentBalance ?? 0);
     const curSpend = Number(lessonSnap.data()?.advancedAi?.spendUsd ?? 0);
 
     const finalBal = roundUsd(Math.max(0, curBal + delta), 6);
     const finalSpend = roundUsd(Math.max(0, curSpend - delta), 6);
 
-    tx.update(teacherRef, { currentBalance: finalBal, updatedAt: FieldValue.serverTimestamp() });
+    const teacherUpdate = { currentBalance: finalBal, updatedAt: FieldValue.serverTimestamp() };
+    if (promoUsedThisCall > 0) {
+      teacherUpdate.promoCreditBalanceUsd = roundUsd(Math.max(0, promoRemaining - promoUsedThisCall), 6);
+    }
+    tx.update(teacherRef, teacherUpdate);
     tx.update(lessonRef, { "advancedAi.spendUsd": finalSpend, updatedAt: FieldValue.serverTimestamp() });
     tx.update(ledgerRef, {
       type: "student_ai_charge",
@@ -525,6 +586,8 @@ export async function reconcileLessonAiSpend(lessonId, teacherUid, holdId, actua
       rawGoogleCostUsd: cost.rawGoogleCostUsd,
       customerChargeUsd: cost.customerChargeUsd,
       profitMarginUsd: cost.profitMarginUsd,
+      promoCreditUsedUsd: promoUsedThisCall,
+      commissionableNetProfitUsd,
       refundedHoldUsd: delta > 0 ? delta : 0,
       finalBalanceUsd: finalBal,
       breakdown: cost.breakdown,
@@ -532,8 +595,22 @@ export async function reconcileLessonAiSpend(lessonId, teacherUid, holdId, actua
       settledAt: FieldValue.serverTimestamp()
     });
 
-    return { ...cost, finalBalanceUsd: finalBal, finalLessonSpendUsd: finalSpend };
+    return {
+      ...cost,
+      promoCreditUsedUsd: promoUsedThisCall,
+      commissionableNetProfitUsd,
+      finalBalanceUsd: finalBal,
+      finalLessonSpendUsd: finalSpend
+    };
   });
+
+  if (settled && !settled.alreadySettled && settled.commissionableNetProfitUsd > 0) {
+    import("../billing/referralFunctions.js")
+      .then((m) => m.recordCommissionOnSettlement?.(teacherUid, holdId, settled.commissionableNetProfitUsd))
+      .catch(() => {});
+  }
+
+  return settled;
 }
 
 export async function refundLessonAiSpend(lessonId, teacherUid, holdId, reason = "ai_call_failed") {

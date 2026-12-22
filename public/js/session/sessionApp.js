@@ -12,6 +12,8 @@ import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
 import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab24";
 import { createGameRenderers } from "./tabsGames.js?v=vocab29";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide10";
+import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
+import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent } from "../telemetryBridge.js";
 
 const STUDENT_LANG_KEY = "aiLearning_studentLang";
 const STU_LOCALE_KEY = "aiLearning_stuGuideLocale";
@@ -267,11 +269,11 @@ const ALL_TAB_DEFS = [
   { id: "e_reading", stage: "consolidation", label: "Reading / Clips", spec: "Story Reader & Video Spotlight" },
   { id: "f_listening", stage: "consolidation", label: "Listening", spec: "Aurora Waveform Studio" },
   { id: "g_comp", stage: "consolidation", label: "Comprehension", spec: "Clip-Linked Studio Deck" },
+  { id: "k_gap_text", stage: "consolidation", label: "Gap-fill Text", spec: "Illuminated Passage" },
+  { id: "l_true_false", stage: "consolidation", label: "True / False", spec: "Luminous Dual Orbs" },
   { id: "h_quiz", stage: "consolidation", label: "Quiz", spec: "MCQ & Inline Dropdowns" },
   { id: "i_gap_sent", stage: "consolidation", label: "Gap Sentences", spec: "Bridge Builder" },
   { id: "j_unscramble", stage: "consolidation", label: "Unscramble", spec: "Kinetic Word Tiles" },
-  { id: "k_gap_text", stage: "consolidation", label: "Gap-fill Text", spec: "Illuminated Passage" },
-  { id: "l_true_false", stage: "consolidation", label: "True / False", spec: "Luminous Dual Orbs" },
   { id: "n_flashcards", stage: "consolidation", label: "Vocabulary", spec: "Interactive Words, Syllables & Phonemes" },
   { id: "o_img_match", stage: "consolidation", label: "Lantern Lexicon", spec: "Floating Lantern Canvas" },
   { id: "p_wordsearch", stage: "consolidation", label: "Wordsearch", spec: "Constellation Finder" },
@@ -310,7 +312,7 @@ function applyCefrMarbleTheme(cefrLevel) {
   const layer = document.getElementById("cefrMarbleLayer");
   if (!layer) return;
   const lvl = String(cefrLevel || "B1").toUpperCase();
-  if (lvl === "A1" || lvl === "A2") {
+  if (lvl === "A0" || lvl === "A1" || lvl === "A2") {
     layer.style.backgroundImage = 'url("/assets/marble-abyssal-teal-mist.jpg")';
     layer.style.opacity = "0.32";
   } else if (lvl === "C1" || lvl === "C2") {
@@ -329,17 +331,28 @@ const state = {
   payload: null,
   activeTabs: [],
   activeTabId: null,
+  currentStage: null,
+  maxUnlockedIdx: 0,
   visited: new Set(),
   cleanupFn: null,
   studentUser: null,
   roomCode: null,
   classroomToken: null,
+  isRosterLesson: false,
+  rosterPromptShown: false,
+  attemptId: null,
+  attemptToken: null,
+  sequentialMoves: 0,
+  outOfOrderMoves: 0,
+  sequentialConformityPct: 100,
   officialScoreLocked: false,
   officialFirstScore: null,
   submittingGrade: false,
   scores: new Map(), // key: `${tabId}:${itemIdx}` -> 0..100 (first-attempt weighted!)
   itemAttempts: new Map() // key: `${tabId}:${itemIdx}` -> { wrongCount, solved, hintUsed, revealed, score }
 };
+
+const OFFLINE_GRADE_QUEUE_KEY = "aiLearning_offlineGradeQueue";
 
 const roomSync = new GroupRoomSync((peers) => {
   const strip = document.getElementById("roomStandingsStrip");
@@ -356,14 +369,15 @@ const roomSync = new GroupRoomSync((peers) => {
 function parseLessonId() {
   const params = new URLSearchParams(window.location.search);
   const ct = params.get("ct") ? params.get("ct").trim() : null;
+  const roster = params.get("roster") === "1" || params.get("roster") === "true";
   const qId = params.get("lessonId");
-  if (qId) return { lessonId: qId.trim(), v: params.get("v"), ct };
+  if (qId) return { lessonId: qId.trim(), v: params.get("v"), ct, roster };
   const parts = window.location.pathname.split("/").filter(Boolean);
   const sIdx = parts.indexOf("session");
   if (sIdx >= 0 && parts[sIdx + 1]) {
-    return { lessonId: parts[sIdx + 1].trim(), v: params.get("v"), ct };
+    return { lessonId: parts[sIdx + 1].trim(), v: params.get("v"), ct, roster };
   }
-  return { lessonId: null, v: null, ct };
+  return { lessonId: null, v: null, ct, roster };
 }
 
 function computeCompletionStats() {
@@ -386,10 +400,10 @@ function computeCompletionStats() {
 }
 
 function computeLiveScorePct() {
-  if (state.scores.size === 0) return 0;
-  let total = 0;
-  for (const val of state.scores.values()) total += val;
-  return Math.round(total / state.scores.size);
+  return computeAutoGradedScore8020({
+    scoresIterable: state.scores.values(),
+    sequentialConformityPct: state.sequentialConformityPct
+  }).autoGradedScorePct;
 }
 
 function computeSkillBreakdown() {
@@ -469,71 +483,27 @@ function recordScore(tabId, itemIdx, isCorrect, _totalItems, explicitPct = null,
   }
 }
 
-// --- Global Word, Syllable & Phoneme Inspector ---
+// --- Global Word, Syllable, Origin & Recursive Word-Clearing Inspector (Depth <= 4) ---
 const wordPopover = document.getElementById("wordPopover");
+const MAX_WORD_CLEARING_DEPTH = 4;
+const lookupWordClearingFn = httpsCallable(functions, "lookupWordClearing", { timeout: 45000 });
+const evalWordSentenceFn = httpsCallable(functions, "evaluateWordClearingSentence", { timeout: 45000 });
+const wordClearingCache = new Map();
+let popTrail = []; // [{ word, data, contextSentence }]
 let popVocab = null;
 let popActiveSylIdx = -1;
 let popSylSeqTimer = null;
+
+function normalizeClearWord(raw) {
+  return String(raw || "").toLowerCase().trim().replace(/^[^a-z]+|[^a-z-]+$/g, "").slice(0, 48);
+}
 
 function clearSylSeq() {
   if (popSylSeqTimer) {
     clearTimeout(popSylSeqTimer);
     popSylSeqTimer = null;
   }
-}
-
-function renderPopPhonemes(syl) {
-  const tray = document.getElementById("popPhonemesTray");
-  const heading = document.getElementById("popPhonemesHeading");
-  const row = document.getElementById("popPhonemesRow");
-  const detail = document.getElementById("popPhonemeDetail");
-  const replayBtn = document.getElementById("popReplaySylBtn");
-
-  const phonemes = Array.isArray(syl?.phonemes) ? syl.phonemes : [];
-  if (!syl || !phonemes.length) {
-    tray.classList.add("hidden");
-    return;
-  }
-
-  tray.classList.remove("hidden");
-  heading.innerHTML = `<span class="uppercase">Phonemes in</span> <span class="ipa-font normal-case text-sm text-amber-100 font-bold tracking-normal">“${esc(syl.ipa)}”</span> <span class="uppercase">&middot; Tap Each Sound</span>`;
-  detail.classList.add("hidden");
-  detail.innerHTML = "";
-  replayBtn.onclick = () => {
-    soundEngine.ensureContext();
-    soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.ipa);
-  };
-
-  row.innerHTML = phonemes
-    .map(
-      (ph, pi) => `
-      <button type="button" data-phidx="${pi}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold border border-amber-300/45 bg-amber-500/18 hover:bg-amber-500/35 text-amber-100 transition cursor-pointer">
-        <span class="text-xs opacity-80">🔊</span>
-        <span>${esc(ph.symbol || ph.id)}</span>
-      </button>
-    `
-    )
-    .join("");
-
-  row.querySelectorAll("[data-phidx]").forEach((btn) => {
-    btn.onclick = () => {
-      const ph = phonemes[Number(btn.dataset.phidx)];
-      if (!ph) return;
-      soundEngine.ensureContext();
-      row.querySelectorAll("[data-phidx]").forEach((b) => {
-        b.classList.remove("ring-2", "ring-amber-300", "bg-amber-500/45", "text-white");
-      });
-      btn.classList.add("ring-2", "ring-amber-300", "bg-amber-500/45", "text-white");
-      if (ph.audioUrl) {
-        soundEngine.playAudioOrSpeak(ph.audioUrl, ph.symbol || ph.id);
-      } else {
-        soundEngine.playTap();
-      }
-      const cleanTitle = String(ph.title || ph.symbol || "").replace(/^[a-zæɑɒɔəɛɜɪʊʌθðʃʒŋɡːʳ]+\s*-\s*/i, "");
-      detail.innerHTML = `<strong class="text-amber-300">${esc(ph.symbol || ph.id)}</strong>${ph.category ? ` <span class="text-slate-400">&middot; ${esc(ph.category)}</span>` : ""}${cleanTitle && cleanTitle !== ph.symbol ? ` — ${esc(cleanTitle)}` : ""}`;
-      detail.classList.remove("hidden");
-    };
-  });
+  popActiveSylIdx = -1;
 }
 
 function renderPopSyllables(v) {
@@ -541,12 +511,17 @@ function renderPopSyllables(v) {
   const sec = document.getElementById("popSyllablesSection");
   const row = document.getElementById("popSyllablesRow");
   const tray = document.getElementById("popPhonemesTray");
+  const pRow = document.getElementById("popPhonemesRow");
+  const pDetail = document.getElementById("popPhonemeDetail");
+  const pHead = document.getElementById("popPhonemesHeading");
   const playAllBtn = document.getElementById("popPlayAllSylBtn");
+  const replaySylBtn = document.getElementById("popReplaySylBtn");
+
+  if (tray) tray.classList.add("hidden");
+  if (pDetail) pDetail.classList.add("hidden");
+
   const tree = Array.isArray(v?.syllableTree) ? v.syllableTree : [];
-
-  popActiveSylIdx = -1;
-  tray.classList.add("hidden");
-
+  if (!sec || !row) return;
   if (!tree.length) {
     sec.classList.add("hidden");
     row.innerHTML = "";
@@ -554,75 +529,251 @@ function renderPopSyllables(v) {
   }
 
   sec.classList.remove("hidden");
-  row.innerHTML = tree
-    .map(
-      (syl, idx) => `
-      ${idx > 0 ? `<span class="text-teal-300/50 font-bold select-none">&middot;</span>` : ""}
-      <button type="button" data-sylidx="${idx}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold border border-teal-300/45 bg-teal-500/20 hover:bg-teal-500/38 text-teal-100 transition cursor-pointer">
-        <span class="text-xs opacity-85">🔊</span>
-        <span>${esc(syl.ipa)}</span>
-      </button>
-    `
-    )
-    .join("");
+  const renderChips = () => {
+    row.innerHTML = tree.map((syl, idx) => {
+      const label = syl.spokenText || syl.ipa || syl.syllable || `S${idx + 1}`;
+      const active = idx === popActiveSylIdx;
+      return `<button type="button" data-syl-idx="${idx}" class="px-3.5 py-1.5 rounded-full border text-sm font-semibold transition ${active ? "bg-teal-400/30 border-teal-300 text-white shadow" : "bg-white/10 border-white/20 text-teal-100 hover:bg-white/15"}">${esc(label)}</button>`;
+    }).join("");
 
-  const selectSyllable = (idx, playAudio = true) => {
-    const syl = tree[idx];
-    if (!syl) return;
-    popActiveSylIdx = idx;
-    row.querySelectorAll("[data-sylidx]").forEach((b) => {
-      const isAct = Number(b.dataset.sylidx) === idx;
-      b.classList.toggle("ring-2", isAct);
-      b.classList.toggle("ring-teal-300", isAct);
-      b.classList.toggle("bg-teal-500/45", isAct);
-      b.classList.toggle("text-white", isAct);
+    row.querySelectorAll("[data-syl-idx]").forEach((btn) => {
+      btn.onclick = () => {
+        const sIdx = Number(btn.dataset.sylIdx);
+        const syl = tree[sIdx];
+        if (!syl) return;
+        popActiveSylIdx = sIdx;
+        renderChips();
+        soundEngine.ensureContext();
+        soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
+
+        const phonemes = Array.isArray(syl.phonemes) ? syl.phonemes : [];
+        if (tray && pRow && phonemes.length) {
+          tray.classList.remove("hidden");
+          if (pHead) pHead.textContent = `Phonemes for /${syl.ipa || syl.spokenText || ""}/ · Tap Each Sound`;
+          pRow.innerHTML = phonemes.map((ph, pi) => {
+            const sym = ph.symbol || ph.ipa || ph.grapheme || "?";
+            return `<button type="button" data-ph-idx="${pi}" class="px-3 py-1 rounded-xl border border-amber-300/40 bg-amber-400/15 hover:bg-amber-400/25 text-amber-100 text-sm font-semibold transition">/${esc(sym)}/</button>`;
+          }).join("");
+          pRow.querySelectorAll("[data-ph-idx]").forEach((pb) => {
+            pb.onclick = () => {
+              const ph = phonemes[Number(pb.dataset.phIdx)];
+              if (!ph) return;
+              soundEngine.ensureContext();
+              soundEngine.playAudioOrSpeak(ph.audioUrl || null, ph.spokenText || ph.exampleWord || ph.symbol || "");
+              if (pDetail) {
+                pDetail.classList.remove("hidden");
+                pDetail.textContent = `${ph.symbol ? `/${ph.symbol}/` : ""}${ph.tip ? ` — ${ph.tip}` : ""}${ph.exampleWord ? ` (e.g. "${ph.exampleWord}")` : ""}`;
+              }
+            };
+          });
+          if (replaySylBtn) {
+            replaySylBtn.onclick = () => {
+              soundEngine.ensureContext();
+              soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
+            };
+          }
+        } else if (tray) {
+          tray.classList.add("hidden");
+        }
+      };
     });
-    if (playAudio) {
-      soundEngine.ensureContext();
-      soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.ipa);
-    }
-    renderPopPhonemes(syl);
   };
+  renderChips();
 
-  row.querySelectorAll("[data-sylidx]").forEach((btn) => {
-    btn.onclick = () => {
+  if (playAllBtn) {
+    playAllBtn.onclick = () => {
       clearSylSeq();
-      selectSyllable(Number(btn.dataset.sylidx), true);
+      soundEngine.ensureContext();
+      let idx = 0;
+      const step = () => {
+        if (idx >= tree.length) {
+          popActiveSylIdx = -1;
+          renderChips();
+          return;
+        }
+        popActiveSylIdx = idx;
+        renderChips();
+        const syl = tree[idx];
+        soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
+        idx++;
+        popSylSeqTimer = setTimeout(step, 700);
+      };
+      step();
     };
-  });
-
-  playAllBtn.onclick = () => {
-    clearSylSeq();
-    let i = 0;
-    const stepNext = () => {
-      if (i >= tree.length) return;
-      selectSyllable(i, true);
-      i++;
-      if (i < tree.length) {
-        popSylSeqTimer = setTimeout(stepNext, 780);
-      }
-    };
-    stepNext();
-  };
+  }
 }
 
-function openWordInspector(wordStr) {
-  const v = (state.payload?.vocabulary || []).find((x) => x.word.toLowerCase() === String(wordStr || "").toLowerCase());
-  if (!v) return;
+function linkifyClearableTokens(text, currentWord, allowDrill) {
+  const escaped = esc(text);
+  if (!allowDrill) return escaped;
+  return escaped.replace(/\b([a-zA-Z]{3,})\b/g, (m) => {
+    const low = m.toLowerCase();
+    if (low === String(currentWord || "").toLowerCase()) return m;
+    return `<button type="button" data-clear-word="${esc(low)}" class="underline decoration-sky-400/45 decoration-dotted underline-offset-2 hover:text-sky-200 hover:bg-sky-500/20 rounded px-0.5 transition cursor-pointer">${m}</button>`;
+  });
+}
+
+function renderWordClearingInspector(v, depth = 1) {
   popVocab = v;
+  const allowDrill = depth < MAX_WORD_CLEARING_DEPTH;
+
+  // Breadcrumb bar
+  const bcBar = document.getElementById("popBreadcrumbBar");
+  const bcList = document.getElementById("popBreadcrumbs");
+  const depthBadge = document.getElementById("popDepthBadge");
+  if (popTrail.length > 1) {
+    bcBar?.classList.remove("hidden");
+    if (bcList) {
+      bcList.innerHTML = popTrail.map((step, i) => `
+        ${i > 0 ? `<span class="text-slate-500">→</span>` : ""}
+        <button type="button" data-trail-idx="${i}" class="px-2.5 py-0.5 rounded-full border text-xs font-semibold transition ${i === popTrail.length - 1 ? "bg-sky-500/25 border-sky-400/60 text-white" : "bg-white/5 border-white/15 text-sky-300 hover:bg-white/10"}">${esc(step.word)}</button>
+      `).join("");
+      bcList.querySelectorAll("[data-trail-idx]").forEach((btn) => {
+        btn.onclick = () => {
+          const targetIdx = Number(btn.dataset.trailIdx);
+          if (targetIdx >= 0 && targetIdx < popTrail.length - 1) {
+            popTrail = popTrail.slice(0, targetIdx + 1);
+            const target = popTrail[popTrail.length - 1];
+            renderWordClearingInspector(target.data, popTrail.length);
+          }
+        };
+      });
+    }
+  } else {
+    bcBar?.classList.add("hidden");
+  }
+  if (depthBadge) {
+    if (depth > 1) {
+      depthBadge.textContent = `Depth ${depth}/${MAX_WORD_CLEARING_DEPTH}`;
+      depthBadge.classList.remove("hidden");
+    } else {
+      depthBadge.classList.add("hidden");
+    }
+  }
+
   document.getElementById("popArt").innerHTML = v.imageUrl
     ? `<img src="${esc(v.imageUrl)}" alt="${esc(v.word)}" class="w-full h-full object-cover" />`
-    : `<span class="text-2xl">◈</span>`;
+    : `<span class="text-3xl text-amber-200">${esc((v.word || "◈").slice(0, 1).toUpperCase())}</span>`;
   document.getElementById("popWord").textContent = v.word;
   const cleanIpa = String(v.ipa || "").replace(/^\/+|\/+$/g, "").trim();
   document.getElementById("popIpa").textContent = cleanIpa;
   const posEl = document.getElementById("popPos");
   posEl.textContent = v.pos || "";
   posEl.classList.toggle("hidden", !v.pos);
-  document.getElementById("popDef").textContent = v.definition || "";
+
+  document.getElementById("popDef").innerHTML = linkifyClearableTokens(v.definition || "", v.word, allowDrill);
   document.getElementById("popExample").innerHTML = v.sentence
     ? `<strong class="text-sky-300">Example:</strong> ${esc(v.sentence).replace("_____", `<span class="text-white font-bold underline">${esc(v.word)}</span>`)}`
     : "";
+
+  // Components & Origin Language
+  const originBlock = document.getElementById("popOriginBlock");
+  const originLangBadge = document.getElementById("popOriginLangBadge");
+  const compRow = document.getElementById("popComponentsRow");
+  const etyNoteEl = document.getElementById("popEtymologyNote");
+  const comps = v.components && typeof v.components === "object" ? v.components : null;
+  const hasOriginInfo = Boolean(v.originLanguage || v.etymologyNote || (comps && (comps.prefix || comps.root || comps.suffix)));
+  if (originBlock) {
+    originBlock.classList.toggle("hidden", !hasOriginInfo);
+    if (hasOriginInfo) {
+      if (originLangBadge) originLangBadge.textContent = v.originLanguage ? `Origin: ${v.originLanguage}` : "Word Parts";
+      if (compRow) {
+        const parts = [];
+        if (comps?.prefix) parts.push({ role: "Prefix", val: `${comps.prefix}-`, cls: "bg-sky-500/20 border-sky-400/45 text-sky-100" });
+        if (comps?.root) parts.push({ role: "Root", val: comps.root, cls: "bg-amber-400/20 border-amber-300/50 text-amber-100" });
+        if (comps?.infix) parts.push({ role: "Infix", val: comps.infix, cls: "bg-violet-500/20 border-violet-400/45 text-violet-100" });
+        if (comps?.suffix) parts.push({ role: "Suffix", val: `-${comps.suffix}`, cls: "bg-teal-500/20 border-teal-400/45 text-teal-100" });
+        compRow.innerHTML = parts.map((p) => `<span class="px-2.5 py-1 rounded-lg border text-xs font-semibold ${p.cls}"><span class="opacity-70 text-[10px] uppercase mr-1">${esc(p.role)}:</span>${esc(p.val)}</span>`).join("");
+      }
+      if (etyNoteEl) {
+        etyNoteEl.innerHTML = v.etymologyNote ? linkifyClearableTokens(v.etymologyNote, v.word, allowDrill) : "";
+      }
+    }
+  }
+
+  // All Common Meanings
+  const allMeaningsWrap = document.getElementById("popAllMeanings");
+  const allMeaningsList = document.getElementById("popAllMeaningsList");
+  const meanings = Array.isArray(v.allMeanings) && v.allMeanings.length ? v.allMeanings : [];
+  if (allMeaningsWrap && allMeaningsList) {
+    allMeaningsWrap.classList.toggle("hidden", meanings.length === 0);
+    allMeaningsList.innerHTML = meanings.map((m, i) => `
+      <div class="p-2.5 rounded-xl border ${m.isPrimary || i === 0 ? "bg-sky-500/12 border-sky-400/40" : "bg-white/5 border-white/10"} text-xs space-y-0.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="font-bold text-sky-300">${i + 1}.</span>
+          ${m.pos ? `<span class="italic text-amber-200">(${esc(m.pos)})</span>` : ""}
+          <span class="text-slate-100">${linkifyClearableTokens(m.definition || "", v.word, allowDrill)}</span>
+        </div>
+        ${m.example ? `<div class="text-slate-400 italic pl-4">“${esc(m.example)}”</div>` : ""}
+      </div>
+    `).join("");
+  }
+
+  // Step 3: Speak & Write 3 Sentences Practice Box
+  const sentInputs = [...document.querySelectorAll("[data-wc-sent]")];
+  sentInputs.forEach((inp) => { inp.value = ""; });
+  const fbEl = document.getElementById("popSentenceFeedback");
+  if (fbEl) fbEl.textContent = "";
+  const aiCheckBtn = document.getElementById("popAiCheckBtn");
+  const modeBadge = document.getElementById("popPracticeModeBadge");
+  const aiWordClearingOn = Boolean(
+    state.payload?.advancedAi?.enabled &&
+    state.payload?.advancedAi?.wordClearingAiEnabled !== false &&
+    state.studentUser &&
+    !String(state.lessonId || "").startsWith("starter_")
+  );
+  if (aiCheckBtn) aiCheckBtn.classList.toggle("hidden", !aiWordClearingOn);
+  if (modeBadge) modeBadge.textContent = aiWordClearingOn ? "AI Feedback Ready" : "Free Self-Practice";
+
+  const speakCheckBtn = document.getElementById("popSpeakCheckBtn");
+  if (speakCheckBtn) {
+    speakCheckBtn.onclick = () => {
+      soundEngine.ensureContext();
+      const sents = sentInputs.map((i) => i.value.trim()).filter(Boolean);
+      if (!sents.length) {
+        if (fbEl) fbEl.innerHTML = `<span class="text-amber-300">Write at least 1 sentence using “${esc(v.word)}” first.</span>`;
+        return;
+      }
+      const usesWord = sents.every((s) => new RegExp(`\\b${v.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i").test(s));
+      soundEngine.speak(sents.join(". "));
+      if (fbEl) {
+        fbEl.innerHTML = usesWord
+          ? `<span class="text-emerald-300 font-semibold">✦ Great! Listening back to your ${sents.length} sentence${sents.length > 1 ? "s" : ""}.</span>`
+          : `<span class="text-amber-300">Tip: Make sure each sentence includes “${esc(v.word)}”.</span>`;
+      }
+    };
+  }
+  if (aiCheckBtn) {
+    aiCheckBtn.onclick = async () => {
+      const sents = sentInputs.map((i) => i.value.trim()).filter(Boolean);
+      if (!sents.length) {
+        if (fbEl) fbEl.innerHTML = `<span class="text-amber-300">Write 1–3 sentences using “${esc(v.word)}” first.</span>`;
+        return;
+      }
+      aiCheckBtn.disabled = true;
+      if (fbEl) fbEl.textContent = "Checking your sentences with AI Tutor…";
+      try {
+        const res = await evalWordSentenceFn({
+          lessonId: state.lessonId,
+          word: v.word,
+          meaning: v.definition || "",
+          sentences: sents
+        });
+        const d = res.data || {};
+        if (fbEl) {
+          const itemLines = Array.isArray(d.items)
+            ? d.items.map((it, idx) => `<div>${it.correct ? "✓" : "◈"} <strong>#${idx + 1}:</strong> ${esc(it.feedback || "")}</div>`).join("")
+            : "";
+          fbEl.innerHTML = `<div class="space-y-1 text-emerald-200">${itemLines}${d.overallPraise ? `<div class="font-semibold pt-0.5">${esc(d.overallPraise)}</div>` : ""}</div>`;
+        }
+      } catch (err) {
+        if (fbEl) fbEl.innerHTML = `<span class="text-rose-300">${esc(err.message)}</span>`;
+      } finally {
+        aiCheckBtn.disabled = false;
+      }
+    };
+  }
+
   renderPopSyllables(v);
   wordPopover.classList.remove("hidden");
   wordPopover.classList.add("flex");
@@ -630,15 +781,130 @@ function openWordInspector(wordStr) {
   soundEngine.preloadWordTree(v);
   soundEngine.playAudioOrSpeak(v.audioUrl || null, v.word);
 }
-const closePop = () => { clearSylSeq(); wordPopover.classList.add("hidden"); wordPopover.classList.remove("flex"); };
+
+async function openWordInspector(wordStr, { contextSentence = "", pushTrail = false } = {}) {
+  const clean = normalizeClearWord(wordStr);
+  if (!clean) return;
+  if (pushTrail && popTrail.length >= MAX_WORD_CLEARING_DEPTH) {
+    showSessionToast(`Maximum word-clearing depth (${MAX_WORD_CLEARING_DEPTH}) reached. Tap Back in the breadcrumb bar to return.`);
+    return;
+  }
+
+  const fromLesson = (state.payload?.vocabulary || []).find((x) => String(x.word || "").toLowerCase() === clean);
+  let resolved = fromLesson || wordClearingCache.get(clean) || null;
+
+  if (!resolved) {
+    // Immediate zero-latency placeholder while checking global Firestore cache / Word-Clearing callable
+    resolved = {
+      word: clean,
+      ipa: "",
+      pos: "word",
+      definition: "Looking up meaning, syllables & origin…",
+      sentence: contextSentence || "",
+      originLanguage: "",
+      etymologyNote: "",
+      components: { prefix: null, root: clean, infix: null, suffix: null },
+      allMeanings: [],
+      syllableTree: []
+    };
+    if (!pushTrail) popTrail = [{ word: clean, data: resolved, contextSentence }];
+    else popTrail.push({ word: clean, data: resolved, contextSentence });
+    renderWordClearingInspector(resolved, popTrail.length);
+
+    try {
+      const res = await lookupWordClearingFn({
+        word: clean,
+        depth: popTrail.length,
+        lessonId: state.lessonId && !String(state.lessonId).startsWith("starter_") ? state.lessonId : null,
+        cefrLevel: state.payload?.CEFR_LEVEL || "B1",
+        contextSentence
+      });
+      if (res?.data?.word) {
+        resolved = res.data;
+        wordClearingCache.set(clean, resolved);
+        popTrail[popTrail.length - 1].data = resolved;
+        renderWordClearingInspector(resolved, popTrail.length);
+      }
+    } catch (_) {
+      resolved.definition = `Tap British Audio to hear "${clean}", break it into parts below, and write a sentence with it.`;
+      renderWordClearingInspector(resolved, popTrail.length);
+    }
+    return;
+  }
+
+  if (!pushTrail) {
+    popTrail = [{ word: clean, data: resolved, contextSentence }];
+  } else {
+    popTrail.push({ word: clean, data: resolved, contextSentence });
+  }
+  renderWordClearingInspector(resolved, popTrail.length);
+}
+
+const closePop = () => {
+  clearSylSeq();
+  popTrail = [];
+  wordPopover.classList.add("hidden");
+  wordPopover.classList.remove("flex");
+};
 document.getElementById("closePopoverBtn").onclick = closePop;
+document.getElementById("popBackTrailBtn")?.addEventListener("click", () => {
+  if (popTrail.length > 1) {
+    popTrail.pop();
+    const prev = popTrail[popTrail.length - 1];
+    renderWordClearingInspector(prev.data, popTrail.length);
+  }
+});
 wordPopover.onclick = (e) => { if (e.target === wordPopover) closePop(); };
 document.getElementById("popSpeakBtn").onclick = () => popVocab && soundEngine.playAudioOrSpeak(popVocab.audioUrl || null, popVocab.word);
 document.getElementById("popSlowBtn").onclick = () => popVocab && soundEngine.playAudioOrSpeak(popVocab.audioUrl || null, popVocab.word, { slow: true });
 document.addEventListener("click", (e) => {
+  const drill = e.target.closest("[data-clear-word]");
+  if (drill) {
+    e.stopPropagation();
+    openWordInspector(drill.dataset.clearWord, { pushTrail: true });
+    return;
+  }
   const hit = e.target.closest("[data-vocab]");
-  if (hit) { e.stopPropagation(); openWordInspector(hit.dataset.vocab); }
+  if (hit) {
+    e.stopPropagation();
+    openWordInspector(hit.dataset.vocab, { pushTrail: false });
+  }
 });
+// Double-click or right-click any English word inside #tabStage reading/activity prose to clear it on the spot!
+const stageContainerEl = document.getElementById("tabStage");
+if (stageContainerEl) {
+  const extractWordFromPoint = (ev) => {
+    const sel = window.getSelection?.()?.toString?.().trim();
+    if (sel && /^[a-zA-Z-]{2,36}$/.test(sel)) return sel;
+    if (document.caretRangeFromPoint) {
+      const range = document.caretRangeFromPoint(ev.clientX, ev.clientY);
+      const node = range?.startContainer;
+      if (node && node.nodeType === 3) {
+        const txt = node.textContent || "";
+        let start = range.startOffset;
+        let end = range.startOffset;
+        while (start > 0 && /[a-zA-Z-]/.test(txt[start - 1])) start--;
+        while (end < txt.length && /[a-zA-Z-]/.test(txt[end])) end++;
+        const tok = txt.slice(start, end).trim();
+        if (tok.length >= 2) return tok;
+      }
+    }
+    return "";
+  };
+  stageContainerEl.addEventListener("dblclick", (e) => {
+    if (e.target.closest("button, input, textarea, select, a, [data-vocab]")) return;
+    const tok = extractWordFromPoint(e);
+    if (tok) openWordInspector(tok, { contextSentence: e.target.textContent?.slice(0, 220) || "", pushTrail: false });
+  });
+  stageContainerEl.addEventListener("contextmenu", (e) => {
+    if (e.target.closest("button, input, textarea, select, a, [data-vocab]")) return;
+    const tok = extractWordFromPoint(e);
+    if (tok) {
+      e.preventDefault();
+      openWordInspector(tok, { contextSentence: e.target.textContent?.slice(0, 220) || "", pushTrail: false });
+    }
+  });
+}
 
 // --- Shell Controls & Voice Drawer ---
 document.getElementById("projectorBtn").onclick = (e) => {
@@ -722,6 +988,7 @@ function syncStudentGuideContext() {
   setStudentGuideContext({
     lessonId: state.lessonId,
     tabId,
+    cefrLevel: state.payload?.CEFR_LEVEL || "B1",
     isClassroomAssignment: Boolean(state.classroomToken),
     advancedAiEnabled: Boolean(state.payload?.advancedAi?.enabled),
     isVideoTab,
@@ -731,6 +998,11 @@ function syncStudentGuideContext() {
 }
 
 function applyStudentShellLanguage() {
+  const lang = state.studentLang || "en";
+  if (typeof document !== "undefined" && document.documentElement) {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }
   const ui = getShellUi();
   if (authBtn && !state.studentUser) authBtn.textContent = ui.signIn;
   const roomLbl = document.getElementById("roomModeLabel");
@@ -825,8 +1097,12 @@ onAuthStateChanged(auth, (user) => {
   state.studentUser = user && !user.isAnonymous ? user : null;
   if (state.studentUser) {
     authBtn.textContent = state.studentUser.displayName || state.studentUser.email || "Signed In";
+    const rosterModal = document.getElementById("mcRosterSignUpPrompt");
+    if (rosterModal) rosterModal.remove();
+    flushOfflineGradeQueue();
   } else {
     authBtn.textContent = getShellUi().signIn;
+    maybeShowRosterSignUpPrompt();
   }
   updateSubmitButtonUi();
   syncStudentGuideContext();
@@ -857,6 +1133,137 @@ authBtn.onclick = async () => {
   try { await signInWithGoogle(); } catch (err) { showSessionToast(`Sign-in failed: ${err.message}`, true); }
 };
 
+function maybeShowRosterSignUpPrompt() {
+  if (state.studentUser || state.rosterPromptShown) return;
+  if (!state.classroomToken && !state.isRosterLesson) return;
+  state.rosterPromptShown = true;
+  if (document.getElementById("mcRosterSignUpPrompt")) return;
+
+  const overlay = document.createElement("div");
+  overlay.id = "mcRosterSignUpPrompt";
+  overlay.className = "fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4";
+  overlay.innerHTML = `
+    <div class="w-full max-w-md rounded-3xl border border-sky-400/35 bg-slate-900 p-6 shadow-2xl text-slate-100">
+      <div class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">Classroom Assignment</div>
+      <h3 class="text-xl font-semibold text-white">Sign In to Save Your Official Grade</h3>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Your teacher assigned this lesson through a class roster. Sign in with Google so your 1st-attempt mastery &amp; completion grade records cleanly, or dismiss to preview first.
+      </p>
+      <div class="mt-5 flex flex-wrap items-center justify-end gap-2.5">
+        <button type="button" id="mcRosterDismissBtn"
+          class="rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-white/5">
+          Continue as Guest
+        </button>
+        <button type="button" id="mcRosterSignInBtn"
+          class="rounded-full bg-gradient-to-r from-sky-400 to-teal-400 px-5 py-2 text-xs font-bold text-slate-950 hover:opacity-95">
+          Sign In with Google →
+        </button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  document.getElementById("mcRosterDismissBtn").onclick = () => overlay.remove();
+  document.getElementById("mcRosterSignInBtn").onclick = async () => {
+    try {
+      await signInWithGoogle();
+      overlay.remove();
+    } catch (err) {
+      showSessionToast(`Sign-in failed: ${err.message}`, true);
+    }
+  };
+}
+
+function enqueueOfflineGrade(payload) {
+  try {
+    const raw = localStorage.getItem(OFFLINE_GRADE_QUEUE_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    const filtered = Array.isArray(list) ? list.filter((x) => x.lessonId !== payload.lessonId) : [];
+    filtered.push({ ...payload, queuedAtMs: Date.now() });
+    localStorage.setItem(OFFLINE_GRADE_QUEUE_KEY, JSON.stringify(filtered.slice(-20)));
+  } catch (_) {}
+}
+
+async function flushOfflineGradeQueue() {
+  if (!state.studentUser || !navigator.onLine) return;
+  let list = [];
+  try {
+    const raw = localStorage.getItem(OFFLINE_GRADE_QUEUE_KEY);
+    list = raw ? JSON.parse(raw) : [];
+  } catch (_) { list = []; }
+  if (!Array.isArray(list) || !list.length) return;
+
+  const fn = httpsCallable(functions, "submitLessonGradeToClassroom", { timeout: 120000 });
+  const remaining = [];
+  for (const item of list) {
+    try {
+      await fn(item);
+      if (item.lessonId === state.lessonId) {
+        state.officialScoreLocked = true;
+        showSessionToast("Wi-Fi restored — your saved lesson grade synced automatically!");
+      }
+    } catch (_) {
+      remaining.push(item);
+    }
+  }
+  try {
+    if (remaining.length) localStorage.setItem(OFFLINE_GRADE_QUEUE_KEY, JSON.stringify(remaining));
+    else localStorage.removeItem(OFFLINE_GRADE_QUEUE_KEY);
+  } catch (_) {}
+  updateSubmitButtonUi();
+}
+
+window.addEventListener("online", () => { flushOfflineGradeQueue(); });
+
+function buildCheckpointPayload() {
+  const { completedPct } = computeCompletionStats();
+  const grade = computeAutoGradedScore8020({
+    scoresIterable: state.scores.values(),
+    sequentialConformityPct: state.sequentialConformityPct
+  });
+  return {
+    attemptId: state.attemptId || `${state.lessonId}_${state.studentUser?.uid || "guest"}`,
+    lessonId: state.lessonId,
+    classroomToken: state.classroomToken || null,
+    autoGradedScorePct: grade.autoGradedScorePct,
+    firstAttemptMasteryPct: grade.firstAttemptMasteryPct,
+    sequentialConformityPct: grade.sequentialConformityPct,
+    tabScores: Object.fromEntries(state.scores),
+    skillBreakdown: computeSkillBreakdown(),
+    completedPct
+  };
+}
+
+const saveCheckpointFn = httpsCallable(functions, "saveLessonProgressCheckpoint", { timeout: 30000 });
+async function sendCheckpoint({ force = false } = {}) {
+  if (!state.studentUser || !state.lessonId || state.officialScoreLocked) return;
+  if (!force && state.scores.size === 0) return;
+  try {
+    const res = await saveCheckpointFn(buildCheckpointPayload());
+    if (res?.data?.attemptId) state.attemptId = res.data.attemptId;
+    if (res?.data?.attemptToken) state.attemptToken = res.data.attemptToken;
+  } catch (_) {}
+}
+
+function dispatchProgressBeacon() {
+  if (!state.lessonId || !state.studentUser || state.officialScoreLocked || state.scores.size === 0) return;
+  if (typeof navigator.sendBeacon !== "function") return;
+  try {
+    const body = JSON.stringify({
+      ...buildCheckpointPayload(),
+      attemptToken: state.attemptToken || null,
+      idToken: state.studentUser.accessToken || null
+    });
+    const blob = new Blob([body], { type: "application/json" });
+    navigator.sendBeacon("/api/beacon-lesson-progress", blob);
+  } catch (_) {}
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") dispatchProgressBeacon();
+});
+window.addEventListener("pagehide", dispatchProgressBeacon);
+setInterval(() => { sendCheckpoint(); }, 60000);
+
 async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
   if (!state.studentUser || !state.lessonId || state.submittingGrade) return;
 
@@ -879,21 +1286,37 @@ async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
     return;
   }
 
-  const pct = computeLiveScorePct();
+  const gradeStats = computeAutoGradedScore8020({
+    scoresIterable: state.scores.values(),
+    sequentialConformityPct: state.sequentialConformityPct
+  });
+  const pct = gradeStats.autoGradedScorePct;
   state.submittingGrade = true;
   updateSubmitButtonUi();
 
+  const submitPayload = {
+    lessonId: state.lessonId,
+    classroomToken: state.classroomToken || null,
+    autoGradedScorePct: pct,
+    firstAttemptMasteryPct: gradeStats.firstAttemptMasteryPct,
+    sequentialConformityPct: gradeStats.sequentialConformityPct,
+    tabScores: Object.fromEntries(state.scores),
+    skillBreakdown: computeSkillBreakdown(),
+    completedPct,
+    autoSubmitted: Boolean(autoSubmitted)
+  };
+
+  if (!navigator.onLine) {
+    enqueueOfflineGrade(submitPayload);
+    state.submittingGrade = false;
+    updateSubmitButtonUi();
+    showSessionToast("Offline — your grade is queued and will submit automatically once Wi-Fi reconnects.");
+    return;
+  }
+
   try {
     const fn = httpsCallable(functions, "submitLessonGradeToClassroom", { timeout: 120000 });
-    const res = await fn({
-      lessonId: state.lessonId,
-      classroomToken: state.classroomToken || null,
-      autoGradedScorePct: pct,
-      tabScores: Object.fromEntries(state.scores),
-      skillBreakdown: computeSkillBreakdown(),
-      completedPct,
-      autoSubmitted: Boolean(autoSubmitted)
-    });
+    const res = await fn(submitPayload);
 
     const data = res.data || {};
     const officialScore =
@@ -928,7 +1351,12 @@ async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
       }
     }
   } catch (err) {
-    showSessionToast(`Score submit error: ${err.message}`, true);
+    if (!navigator.onLine || /network|failed to fetch|unavailable/i.test(String(err?.message || ""))) {
+      enqueueOfflineGrade(submitPayload);
+      showSessionToast("Connection hiccup — grade queued safely offline and will sync automatically when back online.");
+    } else {
+      showSessionToast(`Score submit error: ${err.message}`, true);
+    }
   } finally {
     state.submittingGrade = false;
     updateSubmitButtonUi();
@@ -982,6 +1410,26 @@ let allRenderers = {};
   }, { passive: false });
 })();
 
+function isA0Lesson() {
+  return String(state.payload?.CEFR_LEVEL || "").toUpperCase() === "A0";
+}
+
+function isTabUnlocked(tabId) {
+  if (!isA0Lesson()) return true;
+  const idx = state.activeTabs.findIndex((t) => t.id === tabId);
+  if (idx <= 0) return true;
+  return idx <= state.maxUnlockedIdx;
+}
+
+function triggerA0SequenceNudge() {
+  const nextTab = state.activeTabs[Math.min(state.maxUnlockedIdx, state.activeTabs.length - 1)];
+  const ui = getShellUi();
+  const label = ui.tabs?.[nextTab?.id] || nextTab?.label || "Next";
+  const msg = `Let's go step by step! Finish "${label}" first.`;
+  showSessionToast(msg);
+  window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: msg, target: "stu_subtab_bar" } }));
+}
+
 function renderNavigation() {
   const activeTab = state.activeTabs.find((t) => t.id === state.activeTabId) || state.activeTabs[0];
   if (!activeTab) return;
@@ -993,16 +1441,26 @@ function renderNavigation() {
   const presentStages = STAGE_META.filter((st) => state.activeTabs.some((t) => t.stage === st.id));
   const stageBar = document.getElementById("stageBar");
   stageBar.className = `grid gap-2 ${presentStages.length === 1 ? "grid-cols-1" : presentStages.length === 2 ? "grid-cols-2" : presentStages.length === 3 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4"}`;
-  stageBar.innerHTML = presentStages.map((st) => `
-      <button type="button" dir="auto" data-stage="${st.id}" class="stage-btn ${st.id === activeTab.stage ? "active" : ""} glass-panel rounded-2xl px-4 py-3 flex items-center justify-center text-center">
-        <div class="text-xs sm:text-sm font-bold tracking-wider ${st.colorCls}">${esc(ui.stages?.[st.id] || st.title)}</div>
+  stageBar.innerHTML = presentStages.map((st) => {
+    const first = state.activeTabs.find((t) => t.stage === st.id);
+    const locked = first && !isTabUnlocked(first.id);
+    return `
+      <button type="button" dir="auto" data-stage="${st.id}" class="stage-btn ${st.id === activeTab.stage ? "active" : ""} ${locked ? "opacity-55" : ""} glass-panel rounded-2xl px-4 py-3 flex items-center justify-center text-center">
+        <div class="text-xs sm:text-sm font-bold tracking-wider ${st.colorCls}">${locked ? "🔒 " : ""}${esc(ui.stages?.[st.id] || st.title)}</div>
       </button>
-    `).join("");
+    `;
+  }).join("");
 
   stageBar.querySelectorAll(".stage-btn").forEach((b) => {
     b.onclick = () => {
-      soundEngine.ensureContext(); soundEngine.playTap();
+      soundEngine.ensureContext();
       const first = state.activeTabs.find((t) => t.stage === b.dataset.stage);
+      if (first && !isTabUnlocked(first.id)) {
+        soundEngine.playGentleMiss();
+        triggerA0SequenceNudge();
+        return;
+      }
+      soundEngine.playTap();
       if (first) openTab(first.id);
     };
   });
@@ -1015,13 +1473,25 @@ function renderNavigation() {
     subBar.innerHTML = "";
   } else {
     subBar.className = `flex items-center gap-2 overflow-x-auto py-0.5 ${stageTabs.length <= 5 ? "justify-center" : "justify-start"}`;
-    subBar.innerHTML = stageTabs.map((t) => `
-      <button type="button" dir="auto" data-tab="${t.id}" data-stage="${activeTab.stage}" class="subtab-btn inline-flex items-center justify-center text-center shrink-0 px-4 py-2 rounded-full text-xs font-semibold ${t.id === activeTab.id ? "active" : ""}">
-        ${state.visited.has(t.id) ? '<span class="text-emerald-300 mr-1.5">•</span>' : ""}${esc(ui.tabs?.[t.id] || t.label)}
+    subBar.innerHTML = stageTabs.map((t) => {
+      const locked = !isTabUnlocked(t.id);
+      return `
+      <button type="button" dir="auto" data-tab="${t.id}" data-stage="${activeTab.stage}" class="subtab-btn inline-flex items-center justify-center text-center shrink-0 px-4 py-2 rounded-full text-xs font-semibold ${t.id === activeTab.id ? "active" : ""} ${locked ? "opacity-50" : ""}">
+        ${locked ? '<span class="mr-1">🔒</span>' : state.visited.has(t.id) ? '<span class="text-emerald-300 mr-1.5">•</span>' : ""}${esc(ui.tabs?.[t.id] || t.label)}
       </button>
-    `).join("");
+    `;
+    }).join("");
     subBar.querySelectorAll("[data-tab]").forEach((b) => {
-      b.onclick = () => { soundEngine.ensureContext(); soundEngine.playTap(); openTab(b.dataset.tab); };
+      b.onclick = () => {
+        soundEngine.ensureContext();
+        if (!isTabUnlocked(b.dataset.tab)) {
+          soundEngine.playGentleMiss();
+          triggerA0SequenceNudge();
+          return;
+        }
+        soundEngine.playTap();
+        openTab(b.dataset.tab);
+      };
     });
 
     // Preserve previous scroll offset across re-render, then smoothly glide to center the active pill
@@ -1247,20 +1717,53 @@ function celebrateActivityComplete({ silent = false } = {}) {
   }, 2750);
 }
 
-function openTab(tabId) {
+function openTab(tabId, { fromBoot = false } = {}) {
+  const tabObj = state.activeTabs.find((t) => t.id === tabId) || state.activeTabs[0];
+  if (!tabObj) return;
+  if (isA0Lesson() && !fromBoot && !isTabUnlocked(tabObj.id)) {
+    triggerA0SequenceNudge();
+    return;
+  }
   if (state.cleanupFn) { try { state.cleanupFn(); } catch (_) {} state.cleanupFn = null; }
   const oldFx = document.getElementById("aiSeqCompleteOverlay");
   if (oldFx) oldFx.remove();
   state.navInterceptor = null;
   soundEngine.stopSpeech();
-  state.activeTabId = tabId;
-  state.visited.add(tabId);
+
+  const prevStage = state.currentStage;
+  const prevIdx = state.activeTabId ? state.activeTabs.findIndex((t) => t.id === state.activeTabId) : -1;
+  const nextIdx = state.activeTabs.findIndex((t) => t.id === tabObj.id);
+  if (!fromBoot && prevIdx >= 0 && nextIdx >= 0 && nextIdx !== prevIdx) {
+    if (nextIdx === prevIdx + 1 || state.visited.has(tabObj.id) || nextIdx < prevIdx) {
+      state.sequentialMoves += 1;
+    } else {
+      state.outOfOrderMoves += 1;
+    }
+    state.sequentialConformityPct = computeSequentialConformityPct({
+      sequentialMoves: state.sequentialMoves,
+      outOfOrderMoves: state.outOfOrderMoves
+    });
+  }
+
+  state.activeTabId = tabObj.id;
+  state.currentStage = tabObj.stage;
+  state.visited.add(tabObj.id);
+  const tabIdx = nextIdx;
+  if (tabIdx >= 0) {
+    state.maxUnlockedIdx = Math.max(state.maxUnlockedIdx, Math.min(state.activeTabs.length - 1, tabIdx + 1));
+  }
+
+  if (!fromBoot && prevStage && tabObj.stage !== prevStage) {
+    soundEngine.playStageMotif(tabObj.stage);
+    sendCheckpoint();
+  }
+
   const stageEl = document.getElementById("tabStage");
-  stageEl.className = tabId === "first"
+  stageEl.className = tabObj.id === "first"
     ? "main-stage-area flex-1 rounded-3xl p-0 relative overflow-hidden shadow-2xl"
     : "main-stage-area flex-1 rounded-3xl p-1.5 sm:p-2.5 pb-6 relative";
   renderNavigation();
-  if (allRenderers[tabId]) allRenderers[tabId]();
+  if (allRenderers[tabObj.id]) allRenderers[tabObj.id]();
   syncStudentGuideContext();
 }
 
@@ -1286,12 +1789,13 @@ document.getElementById("nextTabBtn").onclick = () => {
 
 // --- Boot: Load Lesson Payload From Edge CDN ---
 async function boot() {
-  const { lessonId, v, ct } = parseLessonId();
+  const { lessonId, v, ct, roster } = parseLessonId();
   if (!lessonId) {
     document.getElementById("tabStage").innerHTML = `<div class="p-16 text-center text-sm text-slate-300">Missing lesson ID in URL. Open a lesson via <code>/session/&lt;lessonId&gt;</code>.</div>`;
     return;
   }
   state.lessonId = lessonId;
+  state.isRosterLesson = Boolean(roster || ct);
 
   const ctStorageKey = `aiLearning_ct_${lessonId}`;
   if (ct) {
@@ -1304,12 +1808,29 @@ async function boot() {
     } catch (_) {}
   }
   updateSubmitButtonUi();
+  maybeShowRosterSignUpPrompt();
 
   try {
-    const apiUrl = `/api/lesson-payload/${encodeURIComponent(lessonId)}${v ? `?v=${encodeURIComponent(v)}` : ""}`;
-    const res = await fetch(apiUrl);
-    if (!res.ok) throw new Error(`Lesson not found (HTTP ${res.status})`);
-    state.payload = await res.json();
+    getRuntimeFlags().then((flags) => applyFlagDrivenVisibility(flags)).catch(() => {});
+    emitTelemetryEvent("session_boot", { lessonId });
+    let loadedPayload = null;
+    const isStarterSlug = /^starter_(a0|a1|a2|b1|b2|c1|c2)$/i.test(lessonId);
+    if (isStarterSlug) {
+      try {
+        const starterRes = await fetch("/assets/cdn/starter_library.json");
+        if (starterRes.ok) {
+          const starterJson = await starterRes.json();
+          loadedPayload = starterJson?.lessons?.[lessonId.toLowerCase()] || null;
+        }
+      } catch (_) {}
+    }
+    if (!loadedPayload) {
+      const apiUrl = `/api/lesson-payload/${encodeURIComponent(lessonId)}${v ? `?v=${encodeURIComponent(v)}` : ""}`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) throw new Error(`Lesson not found (HTTP ${res.status})`);
+      loadedPayload = await res.json();
+    }
+    state.payload = loadedPayload;
     soundEngine.preloadLessonAudio(state.payload);
 
     document.title = `${state.payload.TITLE || "Lesson"} — AI Learning`;
@@ -1319,6 +1840,10 @@ async function boot() {
     applyCefrMarbleTheme(state.payload.CEFR_LEVEL || "B1");
 
     const enabledSet = new Set(state.payload.enabledTabs || ALL_TAB_DEFS.map((t) => t.id));
+    if (String(state.payload.CEFR_LEVEL || "").toUpperCase() === "A0") {
+      enabledSet.delete("a_form");
+      enabledSet.delete("d_prac_meaning");
+    }
     if (state.payload.advancedAi?.enabled && state.payload.advancedAi?.chatbotEnabled) enabledSet.add("ai_chat");
     else enabledSet.delete("ai_chat");
     if (state.payload.advancedAi?.enabled && state.payload.advancedAi?.acousticQuizEnabled) enabledSet.add("acoustic_quiz");
@@ -1326,6 +1851,7 @@ async function boot() {
 
     state.activeTabs = ALL_TAB_DEFS.filter((t) => enabledSet.has(t.id));
     if (!state.activeTabs.length) state.activeTabs = [ALL_TAB_DEFS[0]];
+    state.maxUnlockedIdx = isA0Lesson() ? Math.min(1, state.activeTabs.length - 1) : Math.max(0, state.activeTabs.length - 1);
     updateSubmitButtonUi();
     syncStudentGuideContext();
 
@@ -1348,7 +1874,7 @@ async function boot() {
       ...createGameRenderers(rendererCtx)
     };
 
-    openTab(state.activeTabs[0].id);
+    openTab(state.activeTabs[0].id, { fromBoot: true });
   } catch (err) {
     document.getElementById("tabStage").innerHTML = `<div class="p-16 text-center text-sm text-rose-300">Could not load lesson: ${esc(err.message)}</div>`;
   }

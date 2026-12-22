@@ -106,14 +106,14 @@ const LOCAL_FAQ = {
   reinvigorate: {
     clipId: "faq_reinvigorate",
     target: "studio_start_reinvigorate",
-    q: "What is Re-Invigorate Lesson?",
-    a: "Upload your existing Google Slides, PowerPoint, PDF, Word doc, photo, or video. AI reads your material and automatically fills in the CEFR level, Theme, Learning Point, reading passage, vocabulary, and up to 20 interactive student activities."
+    q: "What is Re-Invigorate Existing Lesson Material?",
+    a: "Upload your existing Google Slides, PowerPoint, PDF, Word doc, photo, or video. AI reads your material and automatically fills in the CEFR level, Theme, Learning Point (LP), reading passage, vocabulary, and up to 20 interactive student activities."
   },
   cefr_levels: {
     clipId: "faq_cefr_levels",
     target: "studio_cefr",
     q: "How do CEFR levels work?",
-    a: "CEFR sets the English difficulty from A1 (Starter) and A2 (Elementary) through B1 (Intermediate), B2 (Upper-Intermediate), C1 (Advanced), and C2 (Mastery). It calibrates reading complexity, vocabulary selection, and the 150 available Learning Points."
+    a: "CEFR sets the English difficulty from A0 (Absolute Beginner), A1 (Starter) and A2 (Elementary) through B1 (Intermediate), B2 (Upper-Intermediate), C1 (Advanced), and C2 (Mastery). It calibrates reading complexity, vocabulary selection, and the available Learning Points (LPs)."
   },
   student_grading: {
     clipId: "faq_student_grading",
@@ -150,7 +150,7 @@ function buildRunningGuidance(ctx) {
         key: "studio:0",
         clipId: "studio_0",
         target: "studio_start_fresh",
-        text: "You're at the start of Lesson Studio. Pick “✦ Create New Lesson” to build step by step from scratch, or “✦ Re-Invigorate Existing Lesson” if you already have slides, a PDF, a photo, or a video.",
+        text: "You're at the start of AI Lesson Studio. Pick “✦ Create New Lesson” to build step by step from scratch, or “✦ Re-Invigorate Existing Lesson Material” if you already have slides, a PDF, a photo, or a video.",
         chips: ["reinvigorate", "cefr_levels", "wallet_cost"]
       };
     }
@@ -159,7 +159,7 @@ function buildRunningGuidance(ctx) {
         key: "studio:1",
         clipId: "studio_1",
         target: "studio_cefr",
-        text: "Step 1 of 6 — choose the English Level (CEFR). Click A1 through C2 to set reading difficulty, vocabulary, and grammar, and you'll move straight to Theme.",
+        text: "Step 1 of 6 — choose the English Level (CEFR). Click A0 through C2 to set reading difficulty, vocabulary, and grammar, and you'll move straight to Theme.",
         chips: ["cefr_levels", "wallet_cost"]
       };
     }
@@ -178,7 +178,7 @@ function buildRunningGuidance(ctx) {
         key: `studio:3:${ctx?.cefrLevel || ""}:${ctx?.theme || ""}`,
         clipId: "studio_3",
         target: "studio_lp",
-        text: `Step 3 of 6 — pick the core Learning Point for your${cefr} lesson${themePart}. Click a matching chip, or type your own grammar or pronunciation focus and click “Validate & Use”.`,
+        text: `Step 3 of 6 — pick the core Learning Point (LP) for your${cefr} lesson${themePart}. Click a matching chip, or type your own grammar or pronunciation Learning Point (LP) and click “Validate & Use”.`,
         chips: ["cefr_levels", "wallet_cost"]
       };
     }
@@ -196,7 +196,7 @@ function buildRunningGuidance(ctx) {
         key: `studio:4:${ctx?.cefrLevel || ""}:${ctx?.learningPoint || ""}`,
         clipId: "studio_4",
         target: "studio_prepare",
-        text: "Step 4 of 6 — create your Main Text. Pick AI Story, Latest on the Web, YouTube, Upload, or Paste, then click “Prepare Main Text →”.",
+        text: "Step 4 of 6 — create your Main Text. Pick Upload, URL, Paste/Type Text, or Latest from the Web (New Special Feature!), then click “Prepare Main Text →”.",
         chips: ["reinvigorate", "wallet_cost"]
       };
     }
@@ -213,7 +213,7 @@ function buildRunningGuidance(ctx) {
       key: "studio:6",
       clipId: "studio_6",
       target: "studio_compile",
-      text: "Step 6 of 6 — Final Review & Compile. Check the Lesson Title, pick your activity set (keep Advanced AI OFF for $0.00 student visits), and click “Confirm & Compile Lesson”.",
+      text: "Step 6 of 6 — Final Review & Compile. Check the Lesson Title, pick your activity set (leave Experience Full AI Interactive Add-On unchecked for $0.00 student visits), and click “Confirm & Compile Lesson”.",
       chips: ["wallet_cost", "student_grading"]
     };
   }
@@ -1013,7 +1013,7 @@ class StudioGuideMedallion {
       const data = buffer.getChannelData(0);
       const step = Math.max(1, Math.floor(buffer.sampleRate * 0.002));
       for (let i = 0; i < data.length; i += step) {
-        if (Math.abs(data[i]) > 0.018) return i / buffer.sampleRate;
+        if (Math.abs(data[i]) > 0.015) return i / buffer.sampleRate;
       }
     } catch (_) {}
     return 0;
@@ -1026,11 +1026,9 @@ class StudioGuideMedallion {
     const reducedMotion = () => Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const wave = this.el?.querySelector("#asgWave");
 
-    // Pre-roll the talking clip ~200ms ahead of the first loud audio sample so decoder spin-up
-    // and the natural 0.0s->0.18s mouth-opening ramp land FLUSH with the very first word.
-    const PRE_ROLL_MS = 200;
+    const PRE_ROLL_MS = 155;
     const preRollWaitMs = Math.max(0, firstWordDelayMs - PRE_ROLL_MS);
-    const activeGuardUntil = Date.now() + firstWordDelayMs + 140;
+    const activeGuardUntil = Date.now() + firstWordDelayMs + 110;
     let silentTicks = 0;
 
     if (preRollWaitMs > 20) {
@@ -1067,33 +1065,30 @@ class StudioGuideMedallion {
       }
       const rms = Math.sqrt(sumSq / buf.length);
 
-      if (rms > 0.012) {
+      if (rms > 0.015) {
         silentTicks = 0;
         if (wave) wave.classList.add("is-active");
         try {
-          this.videoEl.playbackRate = Math.min(1.12, Math.max(0.95, 0.95 + rms * 1.35));
+          this.videoEl.playbackRate = Math.min(1.14, Math.max(0.96, 0.96 + rms * 1.45));
         } catch (_) {}
         if (this.videoEl.paused) {
           this.videoEl.play().catch(() => {});
         }
       } else if (Date.now() >= activeGuardUntil) {
         silentTicks++;
-        if (silentTicks <= 4) {
-          // Brief consonant/syllable beat (<=160ms): keep silky forward motion
-          try { this.videoEl.playbackRate = 0.86; } catch (_) {}
-        } else if (silentTicks <= 8) {
-          // Short comma/breath (160-320ms): smoothly decelerate without jumping currentTime
+        if (silentTicks <= 3) {
+          try { this.videoEl.playbackRate = 0.84; } catch (_) {}
+        } else if (silentTicks <= 7) {
           if (wave) wave.classList.remove("is-active");
-          try { this.videoEl.playbackRate = 0.48; } catch (_) {}
+          try { this.videoEl.playbackRate = 0.45; } catch (_) {}
         } else {
-          // Sustained pause (>=360ms): pause gently in place (zero head-angle teleportation)
           if (wave) wave.classList.remove("is-active");
           if (!this.videoEl.paused) {
             try { this.videoEl.pause(); } catch (_) {}
           }
         }
       }
-    }, 40);
+    }, 30);
   }
 
   _cleanupPlayCtx() {

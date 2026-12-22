@@ -27,14 +27,24 @@ export class WalletModal {
     this.updatePrefsFn = httpsCallable(functions, "updateWalletPreferences", { timeout: 60000 });
     this.createCheckoutFn = httpsCallable(functions, "createTopUpCheckoutSession", { timeout: 60000 });
     this.createCardSetupFn = httpsCallable(functions, "createCardSetupSession", { timeout: 60000 });
+    this.convertEarningsFn = httpsCallable(functions, "convertEarningsToWallet", { timeout: 60000 });
+    this.requestPayoutFn = httpsCallable(functions, "requestReferralPayout", { timeout: 60000 });
+    this.connectOnboardingFn = httpsCallable(functions, "createConnectOnboardingLink", { timeout: 60000 });
+    this.requestClosureFn = httpsCallable(functions, "requestAccountClosure", { timeout: 60000 });
 
     this.state = {
       open: false,
       loading: false,
       saving: false,
       redirecting: false,
-      tab: "topup", // "topup" | "rules" | "history"
+      tab: "topup", // "topup" | "rules" | "referrals" | "history"
+      uid: "",
       currentBalanceUsd: 0,
+      earningsBalanceUsd: 0,
+      pendingPayoutUsd: 0,
+      maturingEarningsUsd: 0,
+      advocateTier: "standard_10_1",
+      stripeConnectChargesEnabled: false,
       displayCurrency: getDisplayCurrency(),
       minTopUpUsd: 10,
       selectedTopUpUsd: 20,
@@ -90,7 +100,13 @@ export class WalletModal {
       const res = await this.getOverviewFn({});
       const d = res.data || {};
       hydrateFxCache(d.exchangeRates);
+      this.state.uid = d.uid || "";
       this.state.currentBalanceUsd = Number(d.currentBalanceUsd ?? 0);
+      this.state.earningsBalanceUsd = Number(d.earningsBalanceUsd ?? 0);
+      this.state.pendingPayoutUsd = Number(d.pendingPayoutUsd ?? 0);
+      this.state.maturingEarningsUsd = Number(d.maturingEarningsUsd ?? 0);
+      this.state.advocateTier = d.advocateTier === "high_master_50" || d.advocateTier === "high_master" ? "high_master_50" : "standard_10_1";
+      this.state.stripeConnectChargesEnabled = Boolean(d.stripeConnectChargesEnabled);
       this.state.displayCurrency = d.displayCurrency || getDisplayCurrency();
       setDisplayCurrencyLocal(this.state.displayCurrency);
       this.state.minTopUpUsd = Number(d.minTopUpUsd ?? 10);
@@ -157,6 +173,7 @@ export class WalletModal {
         ${[
           { id: "topup", label: "✦ Top Up Now" },
           { id: "rules", label: "↻ Auto-Top-Up Options" },
+          { id: "referrals", label: "★ Profit-Share" },
           { id: "history", label: "≡ Activity History" }
         ].map((t) => `
           <button type="button" data-wmtab="${t.id}" class="px-4 py-2 rounded-full text-xs font-semibold border transition ${s.tab === t.id ? "bg-sky-500/25 border-sky-400 text-white" : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10"}">
@@ -167,7 +184,13 @@ export class WalletModal {
 
       ${s.loading ? `
         <div class="py-12 text-center text-sm text-slate-400">Loading your wallet &amp; live exchange rates…</div>
-      ` : s.tab === "topup" ? this._renderTopUpTab(cur, minLocal) : s.tab === "rules" ? this._renderRulesTab(cur) : this._renderHistoryTab(cur)}
+      ` : s.tab === "topup"
+        ? this._renderTopUpTab(cur, minLocal)
+        : s.tab === "rules"
+          ? this._renderRulesTab(cur)
+          : s.tab === "referrals"
+            ? this._renderReferralsTab(cur)
+            : this._renderHistoryTab(cur)}
 
       ${s.statusMsg ? `<div class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-200 text-center">${esc(s.statusMsg)}</div>` : ""}
       ${s.errorMsg ? `<div class="p-3 rounded-2xl bg-rose-500/15 border border-rose-400/40 text-xs text-rose-200 text-center">${esc(s.errorMsg)}</div>` : ""}
@@ -202,6 +225,8 @@ export class WalletModal {
     if (!s.loading) {
       if (s.tab === "topup") this._bindTopUpEvents(box, cur);
       if (s.tab === "rules") this._bindRulesEvents(box, cur);
+      if (s.tab === "referrals") this._bindReferralEvents(box);
+      if (s.tab === "history") this._bindHistoryEvents(box);
     }
   }
 
@@ -358,27 +383,186 @@ export class WalletModal {
     `;
   }
 
+  _renderReferralsTab(cur) {
+    const s = this.state;
+    const isHmc = s.advocateTier === "high_master_50" || s.advocateTier === "high_master";
+    const shareUrl = `${window.location.origin}/level-test?ref=${encodeURIComponent(s.uid || "creator")}`;
+    return `
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-slate-950/65 border border-white/15">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">
+              ${isHmc ? "High Master Creator (50% Tier 1 + 1% Tier 2)" : "Creator Profit-Share (10% Tier 1 + 1% Tier 2 + Give-$3/Get-$3)"}
+            </div>
+            <div class="text-xs text-slate-300 mt-1">
+              Matured: <strong class="text-emerald-300">${esc(formatMoneyFromUsd(s.earningsBalanceUsd, cur))}</strong>
+              · 14-Day Maturing: <strong class="text-sky-300">${esc(formatMoneyFromUsd(s.maturingEarningsUsd, cur))}</strong>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold border ${isHmc ? "border-amber-300/60 bg-amber-400/15 text-amber-200" : "border-sky-300/40 bg-sky-500/15 text-sky-200"}">
+            ${isHmc ? "★ 50% HMC" : "Standard 10%"}
+          </span>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Your Universal Placement &amp; Lesson Referral Link</div>
+          <div class="flex items-center gap-2">
+            <input id="wmRefLinkInput" type="text" readonly value="${esc(shareUrl)}" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-xs text-slate-200" />
+            <button id="wmCopyRefBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-500/25 border border-sky-400/50 text-xs font-semibold text-white hover:bg-sky-500/35">Copy</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="wmConvertWalletBtn" type="button" ${s.saving || s.earningsBalanceUsd < 1 ? "disabled" : ""}
+            class="px-4 py-3 rounded-2xl border border-teal-400/40 bg-teal-500/15 text-xs font-bold text-teal-100 disabled:opacity-40 hover:bg-teal-500/25">
+            Swap ≥ $1.00 to Lesson Credit ($0 Fee)
+          </button>
+          <button id="wmRequestPayoutBtn" type="button" ${s.saving || s.earningsBalanceUsd < 25 ? "disabled" : ""}
+            class="px-4 py-3 rounded-2xl border border-amber-300/45 bg-amber-400/15 text-xs font-bold text-amber-100 disabled:opacity-40 hover:bg-amber-400/25">
+            ${s.stripeConnectChargesEnabled ? "Withdraw ≥ $25 (Stripe Connect)" : "Withdraw Payout (Connect $25 / Wise $50)"}
+          </button>
+        </div>
+
+        ${!s.stripeConnectChargesEnabled ? `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white/5 border border-white/10 text-xs">
+            <span class="text-slate-300">Connect Stripe Express for automated $25+ payouts (Wise fallback works at $50+).</span>
+            <button id="wmConnectSetupBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white font-semibold hover:bg-white/20">
+              Setup Stripe Connect
+            </button>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  _bindReferralEvents(box) {
+    const s = this.state;
+    const copyBtn = box.querySelector("#wmCopyRefBtn");
+    if (copyBtn) {
+      copyBtn.onclick = async () => {
+        const val = box.querySelector("#wmRefLinkInput")?.value || "";
+        try {
+          await navigator.clipboard.writeText(val);
+          s.statusMsg = "Referral placement link copied!";
+          this._render();
+        } catch (_) {}
+      };
+    }
+    const convBtn = box.querySelector("#wmConvertWalletBtn");
+    if (convBtn) {
+      convBtn.onclick = async () => {
+        s.saving = true; s.errorMsg = ""; s.statusMsg = ""; this._render();
+        try {
+          const res = await this.convertEarningsFn({});
+          s.earningsBalanceUsd = Number(res.data?.earningsBalanceUsd ?? 0);
+          s.currentBalanceUsd = Number(res.data?.currentBalanceUsd ?? s.currentBalanceUsd);
+          s.statusMsg = `Converted $${Number(res.data?.convertedUsd || 0).toFixed(2)} into spendable lesson credit ($0 fee)!`;
+          soundEngine.playCorrect(1);
+          this._notifyParent();
+        } catch (err) {
+          s.errorMsg = err.message || "Conversion failed.";
+          soundEngine.playGentleMiss();
+        }
+        s.saving = false;
+        this._render();
+      };
+    }
+    const payBtn = box.querySelector("#wmRequestPayoutBtn");
+    if (payBtn) {
+      payBtn.onclick = async () => {
+        const method = s.stripeConnectChargesEnabled ? "stripe_connect" : "wise";
+        let wiseEmail = "";
+        if (method === "wise") {
+          if (s.earningsBalanceUsd < 50) {
+            s.errorMsg = "Stripe Connect is not active yet; Wise fallback requires $50.00+ matured earnings.";
+            this._render();
+            return;
+          }
+          wiseEmail = window.prompt("Enter your Wise payout email address:", "") || "";
+          if (!wiseEmail) return;
+        }
+        s.saving = true; s.errorMsg = ""; s.statusMsg = ""; this._render();
+        try {
+          const res = await this.requestPayoutFn({ method, wiseEmail });
+          s.earningsBalanceUsd = Number(res.data?.earningsBalanceUsd ?? 0);
+          s.statusMsg = `Payout submitted (${res.data?.status || "queued"}) for $${Number(res.data?.amountUsd || 0).toFixed(2)}.`;
+          soundEngine.playCorrect(1);
+        } catch (err) {
+          s.errorMsg = err.message || "Payout request failed.";
+          soundEngine.playGentleMiss();
+        }
+        s.saving = false;
+        this._render();
+      };
+    }
+    const connBtn = box.querySelector("#wmConnectSetupBtn");
+    if (connBtn) {
+      connBtn.onclick = async () => {
+        s.saving = true; s.errorMsg = ""; this._render();
+        try {
+          const res = await this.connectOnboardingFn({ origin: window.location.origin });
+          if (res.data?.onboardingUrl) window.location.href = res.data.onboardingUrl;
+        } catch (err) {
+          s.errorMsg = err.message || "Connect setup unavailable.";
+        }
+        s.saving = false;
+        this._render();
+      };
+    }
+  }
+
+  _bindHistoryEvents(box) {
+    const closeBtn = box.querySelector("#wmRequestClosureBtn");
+    if (closeBtn) {
+      closeBtn.onclick = async () => {
+        if (!window.confirm("Schedule account closure with a 30-day grace period? Classroom tokens are revoked immediately; eternalised community lessons remain anonymously attributed.")) return;
+        const s = this.state;
+        s.saving = true; s.errorMsg = ""; this._render();
+        try {
+          const res = await this.requestClosureFn({ reason: "user_requested" });
+          s.statusMsg = `Closure scheduled (${res.data?.graceDays || 30}-day grace window). You can cancel before final purge.`;
+        } catch (err) {
+          s.errorMsg = err.message || "Could not schedule account closure.";
+        }
+        s.saving = false;
+        this._render();
+      };
+    }
+  }
+
   _renderHistoryTab(cur) {
     const rows = this.state.recentActivity || [];
-    if (!rows.length) {
-      return `<div class="py-10 text-center text-sm text-slate-400">No wallet transactions recorded yet.</div>`;
-    }
-    return `
-      <div class="space-y-2 max-h-[340px] overflow-y-auto pr-1">
-        ${rows.map((r) => {
-          const isCredit = r.amountUsd >= 0;
-          const dateStr = r.createdMs ? new Date(r.createdMs).toLocaleDateString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
-          const amtText = `${isCredit ? "+" : "-"}${formatMoneyFromUsd(Math.abs(r.amountUsd), cur, { showCodeIfUsd: false })}`;
-          return `
-            <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-950/55 backdrop-blur-md border border-white/15 text-xs">
-              <div class="min-w-0">
-                <div class="font-semibold text-white truncate">${esc(r.operation)}</div>
-                <div class="text-[11px] text-slate-400">${esc(dateStr)} · ${esc(r.status)}</div>
+    const listHtml = !rows.length
+      ? `<div class="py-8 text-center text-sm text-slate-400">No wallet transactions recorded yet.</div>`
+      : `<div class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
+          ${rows.map((r) => {
+            const isCredit = r.amountUsd >= 0;
+            const dateStr = r.createdMs ? new Date(r.createdMs).toLocaleDateString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+            const amtText = `${isCredit ? "+" : "-"}${formatMoneyFromUsd(Math.abs(r.amountUsd), cur, { showCodeIfUsd: false })}`;
+            return `
+              <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-950/55 backdrop-blur-md border border-white/15 text-xs">
+                <div class="min-w-0">
+                  <div class="font-semibold text-white truncate">${esc(r.operation)}</div>
+                  <div class="text-[11px] text-slate-400">${esc(dateStr)} · ${esc(r.status)}</div>
+                </div>
+                <div class="font-bold shrink-0 ${isCredit ? "text-emerald-300" : "text-slate-200"}">${esc(amtText)}</div>
               </div>
-              <div class="font-bold shrink-0 ${isCredit ? "text-emerald-300" : "text-slate-200"}">${esc(amtText)}</div>
-            </div>
-          `;
-        }).join("")}
+            `;
+          }).join("")}
+        </div>`;
+
+    return `
+      <div class="space-y-4">
+        ${listHtml}
+        <details class="rounded-2xl border border-rose-400/20 bg-rose-950/20 p-3 text-xs">
+          <summary class="cursor-pointer font-semibold text-rose-200/90">Account Closure &amp; GDPR Data Lifecycle</summary>
+          <p class="mt-2 text-slate-300 leading-relaxed">
+            Closing your account revokes Classroom tokens immediately and starts a 30-day grace window before permanent GDPR erasure (tax ledgers are retained anonymously for 6 years; eternalised community lessons remain credited to Community Educator).
+          </p>
+          <button id="wmRequestClosureBtn" type="button" class="mt-3 px-4 py-1.5 rounded-full border border-rose-400/45 bg-rose-500/20 text-rose-100 font-semibold hover:bg-rose-500/30">
+            Schedule 30-Day Account Closure
+          </button>
+        </details>
       </div>
     `;
   }

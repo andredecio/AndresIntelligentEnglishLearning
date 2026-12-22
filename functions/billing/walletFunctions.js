@@ -22,14 +22,14 @@ if (!getApps().length) {
 const db = getFirestore();
 
 // Common throwaway / burner email domains blocked from free trial abuse
-const DISPOSABLE_DOMAINS = new Set([
+export const DISPOSABLE_DOMAINS = new Set([
   "mailinator.com", "guerrillamail.com", "guerrillamail.net", "tempmail.com", "temp-mail.org",
   "10minutemail.com", "yopmail.com", "sharklasers.com", "throwawaymail.com", "getnada.com",
   "trashmail.com", "dispostable.com", "maildrop.cc", "fakeinbox.com", "mintemail.com",
   "mohmal.com", "emailondeck.com", "burnermail.io", "inboxbear.com"
 ]);
 
-function canonicalizeEmail(rawEmail) {
+export function canonicalizeEmail(rawEmail) {
   const clean = String(rawEmail || "").trim().toLowerCase();
   const atIdx = clean.lastIndexOf("@");
   if (atIdx < 1) return { canonical: "", domain: "", isDisposable: false, emailHash: null };
@@ -74,11 +74,25 @@ export const initializeUserProfile = regionalFunctions.https.onCall(async (data,
   const reqDisplayCurrency = String(data?.displayCurrency || "USD").toUpperCase();
   const displayCurrency = SUPPORTED_CURRENCIES.includes(reqDisplayCurrency) ? reqDisplayCurrency : "USD";
   const { isDisposable, emailHash } = canonicalizeEmail(email);
+  const VALID_ROLES = new Set(["material_creator", "student", "both", "teacher", "admin"]);
+  const VALID_GROUPS = new Set(["adult", "young_learner", "teacher", "tutor"]);
+  const reqRole = VALID_ROLES.has(data?.role) ? data.role : "material_creator";
+  const reqGroup = VALID_GROUPS.has(data?.learnerGroup) ? data.learnerGroup : "teacher";
+  const reqCountry = typeof data?.country === "string" ? data.country.trim().slice(0, 80) : null;
+  const reqReferredBy = typeof data?.referredBy === "string" && /^[A-Za-z0-9_-]{3,80}$/.test(data.referredBy.trim()) && data.referredBy.trim() !== uid
+    ? data.referredBy.trim()
+    : null;
+  const marketingConsent = Boolean(data?.marketingConsent);
 
   const userRef = db.collection("users").doc(uid);
   const snap = await userRef.get();
 
   if (!snap.exists) {
+    let validReferrer = null;
+    if (reqReferredBy) {
+      const refSnap = await db.collection("users").doc(reqReferredBy).get();
+      if (refSnap.exists) validReferrer = reqReferredBy;
+    }
     const initialDoc = {
       email,
       emailHash,
@@ -88,6 +102,18 @@ export const initializeUserProfile = regionalFunctions.https.onCall(async (data,
       currency: "USD", // Canonical internal ledger currency
       displayCurrency,
       currentBalance: 0,
+      earningsBalanceUsd: 0,
+      pendingPayoutUsd: 0,
+      give3Get3Credits: 0,
+      advocateTier: "standard_10_1",
+      referredBy: validReferrer,
+      country: reqCountry,
+      role: reqRole,
+      learnerGroup: reqGroup,
+      cefrProfile: null,
+      usesGoogleClassroom: Boolean(data?.usesGoogleClassroom),
+      marketingConsent,
+      marketingConsentAt: marketingConsent ? FieldValue.serverTimestamp() : null,
       autoTopUp: { ...DEFAULT_AUTO_TOPUP },
       lessonsCreatedCount: 0,
       uiLanguage,
@@ -151,14 +177,19 @@ export const getWalletOverview = regionalFunctions.https.onCall(async (_data, co
   const uid = context.auth.uid;
   const userRef = db.collection("users").doc(uid);
 
-  const [userSnap, fxSnap, pricing, ledgerSnap] = await Promise.all([
+  const [userSnap, fxSnap, pricing, ledgerSnap, maturingSnap] = await Promise.all([
     userRef.get(),
     db.collection("Pricing").doc("ExchangeRates").get(),
     getPricing(),
-    userRef.collection("billingLedger").orderBy("createdAt", "desc").limit(15).get()
+    userRef.collection("billingLedger").orderBy("createdAt", "desc").limit(15).get(),
+    userRef.collection("earningsLedger").where("status", "==", "maturing").limit(50).get()
   ]);
 
   const u = userSnap.exists ? userSnap.data() || {} : {};
+  const maturingEarningsUsd = roundUsd(
+    maturingSnap.docs.reduce((sum, d) => sum + Number(d.data()?.amountUsd || 0), 0),
+    4
+  );
   const fx = fxSnap.exists ? fxSnap.data() || {} : {};
   const rates = fx.rates || FALLBACK_USD_RATES;
 
@@ -181,7 +212,13 @@ export const getWalletOverview = regionalFunctions.https.onCall(async (_data, co
   });
 
   return {
+    uid,
     currentBalanceUsd: roundUsd(Number(u.currentBalance ?? 0), 6),
+    earningsBalanceUsd: roundUsd(Number(u.earningsBalanceUsd ?? 0), 6),
+    pendingPayoutUsd: roundUsd(Number(u.pendingPayoutUsd ?? 0), 6),
+    maturingEarningsUsd,
+    advocateTier: u.advocateTier === "high_master_50" || u.advocateTier === "high_master" ? "high_master_50" : "standard_10_1",
+    stripeConnectChargesEnabled: Boolean(u.stripeConnectChargesEnabled),
     displayCurrency: u.displayCurrency || "USD",
     autoTopUp: { ...DEFAULT_AUTO_TOPUP, ...(u.autoTopUp || {}) },
     savedCardSummary: u.savedCardSummary || null,
@@ -303,4 +340,77 @@ export const seedUsdPricing = regionalFunctions.https.onCall(async (data, contex
   await db.collection("Pricing").doc("CostAndProfit").set(payload, { merge: true });
   const fresh = await getPricing(true);
   return { success: true, pricing: fresh };
+});
+
+const VALID_CEFR_BANDS = new Set(["A0", "A1", "A2", "B1", "B2", "C1", "C2"]);
+
+/**
+ * Persists a user's optional learner/teacher profile and calibrated CEFR placement server-side.
+ * Enforces allowlisted fields and validates any first-time non-self referrer attribution.
+ */
+export const savePlacementProfile = regionalFunctions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError("unauthenticated", "Sign-in is required.");
+  }
+
+  const uid = context.auth.uid;
+  const userRef = db.collection("users").doc(uid);
+  const snap = await userRef.get();
+  const existing = snap.exists ? snap.data() || {} : {};
+  const patch = {};
+
+  if (typeof data?.country === "string") {
+    patch.country = data.country.trim().slice(0, 80) || null;
+  }
+  if (typeof data?.nativeLanguage === "string") {
+    patch.nativeLanguage = data.nativeLanguage.trim().slice(0, 64) || null;
+  }
+  if (["material_creator", "student", "both", "teacher"].includes(data?.role)) {
+    patch.role = data.role;
+  }
+  if (["adult", "young_learner", "teacher", "tutor"].includes(data?.learnerGroup)) {
+    patch.learnerGroup = data.learnerGroup;
+  }
+  if (typeof data?.usesGoogleClassroom === "boolean") {
+    patch.usesGoogleClassroom = data.usesGoogleClassroom;
+  }
+  if (typeof data?.marketingConsent === "boolean") {
+    patch.marketingConsent = data.marketingConsent;
+    patch.marketingConsentAt = data.marketingConsent ? FieldValue.serverTimestamp() : null;
+  }
+
+  if (data?.cefrProfile && typeof data.cefrProfile === "object") {
+    const cleanBand = (v, fallback = "A1") => {
+      const s = String(v || "").trim().toUpperCase();
+      return VALID_CEFR_BANDS.has(s) ? s : fallback;
+    };
+    const overall = cleanBand(data.cefrProfile.overall, "A1");
+    patch.cefrProfile = {
+      overall,
+      vocab: cleanBand(data.cefrProfile.vocab, overall),
+      grammar: cleanBand(data.cefrProfile.grammar, overall),
+      readingListening: cleanBand(data.cefrProfile.readingListening, overall),
+      assessedAtMs: Date.now()
+    };
+  }
+
+  const rawRef = typeof data?.referredBy === "string" ? data.referredBy.trim() : "";
+  if (!existing.referredBy && /^[A-Za-z0-9_-]{3,80}$/.test(rawRef) && rawRef !== uid) {
+    const refSnap = await db.collection("users").doc(rawRef).get();
+    if (refSnap.exists) {
+      const refData = refSnap.data() || {};
+      const sameEmailHash = Boolean(existing.emailHash && refData.emailHash && existing.emailHash === refData.emailHash);
+      if (!sameEmailHash) {
+        patch.referredBy = rawRef;
+      }
+    }
+  }
+
+  if (Object.keys(patch).length === 0) {
+    return { ok: true, updated: false };
+  }
+
+  patch.updatedAt = FieldValue.serverTimestamp();
+  await userRef.set(patch, { merge: true });
+  return { ok: true, updated: true, cefrProfile: patch.cefrProfile || existing.cefrProfile || null };
 });
