@@ -10,6 +10,7 @@
 
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { functions, signInWithGoogle } from "../../firebase-services.js";
+import { soundEngine } from "../soundEngine.js?v=perf9";
 import {
   STUDENT_TAB_PACKS,
   STUDENT_FAQ_PACKS,
@@ -751,15 +752,32 @@ class StudentGuideMedallion {
     window.addEventListener("scroll", this._onPointerReposition, { passive: true, capture: true });
     window.addEventListener("pagehide", this._onPageHide);
     window.addEventListener("aiLearning:avatarNudge", (ev) => {
-      const text = String(ev?.detail?.text || "").trim();
-      const targetKey = ev?.detail?.target || "stu_subtab_bar";
-      if (!text) return;
-      if (!this.isOpen) this.open(this.lastContext);
-      this._setRibbonText(text);
-      if (targetKey && this._canPointTo(targetKey)) {
-        requestAnimationFrame(() => this._pointToTarget(targetKey));
-      }
+      this.showNudge(ev?.detail, this.lastContext);
     });
+  }
+
+  showNudge(detail, ctx) {
+    const text = String(detail?.text || "").trim();
+    const targetKey = detail?.target || "stu_subtab_bar";
+    if (!text) return;
+    if (!this.isOpen) this.open(ctx || this.lastContext);
+    this._stopAudio({ clearQueue: true });
+    this._setRibbonText(text);
+    if (targetKey && this._canPointTo(targetKey)) {
+      requestAnimationFrame(() => this._pointToTarget(targetKey));
+    }
+    if (this.voiceEnabled && typeof soundEngine?.speak === "function") {
+      this._setVisualState("speaking");
+      try {
+        soundEngine.speak(text);
+      } catch (_) {}
+      clearTimeout(this._nudgeIdleTimer);
+      this._nudgeIdleTimer = setTimeout(() => {
+        if (this.isOpen && !this.isAudioPlaying && !this.busy && !this.listening) {
+          this._setVisualState("idle");
+        }
+      }, Math.min(6000, Math.max(2200, text.length * 65)));
+    }
   }
 
   _readVoicePref() {
@@ -2388,4 +2406,8 @@ export function toggleStudentGuide(ctx) {
 
 export function updateStudentGuideContext(ctx) {
   getInstance().updateContext(ctx);
+}
+
+export function triggerStudentGuideNudge(detail, ctx) {
+  getInstance().showNudge(detail, ctx);
 }

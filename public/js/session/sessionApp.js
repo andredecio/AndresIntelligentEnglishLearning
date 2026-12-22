@@ -11,7 +11,7 @@ import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
 import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab25";
 import { createGameRenderers } from "./tabsGames.js?v=vocab30";
-import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide10";
+import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide11";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
 
@@ -1437,6 +1437,16 @@ function triggerA0SequenceNudge() {
   window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: msg, target: "stu_subtab_bar" } }));
 }
 
+function triggerSequenceJumpWarning(prevIdx) {
+  const nextRecommended = state.activeTabs[Math.min(prevIdx + 1, state.activeTabs.length - 1)];
+  const ui = getShellUi();
+  const label = ui.tabs?.[nextRecommended?.id] || nextRecommended?.label || "the next step";
+  const msg = `Hold on! Jumping ahead out of sequence lowers your 20% sequence score — try "${label}" first!`;
+  soundEngine.playGentleMiss();
+  showSessionToast(msg, true);
+  window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: msg, target: "stu_subtab_bar" } }));
+}
+
 function renderNavigation() {
   const activeTab = state.activeTabs.find((t) => t.id === state.activeTabId) || state.activeTabs[0];
   if (!activeTab) return;
@@ -1740,11 +1750,13 @@ function openTab(tabId, { fromBoot = false } = {}) {
   const prevStage = state.currentStage;
   const prevIdx = state.activeTabId ? state.activeTabs.findIndex((t) => t.id === state.activeTabId) : -1;
   const nextIdx = state.activeTabs.findIndex((t) => t.id === tabObj.id);
+  let jumpedAhead = false;
   if (!fromBoot && prevIdx >= 0 && nextIdx >= 0 && nextIdx !== prevIdx) {
     if (nextIdx === prevIdx + 1 || state.visited.has(tabObj.id) || nextIdx < prevIdx) {
       state.sequentialMoves += 1;
     } else {
       state.outOfOrderMoves += 1;
+      jumpedAhead = true;
     }
     state.sequentialConformityPct = computeSequentialConformityPct({
       sequentialMoves: state.sequentialMoves,
@@ -1763,6 +1775,9 @@ function openTab(tabId, { fromBoot = false } = {}) {
   if (!fromBoot && prevStage && tabObj.stage !== prevStage) {
     soundEngine.playStageMotif(tabObj.stage);
     sendCheckpoint();
+  }
+  if (jumpedAhead) {
+    setTimeout(() => triggerSequenceJumpWarning(prevIdx), 120);
   }
 
   const stageEl = document.getElementById("tabStage");

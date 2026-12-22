@@ -3,9 +3,10 @@
 
 let modPromise = null;
 let lastCtx = { tabId: "first", isClassroomAssignment: false, advancedAiEnabled: false, isVideoTab: true, isSignedIn: false };
+let nudgeListenerBound = false;
 
 function loadGuide() {
-  if (!modPromise) modPromise = import("./StudentGuide.js?v=stuguide10");
+  if (!modPromise) modPromise = import("./StudentGuide.js?v=stuguide11");
   return modPromise;
 }
 
@@ -15,6 +16,25 @@ export function setStudentGuideContext(ctx) {
 }
 
 export function bindStudentHelpButton(btn) {
+  if (!nudgeListenerBound && typeof window !== "undefined") {
+    nudgeListenerBound = true;
+    window.addEventListener("aiLearning:avatarNudge", (ev) => {
+      const detail = ev?.detail;
+      if (!detail?.text) return;
+      // If StudentGuide is not loaded yet, lazy-load it now so the Living Avatar pops up automatically!
+      if (!modPromise) {
+        loadGuide()
+          .then((m) => {
+            if (typeof m.triggerStudentGuideNudge === "function") {
+              m.triggerStudentGuideNudge(detail, lastCtx);
+            } else {
+              m.openStudentGuide(lastCtx);
+            }
+          })
+          .catch(() => {});
+      }
+    });
+  }
   if (!btn || btn.dataset.studentGuideBound === "1") return;
   btn.dataset.studentGuideBound = "1";
   btn.addEventListener("click", () => {
