@@ -127,7 +127,7 @@ function buildSystemInstruction(isClassroomAssignment, cefrLevel = "B1") {
 
   const highlightList = isClassroomAssignment
     ? `  * "stu_auth" (Sign in with Google button at top-right)
-  * "stu_submit" (Progress / Submit Score button at top-right)
+  * "stu_submit" (Your Progress % Complete pill at top-right)
   * "stu_room" (Solo / Room Code group mode button)
   * "stu_audio" (Listening Audio drawer button)
   * "stu_stage_bar" (Top lesson stage bar)

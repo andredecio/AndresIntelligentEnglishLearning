@@ -76,8 +76,8 @@ const STUDENT_FAQ = {
     clipId: "faq_classroom_submit",
     target: "stu_submit",
     fallbackTarget: "stu_auth",
-    q: "How do I submit my score?",
-    a: "To send your score to Google Classroom, tap Sign in with Google at the top right using your Classroom email. Once you complete at least 75 percent of the activities, tap the green Submit Score button—or finish 100 percent to submit automatically."
+    q: "How is my work saved?",
+    a: "Tap Sign in with Google at the top right using your Classroom email. As you complete each activity, Your Progress counts up to 100 percent and saves automatically to Google Classroom in the background."
   }
 };
 

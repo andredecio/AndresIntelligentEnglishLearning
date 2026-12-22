@@ -11,7 +11,7 @@ import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
 import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab26";
 import { createGameRenderers } from "./tabsGames.js?v=vocab31";
-import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide14";
+import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide15";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc1";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
@@ -77,10 +77,9 @@ const STUDENT_SHELL_UI = {
     prev: "← Prev",
     next: "Next →",
     restart: "Restart ↺",
-    submitting: "Submitting…",
-    gradeLocked: (pct) => `✓ Grade Locked (${pct}%)`,
-    progressToSubmit: (done, total) => `Progress ${done}/${total} (75% to submit)`,
-    submitScore: (pct) => `Submit Score (<span id="liveScorePct">${pct}%</span>)`,
+    submitting: "Saving Progress…",
+    gradeLocked: () => `✓ Your Progress: 100% Complete`,
+    progressPct: (pct) => `Your Progress: <span id="liveScorePct">${pct}%</span> Complete`,
     stages: {
       evocation: "1. Welcome",
       intake: "2. Discover",
@@ -125,10 +124,9 @@ const STUDENT_SHELL_UI = {
     prev: "← ก่อนหน้า",
     next: "ถัดไป →",
     restart: "เริ่มใหม่ ↺",
-    submitting: "กำลังส่ง…",
-    gradeLocked: (pct) => `✓ บันทึกคะแนนแล้ว (${pct}%)`,
-    progressToSubmit: (done, total) => `ทำแล้ว ${done}/${total} (75% เพื่อส่ง)`,
-    submitScore: (pct) => `ส่งคะแนน (<span id="liveScorePct">${pct}%</span>)`,
+    submitting: "กำลังบันทึกความคืบหน้า…",
+    gradeLocked: () => `✓ ความคืบหน้าของคุณ: 100%`,
+    progressPct: (pct) => `ความคืบหน้าของคุณ: <span id="liveScorePct">${pct}%</span>`,
     stages: {
       evocation: "1. ยินดีต้อนรับ",
       intake: "2. เรียนรู้",
@@ -173,10 +171,9 @@ const STUDENT_SHELL_UI = {
     prev: "← 上一步",
     next: "下一步 →",
     restart: "重新开始 ↺",
-    submitting: "提交中…",
-    gradeLocked: (pct) => `✓ 成绩已锁定 (${pct}%)`,
-    progressToSubmit: (done, total) => `进度 ${done}/${total} (满75%可提交)`,
-    submitScore: (pct) => `提交成绩 (<span id="liveScorePct">${pct}%</span>)`,
+    submitting: "正在保存进度…",
+    gradeLocked: () => `✓ 您的进度：100% 已完成`,
+    progressPct: (pct) => `您的进度：<span id="liveScorePct">${pct}%</span> 已完成`,
     stages: {
       evocation: "1. 欢迎导入",
       intake: "2. 探索规律",
@@ -221,10 +218,9 @@ const STUDENT_SHELL_UI = {
     prev: "← السابق",
     next: "التالي →",
     restart: "إعادة ↺",
-    submitting: "جارٍ الإرسال…",
-    gradeLocked: (pct) => `✓ تم حفظ الدرجة (${pct}%)`,
-    progressToSubmit: (done, total) => `التقدم ${done}/${total} (75% للإرسال)`,
-    submitScore: (pct) => `إرسال الدرجة (<span id="liveScorePct">${pct}%</span>)`,
+    submitting: "جارٍ حفظ التقدم…",
+    gradeLocked: () => `✓ تقدمك: مكتمل 100%`,
+    progressPct: (pct) => `تقدمك: مكتمل <span id="liveScorePct">${pct}%</span>`,
     stages: {
       evocation: "1. مرحباً",
       intake: "2. اكتشف",
@@ -455,10 +451,22 @@ function computeCompletionStats() {
     }
   }
   let doneCount = 0;
+  let partialUnits = 0;
   for (const t of scorableEnabled) {
-    if (scoredTabs.has(t.id)) doneCount++;
+    if (scoredTabs.has(t.id)) {
+      doneCount++;
+      partialUnits += 1;
+    } else if (t.id === "r_cipher") {
+      const expected = state.tabExpectedTotals.get("r_cipher") || 1;
+      const solved = solvedCountByTab.get("r_cipher") || 0;
+      if (solved > 0 && expected > 1) {
+        partialUnits += Math.min(0.95, solved / expected);
+      }
+    }
   }
-  const completedPct = Math.round((doneCount / totalCount) * 100);
+  const completedPct = doneCount >= totalCount
+    ? 100
+    : Math.min(99, Math.round((partialUnits / totalCount) * 100));
   return { doneCount, totalCount, completedPct };
 }
 
@@ -1318,18 +1326,17 @@ function updateSubmitButtonUi() {
 
   if (state.officialScoreLocked) {
     submitBtn.classList.add("text-emerald-200", "border-emerald-400/60", "bg-emerald-500/20");
-    submitBtn.textContent = ui.gradeLocked(state.officialFirstScore);
+    submitBtn.textContent = ui.gradeLocked();
     return;
   }
 
-  const { doneCount, totalCount, completedPct } = computeCompletionStats();
+  const { completedPct } = computeCompletionStats();
   if (completedPct < 75) {
     submitBtn.classList.add("text-amber-200", "border-amber-400/45", "bg-amber-500/15");
-    submitBtn.textContent = ui.progressToSubmit(doneCount, totalCount);
   } else {
     submitBtn.classList.add("text-emerald-100", "border-emerald-400/80", "bg-emerald-500/30");
-    submitBtn.innerHTML = ui.submitScore(computeLiveScorePct());
   }
+  submitBtn.innerHTML = ui.progressPct(completedPct);
 }
 
 onAuthStateChanged(auth, (user) => {
@@ -1509,18 +1516,16 @@ async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
   if (state.officialScoreLocked) {
     if (!autoSubmitted) {
       showSessionToast(
-        `Practice Replay mode — your official 1st-attempt grade (${state.officialFirstScore}%) is already locked.`
+        "Practice Replay mode — your completed lesson progress is already saved."
       );
     }
     return;
   }
 
-  const { doneCount, totalCount, completedPct } = computeCompletionStats();
+  const { completedPct } = computeCompletionStats();
   if (!autoSubmitted && completedPct < 75) {
-    const neededFor75 = Math.ceil(totalCount * 0.75);
-    const remaining = Math.max(1, neededFor75 - doneCount);
     showSessionToast(
-      `Complete ${remaining} more ${remaining === 1 ? "activity" : "activities"} (${doneCount}/${totalCount} done) to reach 75% and submit your score.`
+      `Keep going — you're ${completedPct}% complete! Your progress saves automatically once you finish.`
     );
     return;
   }
@@ -1549,7 +1554,7 @@ async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
     enqueueOfflineGrade(submitPayload);
     state.submittingGrade = false;
     updateSubmitButtonUi();
-    showSessionToast("Offline — your grade is queued and will submit automatically once Wi-Fi reconnects.");
+    showSessionToast("Offline — your progress is queued and will save automatically once Wi-Fi reconnects.");
     return;
   }
 
@@ -1571,7 +1576,7 @@ async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
 
     if (data.alreadyLocked) {
       showSessionToast(
-        data.classroomNote || `Practice Replay — your official 1st-attempt grade (${officialScore}%) is locked.`
+        data.classroomNote || "Practice Replay — your completed lesson progress is already saved."
       );
     } else {
       soundEngine.playCelebration();
@@ -1579,23 +1584,23 @@ async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
       if (autoSubmitted) {
         showSessionToast(
           data.classroomSynced
-            ? `All activities complete! Grade (${officialScore}%) auto-submitted and synced to Google Classroom.`
-            : `All activities complete! Grade (${officialScore}%) locked. ${data.classroomNote || "Saved to teacher report."}`
+            ? "All activities complete! Your progress has been saved to Google Classroom."
+            : `All activities complete! Your progress has been saved. ${data.classroomNote || ""}`.trim()
         );
       } else {
         showSessionToast(
           data.classroomSynced
-            ? `Score (${officialScore}%) locked and synced to Google Classroom!`
-            : `Score (${officialScore}%) locked. ${data.classroomNote || "Saved to teacher report."}`
+            ? `Your progress (${completedPct}% complete) has been saved to Google Classroom!`
+            : `Your progress (${completedPct}% complete) has been saved. ${data.classroomNote || ""}`.trim()
         );
       }
     }
   } catch (err) {
     if (!navigator.onLine || /network|failed to fetch|unavailable/i.test(String(err?.message || ""))) {
       enqueueOfflineGrade(submitPayload);
-      showSessionToast("Connection hiccup — grade queued safely offline and will sync automatically when back online.");
+      showSessionToast("Connection hiccup — your progress is queued safely offline and will save automatically when back online.");
     } else {
-      showSessionToast(`Score submit error: ${err.message}`, true);
+      showSessionToast(`Progress save error: ${err.message}`, true);
     }
   } finally {
     state.submittingGrade = false;
