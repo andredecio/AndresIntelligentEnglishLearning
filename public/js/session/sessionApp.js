@@ -2002,6 +2002,16 @@ async function boot() {
       loadedPayload = await res.json();
     }
     state.payload = loadedPayload;
+    // Disambiguate English heteronyms (e.g. "read" /riːd/ vs /rɛd/, "live", "lead", "wind", "tear", "bow", "close")
+    // using the exact in-context IPA-synthesized syllable MP3 when available!
+    const HETERONYM_WORDS = new Set(["read", "lead", "live", "wind", "tear", "bow", "close", "row", "bass"]);
+    for (const v of state.payload.vocabulary || []) {
+      const wLow = String(v?.word || "").trim().toLowerCase();
+      const syl0Url = v?.syllableTree?.length === 1 ? v.syllableTree[0]?.audioUrl : null;
+      if (HETERONYM_WORDS.has(wLow) && syl0Url) {
+        v.audioUrl = syl0Url;
+      }
+    }
     soundEngine.preloadLessonAudio(state.payload);
 
     document.title = `${state.payload.TITLE || "Lesson"} — AI Learning`;

@@ -74,7 +74,7 @@ export class WalletModal {
     }
     const el = document.createElement("div");
     el.id = "aiWalletModalOverlay";
-    el.className = "fixed inset-0 z-[10050] hidden items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-md";
+    el.className = "fixed inset-0 z-[10050] hidden items-center justify-center p-3 sm:p-4 bg-slate-950/75 ";
     el.innerHTML = `<div id="aiWalletModalBox" class="w-full max-w-2xl max-h-[94dvh] overflow-y-auto subtle-scroll rounded-3xl border border-sky-300/35 shadow-[0_28px_70px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.22)] p-5 sm:p-6 text-slate-100 space-y-4 relative" style="background-image:linear-gradient(150deg, rgba(6,13,34,0.72), rgba(10,22,52,0.64) 50%, rgba(5,10,26,0.78)), url('/assets/marble-electric-cobalt-veins.webp'); background-size:cover; background-position:center; scrollbar-width:thin; scrollbar-color:rgba(148,163,184,0.32) transparent;"></div>`;
     el.addEventListener("click", (e) => {
       if (e.target === el) this.close();
@@ -540,7 +540,7 @@ export class WalletModal {
             const dateStr = r.createdMs ? new Date(r.createdMs).toLocaleDateString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
             const amtText = `${isCredit ? "+" : "-"}${formatMoneyFromUsd(Math.abs(r.amountUsd), cur, { showCodeIfUsd: false })}`;
             return `
-              <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-950/55 backdrop-blur-md border border-white/15 text-xs">
+              <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-950/55 border border-white/15 text-xs">
                 <div class="min-w-0">
                   <div class="font-semibold text-white truncate">${esc(r.operation)}</div>
                   <div class="text-[11px] text-slate-400">${esc(dateStr)} · ${esc(r.status)}</div>

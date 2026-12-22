@@ -9,7 +9,7 @@
   <script defer src="/js/teacherUiI18n.js?v=ti18n1"></script>
   <link rel="stylesheet" href="/css/tailwind.compiled.css?v=v100" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="css/LessonBuilderModal.css?v=genie4" />
+  <link rel="stylesheet" href="css/LessonBuilderModal.css?v=nofrost1" />
   <style>
     html, body {
       margin: 0;
@@ -179,8 +179,7 @@
       background: rgba(13, 19, 36, 0.70);
       border: 1px solid rgba(203, 213, 225, 0.18);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 50px rgba(0, 0, 0, 0.42);
-      backdrop-filter: blur(10px);
-    }
+}
     .drawer-stone-banner {
       background-image: linear-gradient(135deg, rgba(8, 14, 30, 0.72), rgba(15, 28, 54, 0.62)), url("assets/tile-teal-sapphire-gold-marble.webp");
       background-size: cover;
@@ -193,16 +192,14 @@
       font-weight: 600;
       border: 1px solid rgba(186, 230, 253, 0.38);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(30, 64, 175, 0.28);
-      backdrop-filter: blur(12px);
-      transition: all 0.22s ease;
+transition: all 0.22s ease;
     }
     .luminous-btn:hover { transform: translateY(-1px); filter: brightness(1.09); border-color: rgba(186, 230, 253, 0.62); }
     .frosted-pill {
-      background: rgba(226, 232, 240, 0.14);
+      background: #131e3a;
       color: #f1f5f9;
       border: 1px solid rgba(203, 213, 225, 0.32);
-      backdrop-filter: blur(12px);
-      transition: all 0.2s ease;
+transition: all 0.2s ease;
     }
     .frosted-pill:hover { background: rgba(226, 232, 240, 0.22); border-color: rgba(186, 230, 253, 0.55); color: #ffffff; }
     .mc-dense-theme { display: none; }
@@ -230,7 +227,7 @@
       </div>
 
       <div class="flex items-center justify-end gap-2 flex-wrap">
-        <button id="studioWalletPill" type="button" title="Open Wallet, Top Up &amp; Currency Settings" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-600/30 hover:bg-blue-500/42 border border-blue-400/60 hover:border-blue-300/85 text-xs font-semibold text-blue-50 shadow-[0_0_16px_rgba(37,99,235,0.24)] backdrop-blur-md transition cursor-pointer">
+        <button id="studioWalletPill" type="button" title="Open Wallet, Top Up &amp; Currency Settings" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-600/30 hover:bg-blue-500/42 border border-blue-400/60 hover:border-blue-300/85 text-xs font-semibold text-blue-50 shadow-[0_0_16px_rgba(37,99,235,0.24)] transition cursor-pointer">
           <span>Wallet: <strong id="studioWalletAmount">$0.00 USD</strong></span>
           <span class="ml-1 px-2 py-0.5 rounded-full bg-blue-500/45 border border-blue-300/60 text-white text-[11px] font-bold">+ Top Up</span>
         </button>

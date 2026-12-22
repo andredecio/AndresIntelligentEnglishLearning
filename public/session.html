@@ -81,24 +81,24 @@
     }
 
     .glass-panel {
-      background: rgba(10, 16, 34, 0.90);
-      border: 1px solid rgba(203, 213, 225, 0.22);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 38px rgba(3, 6, 18, 0.48);
+      background: #0b1224;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 38px rgba(3, 6, 18, 0.55);
     }
     .glass-pill {
-      background: rgba(20, 30, 56, 0.88);
-      border: 1px solid rgba(203, 213, 225, 0.30);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: #131e3a;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
       transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .glass-pill:hover { border-color: rgba(186, 230, 253, 0.60); background: rgba(30, 44, 78, 0.92); transform: translateY(-1px); }
+    .glass-pill:hover { border-color: rgba(186, 230, 253, 0.65); background: #1c2c52; transform: translateY(-1px); }
     .glass-card {
-      background: linear-gradient(155deg, rgba(16, 24, 48, 0.90), rgba(10, 15, 31, 0.94));
-      border: 1px solid rgba(203, 213, 225, 0.22);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 34px rgba(3, 6, 18, 0.46);
+      background: linear-gradient(155deg, #101933, #090f22);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 34px rgba(3, 6, 18, 0.52);
       transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .glass-soft { background: rgba(226, 232, 240, 0.08); border: 1px solid rgba(203, 213, 225, 0.18); transition: all 0.22s ease; }
+    .glass-soft { background: #101933; border: 1px solid rgba(148, 163, 184, 0.22); transition: all 0.22s ease; }
 
     .stage-btn { transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
     .stage-btn:hover { transform: translateY(-2px); }
@@ -116,10 +116,10 @@
 
     .subtab-btn {
       transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      background: rgba(226, 232, 240, 0.14);
-      border: 1px solid rgba(203, 213, 225, 0.34);
+      background: #131e3a;
+      border: 1px solid rgba(148, 163, 184, 0.34);
       color: #f1f5f9;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
     .subtab-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
 
@@ -199,8 +199,8 @@
     .reading-para { transition: opacity 0.3s ease, transform 0.3s ease; }
     .focus-ruler-on .reading-para { opacity: 0.3; }
     .focus-ruler-on .reading-para.focused { opacity: 1; transform: scale(1.006); }
-    .blur-line { filter: blur(6.5px); opacity: 0.6; cursor: pointer; transition: all 0.34s ease; user-select: none; }
-    .blur-line.revealed { filter: none; opacity: 1; }
+    .blur-line { opacity: 0.45; cursor: pointer; transition: all 0.34s ease; user-select: none; }
+    .blur-line.revealed { opacity: 1; }
 
     .flip-wrap { perspective: 1100px; cursor: pointer; }
     .flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -459,6 +459,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/session/sessionApp.js?v=vocab54"></script>
+  <script type="module" src="/js/session/sessionApp.js?v=vocab55"></script>
 </body>
 </html>
