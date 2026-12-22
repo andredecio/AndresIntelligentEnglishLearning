@@ -1,0 +1,249 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+process.env.CLASSROOM_TOKEN_SECRET = process.env.CLASSROOM_TOKEN_SECRET || "local-test-classroom-aes256-secret-key-2026";
+
+import {
+  encryptClassroomToken,
+  decryptClassroomToken,
+  signAttemptBeaconToken,
+  verifyAttemptBeaconToken,
+  computeServer8020Score,
+  syncScoreToGoogleClassroom,
+  beaconLessonProgress
+} from "../../functions/lessonStudio/classroomLessonSync.js";
+import {
+  computeSequentialConformityPct,
+  computeAutoGradedScore8020,
+  combineWithAcousticScore
+} from "../../public/js/session/gradingMath.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..", "..");
+
+function makeMockRes() {
+  return {
+    statusCode: 200,
+    headers: {},
+    body: null,
+    set(k, v) { this.headers[k.toLowerCase()] = v; },
+    status(c) { this.statusCode = c; return this; },
+    json(d) { this.body = d; return this; },
+    send(d) { this.body = d; return this; }
+  };
+}
+
+test("GC-1: AES-256-GCM Classroom token encrypt/decrypt round-trip & tamper rejection", () => {
+  const payload = { c: "course_b1_101", g: "gc_987654321", l: "lesson_outdoor_b1" };
+  const enc = encryptClassroomToken(payload);
+  assert.ok(typeof enc === "string" && enc.length > 32);
+
+  const dec = decryptClassroomToken(enc);
+  assert.deepEqual(dec, payload);
+
+  // Tamper 1 char in ciphertext -> GCM authTag MUST reject cleanly (null)
+  const tampered = enc.slice(0, -2) + (enc.endsWith("A") ? "B" : "A") + enc.slice(-1);
+  assert.equal(decryptClassroomToken(tampered), null);
+  assert.equal(decryptClassroomToken(""), null);
+  assert.equal(decryptClassroomToken("short"), null);
+});
+
+test("GC-2: HMAC-SHA256 bound sendBeacon token binds attemptId + studentUid + lessonId and blocks replay/tampering", () => {
+  const tok = signAttemptBeaconToken("att_b1_stu1", "stu_uid_42", {
+    lessonId: "lesson_b1",
+    classroomCourseId: "gc_555",
+    ttlMs: 300000
+  });
+  const ok = verifyAttemptBeaconToken(tok, { expectedLessonId: "lesson_b1" });
+  assert.equal(ok.attemptId, "att_b1_stu1");
+  assert.equal(ok.studentUid, "stu_uid_42");
+  assert.equal(ok.lessonId, "lesson_b1");
+  assert.equal(ok.classroomCourseId, "gc_555");
+
+  // Cross-lesson replay blocked
+  assert.equal(verifyAttemptBeaconToken(tok, { expectedLessonId: "lesson_other" }), null);
+
+  // Signature tamper blocked
+  const [p, s] = tok.split(".");
+  assert.equal(verifyAttemptBeaconToken(`${p}.${s.slice(0, -1)}${s.endsWith("a") ? "b" : "a"}`, { expectedLessonId: "lesson_b1" }), null);
+});
+
+test("GC-3: Client <-> Server 80/20 Auto-Grading Math Parity across full progression, skipped tabs & 60/40 acoustic blend", () => {
+  // Perfect sequential completion (5 in-order moves, 0 jumps) with 100% 1st-attempt mastery -> 100%
+  const seq100 = computeSequentialConformityPct({ sequentialMoves: 5, outOfOrderMoves: 0 });
+  assert.equal(seq100, 100);
+  const client100 = computeAutoGradedScore8020({ scoresIterable: [100, 100, 100], sequentialConformityPct: seq100 });
+  const server100 = computeServer8020Score({ firstAttemptMasteryPct: client100.firstAttemptMasteryPct, sequentialConformityPct: seq100 });
+  assert.equal(client100.autoGradedScorePct, 100);
+  assert.equal(server100, 100);
+
+  // Jumped past tabs (1 sequential move, 4 jumps -> 20% conformity) with 75% mastery -> 0.8*75 + 0.2*20 = 64%
+  const seqSkip = computeSequentialConformityPct({ sequentialMoves: 1, outOfOrderMoves: 4 });
+  assert.equal(seqSkip, 20);
+  const clientSkip = computeAutoGradedScore8020({ scoresIterable: [100, 50], sequentialConformityPct: seqSkip });
+  const serverSkip = computeServer8020Score({ firstAttemptMasteryPct: clientSkip.firstAttemptMasteryPct, sequentialConformityPct: seqSkip });
+  assert.equal(clientSkip.autoGradedScorePct, 64);
+  assert.equal(serverSkip, 64);
+
+  // Unopened lesson returns 0% (never free 20%)
+  const unopened = computeAutoGradedScore8020({ scoresIterable: [], sequentialConformityPct: 100 });
+  assert.equal(unopened.autoGradedScorePct, 0);
+
+  // 60/40 Acoustic Voice Quiz blend (80 * 0.6 + 90 * 0.4 = 84)
+  assert.equal(combineWithAcousticScore(80, 90), 84);
+  assert.equal(combineWithAcousticScore(80, null), 80);
+});
+
+test("GC-4: Full Google Classroom Gradebook Sync simulation (cached roster, live lookup fallback, missing entry, OAuth failure)", async () => {
+  const patchedCalls = [];
+
+  // Case A: Cached googleUserId in courseData.studentRoster -> patches draftGrade & assignedGrade directly
+  const mockClassroomA = {
+    courses: {
+      students: { list: async () => { throw new Error("Should not query students.list when cached"); } },
+      courseWork: {
+        studentSubmissions: {
+          list: async ({ courseId, courseWorkId, userId }) => ({
+            data: { studentSubmissions: [{ id: `sub_${courseId}_${courseWorkId}_${userId}` }] }
+          }),
+          patch: async (args) => { patchedCalls.push(args); return { data: { ok: true } }; }
+        }
+      }
+    }
+  };
+  const resA = await syncScoreToGoogleClassroom({
+    courseData: {
+      ownerUid: "teacher_1",
+      studentRoster: [{ email: "maya@school.edu", googleUserId: "g_user_99", studentUid: "stu_99" }]
+    },
+    classroomCourseId: "gc_course_1",
+    courseWorkId: "gc_cw_10",
+    studentUid: "stu_99",
+    studentEmail: "maya@school.edu",
+    combinedScore: 92,
+    classroomClientOverride: mockClassroomA
+  });
+  assert.equal(resA.classroomSynced, true);
+  assert.equal(patchedCalls.length, 1);
+  assert.equal(patchedCalls[0].requestBody.draftGrade, 92);
+  assert.equal(patchedCalls[0].requestBody.assignedGrade, 92);
+  assert.equal(patchedCalls[0].updateMask, "draftGrade,assignedGrade");
+
+  // Case B: Uncached student -> falls back to live classroom.courses.students.list lookup
+  const mockClassroomB = {
+    courses: {
+      students: {
+        list: async () => ({
+          data: { students: [{ userId: "g_live_77", profile: { emailAddress: "leo@school.edu" } }] }
+        })
+      },
+      courseWork: {
+        studentSubmissions: {
+          list: async () => ({ data: { studentSubmissions: [{ id: "sub_live_77" }] } }),
+          patch: async (args) => { patchedCalls.push(args); return { data: { ok: true } }; }
+        }
+      }
+    }
+  };
+  const resB = await syncScoreToGoogleClassroom({
+    courseData: { ownerUid: "teacher_1", studentRoster: [] },
+    classroomCourseId: "gc_course_1",
+    courseWorkId: "gc_cw_10",
+    studentEmail: "LEO@school.edu",
+    combinedScore: 84,
+    classroomClientOverride: mockClassroomB
+  });
+  assert.equal(resB.classroomSynced, true);
+  assert.equal(patchedCalls.length, 2);
+  assert.equal(patchedCalls[1].id, "sub_live_77");
+  assert.equal(patchedCalls[1].requestBody.assignedGrade, 84);
+
+  // Case C: Missing Classroom submission -> fails open cleanly (never throws, score still saved locally)
+  const mockClassroomC = {
+    courses: {
+      students: { list: async () => ({ data: { students: [{ userId: "g_88", profile: { emailAddress: "new@school.edu" } }] } }) },
+      courseWork: { studentSubmissions: { list: async () => ({ data: { studentSubmissions: [] } }) } }
+    }
+  };
+  const resC = await syncScoreToGoogleClassroom({
+    courseData: { ownerUid: "teacher_1", studentRoster: [] },
+    classroomCourseId: "gc_course_1",
+    courseWorkId: "gc_cw_10",
+    studentEmail: "new@school.edu",
+    combinedScore: 78,
+    classroomClientOverride: mockClassroomC
+  });
+  assert.equal(resC.classroomSynced, false);
+  assert.match(resC.classroomNote, /Saved locally/i);
+
+  // Case D: Revoked/expired OAuth error -> fails open cleanly with teacher refresh guidance
+  const mockClassroomD = {
+    courses: {
+      students: { list: async () => { throw new Error("invalid_grant: token expired"); } }
+    }
+  };
+  const resD = await syncScoreToGoogleClassroom({
+    courseData: { ownerUid: "teacher_1", studentRoster: [] },
+    classroomCourseId: "gc_course_1",
+    courseWorkId: "gc_cw_10",
+    studentEmail: "offline@school.edu",
+    combinedScore: 88,
+    classroomClientOverride: mockClassroomD
+  });
+  assert.equal(resD.classroomSynced, false);
+  assert.match(resD.classroomNote, /refresh Classroom authorization/i);
+});
+
+test("GC-5: beaconLessonProgress HTTP endpoint enforces CORS, POST method, lessonId, and signed beacon verification", async () => {
+  // OPTIONS 204
+  const resOpt = makeMockRes();
+  await beaconLessonProgress({ method: "OPTIONS", headers: {} }, resOpt);
+  assert.equal(resOpt.statusCode, 204);
+
+  // GET 405
+  const resGet = makeMockRes();
+  await beaconLessonProgress({ method: "GET", headers: {} }, resGet);
+  assert.equal(resGet.statusCode, 405);
+
+  // Missing lessonId -> 400
+  const res400 = makeMockRes();
+  await beaconLessonProgress({ method: "POST", headers: {}, body: {} }, res400);
+  assert.equal(res400.statusCode, 400);
+
+  // Unverified/forged attemptToken -> 401
+  const res401 = makeMockRes();
+  await beaconLessonProgress({
+    method: "POST",
+    headers: {},
+    body: { lessonId: "lesson_b1", attemptToken: "forged.token" }
+  }, res401);
+  assert.equal(res401.statusCode, 401);
+});
+
+test("GC-6: Full-stack Classroom synchronicity contract (traffic-light reconciliation, offline OAuth, 15-min timeout sweeper & Wi-Fi queue)", () => {
+  const backend = fs.readFileSync(path.join(ROOT, "functions/lessonStudio/classroomLessonSync.js"), "utf8");
+  const studio = fs.readFileSync(path.join(ROOT, "public/js/ModuleContent_Studio.js"), "utf8");
+  const session = fs.readFileSync(path.join(ROOT, "public/js/session/sessionApp.js"), "utf8");
+
+  // Backend Classroom lifecycle contracts
+  assert.match(backend, /courseState:\s*"PROVISIONED"/, "Must create PROVISIONED Classroom course for personal/teacher accounts");
+  assert.match(backend, /courseState:\s*"ACTIVE"/, "Must auto-activate PROVISIONED course");
+  assert.match(backend, /alreadyPublished:\s*true/, "Must enforce duplicate assignment guard");
+  assert.match(backend, /exchangeClassroomAuthCode/, "Must export server-side offline OAuth refresh_token exchange");
+  assert.match(backend, /sweepTimedOutLessonAttempts/, "Must export 15-min timeout sweeper");
+  assert.match(backend, /15 \* 60 \* 1000/, "Timeout sweeper must enforce 15-min inactivity window");
+  assert.match(backend, /syncScoreToGoogleClassroom[\s\S]*timedOutSweep:\s*true/, "Timeout sweeper must push timed-out grade to Google Classroom");
+
+  // Studio traffic-light & deletion reconciliation
+  assert.match(studio, /syncCourseClassroomRoster/, "Studio must invoke roster/reconciliation sync");
+  assert.match(studio, /verifyClassroomBeforeRemoval/, "Studio must guard lesson removal against live Classroom");
+  assert.match(studio, /publishLessonToClassroom/, "Studio must publish lessons to Google Classroom");
+
+  // Layer 3 student checkpoint, sendBeacon, and offline queue
+  assert.match(session, /saveLessonProgressCheckpoint/, "Session must send automatic progress checkpoints");
+  assert.match(session, /sendBeacon/, "Session must flush progress via navigator.sendBeacon on unload");
+  assert.match(session, /submitLessonGradeToClassroom/, "Session must lock & submit final 80/20 score");
+});

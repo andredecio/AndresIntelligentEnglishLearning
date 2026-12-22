@@ -862,6 +862,86 @@ export const syncCourseClassroomRoster = regionalFunctions.https.onCall(async (d
   }
 });
 
+export async function syncScoreToGoogleClassroom({
+  courseData,
+  classroomCourseId,
+  courseWorkId,
+  studentUid = null,
+  studentEmail = "",
+  combinedScore = 0,
+  classroomClientOverride = null
+} = {}) {
+  let classroomSynced = false;
+  let classroomNote = "Saved to teacher lesson report.";
+  const normEmail = String(studentEmail || "").trim().toLowerCase();
+
+  if (!classroomCourseId || !courseWorkId || !normEmail || (!courseData?.ownerUid && !classroomClientOverride)) {
+    return { classroomSynced, classroomNote };
+  }
+
+  try {
+    const classroom = classroomClientOverride || (await getAuthorizedClassroomClient(courseData.ownerUid).catch(() => null))?.classroom || null;
+    if (!classroom) {
+      return { classroomSynced: false, classroomNote: "Saved locally; teacher Classroom authorization not found." };
+    }
+
+    let googleUserId =
+      (Array.isArray(courseData?.studentRoster) ? courseData.studentRoster : []).find(
+        (r) =>
+          (normEmail && String(r?.email || "").toLowerCase() === normEmail) ||
+          (studentUid && r?.studentUid === studentUid)
+      )?.googleUserId || null;
+
+    if (!googleUserId) {
+      const studentsRes = await classroom.courses.students.list({
+        courseId: classroomCourseId,
+        pageSize: 100
+      });
+      const match = (studentsRes.data?.students || []).find(
+        (s) => String(s.profile?.emailAddress || "").trim().toLowerCase() === normEmail
+      );
+      if (match?.userId) {
+        googleUserId = String(match.userId).trim();
+      }
+    }
+
+    if (!googleUserId) {
+      return { classroomSynced: false, classroomNote: "Saved locally; student Google email not found on Classroom roster." };
+    }
+
+    const subsRes = await classroom.courses.courseWork.studentSubmissions.list({
+      courseId: classroomCourseId,
+      courseWorkId,
+      userId: googleUserId
+    });
+    const submission = subsRes.data?.studentSubmissions?.[0];
+    if (!submission?.id) {
+      return { classroomSynced: false, classroomNote: "Saved locally; Classroom submission entry not yet initialized for this student." };
+    }
+
+    await classroom.courses.courseWork.studentSubmissions.patch({
+      courseId: classroomCourseId,
+      courseWorkId,
+      id: submission.id,
+      updateMask: "draftGrade,assignedGrade",
+      requestBody: {
+        draftGrade: combinedScore,
+        assignedGrade: combinedScore
+      }
+    });
+    classroomSynced = true;
+    classroomNote = "Synced to Google Classroom gradebook.";
+  } catch (clsErr) {
+    functions.logger.warn(
+      "Google Classroom grade patch skipped (token may need teacher refresh):",
+      clsErr.message
+    );
+    classroomNote = "Saved locally; teacher may need to refresh Classroom authorization to push grades.";
+  }
+
+  return { classroomSynced, classroomNote };
+}
+
 export const submitLessonGradeToClassroom = regionalFunctions.https.onCall(async (data, context) => {
   if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
     throw new functions.https.HttpsError(
@@ -989,74 +1069,14 @@ export const submitLessonGradeToClassroom = regionalFunctions.https.onCall(async
   const classroomCourseId = assignment?.classroomCourseId || courseData?.classroomCourseId || token?.g || null;
   const courseWorkId = assignment?.courseWorkId || null;
 
-  let classroomSynced = false;
-  let classroomNote = "Saved to teacher lesson report.";
-
-  if (classroomCourseId && courseWorkId && courseData?.ownerUid && studentEmail) {
-    try {
-      const clsAuth = await getAuthorizedClassroomClient(courseData.ownerUid).catch(() => null);
-
-      if (clsAuth?.classroom) {
-        const classroom = clsAuth.classroom;
-
-        // Prefer cached googleUserId from Course studentRoster; fall back to live Classroom roster query
-        let googleUserId =
-          (Array.isArray(courseData.studentRoster) ? courseData.studentRoster : []).find(
-            (r) =>
-              (studentEmail && String(r?.email || "").toLowerCase() === studentEmail) ||
-              (studentUid && r?.studentUid === studentUid)
-          )?.googleUserId || null;
-
-        if (!googleUserId) {
-          const studentsRes = await classroom.courses.students.list({
-            courseId: classroomCourseId,
-            pageSize: 100
-          });
-          const match = (studentsRes.data?.students || []).find(
-            (s) => String(s.profile?.emailAddress || "").trim().toLowerCase() === studentEmail
-          );
-          if (match?.userId) {
-            googleUserId = String(match.userId).trim();
-          }
-        }
-
-        if (googleUserId) {
-          const subsRes = await classroom.courses.courseWork.studentSubmissions.list({
-            courseId: classroomCourseId,
-            courseWorkId,
-            userId: googleUserId
-          });
-          const submission = subsRes.data?.studentSubmissions?.[0];
-          if (submission?.id) {
-            await classroom.courses.courseWork.studentSubmissions.patch({
-              courseId: classroomCourseId,
-              courseWorkId,
-              id: submission.id,
-              updateMask: "draftGrade,assignedGrade",
-              requestBody: {
-                draftGrade: combinedScore,
-                assignedGrade: combinedScore
-              }
-            });
-            classroomSynced = true;
-            classroomNote = "Synced to Google Classroom gradebook.";
-          } else {
-            classroomNote = "Saved locally; Classroom submission entry not yet initialized for this student.";
-          }
-        } else {
-          classroomNote = "Saved locally; student Google email not found on Classroom roster.";
-        }
-      } else {
-        classroomNote = "Saved locally; teacher Classroom authorization not found.";
-      }
-    } catch (clsErr) {
-      functions.logger.warn(
-        "Google Classroom grade patch skipped (token may need teacher refresh):",
-        clsErr.message
-      );
-      classroomNote = "Saved locally; teacher may need to refresh Classroom authorization to push grades.";
-    }
-  }
+  const { classroomSynced, classroomNote } = await syncScoreToGoogleClassroom({
+    courseData,
+    classroomCourseId,
+    courseWorkId,
+    studentUid,
+    studentEmail,
+    combinedScore
+  });
 
   await subRef.set(
     {
@@ -1296,11 +1316,35 @@ export const sweepTimedOutLessonAttempts = regionalFunctions.pubsub
 
       const subSnap = await subRef.get();
       if (!subSnap.exists || subSnap.data()?.locked !== true) {
+        let classroomSynced = false;
+        let classroomNote = "Auto-submitted after 15-minute inactivity timeout.";
+        let courseWorkId = null;
+
+        if (d.firestoreCourseId) {
+          try {
+            const cSnap = await db.collection("COURSE").doc(String(d.firestoreCourseId)).get();
+            const cData = cSnap.exists ? (cSnap.data() || {}) : null;
+            const assign = cData?.classroomAssignments?.[d.lessonId] || null;
+            courseWorkId = assign?.courseWorkId || null;
+            const synced = await syncScoreToGoogleClassroom({
+              courseData: cData,
+              classroomCourseId: assign?.classroomCourseId || cData?.classroomCourseId || d.classroomCourseId || null,
+              courseWorkId,
+              studentUid: d.studentUid,
+              studentEmail: d.studentEmail || "",
+              combinedScore: final8020
+            });
+            classroomSynced = synced.classroomSynced;
+            classroomNote = synced.classroomNote;
+          } catch (_) {}
+        }
+
         await subRef.set(
           {
             firestoreCourseId: d.firestoreCourseId || null,
             lessonId: d.lessonId,
             classroomCourseId: d.classroomCourseId || null,
+            courseWorkId,
             studentUid: d.studentUid,
             studentEmail: d.studentEmail || "",
             studentName: d.studentName || "Student",
@@ -1314,6 +1358,8 @@ export const sweepTimedOutLessonAttempts = regionalFunctions.pubsub
             autoSubmitted: true,
             timedOutSweep: true,
             locked: true,
+            classroomSynced,
+            classroomNote,
             firstSubmittedAt: FieldValue.serverTimestamp(),
             updatedAt: FieldValue.serverTimestamp()
           },
