@@ -11,7 +11,7 @@ import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
 import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab25";
 import { createGameRenderers } from "./tabsGames.js?v=vocab30";
-import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide12";
+import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide13";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
 
@@ -1017,7 +1017,7 @@ const SUBMIT_STYLE_CLASSES = [
   "bg-amber-500/15"
 ];
 
-function syncStudentGuideContext() {
+function syncStudentGuideContext({ suppressAutoSpeak = false } = {}) {
   const tabId = state.activeTabId || state.activeTabs[0]?.id || "first";
   const hasReadingVideo = Boolean(state.payload?.youtubeVideoId || state.payload?.lessonVideoUrl);
   const isVideoTab =
@@ -1033,7 +1033,8 @@ function syncStudentGuideContext() {
     advancedAiEnabled: Boolean(state.payload?.advancedAi?.enabled),
     isVideoTab,
     isSignedIn: Boolean(state.studentUser),
-    lang: state.studentLang || resolveInitialStudentLang()
+    lang: state.studentLang || resolveInitialStudentLang(),
+    suppressAutoSpeak: Boolean(suppressAutoSpeak)
   });
 }
 
@@ -1824,7 +1825,7 @@ function openTab(tabId, { fromBoot = false } = {}) {
     : "main-stage-area flex-1 rounded-3xl p-1.5 sm:p-2.5 pb-6 relative";
   renderNavigation();
   if (allRenderers[tabObj.id]) allRenderers[tabObj.id]();
-  syncStudentGuideContext();
+  syncStudentGuideContext({ suppressAutoSpeak: jumpedAhead });
 
   // Fire the 4-colour AI Learning Sequence Rainbow Boom when completing a stage and stepping cleanly into the next stage!
   if (stageChangedForward) {

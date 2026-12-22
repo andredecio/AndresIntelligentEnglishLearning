@@ -760,6 +760,7 @@ class StudentGuideMedallion {
     const text = String(detail?.text || "").trim();
     const targetKey = detail?.target || "stu_subtab_bar";
     if (!text) return;
+    this._nudgeActiveUntil = Date.now() + 5000;
     if (!this.isOpen) this.open(ctx || this.lastContext, { suppressIntro: true });
     this._stopAudio({ clearQueue: true });
     this._setRibbonText(text);
@@ -2370,6 +2371,12 @@ class StudentGuideMedallion {
     this._renderChips(guidance.chips);
 
     if (!forcePost && !langChanged && guidance.key === this.lastGuidanceKey) return;
+
+    // Never play an automatic tab intro over an active sequence-jump nudge!
+    if (ctx?.suppressAutoSpeak || (Date.now() < (this._nudgeActiveUntil || 0) && !langChanged)) {
+      this.lastGuidanceKey = guidance.key;
+      return;
+    }
 
     // If the student explicitly switched the 🌐 dropdown, immediately re-speak in the new language
     if (langChanged) {
