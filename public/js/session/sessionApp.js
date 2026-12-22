@@ -9,8 +9,8 @@ import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebas
 import { soundEngine } from "../soundEngine.js?v=perf9";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
-import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab24";
-import { createGameRenderers } from "./tabsGames.js?v=vocab29";
+import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab25";
+import { createGameRenderers } from "./tabsGames.js?v=vocab30";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide10";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
@@ -664,9 +664,14 @@ function renderWordClearingInspector(v, depth = 1) {
   posEl.classList.toggle("hidden", !v.pos);
 
   document.getElementById("popDef").innerHTML = linkifyClearableTokens(v.definition || "", v.word, allowDrill);
-  document.getElementById("popExample").innerHTML = v.sentence
-    ? `<strong class="text-sky-300">Example:</strong> ${esc(v.sentence).replace("_____", `<span class="text-white font-bold underline">${esc(v.word)}</span>`)}`
-    : "";
+  const popExampleEl = document.getElementById("popExample");
+  if (popExampleEl) {
+    const exSentence = String(v.sentence || v.exampleSentence || "").trim();
+    popExampleEl.classList.toggle("hidden", !exSentence);
+    popExampleEl.innerHTML = exSentence
+      ? `<strong class="text-sky-300">Example:</strong> ${esc(exSentence).replace("_____", `<span class="text-white font-bold underline">${esc(v.word)}</span>`)}`
+      : "";
+  }
 
   // Components & Origin Language
   const originBlock = document.getElementById("popOriginBlock");
@@ -681,10 +686,10 @@ function renderWordClearingInspector(v, depth = 1) {
       if (originLangBadge) originLangBadge.textContent = v.originLanguage ? `Origin: ${v.originLanguage}` : "Word Parts";
       if (compRow) {
         const parts = [];
-        if (comps?.prefix) parts.push({ role: "Prefix", val: `${comps.prefix}-`, cls: "bg-sky-500/20 border-sky-400/45 text-sky-100" });
+        if (comps?.prefix) parts.push({ role: "Prefix", val: `${String(comps.prefix).replace(/-+$/, "")}-`, cls: "bg-sky-500/20 border-sky-400/45 text-sky-100" });
         if (comps?.root) parts.push({ role: "Root", val: comps.root, cls: "bg-amber-400/20 border-amber-300/50 text-amber-100" });
         if (comps?.infix) parts.push({ role: "Infix", val: comps.infix, cls: "bg-violet-500/20 border-violet-400/45 text-violet-100" });
-        if (comps?.suffix) parts.push({ role: "Suffix", val: `-${comps.suffix}`, cls: "bg-teal-500/20 border-teal-400/45 text-teal-100" });
+        if (comps?.suffix) parts.push({ role: "Suffix", val: `-${String(comps.suffix).replace(/^-+/, "")}`, cls: "bg-teal-500/20 border-teal-400/45 text-teal-100" });
         compRow.innerHTML = parts.map((p) => `<span class="px-2.5 py-1 rounded-lg border text-xs font-semibold ${p.cls}"><span class="opacity-70 text-[10px] uppercase mr-1">${esc(p.role)}:</span>${esc(p.val)}</span>`).join("");
       }
       if (etyNoteEl) {

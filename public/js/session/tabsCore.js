@@ -24,8 +24,11 @@ function formatTransformCue(rawCue) {
   const m = clean.match(/^(?:change|convert|transform|rewrite|turn|make)\s+(?:this\s+sentence\s+|the\s+sentence\s+|it\s+)?(.+)$/i);
   if (m && m[1]) {
     let tail = m[1].trim();
-    if (/^(to|into|in|as|for)\b/i.test(tail)) {
+    if (/^(from|to|into|in|as|for)\b/i.test(tail)) {
       return `Click the button below to see this sentence transformed ${tail}`;
+    }
+    if (/\bto\b/i.test(tail)) {
+      return `Click the button below to see this sentence transformed from ${tail}`;
     }
     if (/^(a|an|the)\b/i.test(tail)) {
       return `Click the button below to see this sentence transformed into ${tail}`;

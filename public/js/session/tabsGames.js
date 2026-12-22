@@ -1300,7 +1300,7 @@ export function createGameRenderers(ctx) {
               <div class="relative w-full aspect-video max-h-[min(420px,calc(100dvh-165px))] mx-auto rounded-2xl sm:rounded-3xl overflow-hidden border border-sky-300/30 shadow-2xl bg-slate-950">
                 <img id="cipherPoster" src="${STAGES.calm.poster}" alt="Splash Cipher Studio Stage" class="absolute inset-0 w-full h-full object-cover" />
                 <video id="cipherVid" poster="${STAGES.calm.poster}" muted playsinline preload="none"
-                  class="absolute inset-0 w-full h-full object-cover"></video>
+                  class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200"></video>
                 <div id="cipherWordBadge" class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 sm:py-1 rounded-full bg-slate-950/90 border border-white/15 text-[11px] sm:text-xs font-bold text-slate-200"></div>
                 <div id="cipherDangerBadge" class="absolute top-2.5 right-2.5 z-10 px-3 py-0.5 sm:py-1 rounded-full bg-slate-950/90 border text-[11px] sm:text-xs font-bold"></div>
                 <div class="absolute bottom-2.5 left-3 right-3 z-10 h-1.5 rounded-full bg-slate-950/70 overflow-hidden border border-white/10">
@@ -1358,8 +1358,11 @@ export function createGameRenderers(ctx) {
 
         const srcUrl = blobUrls[nextPhase] || cfg.video;
         if (cipherVid.src !== srcUrl) {
+          cipherVid.classList.add("opacity-0");
           cipherVid.src = srcUrl;
         }
+        cipherVid.onplaying = () => { if (!disposed) cipherVid.classList.remove("opacity-0"); };
+        cipherVid.onloadeddata = () => { if (!disposed && !cipherVid.paused) cipherVid.classList.remove("opacity-0"); };
         try { cipherVid.currentTime = 0; } catch (_) {}
         cipherVid.preservesPitch = true;
         cipherVid.playbackRate = cfg.rate || 1.0;
