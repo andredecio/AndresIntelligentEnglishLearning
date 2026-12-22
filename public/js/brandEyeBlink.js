@@ -9,11 +9,11 @@
   if (window.__aiLearningEyeBlinkInit) return;
   window.__aiLearningEyeBlinkInit = true;
 
-  const OPEN_EYE_URL = "/assets/brand/eye-open.webp?v=eye1";
-  const STRIP_EYE_URL = "/assets/brand/eye-blink-strip.webp?v=eye4";
-  const FAVICON_OPEN_URL = "/assets/brand/favicon-open-32.png?v=eye1";
-  const FAVICON_HALF_URL = "/assets/brand/favicon-half-32.png?v=eye4";
-  const FAVICON_CLOSED_URL = "/assets/brand/favicon-closed-32.png?v=eye4";
+  const OPEN_EYE_URL = "/assets/brand/eye-open.webp?v=eye5";
+  const STRIP_EYE_URL = "/assets/brand/eye-blink-strip.webp?v=eye5";
+  const FAVICON_OPEN_URL = "/assets/brand/favicon-open-32.png?v=eye5";
+  const FAVICON_HALF_URL = "/assets/brand/favicon-half-32.png?v=eye5";
+  const FAVICON_CLOSED_URL = "/assets/brand/favicon-closed-32.png?v=eye5";
   const FRAME_COUNT = 20;
   const BLINK_DURATION_MS = 580;
 
