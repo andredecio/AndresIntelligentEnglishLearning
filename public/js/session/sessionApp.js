@@ -13,6 +13,7 @@ import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab25";
 import { createGameRenderers } from "./tabsGames.js?v=vocab30";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide14";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
+import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc1";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
 
 initAiLearningOpsBridge();
@@ -649,29 +650,14 @@ function linkifyClearableTokens(text, currentWord, allowDrill) {
 }
 
 let popAvatarSuggestTimer = null;
+let popSentencesPassed = false;
+const completedWordClearings = new Set();
 
 function clearPopAvatarSuggestTimer() {
   if (popAvatarSuggestTimer) {
     clearTimeout(popAvatarSuggestTimer);
     popAvatarSuggestTimer = null;
   }
-}
-
-function sentenceContainsTargetWord(sentence, targetWord) {
-  const s = String(sentence || "").trim();
-  const w = String(targetWord || "").trim().toLowerCase();
-  if (!s || !w) return false;
-  const escRx = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  if (new RegExp(`\\b${escRx(w)}(?:s|es|ed|d|ing|er|est|ly)?\\b`, "i").test(s)) return true;
-  if (w.length >= 4 && w.endsWith("e")) {
-    const stem = w.slice(0, -1);
-    if (new RegExp(`\\b${escRx(stem)}(?:ing|ed|er|est)\\b`, "i").test(s)) return true;
-  }
-  if (w.length >= 4 && w.endsWith("y")) {
-    const stem = w.slice(0, -1);
-    if (new RegExp(`\\b${escRx(stem)}(?:ies|ied|ier|iest)\\b`, "i").test(s)) return true;
-  }
-  return false;
 }
 
 function renderWordClearingInspector(v, depth = 1) {
@@ -775,21 +761,75 @@ function renderWordClearingInspector(v, depth = 1) {
     `).join("");
   }
 
-  // Step 3: Speak & Write 3 Sentences Practice Box
+  // Step 3: Speak & Write 3 Sentences Practice Box (Strict Keyword + Grammar Gate)
   clearPopAvatarSuggestTimer();
+  const wordKey = String(v.word || "").trim().toLowerCase();
+  popSentencesPassed = completedWordClearings.has(wordKey);
   const sentInputs = [...document.querySelectorAll("[data-wc-sent]")];
-  sentInputs.forEach((inp) => {
-    inp.value = "";
+  const errSlots = [...document.querySelectorAll("[data-wc-err]")];
+  const fbEl = document.getElementById("popSentenceFeedback");
+  const aiCheckBtn = document.getElementById("popAiCheckBtn");
+  const checkBtn = document.getElementById("popCheckBtn");
+  const modeBadge = document.getElementById("popPracticeModeBadge");
+
+  const renderSingleBoxFeedback = (idx, res) => {
+    const inp = sentInputs[idx];
+    const slot = errSlots[idx];
+    if (!inp) return;
     inp.classList.remove("border-rose-400/80", "bg-rose-950/40", "border-emerald-400/60");
+    if (!res) {
+      if (slot) { slot.classList.add("hidden"); slot.innerHTML = ""; }
+      return;
+    }
+    if (res.valid) {
+      inp.classList.add("border-emerald-400/60");
+      if (slot) {
+        slot.classList.remove("hidden");
+        slot.innerHTML = `<span class="text-emerald-300 font-semibold">✓ Sentence ${idx + 1} looks great!</span>`;
+      }
+    } else {
+      inp.classList.add("border-rose-400/80", "bg-rose-950/40");
+      if (slot) {
+        slot.classList.remove("hidden");
+        slot.innerHTML = `<span class="text-rose-300 font-medium">⚠ ${esc(res.issues[0] || "Please revise this sentence.")}</span>`;
+      }
+    }
+  };
+
+  sentInputs.forEach((inp, idx) => {
+    inp.value = "";
+    renderSingleBoxFeedback(idx, null);
     inp.oninput = () => {
       clearPopAvatarSuggestTimer();
+      popSentencesPassed = false;
       inp.classList.remove("border-rose-400/80", "bg-rose-950/40", "border-emerald-400/60");
+      if (errSlots[idx]) { errSlots[idx].classList.add("hidden"); errSlots[idx].innerHTML = ""; }
+    };
+    inp.onblur = () => {
+      const txt = inp.value.trim();
+      if (!txt) return;
+      renderSingleBoxFeedback(idx, checkWordClearingSentence(txt, v.word));
+    };
+    inp.onkeydown = (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        if (idx < sentInputs.length - 1 && !sentInputs[idx + 1].value.trim()) {
+          const single = checkWordClearingSentence(inp.value.trim(), v.word);
+          renderSingleBoxFeedback(idx, single);
+          if (single.valid) sentInputs[idx + 1].focus();
+        } else {
+          checkBtn?.click();
+        }
+      }
     };
   });
-  const fbEl = document.getElementById("popSentenceFeedback");
-  if (fbEl) fbEl.textContent = "";
-  const aiCheckBtn = document.getElementById("popAiCheckBtn");
-  const modeBadge = document.getElementById("popPracticeModeBadge");
+
+  if (fbEl) {
+    fbEl.innerHTML = popSentencesPassed
+      ? `<span class="text-emerald-300 font-semibold">✓ You already mastered &ldquo;${esc(v.word)}&rdquo; — write more or close anytime.</span>`
+      : `<span class="text-slate-400">Write 3 correct sentences using &ldquo;${esc(v.word)}&rdquo; (capital letter, grammar &amp; punctuation) to complete this word.</span>`;
+  }
+
   const aiWordClearingOn = Boolean(
     state.payload?.advancedAi?.enabled &&
     state.payload?.advancedAi?.wordClearingAiEnabled !== false &&
@@ -797,81 +837,74 @@ function renderWordClearingInspector(v, depth = 1) {
     !String(state.lessonId || "").startsWith("starter_")
   );
   if (aiCheckBtn) aiCheckBtn.classList.toggle("hidden", !aiWordClearingOn);
-  if (modeBadge) modeBadge.textContent = aiWordClearingOn ? "AI Feedback Ready" : "Free Self-Practice";
+  if (modeBadge) modeBadge.textContent = aiWordClearingOn ? "AI Feedback Ready" : "Keyword + Grammar Check";
 
-  const validateSentencesHaveWord = () => {
-    const filled = [];
-    const missingNums = [];
-    sentInputs.forEach((inp, idx) => {
-      const txt = inp.value.trim();
-      inp.classList.remove("border-rose-400/80", "bg-rose-950/40", "border-emerald-400/60");
-      if (!txt) return;
-      filled.push({ idx: idx + 1, text: txt, inp });
-      if (!sentenceContainsTargetWord(txt, v.word)) {
-        missingNums.push(idx + 1);
-        inp.classList.add("border-rose-400/80", "bg-rose-950/40");
-      } else {
-        inp.classList.add("border-emerald-400/60");
+  const runFullThreeSentenceCheck = ({ speakOnPass = true, fromCloseAttempt = false } = {}) => {
+    clearPopAvatarSuggestTimer();
+    soundEngine.ensureContext();
+    const vals = sentInputs.map((i) => i.value.trim());
+    const report = checkAllThreeSentences(vals, v.word);
+    report.results.forEach((r, idx) => renderSingleBoxFeedback(idx, r));
+
+    if (!report.allValid) {
+      popSentencesPassed = false;
+      soundEngine.playGentleMiss();
+      const firstFail = report.failing[0];
+      const card = document.getElementById("wordPopoverCard");
+      if (card) {
+        card.classList.remove("shake-gentle");
+        void card.offsetWidth;
+        card.classList.add("shake-gentle");
       }
-    });
-    return { filled, missingNums };
+      const firstEmptyOrBadInp = sentInputs[(firstFail?.index || 1) - 1];
+      if (firstEmptyOrBadInp) firstEmptyOrBadInp.focus();
+
+      const summary = fromCloseAttempt
+        ? `Before closing, finish all 3 sentences using "${v.word}"! Sentence ${firstFail.index}: ${firstFail.issues[0]}`
+        : `Sentence ${firstFail.index}: ${firstFail.issues[0]}`;
+
+      if (fbEl) {
+        fbEl.innerHTML = `<span class="text-rose-300 font-semibold">⚠ ${esc(summary)}</span>`;
+      }
+      // Strictly DO NOT speak the student's sentences when any keyword or grammar check fails!
+      soundEngine.speak(summary);
+      window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", {
+        detail: { text: summary, target: "stu_wc_sentences", alreadySpoken: true }
+      }));
+      return false;
+    }
+
+    // All 3 sentences passed keyword + grammar checks!
+    popSentencesPassed = true;
+    completedWordClearings.add(wordKey);
+    soundEngine.playCorrect(1);
+    if (fbEl) {
+      fbEl.innerHTML = `<span class="text-emerald-300 font-semibold">✦ All 3 sentences using &ldquo;${esc(v.word)}&rdquo; passed! ${speakOnPass ? "Listening back now…" : "You can close anytime."}</span>`;
+    }
+    if (speakOnPass) {
+      soundEngine.speak(vals.join(". "));
+    }
+    return true;
   };
+
+  window.__validateWordPopoverBeforeClose = () => {
+    if (popSentencesPassed) return true;
+    return runFullThreeSentenceCheck({ speakOnPass: false, fromCloseAttempt: true });
+  };
+
+  if (checkBtn) {
+    checkBtn.onclick = () => runFullThreeSentenceCheck({ speakOnPass: true, fromCloseAttempt: false });
+  }
 
   const speakCheckBtn = document.getElementById("popSpeakCheckBtn");
   if (speakCheckBtn) {
-    speakCheckBtn.onclick = () => {
-      clearPopAvatarSuggestTimer();
-      soundEngine.ensureContext();
-      const { filled, missingNums } = validateSentencesHaveWord();
-      if (!filled.length) {
-        soundEngine.playGentleMiss();
-        const emptyMsg = `Write at least 1 sentence using "${v.word}" first!`;
-        if (fbEl) fbEl.innerHTML = `<span class="text-amber-300">Write at least 1 sentence using &ldquo;${esc(v.word)}&rdquo; first.</span>`;
-        soundEngine.speak(emptyMsg);
-        window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: emptyMsg, target: "stu_wc_sentences", alreadySpoken: true } }));
-        return;
-      }
-      if (missingNums.length > 0) {
-        soundEngine.playGentleMiss();
-        const label = missingNums.length === 1
-          ? `Sentence ${missingNums[0]} is`
-          : `Sentences ${missingNums.join(" & ")} are`;
-        const missMsg = `${label} missing "${v.word}". Please include "${v.word}" in every sentence before listening back!`;
-        if (fbEl) {
-          fbEl.innerHTML = `<span class="text-rose-300 font-semibold">⚠ ${esc(label)} missing &ldquo;${esc(v.word)}&rdquo;. Add &ldquo;${esc(v.word)}&rdquo; to every sentence first!</span>`;
-        }
-        // Strictly DO NOT speak the student's sentences when the target word is missing!
-        soundEngine.speak(missMsg);
-        window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: missMsg, target: "stu_wc_sentences", alreadySpoken: true } }));
-        return;
-      }
-      const sents = filled.map((x) => x.text);
-      if (sents.length >= 3) soundEngine.playCorrect(1);
-      soundEngine.speak(sents.join(". "));
-      if (fbEl) {
-        fbEl.innerHTML = `<span class="text-emerald-300 font-semibold">✦ Great! Every sentence uses &ldquo;${esc(v.word)}&rdquo; — listening back to your ${sents.length} sentence${sents.length > 1 ? "s" : ""}.</span>`;
-      }
-    };
+    speakCheckBtn.onclick = () => runFullThreeSentenceCheck({ speakOnPass: true, fromCloseAttempt: false });
   }
+
   if (aiCheckBtn) {
     aiCheckBtn.onclick = async () => {
-      clearPopAvatarSuggestTimer();
-      const { filled, missingNums } = validateSentencesHaveWord();
-      if (!filled.length) {
-        soundEngine.playGentleMiss();
-        if (fbEl) fbEl.innerHTML = `<span class="text-amber-300">Write 1–3 sentences using &ldquo;${esc(v.word)}&rdquo; first.</span>`;
-        return;
-      }
-      if (missingNums.length > 0) {
-        soundEngine.playGentleMiss();
-        const label = missingNums.length === 1 ? `Sentence ${missingNums[0]} is` : `Sentences ${missingNums.join(" & ")} are`;
-        const missMsg = `${label} missing "${v.word}". Add "${v.word}" to every sentence first!`;
-        if (fbEl) fbEl.innerHTML = `<span class="text-rose-300 font-semibold">⚠ ${esc(missMsg)}</span>`;
-        soundEngine.speak(missMsg);
-        window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: missMsg, target: "stu_wc_sentences", alreadySpoken: true } }));
-        return;
-      }
-      const sents = filled.map((x) => x.text);
+      if (!runFullThreeSentenceCheck({ speakOnPass: false, fromCloseAttempt: false })) return;
+      const sents = sentInputs.map((i) => i.value.trim());
       aiCheckBtn.disabled = true;
       if (fbEl) fbEl.textContent = "Checking your sentences with AI Tutor…";
       try {
@@ -977,6 +1010,9 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
 }
 
 const closePop = () => {
+  if (typeof window.__validateWordPopoverBeforeClose === "function" && !window.__validateWordPopoverBeforeClose()) {
+    return;
+  }
   clearSylSeq();
   clearPopAvatarSuggestTimer();
   popTrail = [];

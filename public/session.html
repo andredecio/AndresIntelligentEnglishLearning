@@ -443,12 +443,22 @@
               <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">Make It Yours · Speak &amp; Write 3 Sentences</span>
               <span id="popPracticeModeBadge" class="text-[11px] text-slate-400"></span>
             </div>
-            <div class="grid grid-cols-1 gap-1.5" dir="ltr">
-              <input type="text" data-wc-sent="0" placeholder="Sentence 1 using this word…" class="w-full px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
-              <input type="text" data-wc-sent="1" placeholder="Sentence 2 using this word…" class="w-full px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
-              <input type="text" data-wc-sent="2" placeholder="Sentence 3 using this word…" class="w-full px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
+            <div class="grid grid-cols-1 gap-2" dir="ltr">
+              <div>
+                <input type="text" data-wc-sent="0" placeholder="Sentence 1 using this word (capital letter + punctuation)…" class="w-full px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
+                <div data-wc-err="0" class="hidden mt-1 text-[11px] leading-snug px-1"></div>
+              </div>
+              <div>
+                <input type="text" data-wc-sent="1" placeholder="Sentence 2 using this word…" class="w-full px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
+                <div data-wc-err="1" class="hidden mt-1 text-[11px] leading-snug px-1"></div>
+              </div>
+              <div>
+                <input type="text" data-wc-sent="2" placeholder="Sentence 3 using this word…" class="w-full px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
+                <div data-wc-err="2" class="hidden mt-1 text-[11px] leading-snug px-1"></div>
+              </div>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
+              <button id="popCheckBtn" type="button" class="luminous-btn px-4 py-1.5 rounded-full text-xs font-semibold">✓ Check My 3 Sentences</button>
               <button id="popSpeakCheckBtn" type="button" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-teal-100">🔊 Hear My Sentences</button>
               <button id="popAiCheckBtn" type="button" class="hidden luminous-btn px-3.5 py-1.5 rounded-full text-xs">✦ Check with AI Tutor</button>
             </div>
@@ -459,6 +469,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/session/sessionApp.js?v=vocab55"></script>
+  <script type="module" src="/js/session/sessionApp.js?v=vocab56"></script>
 </body>
 </html>
