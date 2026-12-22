@@ -9,8 +9,8 @@ import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebas
 import { soundEngine } from "../soundEngine.js?v=perf10";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
-import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab25";
-import { createGameRenderers } from "./tabsGames.js?v=vocab30";
+import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab26";
+import { createGameRenderers } from "./tabsGames.js?v=vocab31";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide14";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc1";
@@ -352,8 +352,55 @@ const state = {
   officialFirstScore: null,
   submittingGrade: false,
   scores: new Map(), // key: `${tabId}:${itemIdx}` -> 0..100 (first-attempt weighted!)
-  itemAttempts: new Map() // key: `${tabId}:${itemIdx}` -> { wrongCount, solved, hintUsed, revealed, score }
+  itemAttempts: new Map(), // key: `${tabId}:${itemIdx}` -> { wrongCount, solved, hintUsed, revealed, score }
+  tabExpectedTotals: new Map() // tabId -> expected item count
 };
+
+function getProgressStorageKey(lessonId = state.lessonId) {
+  return lessonId ? `aiLearning_progress_${lessonId}` : null;
+}
+
+function saveProgressToSessionStorage() {
+  const key = getProgressStorageKey();
+  if (!key) return;
+  try {
+    sessionStorage.setItem(key, JSON.stringify({
+      activeTabId: state.activeTabId,
+      visited: [...state.visited],
+      sequentialMoves: state.sequentialMoves,
+      outOfOrderMoves: state.outOfOrderMoves,
+      sequentialConformityPct: state.sequentialConformityPct,
+      officialScoreLocked: state.officialScoreLocked,
+      officialFirstScore: state.officialFirstScore,
+      scores: [...state.scores.entries()],
+      itemAttempts: [...state.itemAttempts.entries()],
+      tabExpectedTotals: [...state.tabExpectedTotals.entries()]
+    }));
+  } catch (_) {}
+}
+
+function restoreProgressFromSessionStorage(lessonId) {
+  const key = getProgressStorageKey(lessonId);
+  if (!key) return null;
+  try {
+    const raw = sessionStorage.getItem(key);
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== "object") return null;
+    if (Array.isArray(saved.visited)) state.visited = new Set(saved.visited);
+    if (Number.isFinite(saved.sequentialMoves)) state.sequentialMoves = saved.sequentialMoves;
+    if (Number.isFinite(saved.outOfOrderMoves)) state.outOfOrderMoves = saved.outOfOrderMoves;
+    if (Number.isFinite(saved.sequentialConformityPct)) state.sequentialConformityPct = saved.sequentialConformityPct;
+    if (typeof saved.officialScoreLocked === "boolean") state.officialScoreLocked = saved.officialScoreLocked;
+    if (typeof saved.officialFirstScore === "number") state.officialFirstScore = saved.officialFirstScore;
+    if (Array.isArray(saved.scores)) state.scores = new Map(saved.scores);
+    if (Array.isArray(saved.itemAttempts)) state.itemAttempts = new Map(saved.itemAttempts);
+    if (Array.isArray(saved.tabExpectedTotals)) state.tabExpectedTotals = new Map(saved.tabExpectedTotals);
+    return typeof saved.activeTabId === "string" ? saved.activeTabId : null;
+  } catch (_) {
+    return null;
+  }
+}
 
 const OFFLINE_GRADE_QUEUE_KEY = "aiLearning_offlineGradeQueue";
 
@@ -390,9 +437,22 @@ function computeCompletionStats() {
     return { doneCount: 0, totalCount: 0, completedPct: 100 };
   }
   const scoredTabs = new Set();
+  const solvedCountByTab = new Map();
+  for (const [key, entry] of state.itemAttempts.entries()) {
+    const tabId = String(key).split(":")[0];
+    if (!SCORABLE_TABS.has(tabId)) continue;
+    if (entry?.solved) solvedCountByTab.set(tabId, (solvedCountByTab.get(tabId) || 0) + 1);
+  }
   for (const key of state.scores.keys()) {
     const tabId = String(key).split(":")[0];
-    if (SCORABLE_TABS.has(tabId)) scoredTabs.add(tabId);
+    if (!SCORABLE_TABS.has(tabId)) continue;
+    // Wait until all words in Splash Cipher are completed before auto-submitting the lesson
+    if (tabId === "r_cipher") {
+      const expected = state.tabExpectedTotals.get("r_cipher") || 1;
+      if ((solvedCountByTab.get("r_cipher") || 0) >= expected) scoredTabs.add(tabId);
+    } else {
+      scoredTabs.add(tabId);
+    }
   }
   let doneCount = 0;
   for (const t of scorableEnabled) {
@@ -444,7 +504,11 @@ function computeSkillBreakdown() {
  * - 50/50 Hint / Reveal Letter used: capped at 50%
  * - Show Answer used: 0%
  */
-function recordScore(tabId, itemIdx, isCorrect, _totalItems, explicitPct = null, meta = {}) {
+function recordScore(tabId, itemIdx, isCorrect, totalItems, explicitPct = null, meta = {}) {
+  const expectedTotal = Number(totalItems);
+  if (Number.isFinite(expectedTotal) && expectedTotal > 0) {
+    state.tabExpectedTotals.set(tabId, expectedTotal);
+  }
   const key = `${tabId}:${itemIdx}`;
   const entry = state.itemAttempts.get(key) || { wrongCount: 0, solved: false, hintUsed: false, revealed: false, score: 0 };
 
@@ -471,6 +535,7 @@ function recordScore(tabId, itemIdx, isCorrect, _totalItems, explicitPct = null,
 
   state.itemAttempts.set(key, entry);
   state.scores.set(key, entry.score);
+  saveProgressToSessionStorage();
   updateSubmitButtonUi();
 
   const { doneCount, totalCount } = computeCompletionStats();
@@ -1502,6 +1567,7 @@ async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
 
     state.officialScoreLocked = true;
     state.officialFirstScore = officialScore;
+    saveProgressToSessionStorage();
 
     if (data.alreadyLocked) {
       showSessionToast(
@@ -1938,6 +2004,7 @@ function openTab(tabId, { fromBoot = false } = {}) {
   state.activeTabId = tabObj.id;
   state.currentStage = tabObj.stage;
   state.visited.add(tabObj.id);
+  saveProgressToSessionStorage();
   const tabIdx = nextIdx;
   if (tabIdx >= 0) {
     state.maxUnlockedIdx = Math.max(state.maxUnlockedIdx, Math.min(state.activeTabs.length - 1, tabIdx + 1));
@@ -2091,7 +2158,12 @@ async function boot() {
       ...createGameRenderers(rendererCtx)
     };
 
-    openTab(state.activeTabs[0].id, { fromBoot: true });
+    const restoredTabId = restoreProgressFromSessionStorage(lessonId);
+    const initialTabId = restoredTabId && state.activeTabs.some((t) => t.id === restoredTabId)
+      ? restoredTabId
+      : state.activeTabs[0].id;
+    updateSubmitButtonUi();
+    openTab(initialTabId, { fromBoot: true });
   } catch (err) {
     document.getElementById("tabStage").innerHTML = `<div class="p-16 text-center text-sm text-rose-300">Could not load lesson: ${esc(err.message)}</div>`;
   }

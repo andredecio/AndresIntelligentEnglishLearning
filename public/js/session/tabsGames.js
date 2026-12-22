@@ -3,9 +3,9 @@
 // Lantern Lexicon Canvas, Constellation Wordsearch, Illuminated Crossword, Starlight Cipher)
 // & Stage 4 Expansion (Luminous Question Wheel, Opt-In AI Chat, Opt-In Acoustic Voice Quiz)
 
-import { soundEngine } from "../soundEngine.js?v=perf9";
+import { soundEngine } from "../soundEngine.js?v=perf10";
 import { seededShuffle, hashSeed } from "./roomSync.js";
-import { esc } from "./tabsCore.js";
+import { esc } from "./tabsCore.js?v=vocab26";
 import { functions, storage } from "../../firebase-services.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { ref, uploadBytes } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
@@ -1372,33 +1372,57 @@ export function createGameRenderers(ctx) {
         });
       };
 
-      const submitGuess = (letter) => {
+      const submitGuess = (rawLetter) => {
+        const letter = String(rawLetter || "").trim().toUpperCase();
+        if (!/^[A-Z]$/.test(letter)) return;
         const item = pool[wordIdx % pool.length];
+        if (!item?.word) return;
         const letters = item.word.toUpperCase().replace(/[^A-Z]/g, "").split("");
+        if (!letters.length) return;
         if (guessed.has(letter) || misses >= maxMisses || letters.every((ch) => guessed.has(ch))) return;
-        soundEngine.ensureContext();
+
+        try { soundEngine.ensureContext(); } catch (_) {}
         guessed.add(letter);
-        if (letters.includes(letter)) {
-          if (letters.every((ch) => guessed.has(ch))) {
-            solvedCipherWords.add(String(item.word || "").toLowerCase());
-            recordScore("r_cipher", wordIdx % pool.length, true, pool.length);
-            if (celebrateActivityComplete) celebrateActivityComplete();
-            else { soundEngine.playCelebration(); bgFx.sparkle("#34d399"); }
-            soundEngine.playAudioOrSpeak(item.audioUrl || null, item.word);
-          } else {
-            soundEngine.playCorrect(1);
-          }
-        } else {
+
+        const isHit = letters.includes(letter);
+        const justWon = isHit && letters.every((ch) => guessed.has(ch));
+        let justLost = false;
+
+        if (justWon) {
+          solvedCipherWords.add(String(item.word || "").toLowerCase());
+        } else if (!isHit) {
           misses++;
           if (misses >= maxMisses) {
+            justLost = true;
             missedCipherWords.add(String(item.word || "").toLowerCase());
-            recordScore("r_cipher", wordIdx % pool.length, false, pool.length);
+          }
+        }
+
+        // Always update the UI FIRST so a downstream audio/animation/grading error can NEVER freeze the keyboard or slots!
+        renderControls();
+
+        try {
+          if (justWon) {
+            const allWordsDone = solvedCipherWords.size + missedCipherWords.size >= pool.length;
+            recordScore("r_cipher", wordIdx % pool.length, true, pool.length);
+            if (allWordsDone && celebrateActivityComplete) {
+              celebrateActivityComplete();
+            } else {
+              soundEngine.playCelebration();
+              bgFx.sparkle("#34d399");
+            }
+            soundEngine.playAudioOrSpeak(item.audioUrl || null, item.word);
+          } else if (isHit) {
+            soundEngine.playCorrect(1);
+          } else if (justLost) {
+            recordScore("r_cipher", wordIdx % pool.length, false, pool.length, null, { revealed: true });
             bgFx.coolDown();
           } else {
             soundEngine.playGentleMiss();
           }
+        } catch (err) {
+          console.error("[r_cipher] post-guess feedback error:", err);
         }
-        renderControls();
       };
 
       const renderControls = () => {
@@ -1475,18 +1499,43 @@ export function createGameRenderers(ctx) {
             `}
           `;
 
-          controls.querySelectorAll("[data-let]").forEach((b) => {
-            b.onclick = () => submitGuess(b.dataset.let);
-          });
-          const nb = document.getElementById("nextCipherBtn");
-          if (nb) nb.onclick = () => { wordIdx++; guessed = new Set(); misses = 0; activePhase = null; soundEngine.playTap(); renderControls(); };
         }
       };
+
+      // Delegated click handler on #cipherControls (never loses bindings across re-renders)
+      const cipherControlsEl = document.getElementById("cipherControls");
+      if (cipherControlsEl) {
+        cipherControlsEl.onclick = (ev) => {
+          const letBtn = ev.target?.closest?.("[data-let]");
+          if (letBtn && !letBtn.disabled) {
+            submitGuess(letBtn.dataset.let);
+            return;
+          }
+          const nextBtn = ev.target?.closest?.("#nextCipherBtn");
+          if (nextBtn) {
+            wordIdx++;
+            guessed = new Set();
+            misses = 0;
+            activePhase = null;
+            try { soundEngine.playTap(); } catch (_) {}
+            renderControls();
+          }
+        };
+      }
 
       const onCipherKey = (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
         if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
-        if (/^[a-zA-Z]$/.test(e.key)) submitGuess(e.key.toUpperCase());
+        const pop = document.getElementById("wordPopover");
+        if (pop && !pop.classList.contains("hidden")) return;
+        let ch = "";
+        if (/^[a-zA-Z]$/.test(e.key)) {
+          ch = e.key.toUpperCase();
+        } else if (/^Key([A-Z])$/.test(String(e.code || ""))) {
+          // Physical key fallback so typing A-Z still works even when OS keyboard is set to Thai/Arabic/Chinese!
+          ch = String(e.code).slice(3);
+        }
+        if (ch) submitGuess(ch);
       };
       window.addEventListener("keydown", onCipherKey);
       renderControls();

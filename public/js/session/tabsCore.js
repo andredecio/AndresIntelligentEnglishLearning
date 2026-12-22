@@ -1,7 +1,7 @@
 // public/js/session/tabsCore.js
 // Stage 1 (Evocation), Stage 2 (Adaptive Intake), and Stage 3A (Structured Practice, Reading+6-Clips, Listening, Quizzes)
 
-import { soundEngine } from "../soundEngine.js?v=perf9";
+import { soundEngine } from "../soundEngine.js?v=perf10";
 import { pickWelcomeStudioClip } from "./welcomeStudioManifest.js?v=studio1";
 
 export function esc(str) {
