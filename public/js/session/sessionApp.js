@@ -11,7 +11,7 @@ import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
 import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab25";
 import { createGameRenderers } from "./tabsGames.js?v=vocab30";
-import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide13";
+import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide14";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
 
@@ -648,6 +648,32 @@ function linkifyClearableTokens(text, currentWord, allowDrill) {
   });
 }
 
+let popAvatarSuggestTimer = null;
+
+function clearPopAvatarSuggestTimer() {
+  if (popAvatarSuggestTimer) {
+    clearTimeout(popAvatarSuggestTimer);
+    popAvatarSuggestTimer = null;
+  }
+}
+
+function sentenceContainsTargetWord(sentence, targetWord) {
+  const s = String(sentence || "").trim();
+  const w = String(targetWord || "").trim().toLowerCase();
+  if (!s || !w) return false;
+  const escRx = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (new RegExp(`\\b${escRx(w)}(?:s|es|ed|d|ing|er|est|ly)?\\b`, "i").test(s)) return true;
+  if (w.length >= 4 && w.endsWith("e")) {
+    const stem = w.slice(0, -1);
+    if (new RegExp(`\\b${escRx(stem)}(?:ing|ed|er|est)\\b`, "i").test(s)) return true;
+  }
+  if (w.length >= 4 && w.endsWith("y")) {
+    const stem = w.slice(0, -1);
+    if (new RegExp(`\\b${escRx(stem)}(?:ies|ied|ier|iest)\\b`, "i").test(s)) return true;
+  }
+  return false;
+}
+
 function renderWordClearingInspector(v, depth = 1) {
   popVocab = v;
   const allowDrill = depth < MAX_WORD_CLEARING_DEPTH;
@@ -750,8 +776,16 @@ function renderWordClearingInspector(v, depth = 1) {
   }
 
   // Step 3: Speak & Write 3 Sentences Practice Box
+  clearPopAvatarSuggestTimer();
   const sentInputs = [...document.querySelectorAll("[data-wc-sent]")];
-  sentInputs.forEach((inp) => { inp.value = ""; });
+  sentInputs.forEach((inp) => {
+    inp.value = "";
+    inp.classList.remove("border-rose-400/80", "bg-rose-950/40", "border-emerald-400/60");
+    inp.oninput = () => {
+      clearPopAvatarSuggestTimer();
+      inp.classList.remove("border-rose-400/80", "bg-rose-950/40", "border-emerald-400/60");
+    };
+  });
   const fbEl = document.getElementById("popSentenceFeedback");
   if (fbEl) fbEl.textContent = "";
   const aiCheckBtn = document.getElementById("popAiCheckBtn");
@@ -765,31 +799,79 @@ function renderWordClearingInspector(v, depth = 1) {
   if (aiCheckBtn) aiCheckBtn.classList.toggle("hidden", !aiWordClearingOn);
   if (modeBadge) modeBadge.textContent = aiWordClearingOn ? "AI Feedback Ready" : "Free Self-Practice";
 
+  const validateSentencesHaveWord = () => {
+    const filled = [];
+    const missingNums = [];
+    sentInputs.forEach((inp, idx) => {
+      const txt = inp.value.trim();
+      inp.classList.remove("border-rose-400/80", "bg-rose-950/40", "border-emerald-400/60");
+      if (!txt) return;
+      filled.push({ idx: idx + 1, text: txt, inp });
+      if (!sentenceContainsTargetWord(txt, v.word)) {
+        missingNums.push(idx + 1);
+        inp.classList.add("border-rose-400/80", "bg-rose-950/40");
+      } else {
+        inp.classList.add("border-emerald-400/60");
+      }
+    });
+    return { filled, missingNums };
+  };
+
   const speakCheckBtn = document.getElementById("popSpeakCheckBtn");
   if (speakCheckBtn) {
     speakCheckBtn.onclick = () => {
+      clearPopAvatarSuggestTimer();
       soundEngine.ensureContext();
-      const sents = sentInputs.map((i) => i.value.trim()).filter(Boolean);
-      if (!sents.length) {
-        if (fbEl) fbEl.innerHTML = `<span class="text-amber-300">Write at least 1 sentence using “${esc(v.word)}” first.</span>`;
+      const { filled, missingNums } = validateSentencesHaveWord();
+      if (!filled.length) {
+        soundEngine.playGentleMiss();
+        const emptyMsg = `Write at least 1 sentence using "${v.word}" first!`;
+        if (fbEl) fbEl.innerHTML = `<span class="text-amber-300">Write at least 1 sentence using &ldquo;${esc(v.word)}&rdquo; first.</span>`;
+        soundEngine.speak(emptyMsg);
+        window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: emptyMsg, target: "stu_wc_sentences", alreadySpoken: true } }));
         return;
       }
-      const usesWord = sents.every((s) => new RegExp(`\\b${v.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i").test(s));
+      if (missingNums.length > 0) {
+        soundEngine.playGentleMiss();
+        const label = missingNums.length === 1
+          ? `Sentence ${missingNums[0]} is`
+          : `Sentences ${missingNums.join(" & ")} are`;
+        const missMsg = `${label} missing "${v.word}". Please include "${v.word}" in every sentence before listening back!`;
+        if (fbEl) {
+          fbEl.innerHTML = `<span class="text-rose-300 font-semibold">⚠ ${esc(label)} missing &ldquo;${esc(v.word)}&rdquo;. Add &ldquo;${esc(v.word)}&rdquo; to every sentence first!</span>`;
+        }
+        // Strictly DO NOT speak the student's sentences when the target word is missing!
+        soundEngine.speak(missMsg);
+        window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: missMsg, target: "stu_wc_sentences", alreadySpoken: true } }));
+        return;
+      }
+      const sents = filled.map((x) => x.text);
+      if (sents.length >= 3) soundEngine.playCorrect(1);
       soundEngine.speak(sents.join(". "));
       if (fbEl) {
-        fbEl.innerHTML = usesWord
-          ? `<span class="text-emerald-300 font-semibold">✦ Great! Listening back to your ${sents.length} sentence${sents.length > 1 ? "s" : ""}.</span>`
-          : `<span class="text-amber-300">Tip: Make sure each sentence includes “${esc(v.word)}”.</span>`;
+        fbEl.innerHTML = `<span class="text-emerald-300 font-semibold">✦ Great! Every sentence uses &ldquo;${esc(v.word)}&rdquo; — listening back to your ${sents.length} sentence${sents.length > 1 ? "s" : ""}.</span>`;
       }
     };
   }
   if (aiCheckBtn) {
     aiCheckBtn.onclick = async () => {
-      const sents = sentInputs.map((i) => i.value.trim()).filter(Boolean);
-      if (!sents.length) {
-        if (fbEl) fbEl.innerHTML = `<span class="text-amber-300">Write 1–3 sentences using “${esc(v.word)}” first.</span>`;
+      clearPopAvatarSuggestTimer();
+      const { filled, missingNums } = validateSentencesHaveWord();
+      if (!filled.length) {
+        soundEngine.playGentleMiss();
+        if (fbEl) fbEl.innerHTML = `<span class="text-amber-300">Write 1–3 sentences using &ldquo;${esc(v.word)}&rdquo; first.</span>`;
         return;
       }
+      if (missingNums.length > 0) {
+        soundEngine.playGentleMiss();
+        const label = missingNums.length === 1 ? `Sentence ${missingNums[0]} is` : `Sentences ${missingNums.join(" & ")} are`;
+        const missMsg = `${label} missing "${v.word}". Add "${v.word}" to every sentence first!`;
+        if (fbEl) fbEl.innerHTML = `<span class="text-rose-300 font-semibold">⚠ ${esc(missMsg)}</span>`;
+        soundEngine.speak(missMsg);
+        window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: missMsg, target: "stu_wc_sentences", alreadySpoken: true } }));
+        return;
+      }
+      const sents = filled.map((x) => x.text);
       aiCheckBtn.disabled = true;
       if (fbEl) fbEl.textContent = "Checking your sentences with AI Tutor…";
       try {
@@ -878,10 +960,25 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
     popTrail.push({ word: clean, data: resolved, contextSentence });
   }
   renderWordClearingInspector(resolved, popTrail.length);
+  // Summon Living Avatar (invoked or not!) right after the word's pronunciation finishes to suggest the 3-sentence task
+  clearPopAvatarSuggestTimer();
+  const targetWord = resolved.word;
+  popAvatarSuggestTimer = setTimeout(() => {
+    if (wordPopover.classList.contains("hidden")) return;
+    const anyTyped = [...document.querySelectorAll("[data-wc-sent]")].some((el) => el.value.trim().length > 0);
+    if (anyTyped) return;
+    const suggestMsg = `Now make "${targetWord}" yours! Try writing 3 sentences using "${targetWord}" in the practice box below.`;
+    soundEngine.ensureContext();
+    soundEngine.speak(suggestMsg);
+    window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", {
+      detail: { text: suggestMsg, target: "stu_wc_sentences", alreadySpoken: true }
+    }));
+  }, 1150);
 }
 
 const closePop = () => {
   clearSylSeq();
+  clearPopAvatarSuggestTimer();
   popTrail = [];
   wordPopover.classList.add("hidden");
   wordPopover.classList.remove("flex");

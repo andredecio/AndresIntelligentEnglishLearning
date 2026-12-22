@@ -60,6 +60,7 @@ const POINTER_TARGETS = {
   stu_vocab_word: { sel: ".vocab-trigger, .pre-highlighted-vocab, [data-vocab]", preferDir: "down" },
   stu_discover_form: { sel: "#speakFormBtn, [data-vidx]", preferDir: "down" },
   stu_discover_meaning: { sel: "[data-meaning-play]", preferDir: "down" },
+  stu_wc_sentences: { sel: "#popSentencePractice", preferDir: "left" },
   stu_discover_transform: { sel: "#morphBtn", preferDir: "down" }
 };
 
