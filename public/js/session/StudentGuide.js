@@ -10,7 +10,7 @@
 
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { functions, signInWithGoogle } from "../../firebase-services.js";
-import { soundEngine } from "../soundEngine.js?v=perf9";
+import { soundEngine } from "../soundEngine.js?v=perf10";
 import {
   STUDENT_TAB_PACKS,
   STUDENT_FAQ_PACKS,
@@ -760,23 +760,23 @@ class StudentGuideMedallion {
     const text = String(detail?.text || "").trim();
     const targetKey = detail?.target || "stu_subtab_bar";
     if (!text) return;
-    if (!this.isOpen) this.open(ctx || this.lastContext);
+    if (!this.isOpen) this.open(ctx || this.lastContext, { suppressIntro: true });
     this._stopAudio({ clearQueue: true });
     this._setRibbonText(text);
     if (targetKey && this._canPointTo(targetKey)) {
       requestAnimationFrame(() => this._pointToTarget(targetKey));
     }
-    if (this.voiceEnabled && typeof soundEngine?.speak === "function") {
+    if (this.voiceEnabled) {
       this._setVisualState("speaking");
-      try {
-        soundEngine.speak(text);
-      } catch (_) {}
+      if (!detail?.alreadySpoken && typeof soundEngine?.speak === "function") {
+        try { soundEngine.speak(text); } catch (_) {}
+      }
       clearTimeout(this._nudgeIdleTimer);
       this._nudgeIdleTimer = setTimeout(() => {
         if (this.isOpen && !this.isAudioPlaying && !this.busy && !this.listening) {
           this._setVisualState("idle");
         }
-      }, Math.min(6000, Math.max(2200, text.length * 65)));
+      }, Math.min(6500, Math.max(2600, text.length * 65)));
     }
   }
 
@@ -2298,7 +2298,7 @@ class StudentGuideMedallion {
     handleEl.addEventListener("pointercancel", endDrag);
   }
 
-  open(ctx) {
+  open(ctx, { suppressIntro = false } = {}) {
     if (ctx) {
       this.lastContext = { ...this.lastContext, ...ctx };
       this.turnsRemaining = this._readTurnsRemaining(this.lastContext.lessonId);
@@ -2318,7 +2318,9 @@ class StudentGuideMedallion {
       this._switchVideoLoop("idle");
     }
 
-    this.updateContext(this.lastContext, { forcePost: true });
+    if (!suppressIntro) {
+      this.updateContext(this.lastContext, { forcePost: true });
+    }
   }
 
   close() {

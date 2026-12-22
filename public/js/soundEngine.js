@@ -981,7 +981,13 @@ class StudioSoundEngine {
       return;
     }
     try {
-      window.speechSynthesis.cancel();
+      const wasActive = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+      if (wasActive) {
+        window.speechSynthesis.cancel();
+      }
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
       const utter = new SpeechSynthesisUtterance(text);
       const chosenVoice = this._pickSpeechVoice();
       if (chosenVoice) {
@@ -993,14 +999,26 @@ class StudioSoundEngine {
       utter.rate = rate !== null ? rate : (slow ? Math.max(0.55, this.speechRate - 0.36) : this.speechRate);
       utter.pitch = 1.01;
       utter.volume = 0.95;
+      this._activeUtterance = utter;
       this._duckAmbient(true);
       const finish = () => {
+        if (this._activeUtterance === utter) this._activeUtterance = null;
         this._duckAmbient(false);
         if (onEnd) onEnd();
       };
       utter.onend = finish;
       utter.onerror = finish;
-      window.speechSynthesis.speak(utter);
+      const fire = () => {
+        try {
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          finish();
+        }
+      };
+      // Chrome bug workaround: calling speak() in the exact same tick as cancel() can silently drop the utterance
+      if (wasActive) setTimeout(fire, 45);
+      else fire();
     } catch (_) {
       this._duckAmbient(false);
       if (onEnd) onEnd();
@@ -1032,7 +1050,11 @@ class StudioSoundEngine {
       this.activeAudioEl = null;
     }
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      try { window.speechSynthesis.cancel(); } catch (_) {}
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (_) {}
     }
   }
 }

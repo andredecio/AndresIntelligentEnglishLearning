@@ -6,12 +6,12 @@
 import { auth, functions, signInWithGoogle, signOutCurrentUser } from "../../firebase-services.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
-import { soundEngine } from "../soundEngine.js?v=perf9";
+import { soundEngine } from "../soundEngine.js?v=perf10";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
 import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab25";
 import { createGameRenderers } from "./tabsGames.js?v=vocab30";
-import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide11";
+import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide12";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
 
@@ -1466,8 +1466,10 @@ function triggerA0SequenceNudge() {
   const ui = getShellUi();
   const label = ui.tabs?.[nextTab?.id] || nextTab?.label || "Next";
   const msg = `Let's go step by step! Finish "${label}" first.`;
+  soundEngine.ensureContext();
+  soundEngine.speak(msg);
   showSessionToast(msg);
-  window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: msg, target: "stu_subtab_bar" } }));
+  window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: msg, target: "stu_subtab_bar", alreadySpoken: true } }));
 }
 
 function triggerSequenceJumpWarning(prevIdx) {
@@ -1475,9 +1477,11 @@ function triggerSequenceJumpWarning(prevIdx) {
   const ui = getShellUi();
   const label = ui.tabs?.[nextRecommended?.id] || nextRecommended?.label || "the next step";
   const msg = `Hold on! Jumping ahead out of sequence lowers your 20% sequence score — try "${label}" first!`;
+  soundEngine.ensureContext();
   soundEngine.playGentleMiss();
+  soundEngine.speak(msg);
   showSessionToast(msg, true);
-  window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: msg, target: "stu_subtab_bar" } }));
+  window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", { detail: { text: msg, target: "stu_subtab_bar", alreadySpoken: true } }));
 }
 
 function renderNavigation() {
@@ -1810,7 +1814,7 @@ function openTab(tabId, { fromBoot = false } = {}) {
     sendCheckpoint();
   }
   if (jumpedAhead) {
-    setTimeout(() => triggerSequenceJumpWarning(prevIdx), 120);
+    triggerSequenceJumpWarning(prevIdx);
   }
 
   const stageEl = document.getElementById("tabStage");
