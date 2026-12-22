@@ -519,6 +519,7 @@ function renderPopSyllables(v) {
   const playAllBtn = document.getElementById("popPlayAllSylBtn");
   const replaySylBtn = document.getElementById("popReplaySylBtn");
 
+  popActiveSylIdx = -1;
   if (tray) tray.classList.add("hidden");
   if (pDetail) pDetail.classList.add("hidden");
 
@@ -531,6 +532,63 @@ function renderPopSyllables(v) {
   }
 
   sec.classList.remove("hidden");
+
+  const renderPhonemesForSyllable = (syl) => {
+    const phonemes = Array.isArray(syl?.phonemes) ? syl.phonemes : [];
+    if (!tray || !pRow || !phonemes.length) {
+      if (tray) tray.classList.add("hidden");
+      return;
+    }
+    tray.classList.remove("hidden");
+    if (pDetail) {
+      pDetail.classList.add("hidden");
+      pDetail.innerHTML = "";
+    }
+    if (pHead) {
+      pHead.innerHTML = `<span class="uppercase">Phonemes in</span> <span class="ipa-font normal-case text-sm text-amber-100 font-bold tracking-normal">&ldquo;${esc(syl.ipa || syl.spokenText || "")}&rdquo;</span> <span class="uppercase">&middot; Tap Each Sound</span>`;
+    }
+    pRow.innerHTML = phonemes.map((ph, pi) => {
+      const sym = ph.symbol || ph.ipa || ph.id || ph.grapheme || "?";
+      return `<button type="button" data-ph-idx="${pi}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold border border-amber-300/45 bg-amber-500/18 hover:bg-amber-500/35 text-amber-100 transition cursor-pointer"><span class="text-xs opacity-80">🔊</span><span>/${esc(sym)}/</span></button>`;
+    }).join("");
+    pRow.querySelectorAll("[data-ph-idx]").forEach((pb) => {
+      pb.onclick = () => {
+        const ph = phonemes[Number(pb.dataset.phIdx)];
+        if (!ph) return;
+        soundEngine.ensureContext();
+        pRow.querySelectorAll("[data-ph-idx]").forEach((b) => {
+          b.classList.remove("ring-2", "ring-amber-300", "bg-amber-500/45", "text-white");
+        });
+        pb.classList.add("ring-2", "ring-amber-300", "bg-amber-500/45", "text-white");
+        if (ph.audioUrl) {
+          soundEngine.playAudioOrSpeak(ph.audioUrl, ph.symbol || ph.id || "");
+        } else {
+          soundEngine.playAudioOrSpeak(null, ph.spokenText || ph.exampleWord || ph.symbol || "");
+        }
+        if (pDetail) {
+          const cleanTitle = String(ph.title || ph.symbol || "").replace(/^[a-zæɑɒɔəɛɜɪʊʌθðʃʒŋɡːʳ]+\s*-\s*/i, "");
+          const desc = ph.description || ph.tip || "";
+          const catBadge = ph.category ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-amber-400/20 border border-amber-300/40 text-amber-100">${esc(ph.category)}</span>` : "";
+          pDetail.classList.remove("hidden");
+          pDetail.innerHTML = `
+            <div class="flex items-center gap-2 flex-wrap">
+              <strong class="ipa-font text-amber-200">/${esc(ph.symbol || ph.id || "")}/</strong>
+              ${catBadge}
+              <span class="text-white font-semibold">${esc(cleanTitle)}</span>
+            </div>
+            ${desc ? `<p class="mt-1 text-xs text-slate-300 leading-relaxed">${esc(desc)}</p>` : ""}
+          `;
+        }
+      };
+    });
+    if (replaySylBtn) {
+      replaySylBtn.onclick = () => {
+        soundEngine.ensureContext();
+        soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
+      };
+    }
+  };
+
   const renderChips = () => {
     row.innerHTML = tree.map((syl, idx) => {
       const label = syl.spokenText || syl.ipa || syl.syllable || `S${idx + 1}`;
@@ -540,6 +598,7 @@ function renderPopSyllables(v) {
 
     row.querySelectorAll("[data-syl-idx]").forEach((btn) => {
       btn.onclick = () => {
+        clearSylSeq();
         const sIdx = Number(btn.dataset.sylIdx);
         const syl = tree[sIdx];
         if (!syl) return;
@@ -547,40 +606,15 @@ function renderPopSyllables(v) {
         renderChips();
         soundEngine.ensureContext();
         soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
-
-        const phonemes = Array.isArray(syl.phonemes) ? syl.phonemes : [];
-        if (tray && pRow && phonemes.length) {
-          tray.classList.remove("hidden");
-          if (pHead) pHead.textContent = `Phonemes for /${syl.ipa || syl.spokenText || ""}/ · Tap Each Sound`;
-          pRow.innerHTML = phonemes.map((ph, pi) => {
-            const sym = ph.symbol || ph.ipa || ph.grapheme || "?";
-            return `<button type="button" data-ph-idx="${pi}" class="px-3 py-1 rounded-xl border border-amber-300/40 bg-amber-400/15 hover:bg-amber-400/25 text-amber-100 text-sm font-semibold transition">/${esc(sym)}/</button>`;
-          }).join("");
-          pRow.querySelectorAll("[data-ph-idx]").forEach((pb) => {
-            pb.onclick = () => {
-              const ph = phonemes[Number(pb.dataset.phIdx)];
-              if (!ph) return;
-              soundEngine.ensureContext();
-              soundEngine.playAudioOrSpeak(ph.audioUrl || null, ph.spokenText || ph.exampleWord || ph.symbol || "");
-              if (pDetail) {
-                pDetail.classList.remove("hidden");
-                pDetail.textContent = `${ph.symbol ? `/${ph.symbol}/` : ""}${ph.tip ? ` — ${ph.tip}` : ""}${ph.exampleWord ? ` (e.g. "${ph.exampleWord}")` : ""}`;
-              }
-            };
-          });
-          if (replaySylBtn) {
-            replaySylBtn.onclick = () => {
-              soundEngine.ensureContext();
-              soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
-            };
-          }
-        } else if (tray) {
-          tray.classList.add("hidden");
-        }
+        renderPhonemesForSyllable(syl);
       };
     });
   };
+
+  // Auto-select first syllable on open so the Phonemes section is immediately visible without an extra hidden click!
+  popActiveSylIdx = 0;
   renderChips();
+  renderPhonemesForSyllable(tree[0]);
 
   if (playAllBtn) {
     playAllBtn.onclick = () => {
@@ -589,13 +623,12 @@ function renderPopSyllables(v) {
       let idx = 0;
       const step = () => {
         if (idx >= tree.length) {
-          popActiveSylIdx = -1;
-          renderChips();
           return;
         }
         popActiveSylIdx = idx;
         renderChips();
         const syl = tree[idx];
+        renderPhonemesForSyllable(syl);
         soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
         idx++;
         popSylSeqTimer = setTimeout(step, 700);
