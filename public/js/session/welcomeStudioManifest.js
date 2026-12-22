@@ -15,13 +15,13 @@ export const STUDIO_CAST_MANIFEST = {
       id: "gb-candid-banner-01",
       culture: "en-GB",
       label: "British Studio Hosts — Candid Banner Reveal",
-      startPosterUrl: "/assets/studio/welcome_gb_banner_start.jpg",
-      endPosterUrl: "/assets/studio/welcome_gb_banner_end.jpg",
+      startPosterUrl: "/assets/studio/welcome_gb_banner_start.webp",
+      endPosterUrl: "/assets/studio/welcome_gb_banner_end.webp",
       introVideoUrl: "/assets/studio/welcome_gb_banner_intro.mp4",
       loopVideoUrl: "/assets/studio/welcome_gb_banner_loop.mp4",
       introDurationSec: 6.0,
       revealAtSec: 3.9,
-      // Safe inner rectangle inside the matte-gold trim of welcome_gb_banner_end.jpg (16:9)
+      // Safe inner rectangle inside the matte-gold trim of welcome_gb_banner_end.webp (16:9)
       bannerBox: {
         leftPct: 33.4,
         topPct: 58.2,

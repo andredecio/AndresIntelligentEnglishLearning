@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/tailwind.compiled.css?v=v100" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -26,7 +26,7 @@
     /* CEFR-Demarcated Marble Backdrop Layer (A1-A2 Teal Mist, B1-B2 Electric Cobalt, C1-C2 Obsidian Gold) */
     #cefrMarbleLayer {
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background-image: url("/assets/marble-electric-cobalt-veins.jpg");
+      background-image: url("/assets/marble-electric-cobalt-veins.webp");
       background-size: cover; background-position: center;
       opacity: 0.26;
       filter: saturate(1.12) contrast(1.06);
@@ -61,7 +61,7 @@
 
     /* Brushed-Gold Carrara Medallion Surround for Focal Orbs (Play Welcome & Voice Quiz Mic) */
     .medallion-orb {
-      background-image: linear-gradient(180deg, rgba(6, 10, 22, 0.42), rgba(6, 10, 22, 0.52)), url("/assets/button-surround-gold-medallion.jpg");
+      background-image: linear-gradient(180deg, rgba(6, 10, 22, 0.42), rgba(6, 10, 22, 0.52)), url("/assets/button-surround-gold-medallion.webp");
       background-size: 146% 146%;
       background-position: center;
       border: 2px solid rgba(253, 230, 138, 0.72);
@@ -74,7 +74,7 @@
 
     /* Carved Teal-Sapphire & Gold Marble Tile Accent (3D Flashcard backs & stone tiles) */
     .stone-tile-card {
-      background-image: linear-gradient(155deg, rgba(8, 14, 30, 0.76), rgba(11, 22, 46, 0.72)), url("/assets/tile-teal-sapphire-gold-marble.jpg");
+      background-image: linear-gradient(155deg, rgba(8, 14, 30, 0.76), rgba(11, 22, 46, 0.72)), url("/assets/tile-teal-sapphire-gold-marble.webp");
       background-size: 185% 185%;
       border: 1px solid rgba(253, 230, 138, 0.38);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 38px rgba(3, 6, 18, 0.52);
@@ -378,7 +378,7 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start">
         <!-- Large Hero Illustration (Framed in Black & Gold Prestige Marble) -->
         <div class="md:col-span-5 lg:col-span-5 flex flex-col items-center justify-center gap-3">
-          <div class="pop-marble-wrap w-56 sm:w-72 md:w-full max-w-[320px] md:max-w-none rounded-3xl p-2.5 sm:p-4 border border-amber-300/35 shadow-2xl" style="background-image:url('/assets/marble-black-gold-prestige.jpg'); background-size:cover; background-position:center;">
+          <div class="pop-marble-wrap w-56 sm:w-72 md:w-full max-w-[320px] md:max-w-none rounded-3xl p-2.5 sm:p-4 border border-amber-300/35 shadow-2xl" style="background-image:url('/assets/marble-black-gold-prestige.webp'); background-size:cover; background-position:center;">
             <div id="popArt" class="w-full aspect-square rounded-2xl bg-slate-950 border border-amber-200/35 overflow-hidden flex items-center justify-center shadow-inner"></div>
           </div>
 

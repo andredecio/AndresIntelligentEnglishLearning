@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye1" />
   <script defer src="/js/brandEyeBlink.js?v=eye4"></script>
   <script defer src="/js/teacherUiI18n.js?v=ti18n1"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/tailwind.compiled.css?v=v100" />
   <link rel="stylesheet" href="css/LessonBuilderModal.css?v=genie4" />
   <style>
     body {
@@ -24,7 +24,7 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-image: url("assets/marble-streaky-gold.jpg");
+      background-image: url("assets/marble-streaky-gold.webp");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -227,7 +227,9 @@
   <script type="module">
     import { LessonBuilderModal } from "./js/LessonBuilderModal.js?v=wallet26";
     import { bindHelpMeButton, setGuideContext, resumeGuideIfOpen } from "./js/guideBridge.js?v=avatar13";
+    import { initAiLearningOpsBridge } from "./js/telemetryBridge.js";
 
+    initAiLearningOpsBridge();
     setGuideContext({ screen: "hub", summary: "Launch Hub" });
     bindHelpMeButton(document.getElementById("hubHelpMeBtn"));
     resumeGuideIfOpen();

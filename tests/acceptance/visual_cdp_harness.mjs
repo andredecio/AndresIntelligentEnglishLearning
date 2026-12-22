@@ -74,7 +74,7 @@ function buildMockPayload(level) {
             { pos: "noun", definition: "The bright star in the daytime sky.", example: "The sun is bright.", isPrimary: true },
             { pos: "noun", definition: "Light and warmth from the sun.", example: "Sit in the sun." }
           ],
-          imageUrl: "/assets/marble-streaky-gold.jpg",
+          imageUrl: "/assets/marble-streaky-gold.webp",
           audioUrl: null,
           syllableTree: [{ id: "sʌn", ipa: "sʌn", audioUrl: null, phonemes: [{ id: "s", symbol: "s" }, { id: "ʌ", symbol: "ʌ" }, { id: "n", symbol: "n" }] }]
         },
@@ -92,7 +92,7 @@ function buildMockPayload(level) {
             { pos: "noun", definition: "Printed pages you read.", example: "Open your book.", isPrimary: true },
             { pos: "verb", definition: "To reserve a seat or room.", example: "Book a table." }
           ],
-          imageUrl: "/assets/marble-clean.jpg",
+          imageUrl: "/assets/marble-clean.webp",
           audioUrl: null,
           syllableTree: [{ id: "bʊk", ipa: "bʊk", audioUrl: null, phonemes: [{ id: "b", symbol: "b" }, { id: "ʊ", symbol: "ʊ" }, { id: "k", symbol: "k" }] }]
         },
@@ -110,7 +110,7 @@ function buildMockPayload(level) {
             { pos: "noun", definition: "Clear liquid for drinking and washing.", example: "Cold water tastes good.", isPrimary: true },
             { pos: "verb", definition: "To pour water on plants.", example: "Water the flowers." }
           ],
-          imageUrl: "/assets/marble-abyssal-teal-mist.jpg",
+          imageUrl: "/assets/marble-abyssal-teal-mist.webp",
           audioUrl: null,
           syllableTree: [{ id: "ˈwɔː", ipa: "wɔː", audioUrl: null, phonemes: [{ id: "w", symbol: "w" }, { id: "ɔː", symbol: "ɔː" }] }]
         }
@@ -130,7 +130,7 @@ function buildMockPayload(level) {
             { pos: "noun", definition: "A portable lamp with a protective glass frame.", example: "We hung a paper lantern by the door.", isPrimary: true },
             { pos: "noun", definition: "A windowed tower on top of a dome.", example: "Sunlight poured through the dome lantern." }
           ],
-          imageUrl: "/assets/marble-streaky-gold.jpg",
+          imageUrl: "/assets/marble-streaky-gold.webp",
           audioUrl: null,
           syllableTree: [
             { id: "ˈlæn", ipa: "læn", audioUrl: null, phonemes: [{ id: "l", symbol: "l" }, { id: "æ", symbol: "æ" }, { id: "n", symbol: "n" }] },
@@ -151,7 +151,7 @@ function buildMockPayload(level) {
             { pos: "adjective", definition: "Able to bounce back emotionally or practically from hardship.", example: "She stayed resilient during exams.", isPrimary: true },
             { pos: "adjective", definition: "Springing back into shape after bending.", example: "The bamboo bridge is resilient." }
           ],
-          imageUrl: "/assets/marble-electric-cobalt-veins.jpg",
+          imageUrl: "/assets/marble-electric-cobalt-veins.webp",
           audioUrl: null,
           syllableTree: [
             { id: "rɪ", ipa: "rɪ", audioUrl: null, phonemes: [{ id: "r", symbol: "r" }, { id: "ɪ", symbol: "ɪ" }] },
@@ -172,7 +172,7 @@ function buildMockPayload(level) {
             { pos: "noun", definition: "The line where land or sea appears to meet the sky.", example: "Look toward the eastern horizon.", isPrimary: true },
             { pos: "noun", definition: "The limit of a person's knowledge or experience.", example: "Reading widens your horizons." }
           ],
-          imageUrl: "/assets/marble-abyssal-teal-mist.jpg",
+          imageUrl: "/assets/marble-abyssal-teal-mist.webp",
           audioUrl: null,
           syllableTree: [{ id: "hə", ipa: "hə", audioUrl: null, phonemes: [{ id: "h", symbol: "h" }, { id: "ə", symbol: "ə" }] }]
         }
@@ -205,7 +205,7 @@ function buildMockPayload(level) {
       "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"
     ],
     evocation: {
-      studioBackdropUrl: "/assets/evocation-teachers-default.jpg",
+      studioBackdropUrl: "/assets/evocation-teachers-default.webp",
       presenterClipIndex: 0,
       welcomeAudioUrl: null,
       welcomeScript: isA0 ? "Hello! Look at the sun and water." : "Welcome to our studio journey across the horizon."

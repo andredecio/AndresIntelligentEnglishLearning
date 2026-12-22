@@ -1,5 +1,7 @@
 // public/js/telemetryBridge.js
-// Fail-open Client Telemetry & Runtime Flag Bridge strictly conforming to events/v1 & ops/v1 contracts.
+// Fail-open Client Telemetry, PME Ops SDK & Runtime Flag Bridge strictly conforming to events/v1 & ops/v1 contracts.
+
+import { initPmeClient } from "./pme-client.js";
 
 export const DEFAULT_RUNTIME_FLAGS = {
   wordClearingEnabled: true,
@@ -156,5 +158,37 @@ export async function reportClientOpsIncident(category, message, {
     return { sent: Boolean(res?.ok) };
   } catch (_) {
     return { sent: false, failedOpen: true };
+  }
+}
+
+let _pmeClientSingleton = null;
+
+/**
+ * W5-V1 Border Contract 2 Wiring: Initialize fail-safe PME client SDK (<= 15 KB)
+ * Guarantees zero uncaught errors and 100% uptime even when PME endpoints are unset or offline.
+ */
+export function initAiLearningOpsBridge({
+  endpoint = (typeof window !== "undefined" && window.AI_LEARNING_OPS_URL) || "",
+  reportEndpoint = (typeof window !== "undefined" && window.AI_LEARNING_OPS_REPORT_URL) || "",
+  flagsUrl = "/assets/cdn/runtime-flags.json",
+  appVersion = "v1.0.0",
+  autoHook = true
+} = {}) {
+  if (_pmeClientSingleton) return _pmeClientSingleton;
+  try {
+    _pmeClientSingleton = initPmeClient({
+      tenantId: "ai-learning",
+      appVersion,
+      endpoint,
+      reportEndpoint,
+      flagsUrl,
+      autoHook
+    });
+    if (typeof window !== "undefined") {
+      window.__aiLearningPme = _pmeClientSingleton;
+    }
+    return _pmeClientSingleton;
+  } catch (_) {
+    return null;
   }
 }

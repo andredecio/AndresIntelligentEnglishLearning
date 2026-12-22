@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye1" />
   <script defer src="/js/brandEyeBlink.js?v=eye4"></script>
   <script defer src="/js/teacherUiI18n.js?v=ti18n1"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/tailwind.compiled.css?v=v100" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link rel="stylesheet" href="css/LessonBuilderModal.css?v=genie4" />
   <style>
@@ -156,7 +156,7 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-image: url("assets/marble-clean.jpg");
+      background-image: url("assets/marble-clean.webp");
       background-size: cover;
       background-position: center;
       opacity: 0.30;
@@ -182,7 +182,7 @@
       backdrop-filter: blur(10px);
     }
     .drawer-stone-banner {
-      background-image: linear-gradient(135deg, rgba(8, 14, 30, 0.72), rgba(15, 28, 54, 0.62)), url("assets/tile-teal-sapphire-gold-marble.jpg");
+      background-image: linear-gradient(135deg, rgba(8, 14, 30, 0.72), rgba(15, 28, 54, 0.62)), url("assets/tile-teal-sapphire-gold-marble.webp");
       background-size: cover;
       background-position: center;
       border: 1px solid rgba(253, 230, 138, 0.28);
@@ -532,5 +532,9 @@
     })();
   </script>
   <script type="module" src="js/ModuleContent_Studio.js?v=rework37"></script>
+  <script type="module">
+    import { initAiLearningOpsBridge } from "./js/telemetryBridge.js";
+    initAiLearningOpsBridge();
+  </script>
 </body>
 </html>

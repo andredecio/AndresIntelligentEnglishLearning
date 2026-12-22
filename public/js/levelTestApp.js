@@ -12,7 +12,10 @@ import {
   storePendingPlacement,
   savePlacementProfileToServer
 } from "./profileOnboarding.js";
+import { initAiLearningOpsBridge, emitTelemetryEvent } from "./telemetryBridge.js";
 import { auth, observeAuthState } from "../firebase-services.js";
+
+initAiLearningOpsBridge();
 
 const LEVEL_DESCRIPTIONS = {
   A0: "Pre-Beginner Foundation — Start with everyday concrete words, pictures, and short step-by-step phrases.",
@@ -224,6 +227,17 @@ async function renderResult() {
     marketingConsent: state.marketingConsent,
     email: state.email || null
   });
+
+  emitTelemetryEvent("placement_completed", {
+    overall: profile.overall,
+    vocab: profile.vocab,
+    grammar: profile.grammar,
+    readingListening: profile.readingListening,
+    referredBy: state.referrerId || null
+  }, {
+    actor: { email: state.email || undefined, uid: state.currentUser?.uid || undefined },
+    consent: { emailMarketing: Boolean(state.marketingConsent) }
+  }).catch(() => {});
 
   if (state.currentUser) {
     try {

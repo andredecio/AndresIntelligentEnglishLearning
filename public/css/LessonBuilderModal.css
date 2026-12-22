@@ -51,7 +51,7 @@
 .lbm-forest-bg {
   position: absolute;
   inset: 0;
-  background-image: url("/assets/marble-streaky-gold.jpg");
+  background-image: url("/assets/marble-streaky-gold.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -711,7 +711,7 @@
   height: 82px;
   border-radius: 50%;
   padding: 4px;
-  background-image: linear-gradient(155deg, rgba(8, 14, 30, 0.32), rgba(8, 14, 30, 0.45)), url("/assets/button-surround-gold-medallion.jpg");
+  background-image: linear-gradient(155deg, rgba(8, 14, 30, 0.32), rgba(8, 14, 30, 0.45)), url("/assets/button-surround-gold-medallion.webp");
   background-size: 150% 150%;
   background-position: center;
   border: 1.5px solid rgba(253, 230, 138, 0.78);
@@ -827,7 +827,7 @@
   width: min(100%, 640px);
   padding: 14px 20px;
   border-radius: 18px;
-  background-image: linear-gradient(145deg, rgba(9, 17, 40, 0.84), rgba(15, 29, 64, 0.78)), url("/assets/tile-teal-sapphire-gold-marble.jpg");
+  background-image: linear-gradient(145deg, rgba(9, 17, 40, 0.84), rgba(15, 29, 64, 0.78)), url("/assets/tile-teal-sapphire-gold-marble.webp");
   background-size: cover;
   background-position: center;
   border: 1px solid rgba(253, 230, 138, 0.38);

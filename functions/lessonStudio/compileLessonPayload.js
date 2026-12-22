@@ -402,7 +402,7 @@ async function ensureThemeStudioBackdrop(themeId, themeName, metricsTracker) {
     return backdropUrl;
   } catch (err) {
     functions.logger.warn("Theme backdrop JIT generation fallback to default studio:", err.message);
-    return "/assets/evocation-teachers-default.jpg";
+    return "/assets/evocation-teachers-default.webp";
   }
 }
 

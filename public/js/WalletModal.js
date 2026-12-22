@@ -75,7 +75,7 @@ export class WalletModal {
     const el = document.createElement("div");
     el.id = "aiWalletModalOverlay";
     el.className = "fixed inset-0 z-[10050] hidden items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-md";
-    el.innerHTML = `<div id="aiWalletModalBox" class="w-full max-w-2xl max-h-[94dvh] overflow-y-auto subtle-scroll rounded-3xl border border-sky-300/35 shadow-[0_28px_70px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.22)] p-5 sm:p-6 text-slate-100 space-y-4 relative" style="background-image:linear-gradient(150deg, rgba(6,13,34,0.72), rgba(10,22,52,0.64) 50%, rgba(5,10,26,0.78)), url('/assets/marble-electric-cobalt-veins.jpg'); background-size:cover; background-position:center; scrollbar-width:thin; scrollbar-color:rgba(148,163,184,0.32) transparent;"></div>`;
+    el.innerHTML = `<div id="aiWalletModalBox" class="w-full max-w-2xl max-h-[94dvh] overflow-y-auto subtle-scroll rounded-3xl border border-sky-300/35 shadow-[0_28px_70px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.22)] p-5 sm:p-6 text-slate-100 space-y-4 relative" style="background-image:linear-gradient(150deg, rgba(6,13,34,0.72), rgba(10,22,52,0.64) 50%, rgba(5,10,26,0.78)), url('/assets/marble-electric-cobalt-veins.webp'); background-size:cover; background-position:center; scrollbar-width:thin; scrollbar-color:rgba(148,163,184,0.32) transparent;"></div>`;
     el.addEventListener("click", (e) => {
       if (e.target === el) this.close();
     });

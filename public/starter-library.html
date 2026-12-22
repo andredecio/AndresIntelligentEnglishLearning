@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Starter Library (A0–C2) — AI Learning</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/tailwind.compiled.css?v=v100" />
   <script defer src="/js/brandEyeBlink.js"></script>
 </head>
 <body class="min-h-[100dvh] bg-slate-950 text-slate-100 antialiased">
@@ -51,7 +51,10 @@
   </div>
 
   <script type="module">
+    import { initAiLearningOpsBridge, emitTelemetryEvent } from "/js/telemetryBridge.js";
     window.initBrandEyeBlink?.();
+    initAiLearningOpsBridge();
+    emitTelemetryEvent("showcase_opened", { surface: "starter_library" }).catch(() => {});
 
     const BADGE_STYLE = {
       A0: "border-sky-300/40 bg-sky-500/15 text-sky-200",

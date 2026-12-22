@@ -13,7 +13,9 @@ import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab24";
 import { createGameRenderers } from "./tabsGames.js?v=vocab29";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide10";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
-import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent } from "../telemetryBridge.js";
+import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
+
+initAiLearningOpsBridge();
 
 const STUDENT_LANG_KEY = "aiLearning_studentLang";
 const STU_LOCALE_KEY = "aiLearning_stuGuideLocale";
@@ -313,13 +315,13 @@ function applyCefrMarbleTheme(cefrLevel) {
   if (!layer) return;
   const lvl = String(cefrLevel || "B1").toUpperCase();
   if (lvl === "A0" || lvl === "A1" || lvl === "A2") {
-    layer.style.backgroundImage = 'url("/assets/marble-abyssal-teal-mist.jpg")';
+    layer.style.backgroundImage = 'url("/assets/marble-abyssal-teal-mist.webp")';
     layer.style.opacity = "0.32";
   } else if (lvl === "C1" || lvl === "C2") {
-    layer.style.backgroundImage = 'url("/assets/marble-black-gold-prestige.jpg")';
+    layer.style.backgroundImage = 'url("/assets/marble-black-gold-prestige.webp")';
     layer.style.opacity = "0.30";
   } else {
-    layer.style.backgroundImage = 'url("/assets/marble-electric-cobalt-veins.jpg")';
+    layer.style.backgroundImage = 'url("/assets/marble-electric-cobalt-veins.webp")';
     layer.style.opacity = "0.28";
   }
 }

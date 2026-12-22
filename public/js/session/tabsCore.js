@@ -73,7 +73,7 @@ export function createCoreRenderers(ctx) {
       let videoFailed = false;
       const ev = payload.evocation || {};
       const studioClip = pickWelcomeStudioClip({ preferredCulture: ev.studioCulture || payload.studioCulture || null });
-      const fallbackBackdropUrl = ev.studioBackdropUrl || "/assets/evocation-teachers-default.jpg";
+      const fallbackBackdropUrl = ev.studioBackdropUrl || "/assets/evocation-teachers-default.webp";
       const welcomeScript =
         ev.welcomeScript ||
         `Welcome! Today's theme is ${payload.THEME || "English Discovery"}, and our learning point is ${payload.learningPointName || "Core Expression"}. Let's begin.`;
@@ -133,7 +133,7 @@ export function createCoreRenderers(ctx) {
       } else {
         stageEl.innerHTML = `
           <div class="glide-in relative w-full h-[calc(100vh-195px)] min-h-[430px] max-h-[760px] rounded-3xl bg-slate-950 overflow-hidden">
-            <img id="evocImg" src="${esc(fallbackBackdropUrl)}" onerror="this.onerror=null;this.src='/assets/evocation-teachers-default.jpg';" alt="Lesson Evocation Studio" class="w-full h-full object-cover object-top sm:object-center ken-burns opacity-95" />
+            <img id="evocImg" src="${esc(fallbackBackdropUrl)}" onerror="this.onerror=null;this.src='/assets/evocation-teachers-default.webp';" alt="Lesson Evocation Studio" class="w-full h-full object-cover object-top sm:object-center ken-burns opacity-95" />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/18 to-slate-950/42 pointer-events-none"></div>
             <canvas id="evocBokehCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 

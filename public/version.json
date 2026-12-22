@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "ops/v1",
+  "tenantId": "ai-learning",
+  "version": "v1.0.0-preview.1",
+  "commitSha": "10a490f",
+  "gitTag": "v1.0.0-preview.1",
+  "deployedAt": "2026-12-22T21:11:00Z",
+  "channel": "preview",
+  "changelog": [
+    "Wave 0 Border Contracts (events/v1, ops/v1, domain-email/v1) and Secret Guard CI",
+    "Wave 1 v1.0.0 feature-complete preview: Layer-3 fixes, A0-C2 calibration, 17 Studio tweaks, Placement Test & Starter Library, 80/20 Auto-Grading, Magazine Exports, Profit-Share Ledger, Section 6D",
+    "Wave 2 W5-V1/W5-V2: fail-safe pme-client.js wiring, pre-compiled static Tailwind CSS (54.2 KB), and WebP asset optimization"
+  ]
+}

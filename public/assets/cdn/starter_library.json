@@ -18,7 +18,7 @@
       "enabledTabs": ["first", "b_meaning", "transform", "c_prac_form", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
       "evocation": {
         "welcomeScript": "Hello! Today we visit Maya at home. Listen, tap words, and learn step by step.",
-        "studioBackdropUrl": "/assets/evocation-teachers-default.jpg"
+        "studioBackdropUrl": "/assets/evocation-teachers-default.webp"
       },
       "formSection": { "profile": "grammar_tense", "headline": "Subject + is / has", "views": [] },
       "meaningSection": {
@@ -149,7 +149,7 @@
         "After breakfast, Lina takes a quiet bus across town to visit her grandmother. They sit together in the garden and share sweet fruit."
       ],
       "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
-      "evocation": { "welcomeScript": "Welcome! Today we follow Lina's Sunday routine. Notice verbs that show regular habits.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "evocation": { "welcomeScript": "Welcome! Today we follow Lina's Sunday routine. Notice verbs that show regular habits.", "studioBackdropUrl": "/assets/evocation-teachers-default.webp" },
       "formSection": {
         "profile": "grammar_tense",
         "headline": "Present Simple: I walk vs. She walks",
@@ -243,7 +243,7 @@
         "Although the museum's upper gallery is closed for repairs until Friday, visitors can still wander through the sculpture garden free of charge and sketch beside old olive trees."
       ],
       "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
-      "evocation": { "welcomeScript": "Welcome! Notice how we compare two routes and balance good news with a small obstacle using 'although'.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "evocation": { "welcomeScript": "Welcome! Notice how we compare two routes and balance good news with a small obstacle using 'although'.", "studioBackdropUrl": "/assets/evocation-teachers-default.webp" },
       "formSection": {
         "profile": "grammar_syntax",
         "headline": "Contrast & Comparison Blueprint",
@@ -336,7 +336,7 @@
         "If more companies designed strict log-off rules, employees would protect their rest, reduce burnout, and spend genuine energy on hobbies, exercise, and local community projects."
       ],
       "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
-      "evocation": { "welcomeScript": "Welcome! Today we explore work-life balance and use the second conditional to imagine healthier workplace habits.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "evocation": { "welcomeScript": "Welcome! Today we explore work-life balance and use the second conditional to imagine healthier workplace habits.", "studioBackdropUrl": "/assets/evocation-teachers-default.webp" },
       "formSection": {
         "profile": "grammar_tense",
         "headline": "Second Conditional: If + Past Simple, would + base verb",
@@ -428,7 +428,7 @@
         "Not only did independent community newsletters regain reader trust, but they also demonstrated that lucid journalism can thrive without manipulative clickbait."
       ],
       "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
-      "evocation": { "welcomeScript": "Welcome! Today we examine attention-driven media and practise formal negative inversion such as 'Not only did…'.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "evocation": { "welcomeScript": "Welcome! Today we examine attention-driven media and practise formal negative inversion such as 'Not only did…'.", "studioBackdropUrl": "/assets/evocation-teachers-default.webp" },
       "formSection": {
         "profile": "grammar_syntax",
         "headline": "Negative Inversion Blueprint",
@@ -520,7 +520,7 @@
         "Should municipal planners incorporate those passive-cooling geometries into contemporary housing, urban districts could curb peak electricity demand without exacerbating heat-island stress."
       ],
       "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
-      "evocation": { "welcomeScript": "Welcome! Explore passive climate design while mastering formal inverted conditionals with 'Should' and 'Were'.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "evocation": { "welcomeScript": "Welcome! Explore passive climate design while mastering formal inverted conditionals with 'Should' and 'Were'.", "studioBackdropUrl": "/assets/evocation-teachers-default.webp" },
       "formSection": {
         "profile": "grammar_syntax",
         "headline": "Formal Inverted Conditionals",
@@ -612,7 +612,7 @@
         "Be that as it may, a meticulous historian pairs statistical rigour with an urbane curiosity, treating marginalia not as trivia but as vital clues to everyday human agency."
       ],
       "enabledTabs": ["first", "a_form", "b_meaning", "transform", "c_prac_form", "d_prac_meaning", "e_reading", "f_listening", "g_comp", "k_gap_text", "l_true_false", "h_quiz", "i_gap_sent", "j_unscramble", "n_flashcards", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher", "m_wheel"],
-      "evocation": { "welcomeScript": "Welcome to C2 Mastery. Today we navigate archival paradoxes alongside refined concessive phrasing such as 'Be that as it may'.", "studioBackdropUrl": "/assets/evocation-teachers-default.jpg" },
+      "evocation": { "welcomeScript": "Welcome to C2 Mastery. Today we navigate archival paradoxes alongside refined concessive phrasing such as 'Be that as it may'.", "studioBackdropUrl": "/assets/evocation-teachers-default.webp" },
       "formSection": {
         "profile": "grammar_syntax",
         "headline": "Concessive Structures at C2",

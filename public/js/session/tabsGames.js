@@ -564,7 +564,7 @@ export function createGameRenderers(ctx) {
               return `
               <div class="flip-wrap group h-60 sm:h-64" data-flip="${i}">
                 <div class="flip-inner">
-                  <div class="flip-face rounded-3xl p-2.5 sm:p-3 border border-amber-300/35 shadow-2xl" style="background-image:url('/assets/marble-black-gold-prestige.jpg'); background-size:cover; background-position:${bgPos};">
+                  <div class="flip-face rounded-3xl p-2.5 sm:p-3 border border-amber-300/35 shadow-2xl" style="background-image:url('/assets/marble-black-gold-prestige.webp'); background-size:cover; background-position:${bgPos};">
                     <div class="relative w-full h-full rounded-2xl overflow-hidden bg-slate-950 border border-amber-200/35 shadow-inner">
                       ${v.imageUrl
                         ? `<img src="${esc(v.imageUrl)}" alt="${esc(v.word)}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />`
@@ -629,7 +629,7 @@ export function createGameRenderers(ctx) {
       stageEl.innerHTML = `
         <div class="glide-in max-w-6xl mx-auto px-1 sm:px-2 pt-2 sm:pt-3">
           <div class="flex flex-col lg:flex-row items-center gap-6 lg:gap-8">
-            <div class="p-4 sm:p-5 rounded-3xl shadow-2xl border border-amber-300/35 shrink-0 inline-flex items-center justify-center" style="background-image:url('/assets/marble-black-gold-prestige.jpg'); background-size:cover; background-position:center;">
+            <div class="p-4 sm:p-5 rounded-3xl shadow-2xl border border-amber-300/35 shrink-0 inline-flex items-center justify-center" style="background-image:url('/assets/marble-black-gold-prestige.webp'); background-size:cover; background-position:center;">
               <div id="llCueArt" class="rounded-2xl overflow-hidden bg-slate-950/80 border border-amber-200/35 shadow-inner flex items-center justify-center"></div>
             </div>
 
@@ -1273,11 +1273,11 @@ export function createGameRenderers(ctx) {
       const pool = seededShuffle(vocab, getRoomSeed("cipher"));
       if (!pool.length) return;
       const STAGES = {
-        calm: { poster: "/assets/splash-cipher-calm.jpg", video: "/assets/studio/splash_cipher_calm.mp4", loop: true, audioVol: 0, rate: 1.0, audioOnce: false },
-        worried: { poster: "/assets/splash-cipher-nervous.jpg", video: "/assets/studio/splash_cipher_worried.mp4", loop: true, audioVol: 0.42, rate: 1.05, audioOnce: true },
-        splash: { poster: "/assets/splash-cipher-soaked.jpg", video: "/assets/studio/splash_cipher_splash.mp4", loop: false, audioVol: 0.88, rate: 1.55, audioOnce: false, nextStage: "drenched" },
-        drenched: { poster: "/assets/splash-cipher-soaked.jpg", video: "/assets/studio/splash_cipher_drenched.mp4", loop: false, audioVol: 0.55, rate: 1.0, audioOnce: false },
-        saved: { poster: "/assets/splash-cipher-saved.jpg", video: "/assets/studio/splash_cipher_saved.mp4", loop: false, audioVol: 0.65, rate: 1.25, audioOnce: false }
+        calm: { poster: "/assets/splash-cipher-calm.webp", video: "/assets/studio/splash_cipher_calm.mp4", loop: true, audioVol: 0, rate: 1.0, audioOnce: false },
+        worried: { poster: "/assets/splash-cipher-nervous.webp", video: "/assets/studio/splash_cipher_worried.mp4", loop: true, audioVol: 0.42, rate: 1.05, audioOnce: true },
+        splash: { poster: "/assets/splash-cipher-soaked.webp", video: "/assets/studio/splash_cipher_splash.mp4", loop: false, audioVol: 0.88, rate: 1.55, audioOnce: false, nextStage: "drenched" },
+        drenched: { poster: "/assets/splash-cipher-soaked.webp", video: "/assets/studio/splash_cipher_drenched.mp4", loop: false, audioVol: 0.55, rate: 1.0, audioOnce: false },
+        saved: { poster: "/assets/splash-cipher-saved.webp", video: "/assets/studio/splash_cipher_saved.mp4", loop: false, audioVol: 0.65, rate: 1.25, audioOnce: false }
       };
 
       let wordIdx = 0, guessed = new Set(), misses = 0, activePhase = null, disposed = false;
