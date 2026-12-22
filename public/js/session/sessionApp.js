@@ -1606,7 +1606,7 @@ const COMPLETE_BADGE_LABELS = {
 
 // Randomized 5-style "AI Learning Sequence" 4-colour glowing end-boom (Blue, Turquoise, Orange, Yellow)
 // paired with 5 randomized joyful Concert-Hall Orchestral endings ($0.00, composite-only GPU animations)
-function celebrateActivityComplete({ silent = false } = {}) {
+function celebrateActivityComplete({ silent = false, badgeText = null } = {}) {
   if (!silent) {
     soundEngine.ensureContext();
     soundEngine.playActivityComplete();
@@ -1635,7 +1635,7 @@ function celebrateActivityComplete({ silent = false } = {}) {
 
   const badge = document.createElement("div");
   const lang = state.studentLang || "en";
-  badge.textContent = COMPLETE_BADGE_LABELS[lang] || COMPLETE_BADGE_LABELS.en;
+  badge.textContent = badgeText || COMPLETE_BADGE_LABELS[lang] || COMPLETE_BADGE_LABELS.en;
   badge.setAttribute("dir", "auto");
   badge.style.cssText =
     "position:absolute;top:14px;left:50%;transform:translateX(-50%) scale(0.92);padding:5px 16px;border-radius:9999px;" +
@@ -1809,6 +1809,7 @@ function openTab(tabId, { fromBoot = false } = {}) {
     state.maxUnlockedIdx = Math.max(state.maxUnlockedIdx, Math.min(state.activeTabs.length - 1, tabIdx + 1));
   }
 
+  const stageChangedForward = !fromBoot && !jumpedAhead && Boolean(prevStage) && tabObj.stage !== prevStage && nextIdx > prevIdx;
   if (!fromBoot && prevStage && tabObj.stage !== prevStage) {
     soundEngine.playStageMotif(tabObj.stage);
     sendCheckpoint();
@@ -1824,6 +1825,19 @@ function openTab(tabId, { fromBoot = false } = {}) {
   renderNavigation();
   if (allRenderers[tabObj.id]) allRenderers[tabObj.id]();
   syncStudentGuideContext();
+
+  // Fire the 4-colour AI Learning Sequence Rainbow Boom when completing a stage and stepping cleanly into the next stage!
+  if (stageChangedForward) {
+    if (!state.celebratedStages) state.celebratedStages = new Set();
+    if (!state.celebratedStages.has(prevStage)) {
+      state.celebratedStages.add(prevStage);
+      const ui = getShellUi();
+      const prevStageTitle = ui.stages?.[prevStage] || STAGE_META.find((s) => s.id === prevStage)?.title || "Stage";
+      requestAnimationFrame(() => {
+        celebrateActivityComplete({ silent: true, badgeText: `✦ ${prevStageTitle} Complete!` });
+      });
+    }
+  }
 }
 
 document.getElementById("prevTabBtn").onclick = () => {
