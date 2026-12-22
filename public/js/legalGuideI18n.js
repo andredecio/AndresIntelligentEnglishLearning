@@ -33,6 +33,14 @@
         navBack: "Back to Sign In",
         banner: "",
         sec6dTitle: "6D. Lesson URL Longevity, Cold Archive & Account Closure",
+        sec2bTitle: "2B. Creator Profit-Share, 2-Tier Referral & High Master Creator Programme",
+        sec2bItems: [
+          "Standard 2-Tier Profit-Share (10% Tier 1 + 1% Tier 2): Share your universal /level-test?ref=<yourUid> link to earn 10% of settled actual net profit (excluding pass-through AI/payment costs and promo credits) from direct invitees, plus 1% from Tier-2 invitees.",
+          "Vetted High Master Creators (50% Tier 1 + 1% Tier 2): Explicitly vetted educators/creators who meet the minimum-invited-users qualification agreement earn 50% Tier-1 net profit share plus 1% Tier 2.",
+          "Altruistic Give-$3 / Get-$3 Credits: New referred users receive a one-off $3.00 Welcome Credit on first settled top-up, and the referrer receives $3.00 in lesson credit.",
+          "Accrual Ledger, 14-Day Maturity & Payouts: Commissions mature after a 14-day refund safety window. Swap >= $1.00 instantly into Wallet Credits ($0 fee) or withdraw monthly via Stripe Connect Express (>= $25) or Wise (>= $50).",
+          "Zero Upfront Fees & 4-Layer Anti-Exploitation: Participation is 100% free and tied solely to real paid lesson usage. Self-referrals, duplicate accounts, alias/+tag tricks, disposable emails, and promo farming are blocked."
+        ],
         sec6dItems: [
           "Active Accounts: Lesson URLs and compiled CDN JSON remain live indefinitely while your Material Creator account is active — zero unexpected mid-semester link expiry.",
           "24-Month Cold Archive: Any lesson untouched for 24 consecutive months on an inactive $0-balance account may move to ultra-low-cost cold storage with a 30-day advance email notice prior to permanent purge.",
@@ -49,6 +57,14 @@
         navBack: "กลับไปหน้าเข้าสู่ระบบ",
         banner: "สรุปสำคัญ (ภาษาไทย): AI Learning ใช้กระเป๋าเงิน Pay-As-You-Go ไม่มีค่ารายเดือน หากปิดบัญชีจะมีระยะเวลาผ่อนผัน 30 วัน ลบข้อมูลส่วนบุคคลในวันที่ 30 เก็บหลักฐานบัญชีภาษี 6 ปีตามกฎหมายสหราชอาณาจักร และบทเรียนสาธารณะที่บันทึกถาวร (Eternalised) จะคงอยู่โดยไม่ระบุชื่อผู้สร้าง",
         sec6dTitle: "6D. อายุการใช้งานลิงก์บทเรียน การเก็บถาวร และการปิดบัญชี",
+        sec2bTitle: "2B. โปรแกรมแบ่งปันกำไรผู้สร้าง (Profit-Share 2 ระดับ) และ High Master Creator",
+        sec2bItems: [
+          "แบ่งปันกำไรมาตรฐาน 2 ระดับ (10% ระดับ 1 + 1% ระดับ 2): แชร์ลิงก์ /level-test?ref=<yourUid> เพื่อรับ 10% ของกำไรสุทธิจริงจากผู้ใช้ที่ชวนโดยตรง และ 1% จากระดับที่ 2 (ไม่รวมต้นทุน AI/Stripe และเครดิตฟรี)",
+          "High Master Creators ที่ผ่านการรับรอง (50% ระดับ 1 + 1% ระดับ 2): ผู้สร้างที่ผ่านการอนุมัติและเงื่อนไขจำนวนผู้ได้รับเชิญขั้นต่ำจะได้รับส่วนแบ่งกำไรสุทธิระดับ 1 สูงถึง 50% พร้อม 1% ระดับ 2",
+          "เครดิต Give-$3 / Get-$3: ผู้ใช้ใหม่ที่เติมเงินครั้งแรกผ่านลิงก์ของคุณจะได้รับเครดิตต้อนรับ $3.00 และผู้แนะนำได้รับเครดิตบทเรียน $3.00",
+          "ระยะเวลาตรวจสอบ 14 วันและการถอนเงิน: แลกเป็นเครดิตกระเป๋าเงินได้ทันทีตั้งแต่ $1.00 (ฟรีค่าธรรมเนียม) หรือถอนเงินสดรายเดือนผ่าน Stripe Connect Express (ขั้นต่ำ $25) หรือ Wise (ขั้นต่ำ $50)",
+          "ไม่มีค่าสมัครและระบบป้องกันการทุจริต 4 ชั้น: เข้าร่วมฟรี 100% รายได้มาจากการใช้งานจริงเท่านั้น ระบบบล็อกการชวนตัวเอง บัญชีซ้ำ อีเมลชั่วคราว และการใช้เครดิตฟรีเพื่อสร้างยอด"
+        ],
         sec6dItems: [
           "บัญชีที่ใช้งานอยู่: ลิงก์บทเรียนและข้อมูล CDN จะออนไลน์ตลอดไปตราบเท่าที่บัญชียังใช้งานอยู่",
           "การย้ายเข้าคลังเก็บเย็น (Cold Archive) 24 เดือน: บทเรียนที่ไม่มีการใช้งานติดต่อกัน 24 เดือนบนบัญชีที่ไม่เคลื่อนไหว (ยอดเงิน $0) จะได้รับอีเมลแจ้งเตือนล่วงหน้า 30 วันก่อนย้ายหรือลบ",
@@ -65,6 +81,14 @@
         navBack: "返回登录页",
         banner: "中文摘要：AI Learning 采用透明按需预付钱包（无月费）。第 6D 条明确规定：活跃账号的课程链接长期有效；闲置 24 个月将在提前 30 天邮件通知后归档；注销账号提供 30 天宽限期，第 30 天清除个人资料与私密课程，匿名税务账本按英国 HMRC 法律保留 6 年，永久化（Eternalised）公开课程将匿名保留。",
         sec6dTitle: "6D. 课程链接有效期、冷归档与账号注销政策",
+        sec2bTitle: "2B. 创作者两级利润分成（Profit-Share）与 High Master Creator 计划",
+        sec2bItems: [
+          "标准两级利润分成（一级 10% + 二级 1%）：分享专属链接 /level-test?ref=<yourUid>，即可获得直接邀请用户（一级）实际结算净利润的 10%，以及二级受邀用户净利润的 1%（不含 AI/支付通道成本及赠金）。",
+          "官方认证 High Master Creators（一级 50% + 二级 1%）：经平台审核批准并达成最低有效邀请协议的资深创作者与教育者，可享高达 50% 的一级净利润分成及 1% 二级分成。",
+          "互惠 Give-$3 / Get-$3 欢迎赠金：受邀新用户完成首次实付充值后可获 $3.00 欢迎赠金，推荐人同步获得 $3.00 课程额度。",
+          "14 天结算冷静期与提现门槛：佣金经 14 天退款安全期后生效；满 $1.00 可免费即时转为课程钱包余额，或满 $25（Stripe Connect Express）/ 满 $50（Wise）按月提现。",
+          "零入门费与 4 层防滥用风控：完全免费参与，收益严格来自真实付费课程消耗；系统自动拦截自我推荐、小号/邮箱别名套利、一次性邮箱及赠金刷单行为。"
+        ],
         sec6dItems: [
           "活跃账号：只要创作者账号保持活跃，已生成的课程链接与 CDN 数据将长期保持在线，绝不在学期中途失效。",
           "24 个月冷归档保护：对于余额为 $0 且连续 24 个月未使用的闲置课程，系统将在永久清理前 30 天发送邮件提前通知。",
@@ -81,6 +105,14 @@
         navBack: "العودة لتسجيل الدخول",
         banner: "ملخص بالعربية: تعمل منصة AI Learning بنظام المحفظة المدفوعة حسب الاستخدام دون اشتراك شهري. يوضح البند 6D استمرار روابط الدروس للنشطين، والأرشفة بعد 24 شهراً من الخمول مع إشعار قبل 30 يوماً، وفترة سماح 30 يوماً عند إغلاق الحساب قبل مسح البيانات الشخصية والاحتفاظ بالسجلات الضريبية المجهولة لمدة 6 سنوات.",
         sec6dTitle: "6D. استمرارية روابط الدروس والأرشفة وإغلاق الحساب",
+        sec2bTitle: "2B. برنامج مشاركة الأرباح من مستويين (Profit-Share) وبرنامج High Master Creator",
+        sec2bItems: [
+          "مشاركة الأرباح القياسية من مستويين (10% المستوى الأول + 1% المستوى الثاني): شارك رابطك /level-test?ref=<yourUid> لتربح 10% من صافي الربح الفعلي للمدعوين مباشرة و1% من المستوى الثاني (باستثناء تكاليف الذكاء الاصطناعي والرصيد الترويجي).",
+          "صناع المحتوى المعتمدون High Master Creators (50% المستوى الأول + 1% المستوى الثاني): يحصل المبدعون المعتمدون المستوفون لاتفاقية الحد الأدنى للدعوات على حصة 50% من صافي ربح المستوى الأول.",
+          "رصيد الترحيب المتبادل Give-$3 / Get-$3: يحصل المستخدم الجديد على رصيد ترحيب بقيمة $3.00 عند أول شحن مؤكد ويحصل المُحيل على $3.00 رصيد دروس.",
+          "فترة الأمان 14 يوماً وحدود السحب: يمكن تحويل الأرباح الناضجة ابتداءً من $1.00 فوراً لرصيد المحفظة دون رسوم، أو السحب شهرياً عبر Stripe Connect Express ($25+) أو Wise ($50+).",
+          "بدون رسوم اشتراك ومع حماية ضد الاستغلال من 4 طبقات: المشاركة مجانية 100% ومرتبطة فقط بالاستخدام المدفوع الفعلي، مع حظر الإحالة الذاتية والحسابات المكررة."
+        ],
         sec6dItems: [
           "الحسابات النشطة: تبقى روابط الدروس وبيانات CDN متاحة بشكل دائم طوال نشاط حساب منشئ المحتوى.",
           "الأرشفة الباردة بعد 24 شهراً: أي درس غير مستخدم لمدة 24 شهراً متتالية في حساب غير نشط برصيد $0 يُرسل بشأنه إشعار بريدي مسبق قبل 30 يوماً.",
@@ -261,6 +293,13 @@
       if (privLink && pack.navPrivacy) privLink.textContent = pack.navPrivacy;
       if (termsLink && pack.navTerms) termsLink.textContent = pack.navTerms;
       if (backLink && pack.navBack) backLink.textContent = pack.navBack;
+    }
+
+    const sec2bTitle = document.getElementById("sec2bHeading");
+    const sec2bList = document.getElementById("sec2bList");
+    if (sec2bTitle && pack.sec2bTitle) sec2bTitle.textContent = pack.sec2bTitle;
+    if (sec2bList && Array.isArray(pack.sec2bItems)) {
+      sec2bList.innerHTML = pack.sec2bItems.map((item) => `<li>${item}</li>`).join("");
     }
 
     const sec6dTitle = document.getElementById("sec6dHeading");
