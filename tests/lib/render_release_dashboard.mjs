@@ -208,6 +208,65 @@ export function renderReleaseDashboardHtml({
     .link-pill:hover { border-color: var(--blue); text-decoration: none; color: #fff; }
     details summary { cursor: pointer; font-size: 12px; color: var(--blue); font-weight: 600; }
     .hidden { display: none !important; }
+
+    /* Living Help Avatar (Clara / Oliver) — Single <video> decoder, zero frosted glass, 0% idle drain when closed */
+    .hub-guide-panel {
+      position: fixed; right: 20px; bottom: 20px; z-index: 900;
+      width: min(370px, calc(100vw - 24px));
+      border-radius: 22px; background: #0a1226;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 28px rgba(56, 189, 248, 0.16);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .hub-guide-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; background: #101b38; border-bottom: 1px solid var(--border);
+      cursor: grab; user-select: none;
+    }
+    .hub-guide-head:active { cursor: grabbing; }
+    .hub-guide-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #050914; overflow: hidden;
+    }
+    .hub-guide-stage img, .hub-guide-stage video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+    }
+    .hub-guide-stage video { opacity: 0; transition: opacity 0.22s ease; }
+    .hub-guide-badge {
+      position: absolute; left: 10px; bottom: 10px; z-index: 4;
+      padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(6, 11, 25, 0.88); border: 1px solid rgba(45, 212, 191, 0.55); color: #ccfbf1;
+    }
+    .hub-guide-body { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .hub-guide-step-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--turq); }
+    .hub-guide-title { margin: 0; font-size: 15px; font-weight: 700; color: #fff; }
+    .hub-guide-text { margin: 0; font-size: 13px; color: #dbeafe; line-height: 1.5; }
+    .hub-guide-faq { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hub-guide-faq button {
+      padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; cursor: pointer;
+    }
+    .hub-guide-faq button:hover { border-color: var(--blue); color: #fff; }
+    .hub-guide-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; border-top: 1px solid var(--border); }
+    .icon-btn {
+      width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); display: grid; place-items: center;
+      cursor: pointer; font-size: 13px; transition: transform 0.28s ease, border-color 0.16s ease;
+    }
+    .icon-btn:hover { border-color: var(--blue); }
+    .yinyang-rot { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hub-spotlight-active {
+      outline: 2.5px solid #facc15 !important;
+      outline-offset: 4px;
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.38) !important;
+      position: relative; z-index: 20;
+    }
+    .hub-pointer-arrow {
+      position: fixed; z-index: 950; pointer-events: none;
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 999px; background: #ef4444; color: #fff; font-size: 18px; font-weight: 900;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.72);
+      transition: left 0.3s ease, top 0.3s ease, opacity 0.2s ease;
+    }
   </style>
 </head>
 <body>
@@ -220,9 +279,14 @@ export function renderReleaseDashboardHtml({
           <p class="sub" id="hubSubtitle">${interactive ? "Live Interactive Hub (1-click test runner & real-time monitor)" : "Offline Snapshot Dashboard — double-click Open-Release-Hub.bat to run tests live"}</p>
         </div>
       </div>
-      <div id="verdictPill" class="verdict-pill">
-        <span class="dot"></span>
-        <span id="verdictText">${escHtml(verdictLabel)}</span>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button id="openHubGuideBtn" type="button" class="btn btn-blue" aria-label="Open Living Help Guide">
+          <span>✦</span><span>Help Guide</span>
+        </button>
+        <div id="verdictPill" class="verdict-pill">
+          <span class="dot"></span>
+          <span id="verdictText">${escHtml(verdictLabel)}</span>
+        </div>
       </div>
     </header>
 
@@ -257,7 +321,7 @@ export function renderReleaseDashboardHtml({
     <section id="kpiGrid" class="kpi-grid"></section>
 
     <section class="main-grid">
-      <div class="panel">
+      <div id="checksPanel" class="panel">
         <div class="panel-head">
           <h2 class="panel-title" id="checksHeading">Latest Release Checks</h2>
           <span id="checksMeta" class="chip">—</span>
@@ -266,7 +330,7 @@ export function renderReleaseDashboardHtml({
       </div>
 
       <aside class="side-stack">
-        <div class="panel">
+        <div id="pmePanel" class="panel">
           <div class="panel-head">
             <h2 class="panel-title">Problem Management Engine (PME)</h2>
             <span id="pmeStatusChip" class="chip chip-pass">Connected</span>
@@ -274,7 +338,7 @@ export function renderReleaseDashboardHtml({
           <div id="pmeBox" class="check-list"></div>
         </div>
 
-        <div class="panel">
+        <div id="qaRosterPanel" class="panel">
           <div class="panel-head">
             <h2 class="panel-title">Dedicated Multi-User QA Roster</h2>
             <span id="qaCountChip" class="chip">—</span>
@@ -282,7 +346,7 @@ export function renderReleaseDashboardHtml({
           <div id="qaRosterBox" class="check-list"></div>
         </div>
 
-        <div class="panel">
+        <div id="historyPanel" class="panel">
           <div class="panel-head">
             <h2 class="panel-title">Past Release Runs</h2>
             <span id="historyCountChip" class="chip">0 runs</span>
@@ -292,6 +356,51 @@ export function renderReleaseDashboardHtml({
       </aside>
     </section>
   </div>
+
+  <!-- Animated Spotlight Pointer Arrow -->
+  <div id="hubPointerArrow" class="hub-pointer-arrow hidden" aria-hidden="true">↓</div>
+
+  <!-- Living Help Avatar (Clara / Oliver) — Single Video Decoder, Zero Cost ($0.00) -->
+  <aside id="hubGuidePanel" class="hub-guide-panel hidden" role="dialog" aria-label="Release Hub Help Guide">
+    <div id="hubGuideDragHead" class="hub-guide-head">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:12px;font-weight:800;color:#7dd3fc;">✦ Living Guide</span>
+        <span id="hubGuideHostName" class="chip">Clara</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button id="hubGuideHostToggle" type="button" class="icon-btn" title="Switch host (Clara / Oliver)" aria-label="Switch host between Clara and Oliver">
+          <svg id="hubYinYangSvg" class="yinyang-rot" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+            <path d="M12 2 A10 10 0 0 1 12 22 A5 5 0 0 1 12 12 A5 5 0 0 0 12 2 Z" fill="#0f172a"/>
+            <circle cx="12" cy="7" r="1.6" fill="#0f172a"/>
+            <circle cx="12" cy="17" r="1.6" fill="#f8fafc"/>
+          </svg>
+        </button>
+        <button id="hubGuideVoiceToggle" type="button" class="icon-btn" title="Mute or unmute British voice" aria-label="Toggle voice narration">🔊</button>
+        <button id="hubGuideCloseBtn" type="button" class="icon-btn" title="Close guide" aria-label="Close Help Guide">✕</button>
+      </div>
+    </div>
+    <div class="hub-guide-stage">
+      <img id="hubGuidePoster" src="${interactive ? "/assets/studio/guide/female_poster.webp" : "../../public/assets/studio/guide/female_poster.webp"}" alt="Clara Guide Avatar" />
+      <video id="hubGuideVid" muted playsinline preload="none"></video>
+      <div id="hubGuideStatusBadge" class="hub-guide-badge">Ready to guide you</div>
+    </div>
+    <div class="hub-guide-body">
+      <div id="hubGuideStepTag" class="hub-guide-step-tag">Step 1 of 7</div>
+      <h3 id="hubGuideTitle" class="hub-guide-title">Welcome to Your Release Command Hub</h3>
+      <p id="hubGuideText" class="hub-guide-text"></p>
+      <div class="hub-guide-faq">
+        <button type="button" data-faq="which">Which button do I click?</button>
+        <button type="button" data-faq="red">What if a check turns red?</button>
+        <button type="button" data-faq="cost">Does this cost money?</button>
+      </div>
+      <div class="hub-guide-nav">
+        <button id="hubGuidePrevBtn" type="button" class="btn" style="padding:6px 12px;font-size:12px;">← Prev</button>
+        <button id="hubGuideReplayBtn" type="button" class="btn btn-blue" style="padding:6px 12px;font-size:12px;">🔊 Speak Again</button>
+        <button id="hubGuideNextBtn" type="button" class="btn btn-turq" style="padding:6px 12px;font-size:12px;">Next →</button>
+      </div>
+    </div>
+  </aside>
 
   <script>
     const STATE = ${initialStateJson};
@@ -463,6 +572,305 @@ export function renderReleaseDashboardHtml({
       document.getElementById("btnQaSeed")?.addEventListener("click", () => triggerAction("/api/hub/seed-qa", "Sync 6 Dedicated QA Accounts"));
       pollJob();
     }
+
+    // -------------------------------------------------------------------------
+    // LIVING HELP AVATAR (Clara / Oliver) — Guided Walkthrough + Spotlight + British Voice
+    // -------------------------------------------------------------------------
+    (() => {
+      const MEDIA_BASE = STATE.interactive ? "/assets/studio/guide" : "../../public/assets/studio/guide";
+      const STEPS = [
+        {
+          title: "Welcome to Your Command Hub",
+          target: "#verdictPill",
+          text: "Hello! Welcome to your AI Learning Release Command Hub. At the top right, you always see one clear verdict: green GO when everything is ship-ready, or red NO-GO if anything needs fixing before customers see it."
+        },
+        {
+          title: "Quick Check (Tier 0 · ~1 Minute · Free)",
+          target: "#btnTier0, .action-bar",
+          text: "Click Quick Check after any small code change. It runs locally at zero cost in about a minute, checking your billing math, profit margins, Word-Clearing grammar rules, YouTube sync, and security guardrails."
+        },
+        {
+          title: "Preview Test Drive (Tier 1 · ~4 Minutes)",
+          target: "#btnTier1, .action-bar",
+          text: "Click Preview Test Drive after any bigger update to your preview site. An automated browser visits all eleven pages on desktop, portrait phone, and landscape phone, tests Arabic right-to-left layout, and runs your Problem Management Engine Gatekeeper."
+        },
+        {
+          title: "Full Pre-Prod MOT (Tier 2)",
+          target: "#btnTier2, .action-bar",
+          text: "Before releasing to real paying customers, run the Full Pre-Prod MOT. It runs the strict production Gatekeeper and verifies your dedicated multi-user QA accounts are ready for financial and GDPR checks."
+        },
+        {
+          title: "Your Dedicated Multi-User QA Roster",
+          target: "#qaRosterPanel",
+          text: "Here are your six dedicated Email and Password test accounts, including a two-tier referral chain and a disposable GDPR test account, alongside your three real Google Classroom accounts. You never need to create extra Gmail accounts."
+        },
+        {
+          title: "Problem Management Engine (PME) Link",
+          target: "#pmePanel",
+          text: "This hub talks directly to your Problem Management Engine. If any check ever fails, an incident report is filed automatically and linked to the right fix-it runbook for Stripe, Classroom, or rollback."
+        },
+        {
+          title: "Inspecting Checks & Past History",
+          target: "#checksPanel",
+          text: "Every test card shows green for pass or red for fail with its exact timing. Click any past run on the right to compare releases over time, or expand any red card to read the exact error details."
+        }
+      ];
+
+      const FAQS = {
+        which: {
+          title: "Which button should I click?",
+          target: ".action-bar",
+          text: "For day-to-day peace of mind after small edits, click Quick Check Tier zero. After deploying new features to preview, click Preview Test Drive Tier one. Right before launching live to customers, click Full Pre-Prod MOT Tier two."
+        },
+        red: {
+          title: "What happens if a check turns red?",
+          target: "#checksPanel",
+          text: "Don't panic! A red card means the safety net caught an issue before any teacher or student saw it. Click Inspect Error Output on the red card to see the exact cause, and your Problem Management Engine logs an incident with the matching fix-it runbook."
+        },
+        cost: {
+          title: "Does running these checks cost money?",
+          target: "#btnTier0, .action-bar",
+          text: "Tier zero and Tier one cost zero dollars in AI usage because they test your math, puzzles, security, and live preview pages without triggering paid Gemini or image generation calls."
+        }
+      };
+
+      const panel = document.getElementById("hubGuidePanel");
+      const openBtn = document.getElementById("openHubGuideBtn");
+      const closeBtn = document.getElementById("hubGuideCloseBtn");
+      const hostToggle = document.getElementById("hubGuideHostToggle");
+      const yinYangSvg = document.getElementById("hubYinYangSvg");
+      const hostNameEl = document.getElementById("hubGuideHostName");
+      const voiceToggle = document.getElementById("hubGuideVoiceToggle");
+      const posterEl = document.getElementById("hubGuidePoster");
+      const vidEl = document.getElementById("hubGuideVid");
+      const statusBadge = document.getElementById("hubGuideStatusBadge");
+      const stepTagEl = document.getElementById("hubGuideStepTag");
+      const titleEl = document.getElementById("hubGuideTitle");
+      const textEl = document.getElementById("hubGuideText");
+      const prevBtn = document.getElementById("hubGuidePrevBtn");
+      const nextBtn = document.getElementById("hubGuideNextBtn");
+      const replayBtn = document.getElementById("hubGuideReplayBtn");
+      const arrowEl = document.getElementById("hubPointerArrow");
+
+      let isOpen = false;
+      let host = localStorage.getItem("aiLearning_hubGuideHost") || "female"; // "female" (Clara) | "male" (Oliver)
+      let voiceOn = localStorage.getItem("aiLearning_hubGuideVoice") !== "off";
+      let stepIdx = 0;
+      let clipMode = "idle"; // "idle" | "talking"
+      let clipPart = 1;
+      let currentHighlightedEl = null;
+      let activeUtterance = null;
+      let currentSpokenText = "";
+
+      function clearSpotlight() {
+        if (currentHighlightedEl) {
+          currentHighlightedEl.classList.remove("hub-spotlight-active");
+          currentHighlightedEl = null;
+        }
+        if (arrowEl) arrowEl.classList.add("hidden");
+      }
+
+      function pointAt(selector) {
+        clearSpotlight();
+        if (!selector || !isOpen) return;
+        const el = document.querySelector(selector);
+        if (!el) return;
+        currentHighlightedEl = el;
+        el.classList.add("hub-spotlight-active");
+        try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+        setTimeout(() => {
+          if (!isOpen || currentHighlightedEl !== el) return;
+          const r = el.getBoundingClientRect();
+          const top = Math.max(8, r.top - 42);
+          const left = Math.max(12, Math.min(window.innerWidth - 46, r.left + r.width / 2 - 17));
+          arrowEl.style.left = left + "px";
+          arrowEl.style.top = top + "px";
+          arrowEl.classList.remove("hidden");
+        }, 180);
+      }
+
+      function updateHostUi() {
+        const isMale = host === "male";
+        hostNameEl.textContent = isMale ? "Oliver" : "Clara";
+        yinYangSvg.style.transform = isMale ? "rotate(180deg)" : "rotate(0deg)";
+        posterEl.src = \`\${MEDIA_BASE}/\${host}_poster.webp\`;
+        vidEl.poster = posterEl.src;
+        voiceToggle.textContent = voiceOn ? "🔊" : "🔇";
+      }
+
+      function playAvatarClip(mode) {
+        if (!isOpen) return;
+        clipMode = mode;
+        const src = \`\${MEDIA_BASE}/\${host}_\${mode}_\${clipPart}.mp4\`;
+        vidEl.onended = () => {
+          if (!isOpen || document.hidden) return;
+          clipPart = clipPart === 1 ? 2 : 1;
+          playAvatarClip(clipMode);
+        };
+        vidEl.onerror = () => { vidEl.style.opacity = "0"; };
+        if (vidEl.getAttribute("data-src") !== src) {
+          vidEl.setAttribute("data-src", src);
+          vidEl.src = src;
+        }
+        vidEl.muted = true;
+        vidEl.style.opacity = "1";
+        vidEl.play().catch(() => { vidEl.style.opacity = "0"; });
+      }
+
+      function stopSpeech() {
+        activeUtterance = null;
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        if (isOpen) {
+          statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Listening";
+          if (clipMode !== "idle") playAvatarClip("idle");
+        }
+      }
+
+      function pickBritishVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const gb = voices.filter((v) => /^en-GB/i.test(v.lang));
+        const wantMale = host === "male";
+        const maleRx = /george|daniel|ryan|arthur|oliver|male/i;
+        const femaleRx = /sonia|libby|hazel|serena|martha|kate|female|susan/i;
+        const match = gb.find((v) => (wantMale ? maleRx.test(v.name) : femaleRx.test(v.name))) || gb[0] || voices.find((v) => /^en/i.test(v.lang)) || null;
+        return match;
+      }
+
+      function speakText(text) {
+        currentSpokenText = text;
+        stopSpeech();
+        if (!voiceOn || !text || !("speechSynthesis" in window)) {
+          statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Text Guide";
+          playAvatarClip("idle");
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        const v = pickBritishVoice();
+        if (v) { utter.voice = v; utter.lang = v.lang; }
+        else utter.lang = "en-GB";
+        utter.rate = 0.98;
+        utter.pitch = host === "male" ? 0.94 : 1.03;
+        activeUtterance = utter;
+        utter.onstart = () => {
+          if (!isOpen || activeUtterance !== utter) return;
+          statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Speaking";
+          playAvatarClip("talking");
+        };
+        const done = () => {
+          if (activeUtterance !== utter) return;
+          activeUtterance = null;
+          if (isOpen) {
+            statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Ready";
+            playAvatarClip("idle");
+          }
+        };
+        utter.onend = done;
+        utter.onerror = done;
+        try {
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          window.speechSynthesis.speak(utter);
+          playAvatarClip("talking");
+        } catch (_) {
+          done();
+        }
+      }
+
+      function renderStep(idx, { speak = true } = {}) {
+        stepIdx = Math.max(0, Math.min(STEPS.length - 1, idx));
+        const st = STEPS[stepIdx];
+        stepTagEl.textContent = \`Step \${stepIdx + 1} of \${STEPS.length}\`;
+        titleEl.textContent = st.title;
+        textEl.textContent = st.text;
+        prevBtn.disabled = stepIdx === 0;
+        nextBtn.textContent = stepIdx === STEPS.length - 1 ? "Finish ✓" : "Next →";
+        pointAt(st.target);
+        if (speak) speakText(st.text);
+      }
+
+      function openGuide() {
+        isOpen = true;
+        panel.classList.remove("hidden");
+        updateHostUi();
+        playAvatarClip("idle");
+        renderStep(stepIdx, { speak: true });
+      }
+
+      function closeGuide() {
+        isOpen = false;
+        stopSpeech();
+        clearSpotlight();
+        panel.classList.add("hidden");
+        try { vidEl.pause(); vidEl.removeAttribute("src"); vidEl.removeAttribute("data-src"); vidEl.load(); } catch (_) {}
+      }
+
+      openBtn?.addEventListener("click", () => (isOpen ? closeGuide() : openGuide()));
+      closeBtn?.addEventListener("click", closeGuide);
+      prevBtn?.addEventListener("click", () => renderStep(stepIdx - 1));
+      nextBtn?.addEventListener("click", () => {
+        if (stepIdx >= STEPS.length - 1) closeGuide();
+        else renderStep(stepIdx + 1);
+      });
+      replayBtn?.addEventListener("click", () => speakText(currentSpokenText || STEPS[stepIdx].text));
+      hostToggle?.addEventListener("click", () => {
+        host = host === "female" ? "male" : "female";
+        localStorage.setItem("aiLearning_hubGuideHost", host);
+        updateHostUi();
+        playAvatarClip(activeUtterance ? "talking" : "idle");
+        if (voiceOn) speakText(currentSpokenText || STEPS[stepIdx].text);
+      });
+      voiceToggle?.addEventListener("click", () => {
+        voiceOn = !voiceOn;
+        localStorage.setItem("aiLearning_hubGuideVoice", voiceOn ? "on" : "off");
+        updateHostUi();
+        if (!voiceOn) stopSpeech();
+        else speakText(currentSpokenText || STEPS[stepIdx].text);
+      });
+      panel.querySelectorAll("[data-faq]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const f = FAQS[b.dataset.faq];
+          if (!f) return;
+          stepTagEl.textContent = "Quick Answer";
+          titleEl.textContent = f.title;
+          textEl.textContent = f.text;
+          pointAt(f.target);
+          speakText(f.text);
+        });
+      });
+
+      // Pause avatar decoder when tab hidden (0% idle drain)
+      document.addEventListener("visibilitychange", () => {
+        if (!isOpen) return;
+        if (document.hidden) { try { vidEl.pause(); } catch (_) {} }
+        else { try { vidEl.play().catch(() => {}); } catch (_) {} }
+      });
+
+      // Drag panel cleanly by header
+      const dragHead = document.getElementById("hubGuideDragHead");
+      let dragging = false, sx = 0, sy = 0, origR = 20, origB = 20;
+      dragHead?.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        dragging = true;
+        sx = e.clientX; sy = e.clientY;
+        const rect = panel.getBoundingClientRect();
+        origR = window.innerWidth - rect.right;
+        origB = window.innerHeight - rect.bottom;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        panel.style.right = Math.max(8, Math.min(window.innerWidth - 260, origR - dx)) + "px";
+        panel.style.bottom = Math.max(8, Math.min(window.innerHeight - 160, origB - dy)) + "px";
+      });
+      window.addEventListener("pointerup", () => { dragging = false; });
+
+      // Warm up voices list
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.getVoices(); } catch (_) {}
+      }
+    })();
   </script>
 </body>
 </html>`;

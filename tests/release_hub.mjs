@@ -6,6 +6,7 @@
 // Usage: node tests/release_hub.mjs [--port=4177]
 
 import http from "node:http";
+import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -59,8 +60,53 @@ function startSubprocess(label, args) {
   return true;
 }
 
+const MIME_MAP = {
+  ".mp4": "video/mp4",
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".svg": "image/svg+xml"
+};
+
 const server = http.createServer((req, res) => {
   const url = new URL(req.url || "/", `http://127.0.0.1:${PORT}`);
+
+  // Serve Clara/Oliver living avatar clips & posters cleanly from public/assets/studio/guide/ (supports HTTP Range for smooth video seeking)
+  if (req.method === "GET" && url.pathname.startsWith("/assets/studio/guide/")) {
+    const fileName = path.basename(url.pathname);
+    if (!/^[a-z0-9_.-]+\.(?:mp4|webp|png)$/i.test(fileName)) {
+      res.writeHead(400); res.end(); return;
+    }
+    const fullPath = path.join(ROOT, "public", "assets", "studio", "guide", fileName);
+    if (!fs.existsSync(fullPath)) {
+      res.writeHead(404); res.end(); return;
+    }
+    const ext = path.extname(fileName).toLowerCase();
+    const contentType = MIME_MAP[ext] || "application/octet-stream";
+    const stat = fs.statSync(fullPath);
+    const range = req.headers.range;
+    if (range) {
+      const m = range.match(/bytes=(\d+)-(\d*)/);
+      const start = m ? Number(m[1]) : 0;
+      const end = m && m[2] ? Math.min(stat.size - 1, Number(m[2])) : stat.size - 1;
+      res.writeHead(206, {
+        "Content-Range": `bytes ${start}-${end}/${stat.size}`,
+        "Accept-Ranges": "bytes",
+        "Content-Length": end - start + 1,
+        "Content-Type": contentType,
+        "Cache-Control": "public, max-age=86400"
+      });
+      fs.createReadStream(fullPath, { start, end }).pipe(res);
+    } else {
+      res.writeHead(200, {
+        "Content-Length": stat.size,
+        "Content-Type": contentType,
+        "Accept-Ranges": "bytes",
+        "Cache-Control": "public, max-age=86400"
+      });
+      fs.createReadStream(fullPath).pipe(res);
+    }
+    return;
+  }
 
   if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/dashboard.html")) {
     const runs = loadReleaseHistory(REPORT_DIR, 15);
