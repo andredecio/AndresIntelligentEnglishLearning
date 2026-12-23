@@ -791,77 +791,6 @@ export function createCoreRenderers(ctx) {
       const hasVideo = Boolean(ytId || localVideoUrl);
       const transcriptSegments = Array.isArray(payload.transcriptSegments) ? payload.transcriptSegments : [];
 
-      // Map inline comprehension checks to EVERY caption-grounded clip (1..N): use existing payload.comprehensionItems first,
-      // and for legacy 4-question video lessons, synthesize a clean $0.00 clip check for any uncovered clip!
-      const rawCompItems = Array.isArray(payload.comprehensionItems) ? payload.comprehensionItems : [];
-      const clipQuestionsByClipId = new Map();
-      if (hasVideo && videoClips.length) {
-        rawCompItems.forEach((q, qIdx) => {
-          const targetClipId = Number(q?.clip) || videoClips[qIdx % videoClips.length]?.id || 1;
-          if (!clipQuestionsByClipId.has(targetClipId)) {
-            clipQuestionsByClipId.set(targetClipId, {
-              ...q,
-              _qIdx: qIdx,
-              _shuffledOpts: shuffleArray((q.options || []).map((opt, origIdx) => ({ text: opt, isCorrect: origIdx === q.correct })))
-            });
-          }
-        });
-        let nextFallbackIdx = rawCompItems.length;
-        const pickQuote = (clipObj) => {
-          const sents = String(clipObj?.transcript || "")
-            .split(/(?<=[.!?])\s+/)
-            .map((s) => s.trim())
-            .filter((s) => s.length >= 16);
-          const best = sents.sort((a, b) => Math.abs(a.length - 52) - Math.abs(b.length - 52))[0] || String(clipObj?.transcript || "").trim();
-          return best.length > 92 ? `${best.slice(0, 89).trim()}…` : best;
-        };
-        for (const c of videoClips) {
-          if (clipQuestionsByClipId.has(c.id)) continue;
-          const correctQuote = pickQuote(c) || c.title || `Key moment in Clip ${c.id}`;
-          const otherQuotes = shuffleArray(
-            videoClips
-              .filter((o) => o.id !== c.id)
-              .map((o) => pickQuote(o))
-              .filter((q) => q && q !== correctQuote)
-          ).slice(0, 3);
-          while (otherQuotes.length < 3) {
-            otherQuotes.push(`A line from another part of the video (${otherQuotes.length + 1})`);
-          }
-          const options = [correctQuote, ...otherQuotes];
-          clipQuestionsByClipId.set(c.id, {
-            clip: c.id,
-            question: `Listen closely — which line is actually spoken in Clip ${c.id}?`,
-            options,
-            correct: 0,
-            _qIdx: nextFallbackIdx++,
-            _shuffledOpts: shuffleArray(options.map((opt, origIdx) => ({ text: opt, isCorrect: origIdx === 0 })))
-          });
-        }
-      }
-      const totalClipChecks = clipQuestionsByClipId.size;
-      const solvedClipIds = new Set();
-      const visitedClipIds = new Set();
-      let readingCompleted = false;
-
-      const checkReadingClipsCompleted = () => {
-        if (readingCompleted || !hasVideo || !videoClips.length) return false;
-        const allClipsClicked = videoClips.every((c) => visitedClipIds.has(c.id));
-        const allChecksDone = totalClipChecks === 0 || solvedClipIds.size >= totalClipChecks;
-        if (allClipsClicked && allChecksDone) {
-          readingCompleted = true;
-          markActivityCompleted?.("e_reading", { celebrate: true });
-          return true;
-        }
-        return false;
-      };
-
-      const markClipVisited = (clipObj) => {
-        if (!clipObj) return;
-        const added = !visitedClipIds.has(clipObj.id);
-        visitedClipIds.add(clipObj.id);
-        if (added) checkReadingClipsCompleted();
-      };
-
       const normalizeClipTimedLines = (rawLines) => {
         if (!Array.isArray(rawLines) || !rawLines.length) return [];
         const cleaned = rawLines
@@ -888,7 +817,7 @@ export function createCoreRenderers(ctx) {
 
       const hasExactTiming = (clip) =>
         Boolean(clip?.snappedToSentence || (Array.isArray(clip?.timedLines) && clip.timedLines.length > 0));
-      const getClipPreRoll = (clip) => (hasExactTiming(clip) ? 0.4 : 2.0);
+      const getClipPreRoll = (clip) => (hasExactTiming(clip) ? 0.3 : 2.0);
       const getEffectiveClipStart = (clip) => {
         if (!clip) return 0;
         const normLines = normalizeClipTimedLines(clip.timedLines);
@@ -900,46 +829,51 @@ export function createCoreRenderers(ctx) {
       const getEffectiveClipEnd = (clip) => {
         if (!clip) return 0;
         const normLines = normalizeClipTimedLines(clip.timedLines);
+        const clipPos = videoClips.findIndex((o) => o === clip || o.id === clip.id);
+        const nextClip = clipPos >= 0 && clipPos < videoClips.length - 1
+          ? videoClips[clipPos + 1]
+          : videoClips.find((o) => Number(o.startSec || 0) > Number(clip.startSec || 0) + 4);
+        const nextClipStart = nextClip ? Number(nextClip.startSec || 0) : 0;
+
         if (normLines.length) {
           const lastEnd = normLines[normLines.length - 1].e;
-          let targetEnd = lastEnd + 0.7;
-          const nextClip = videoClips.find((o) => Number(o.startSec || 0) > normLines[0].s + 4);
-          if (nextClip && Number(nextClip.startSec) > normLines[0].s + 5) {
-            targetEnd = Math.min(targetEnd, Number(nextClip.startSec) - 0.8);
+          let targetEnd = lastEnd + 0.5;
+          if (nextClip && nextClipStart > normLines[0].s + 2.5) {
+            targetEnd = Math.min(targetEnd, nextClipStart - 0.15);
           }
-          return Number(targetEnd.toFixed(1));
+          return Number(Math.max(normLines[0].s + 1.5, targetEnd).toFixed(1));
         }
         const cStart = Math.max(0, Number(clip.startSec || 0));
         const effStart = getEffectiveClipStart(clip);
         const rawEnd = Number(clip.endSec || 0);
         if (!rawEnd) return 0;
         const exact = hasExactTiming(clip);
-        const cushionEnd = rawEnd + (exact ? 0.6 : 1.5);
+        const cushionEnd = rawEnd + (exact ? 0.5 : 1.5);
         const transcriptWords = String(clip.transcript || "").trim().split(/\s+/).filter(Boolean).length;
         const wordFloorEnd = (!exact && transcriptWords >= 8)
           ? effStart + Math.ceil(transcriptWords / 3.1) + 0.6
           : cushionEnd;
         let targetEnd = Math.max(cushionEnd, wordFloorEnd);
-        // Never overrun into the next clip's start time
-        const nextClip = videoClips.find((o) => Number(o.startSec || 0) > cStart + 4);
-        if (nextClip && Number(nextClip.startSec) > cStart + 5) {
-          targetEnd = Math.min(targetEnd, Number(nextClip.startSec) - 0.8);
+        if (nextClip && nextClipStart > cStart + 2.5) {
+          targetEnd = Math.min(targetEnd, nextClipStart - 0.15);
         }
         return Number(targetEnd.toFixed(1));
       };
 
-      // Build timed transcript lines anchored to effective playback start so each speaker turn lights up in sync!
+      // Build timed transcript lines anchored strictly to the clip's ACTUAL played window [effStart, effEnd]
+      // so the transcript never displays lines spoken in the next clip!
       const buildLiveTranscriptLines = (clip) => {
         if (!clip) return [];
         const cStart = getEffectiveClipStart(clip);
         const rawEffEnd = getEffectiveClipEnd(clip) || Number(clip.endSec || cStart + 10);
-        const cEnd = Math.max(cStart + 3.5, rawEffEnd - 0.5);
+        const cEnd = Math.max(cStart + 2.5, rawEffEnd);
         const normLines = normalizeClipTimedLines(clip.timedLines);
         if (normLines.length) {
-          return normLines;
+          const playedLines = normLines.filter((l) => l.s < rawEffEnd - 0.15);
+          return playedLines.length ? playedLines : [normLines[0]];
         }
         if (transcriptSegments.length) {
-          const overlapping = transcriptSegments.filter((seg) => seg.e > cStart && seg.s < rawEffEnd + 0.8);
+          const overlapping = transcriptSegments.filter((seg) => seg.e > cStart && seg.s < rawEffEnd - 0.15);
           if (overlapping.length) return overlapping;
         }
         // Keep each full sentence (>= 4 words) on its own speaker-turn row; only merge tiny 1-3 word
@@ -984,6 +918,95 @@ export function createCoreRenderers(ctx) {
           cursor += span;
           return seg;
         });
+      };
+
+      // Map inline comprehension checks to EVERY caption-grounded clip (1..N): use existing payload.comprehensionItems first,
+      // and for legacy 4-question video lessons, synthesize a clean $0.00 clip check strictly from lines ACTUALLY PLAYED in that clip!
+      const rawCompItems = Array.isArray(payload.comprehensionItems) ? payload.comprehensionItems : [];
+      const clipQuestionsByClipId = new Map();
+      if (hasVideo && videoClips.length) {
+        const playedTextByClipId = new Map(
+          videoClips.map((c) => {
+            const lines = buildLiveTranscriptLines(c);
+            const txt = lines.length ? lines.map((l) => l.t).join(" ") : String(c.transcript || "");
+            return [c.id, txt.replace(/\s+/g, " ").trim()];
+          })
+        );
+        rawCompItems.forEach((q, qIdx) => {
+          const targetClipId = Number(q?.clip) || videoClips[qIdx % videoClips.length]?.id || 1;
+          if (!clipQuestionsByClipId.has(targetClipId)) {
+            clipQuestionsByClipId.set(targetClipId, {
+              ...q,
+              _qIdx: qIdx,
+              _shuffledOpts: shuffleArray((q.options || []).map((opt, origIdx) => ({ text: opt, isCorrect: origIdx === q.correct })))
+            });
+          }
+        });
+        let nextFallbackIdx = rawCompItems.length;
+        const normSnippet = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
+        const pickUniqueQuote = (clipObj) => {
+          const myText = playedTextByClipId.get(clipObj.id) || String(clipObj?.transcript || "");
+          const otherTextsNorm = videoClips
+            .filter((o) => o.id !== clipObj.id)
+            .map((o) => normSnippet(playedTextByClipId.get(o.id) || ""));
+          const rawSents = myText
+            .split(/(?<=[.!?])\s+/)
+            .map((s) => s.trim())
+            .filter((s) => s.length >= 12);
+          const uniqueSents = rawSents.filter((sent) => {
+            const n = normSnippet(sent);
+            return n.length >= 10 && !otherTextsNorm.some((ot) => ot.includes(n));
+          });
+          const pool = uniqueSents.length ? uniqueSents : rawSents;
+          const best = pool.sort((a, b) => Math.abs(a.length - 52) - Math.abs(b.length - 52))[0] || myText;
+          return best.length > 92 ? `${best.slice(0, 89).trim()}…` : best;
+        };
+        for (const c of videoClips) {
+          if (clipQuestionsByClipId.has(c.id)) continue;
+          const correctQuote = pickUniqueQuote(c) || c.title || `Key moment in Clip ${c.id}`;
+          const correctNorm = normSnippet(correctQuote);
+          const otherQuotes = shuffleArray(
+            videoClips
+              .filter((o) => o.id !== c.id)
+              .map((o) => pickUniqueQuote(o))
+              .filter((q) => q && normSnippet(q) !== correctNorm && !normSnippet(playedTextByClipId.get(c.id) || "").includes(normSnippet(q)))
+          ).slice(0, 3);
+          while (otherQuotes.length < 3) {
+            otherQuotes.push(`A line from another part of the video (${otherQuotes.length + 1})`);
+          }
+          const options = [correctQuote, ...otherQuotes];
+          clipQuestionsByClipId.set(c.id, {
+            clip: c.id,
+            question: `Listen closely — which line is actually spoken in Clip ${c.id}?`,
+            options,
+            correct: 0,
+            _qIdx: nextFallbackIdx++,
+            _shuffledOpts: shuffleArray(options.map((opt, origIdx) => ({ text: opt, isCorrect: origIdx === 0 })))
+          });
+        }
+      }
+      const totalClipChecks = clipQuestionsByClipId.size;
+      const solvedClipIds = new Set();
+      const visitedClipIds = new Set();
+      let readingCompleted = false;
+
+      const checkReadingClipsCompleted = () => {
+        if (readingCompleted || !hasVideo || !videoClips.length) return false;
+        const allClipsClicked = videoClips.every((c) => visitedClipIds.has(c.id));
+        const allChecksDone = totalClipChecks === 0 || solvedClipIds.size >= totalClipChecks;
+        if (allClipsClicked && allChecksDone) {
+          readingCompleted = true;
+          markActivityCompleted?.("e_reading", { celebrate: true });
+          return true;
+        }
+        return false;
+      };
+
+      const markClipVisited = (clipObj) => {
+        if (!clipObj) return;
+        const added = !visitedClipIds.has(clipObj.id);
+        visitedClipIds.add(clipObj.id);
+        if (added) checkReadingClipsCompleted();
       };
 
       const fmtClock = (sec) => {
@@ -1120,9 +1143,9 @@ export function createCoreRenderers(ctx) {
           stripEl.innerHTML = videoClips.map((c, i) => {
             const hasQ = clipQuestionsByClipId.has(c.id);
             const qDone = solvedClipIds.has(c.id);
-            const normL = normalizeClipTimedLines(c.timedLines);
-            const dispStart = normL.length ? fmtClock(Math.floor(normL[0].s)) : c.startLabel;
-            const dispStop = normL.length ? fmtClock(Math.ceil(normL[normL.length - 1].e)) : c.stopLabel;
+            const playedLines = buildLiveTranscriptLines(c);
+            const dispStart = playedLines.length ? fmtClock(Math.floor(playedLines[0].s)) : c.startLabel;
+            const dispStop = playedLines.length ? fmtClock(Math.ceil(playedLines[playedLines.length - 1].e)) : c.stopLabel;
             return `
               <button type="button" data-cidx="${i}" class="p-2.5 rounded-2xl text-center border transition ${activeClipIdx === i ? "bg-sky-500/22 border-sky-400 text-white" : "glass-soft text-slate-300 hover:border-white/25"}">
                 <div class="text-xs font-bold ${qDone ? "text-emerald-300" : "text-sky-300"}">${qDone ? "✓ " : "▶ "}Clip ${c.id}</div>

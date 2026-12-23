@@ -136,3 +136,42 @@ test("YT-7: evaluateSupadataOpsAlert triggers P2 warning at 80% monthly quota (o
   assert.equal(authErr?.severityHint, "P1");
   assert.equal(authErr?.category, "transcript_auth_error");
 });
+
+test("YT-8: snapVideoClipsToTranscriptBoundaries guarantees strictly non-overlapping clips & disjoint timedLines even from overlapping inputs", () => {
+  const segs = [
+    { startSec: 50.3, endSec: 52.9, text: "There's a cost. A missed branch or a" },
+    { startSec: 52.9, endSec: 55.6, text: "broken limb means a fall. Researchers" },
+    { startSec: 55.6, endSec: 57.7, text: "estimate most gibbons break bones at" },
+    { startSec: 57.7, endSec: 60.6, text: "least once in their lives. The sky is" },
+    { startSec: 60.6, endSec: 61.4, text: "fast." },
+    { startSec: 61.4, endSec: 64.2, text: "It doesn't forgive. But on the ground," },
+    { startSec: 64.2, endSec: 66.5, text: "the gibbon is a different animal. It" },
+    { startSec: 66.5, endSec: 69.4, text: "walks upright, arms raised for balance," },
+    { startSec: 69.4, endSec: 71.0, text: "looking like a person who forgot how" },
+    { startSec: 71.0, endSec: 72.4, text: "legs work." },
+    { startSec: 72.4, endSec: 75.0, text: "In the trees, it's untouchable. On the" },
+    { startSec: 75.0, endSec: 78.5, text: "ground, it's just visiting." }
+  ];
+  const overlapping = [
+    { id: 4, startSec: 50, endSec: 62, title: "Cost", transcript: "There's a cost. A missed branch means a fall." },
+    { id: 5, startSec: 56, endSec: 72, title: "Sky", transcript: "The sky is fast. It doesn't forgive." },
+    { id: 6, startSec: 64, endSec: 79, title: "Ground", transcript: "the gibbon is a different animal. It walks upright" }
+  ];
+  const snapped = snapVideoClipsToTranscriptBoundaries(overlapping, segs);
+  assert.equal(snapped.length, 3);
+  for (let i = 1; i < snapped.length; i++) {
+    assert.ok(
+      snapped[i].startSec >= snapped[i - 1].endSec,
+      `Clip ${snapped[i].id} start (${snapped[i].startSec}s) overlapped Clip ${snapped[i - 1].id} end (${snapped[i - 1].endSec}s)`
+    );
+    const prevLastLine = snapped[i - 1].timedLines[snapped[i - 1].timedLines.length - 1];
+    const curFirstLine = snapped[i].timedLines[0];
+    assert.ok(
+      curFirstLine.s >= prevLastLine.e - 0.05,
+      `Clip ${snapped[i].id} first timedLine (${curFirstLine.s}s) overlapped Clip ${snapped[i - 1].id} last timedLine (${prevLastLine.e}s)`
+    );
+  }
+  // Clip 5 must NOT include Clip 6's "forgot how legs work"
+  assert.ok(!snapped[1].transcript.includes("forgot how"), `Clip 5 leaked Clip 6 text: ${snapped[1].transcript}`);
+  assert.ok(snapped[2].transcript.includes("forgot how"), `Clip 6 missing expected text: ${snapped[2].transcript}`);
+});

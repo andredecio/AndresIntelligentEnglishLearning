@@ -103,9 +103,9 @@ export function snapVideoClipsToTranscriptBoundaries(clips, segments) {
   }
   const cleanSegs = segments
     .map((s) => ({
-      s: Math.max(0, Number(s.startSec || 0)),
-      e: Math.max(Number(s.startSec || 0) + 0.5, Number(s.endSec || Number(s.startSec || 0) + 2.5)),
-      t: String(s.text || "").replace(/\s+/g, " ").trim()
+      s: Math.max(0, Number(s.startSec ?? s.s ?? 0)),
+      e: Math.max(Number(s.startSec ?? s.s ?? 0) + 0.5, Number(s.endSec ?? s.e ?? Number(s.startSec ?? s.s ?? 0) + 2.5)),
+      t: String(s.text ?? s.t ?? "").replace(/\s+/g, " ").trim()
     }))
     .filter((x) => x.t.length > 0)
     .sort((a, b) => a.s - b.s);
@@ -120,14 +120,19 @@ export function snapVideoClipsToTranscriptBoundaries(clips, segments) {
       .split(/\s+/)
       .filter((w) => w.length >= 3);
 
-  return clips.map((clip) => {
+  // Pass 1: Sort chronologically and anchor each clip's start segment strictly monotonically
+  const ordered = [...clips].sort((a, b) => Number(a.startSec || 0) - Number(b.startSec || 0));
+  const anchored = [];
+
+  for (let idx = 0; idx < ordered.length; idx++) {
+    const clip = ordered[idx];
     const rawStart = Number(clip.startSec || 0);
     const rawEnd = Math.max(rawStart + 5, Number(clip.endSec || rawStart + 15));
     const clipDuration = Math.max(6, rawEnd - rawStart);
 
     // Find segment covering rawStart
     let sIdx = cleanSegs.findIndex((seg) => seg.e > rawStart);
-    if (sIdx < 0) sIdx = 0;
+    if (sIdx < 0) sIdx = cleanSegs.length - 1;
 
     // Content-aware anchor: if clip.transcript starts with recognizable words, verify within ±20s
     // so even a multi-second timestamp drift snaps to the exact spoken opening sentence.
@@ -142,7 +147,10 @@ export function snapVideoClipsToTranscriptBoundaries(clips, segments) {
         for (const w of openingWords) {
           if (winText.includes(w)) hits++;
         }
-        if (hits > bestHits || (hits === bestHits && hits >= 3 && Math.abs(cleanSegs[i].s - rawStart) < Math.abs(cleanSegs[bestIdx].s - rawStart))) {
+        if (
+          hits > bestHits ||
+          (hits === bestHits && hits >= 3 && Math.abs(cleanSegs[i].s - rawStart) < Math.abs(cleanSegs[bestIdx].s - rawStart))
+        ) {
           bestHits = hits;
           bestIdx = i;
         }
@@ -152,10 +160,11 @@ export function snapVideoClipsToTranscriptBoundaries(clips, segments) {
       }
     }
 
-    // Walk backward up to 2 segments (max 4s) if the previous segment didn't end a sentence
+    // Walk backward up to 2 segments (max 4s) to a sentence start without crossing the previous clip's anchor
+    const prevAnchorStart = anchored.length ? anchored[anchored.length - 1].sIdx : -1;
     let backSteps = 0;
     while (
-      sIdx > 0 &&
+      sIdx > prevAnchorStart + 1 &&
       backSteps < 2 &&
       !endsSentence(cleanSegs[sIdx - 1].t) &&
       cleanSegs[sIdx].s - cleanSegs[sIdx - 1].e < 0.55 &&
@@ -165,15 +174,39 @@ export function snapVideoClipsToTranscriptBoundaries(clips, segments) {
       backSteps++;
     }
 
-    const targetEndSec = Math.max(rawEnd, cleanSegs[sIdx].s + clipDuration);
+    // Guarantee strictly increasing start indices across clips so two clips never start on the same segment
+    if (anchored.length && sIdx <= prevAnchorStart) {
+      sIdx = Math.min(cleanSegs.length - 1, prevAnchorStart + 1);
+    }
 
-    // Find segment covering targetEndSec
+    anchored.push({ clip, sIdx, rawStart, rawEnd, clipDuration });
+  }
+
+  // Pass 2: Resolve non-overlapping [sIdx, eIdx] ranges strictly bounded by the next clip's start
+  const resolved = [];
+  let prevEndIdx = -1;
+
+  for (let idx = 0; idx < anchored.length; idx++) {
+    const item = anchored[idx];
+    const nextItem = anchored[idx + 1] || null;
+    const minSIdx = prevEndIdx + 1;
+    if (minSIdx >= cleanSegs.length) break;
+
+    let sIdx = Math.max(minSIdx, item.sIdx);
+    // Keep strictly before the next clip's anchor when possible so every clip keeps exclusive lines
+    const hardMaxEndIdx = nextItem ? Math.max(sIdx, nextItem.sIdx - 1) : cleanSegs.length - 1;
+
+    const targetEndSec = Math.max(item.rawEnd, cleanSegs[sIdx].s + item.clipDuration);
+
+    // Find segment covering targetEndSec, strictly capped by hardMaxEndIdx
     let eIdx = cleanSegs.findIndex((seg) => seg.e >= targetEndSec);
     if (eIdx < 0) eIdx = cleanSegs.length - 1;
+    eIdx = Math.min(eIdx, hardMaxEndIdx);
     if (eIdx < sIdx) eIdx = sIdx;
 
-    // Walk forward (up to +12s) until we reach a complete sentence ending OR a natural silence gap >= 0.55s
-    while (eIdx < cleanSegs.length - 1) {
+    // Walk forward (up to +12s) until we reach a complete sentence ending OR a natural silence gap >= 0.55s,
+    // NEVER crossing into the next clip's starting segment (hardMaxEndIdx).
+    while (eIdx < hardMaxEndIdx) {
       const cur = cleanSegs[eIdx];
       const nxt = cleanSegs[eIdx + 1];
       const silenceGap = nxt.s - cur.e;
@@ -182,10 +215,29 @@ export function snapVideoClipsToTranscriptBoundaries(clips, segments) {
       eIdx++;
     }
 
+    // If we hit hardMaxEndIdx mid-sentence and an earlier segment in this clip ended cleanly,
+    // step back (keeping at least 55% of the clip's segments) so the clip still finishes on a clean break.
+    if (nextItem && eIdx === hardMaxEndIdx && !endsSentence(cleanSegs[eIdx].t) && eIdx > sIdx + 1) {
+      const minKeepIdx = Math.max(sIdx, Math.floor(sIdx + (eIdx - sIdx) * 0.55));
+      for (let k = eIdx - 1; k >= minKeepIdx; k--) {
+        if (endsSentence(cleanSegs[k].t) || cleanSegs[k + 1].s - cleanSegs[k].e >= 0.55) {
+          eIdx = k;
+          break;
+        }
+      }
+    }
+
+    prevEndIdx = eIdx;
+
     const snappedStart = Math.max(0, Number(cleanSegs[sIdx].s.toFixed(1)));
     const nextSegAfter = cleanSegs[eIdx + 1];
-    const maxSafeEnd = nextSegAfter ? Math.min(cleanSegs[eIdx].e + 0.65, nextSegAfter.s - 0.08) : cleanSegs[eIdx].e + 0.65;
-    const snappedEnd = Math.max(snappedStart + 5, Number(Math.max(cleanSegs[eIdx].e, maxSafeEnd).toFixed(1)));
+    const nextClipStart = nextItem ? cleanSegs[Math.max(eIdx + 1, nextItem.sIdx)]?.s : null;
+    const rawCushionEnd = cleanSegs[eIdx].e + 0.65;
+    let maxSafeEnd = nextSegAfter ? Math.min(rawCushionEnd, nextSegAfter.s - 0.08) : rawCushionEnd;
+    if (typeof nextClipStart === "number") {
+      maxSafeEnd = Math.min(maxSafeEnd, nextClipStart - 0.08);
+    }
+    const snappedEnd = Number(Math.max(cleanSegs[eIdx].e, Math.min(maxSafeEnd, nextClipStart ?? maxSafeEnd)).toFixed(1));
 
     const timedLines = cleanSegs.slice(sIdx, eIdx + 1).map((seg) => ({
       s: Number(seg.s.toFixed(1)),
@@ -193,19 +245,23 @@ export function snapVideoClipsToTranscriptBoundaries(clips, segments) {
       t: seg.t
     }));
 
-    return {
-      ...clip,
+    const outId = item.clip.id || resolved.length + 1;
+    resolved.push({
+      ...item.clip,
+      id: outId,
       startSec: snappedStart,
       endSec: snappedEnd,
       startLabel: formatSecLabel(Math.floor(snappedStart)),
       stopLabel: formatSecLabel(Math.ceil(snappedEnd)),
-      label: `Clip ${clip.id} · ${formatSecLabel(Math.floor(snappedStart))}–${formatSecLabel(Math.ceil(snappedEnd))}`,
-      transcript: timedLines.map((l) => l.t).join(" ") || clip.transcript,
+      label: `Clip ${outId} · ${formatSecLabel(Math.floor(snappedStart))}–${formatSecLabel(Math.ceil(snappedEnd))}`,
+      transcript: timedLines.map((l) => l.t).join(" ") || item.clip.transcript,
       timedLines,
       snappedToSentence: true,
       captionGrounded: true
-    };
-  });
+    });
+  }
+
+  return resolved;
 }
 
 export function normalizeContiguousTimedLines(rawLines, maxDurationSec = 0) {
@@ -659,8 +715,8 @@ Video Title: "${videoTitle}"
 ${brickInstruction}
 ${PLAIN_PROSE_RULE}
 
-From the timestamped transcript below, select up to 6 distinct, pedagogically rich short video clips (each 10–25 seconds long, non-overlapping, ordered chronologically) that best illustrate the theme and learning point.
-CLIP BOUNDARY RULE (CRITICAL): Every clip MUST begin cleanly at the start of a spoken sentence and end 1–2 seconds AFTER the speaker finishes a complete sentence at a natural pause — NEVER cut off mid-sentence or mid-clause. Copy startSec/endSec directly from the bracketed timestamps in the transcript below so every word matches the video clock.
+From the timestamped transcript below, select up to 6 distinct, pedagogically rich short video clips (each 10–25 seconds long, STRICTLY non-overlapping, ordered chronologically) that best illustrate the theme and learning point.
+CLIP BOUNDARY & NON-OVERLAP RULE (CRITICAL): Every clip MUST begin cleanly at the start of a spoken sentence, end 1–2 seconds AFTER a complete sentence at a natural pause, and satisfy clip[i].startSec >= clip[i-1].endSec with ZERO overlapping seconds or repeated sentences between clips. On short videos (< 90 seconds), partition the video sequentially into 4–6 clean disjoint chapters instead of overlapping timestamps. Copy startSec/endSec directly from the bracketed timestamps in the transcript below so every word matches the video clock.
 Also compile 4 clean plain-text reading paragraphs summarizing/capturing the key transcript moments, mapping each clip to its corresponding paragraph index (paraIdx 0..3).
 
 TIMED TRANSCRIPT:
