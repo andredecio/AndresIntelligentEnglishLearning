@@ -785,6 +785,7 @@ CRITICAL RULES:
 3. Align (a) Form, (b) Meaning, (c) Practice Form, (d) Practice Meaning, Transform, Quiz, Gap-Fill, True/False, Unscramble, Discussion, and Acoustic questions strictly to CEFR ${cefrLevel} and "${learningPointName}".
 4. For unscrambleItems, NEVER put standalone "." periods in the "target" token array.
 5. For practiceFormItems, bridgeSteps, and dropdown quizItems, NEVER put literal "___" underscores inside "before" or "after" — split the sentence strictly around the missing word (e.g., if the missing word is at the start, set "before": "" and "after": " are students.").
+6. STRICT SINGLE-ANSWER RULE: For every multiple-choice, Practice Form, Quiz, and Gap Sentence (bridgeSteps) item, EXACTLY ONE option may be grammatically and semantically valid in the blank. NEVER place two valid answers in the same choices array (e.g., never offer both "We" and "They" for "___ are good students." — use distractors that clearly disagree in grammar or meaning, such as ["I", "We", "She"]).
 ${videoClips.length ? `5. Because this is a ${videoClips.length}-clip video lesson, generate EXACTLY ${videoClips.length} comprehensionItems — strictly 1 CEFR ${cefrLevel}-calibrated question for EACH clip id (1..${videoClips.length}).` : ""}
 ${a0CalibrationBlock}${profileGuidance}
 
@@ -859,6 +860,7 @@ CRITICAL RULES:
 3. Align (a) Form, (b) Meaning, (c) Practice Form, (d) Practice Meaning, and Transform specifically to "${learningPointName}" (Profile: "${learningPointProfile}").
 4. For unscrambleItems, NEVER put standalone "." periods in the "target" token array (strip trailing "." from the final word too).
 5. For practiceFormItems, bridgeSteps, and dropdown quizItems, NEVER put literal "___" underscores inside "before" or "after" — split the sentence strictly around the missing word (e.g., if the missing word is at the start, set "before": "" and "after": " are students.").
+6. STRICT SINGLE-ANSWER RULE: For every multiple-choice, Practice Form, Quiz, and Gap Sentence (bridgeSteps) item, EXACTLY ONE option may be grammatically and semantically valid in the blank. NEVER place two valid answers in the same choices array (e.g., never offer both "We" and "They" for "___ are good students." — use distractors that clearly disagree in grammar or meaning, such as ["I", "We", "She"]).
 ${a0CalibrationBlock}${profileGuidance}
 ${videoClips.length ? `4. Because this is a video ${videoClips.length}-clip lesson, generate EXACTLY ${videoClips.length} comprehensionItems — strictly 1 question for EACH clip id (1..${videoClips.length}) so no clip is left without a question.` : ""}
 ${blueprintPromptBlock}
