@@ -40,7 +40,8 @@ export const recalculateCustomerPrices = onDocumentUpdated({
     ["imageFixedGooglePrice", "imageFixedPriceToCustomer"],
     ["audioInputGoogleTokenPrice", "audioInputTokenPriceToCustomer"],
     ["ttsCharGooglePrice", "ttsCharPriceToCustomer"],
-    ["searchGroundingGooglePrice", "searchGroundingPriceToCustomer"]
+    ["searchGroundingGooglePrice", "searchGroundingPriceToCustomer"],
+    ["transcriptLookupGooglePrice", "transcriptLookupPriceToCustomer"]
   ];
 
   const hasChanged =

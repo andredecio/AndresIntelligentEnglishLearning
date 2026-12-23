@@ -4,7 +4,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseYouTubeCaptionXml, normalizeSupadataSegments } from "../../functions/lessonStudio/mediaHelper.js";
+import { parseYouTubeCaptionXml, normalizeSupadataSegments, evaluateSupadataOpsAlert } from "../../functions/lessonStudio/mediaHelper.js";
 import { snapVideoClipsToTranscriptBoundaries, normalizeContiguousTimedLines, sanitizeVideoClips } from "../../functions/lessonStudio/prepareMainText.js";
 import { computeUsageCost, DEFAULT_USD_PRICING } from "../../functions/helpers/billingService.js";
 
@@ -116,4 +116,23 @@ test("YT-6: billingService bills uncached Supadata transcriptLookups with guaran
   assert.equal(cached.breakdown.transcriptLookups, 0);
   assert.ok(billed.rawGoogleCostUsd > cached.rawGoogleCostUsd);
   assert.ok(billed.customerChargeUsd > billed.rawGoogleCostUsd);
+});
+
+test("YT-7: evaluateSupadataOpsAlert triggers P2 warning at 80% monthly quota (once) and P1 on HTTP 402/429/401", () => {
+  // Below 80% -> no alert
+  assert.equal(evaluateSupadataOpsAlert({ outcome: "api_hit", apiCreditsUsed: 79, monthlyLimit: 100, warnPct: 80 }), null);
+  // At 80% -> P2 warning
+  const warn = evaluateSupadataOpsAlert({ outcome: "api_hit", apiCreditsUsed: 80, monthlyLimit: 100, warnPct: 80, warned80Sent: false, plan: "free" });
+  assert.equal(warn?.severityHint, "P2");
+  assert.equal(warn?.category, "transcript_quota_warning");
+  // Already warned once this month -> suppressed
+  assert.equal(evaluateSupadataOpsAlert({ outcome: "api_hit", apiCreditsUsed: 85, monthlyLimit: 100, warnPct: 80, warned80Sent: true }), null);
+  // HTTP 402 / 429 -> immediate P1 exhaustion alert
+  const exhausted = evaluateSupadataOpsAlert({ outcome: "quota_exceeded", httpStatus: 429, apiCreditsUsed: 100, monthlyLimit: 100, plan: "pro" });
+  assert.equal(exhausted?.severityHint, "P1");
+  assert.equal(exhausted?.category, "transcript_quota_exhausted");
+  // HTTP 401 -> immediate P1 auth alert
+  const authErr = evaluateSupadataOpsAlert({ outcome: "api_error", httpStatus: 401, videoId: "nrgB9Rb-0b8" });
+  assert.equal(authErr?.severityHint, "P1");
+  assert.equal(authErr?.category, "transcript_auth_error");
 });

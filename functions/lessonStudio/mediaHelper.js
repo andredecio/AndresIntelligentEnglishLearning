@@ -7,6 +7,7 @@ import { getStorage } from "firebase-admin/storage";
 import textToSpeech from "@google-cloud/text-to-speech";
 import fetch from "node-fetch";
 import * as functions from "firebase-functions/v1";
+import { reportEcosystemOps } from "../helpers/ecosystemBridge.js";
 
 if (!getApps().length) {
   initializeApp();
@@ -259,6 +260,162 @@ export function normalizeSupadataSegments(content) {
   return segments;
 }
 
+const DEFAULT_SUPADATA_OPS_CONFIG = {
+  plan: "free",
+  monthlyLimit: 100,
+  warnPct: 80
+};
+let supadataOpsConfigCache = { data: null, expiresAt: 0 };
+
+async function getSupadataOpsConfig(dbOverride = null) {
+  const now = Date.now();
+  if (!dbOverride && supadataOpsConfigCache.data && now < supadataOpsConfigCache.expiresAt) {
+    return supadataOpsConfigCache.data;
+  }
+  try {
+    const db = dbOverride || getFirestore();
+    const snap = await db.collection("ops_config").doc("supadata").get();
+    const raw = snap.exists ? (snap.data() || {}) : {};
+    const merged = {
+      plan: String(raw.plan || DEFAULT_SUPADATA_OPS_CONFIG.plan),
+      monthlyLimit: Math.max(10, Number(raw.monthlyLimit || DEFAULT_SUPADATA_OPS_CONFIG.monthlyLimit)),
+      warnPct: Math.min(98, Math.max(50, Number(raw.warnPct || DEFAULT_SUPADATA_OPS_CONFIG.warnPct)))
+    };
+    if (!dbOverride) supadataOpsConfigCache = { data: merged, expiresAt: now + 60_000 };
+    return merged;
+  } catch (_) {
+    return { ...DEFAULT_SUPADATA_OPS_CONFIG };
+  }
+}
+
+/**
+ * Pure operational threshold evaluator for Supadata YouTube Transcript quota & health.
+ * Drives automated PME (ops/v1) alerts + Firestore ops_alerts so quota cliffs never surprise ops.
+ */
+export function evaluateSupadataOpsAlert({
+  outcome,
+  httpStatus = 200,
+  apiCreditsUsed = 0,
+  monthlyLimit = 100,
+  warnPct = 80,
+  warned80Sent = false,
+  plan = "free",
+  videoId = ""
+} = {}) {
+  if (httpStatus === 401 || httpStatus === 403) {
+    return {
+      alertId: "auth_error",
+      category: "transcript_auth_error",
+      severityHint: "P1",
+      message: `Supadata API authentication failed (HTTP ${httpStatus}) on video ${videoId}. Check SUPADATA_API_KEY in functions/.env.`
+    };
+  }
+  if (httpStatus === 402 || httpStatus === 429 || outcome === "quota_exceeded") {
+    return {
+      alertId: "quota_exhausted",
+      category: "transcript_quota_exhausted",
+      severityHint: "P1",
+      message: `Supadata YouTube Transcript quota/rate limit hit (HTTP ${httpStatus}, plan=${plan}, ~${apiCreditsUsed}/${monthlyLimit} credits used this month). Upgrade plan at dash.supadata.ai and update ops_config/supadata.`
+    };
+  }
+  const threshold = Math.ceil(monthlyLimit * (warnPct / 100));
+  if (outcome === "api_hit" && !warned80Sent && apiCreditsUsed >= threshold) {
+    const pct = Math.min(100, Math.round((apiCreditsUsed / Math.max(1, monthlyLimit)) * 100));
+    return {
+      alertId: "warn_80",
+      category: "transcript_quota_warning",
+      severityHint: "P2",
+      message: `Supadata YouTube Transcript usage reached ${apiCreditsUsed}/${monthlyLimit} credits (${pct}%, plan=${plan}). Upgrade to next tier at dash.supadata.ai and update ops_config/supadata.monthlyLimit before hitting 100%.`
+    };
+  }
+  return null;
+}
+
+/**
+ * Records non-blocking monthly operational telemetry (`ops_telemetry/supadata_monthly_{YYYY-MM}`)
+ * and emits PME (ops/v1) + Firestore `ops_alerts` notifications when thresholds or errors trigger.
+ */
+export async function recordSupadataTelemetry(
+  { outcome = "cache_hit", httpStatus = 200, videoId = "", errorMsg = "" } = {},
+  { dbOverride = null, opsReporter = reportEcosystemOps } = {}
+) {
+  try {
+    const db = dbOverride || getFirestore();
+    const monthKey = new Date().toISOString().slice(0, 7); // YYYY-MM
+    const docId = `supadata_monthly_${monthKey}`;
+    const ref = db.collection("ops_telemetry").doc(docId);
+    const cfg = await getSupadataOpsConfig(db);
+
+    const inc = {
+      month: monthKey,
+      plan: cfg.plan,
+      monthlyLimit: cfg.monthlyLimit,
+      lastOutcome: outcome,
+      lastStatus: Number(httpStatus || 0),
+      lastVideoId: String(videoId || ""),
+      ...(errorMsg ? { lastError: String(errorMsg).slice(0, 240) } : {}),
+      updatedAt: FieldValue.serverTimestamp()
+    };
+
+    if (outcome === "cache_hit") inc.cacheHits = FieldValue.increment(1);
+    else if (outcome === "api_hit") inc.apiCreditsUsed = FieldValue.increment(1);
+    else if (outcome === "no_captions") inc.apiNoCaptionsCount = FieldValue.increment(1);
+    else if (outcome === "quota_exceeded") inc.quotaExceededCount = FieldValue.increment(1);
+    else if (outcome === "api_error") inc.apiErrors = FieldValue.increment(1);
+
+    await ref.set(inc, { merge: true });
+
+    // Only check alert thresholds on live API hits, quota/rate limits, or auth errors (zero extra reads on cache hits!)
+    if (outcome === "cache_hit" || outcome === "no_captions") return null;
+
+    const snap = await ref.get();
+    const cur = snap.exists ? (snap.data() || {}) : {};
+    const alert = evaluateSupadataOpsAlert({
+      outcome,
+      httpStatus,
+      apiCreditsUsed: Number(cur.apiCreditsUsed || 0),
+      monthlyLimit: cfg.monthlyLimit,
+      warnPct: cfg.warnPct,
+      warned80Sent: Boolean(cur.warned80Sent),
+      plan: cfg.plan,
+      videoId
+    });
+
+    if (alert) {
+      if (alert.alertId === "warn_80") {
+        await ref.set({ warned80Sent: true }, { merge: true });
+      }
+      await db.collection("ops_alerts").doc(`supadata_${alert.alertId}_${monthKey}`).set(
+        {
+          service: "supadata_youtube_transcripts",
+          month: monthKey,
+          category: alert.category,
+          severity: alert.severityHint,
+          message: alert.message,
+          plan: cfg.plan,
+          apiCreditsUsed: Number(cur.apiCreditsUsed || 0),
+          monthlyLimit: cfg.monthlyLimit,
+          lastVideoId: String(videoId || ""),
+          updatedAt: FieldValue.serverTimestamp()
+        },
+        { merge: true }
+      );
+      if (alert.severityHint === "P1") functions.logger.error(`[OPS][Supadata] ${alert.message}`);
+      else functions.logger.warn(`[OPS][Supadata] ${alert.message}`);
+      await opsReporter(alert.category, {
+        severityHint: alert.severityHint,
+        route: "/functions/prepareMainText",
+        surface: "functions",
+        message: alert.message
+      });
+    }
+    return alert;
+  } catch (err) {
+    functions.logger.debug(`Supadata telemetry skipped: ${err.message}`);
+    return null;
+  }
+}
+
 /**
  * Fetches YouTube timed captions via Supadata API (immune to GCP datacenter IP blocks).
  * Default mode="native" uses 1 credit synchronously (<1s) for [CC]-enabled videos.
@@ -279,7 +436,11 @@ export async function fetchYouTubeTranscriptFromSupadata(videoId, { apiKey = pro
     if (res.status === 200) {
       const data = await res.json();
       const segments = normalizeSupadataSegments(data?.content);
-      if (!segments.length) return { segments: [], fromExternalApi: false, lang: data?.lang || "en" };
+      if (!segments.length) {
+        recordSupadataTelemetry({ outcome: "no_captions", httpStatus: 200, videoId }).catch(() => {});
+        return { segments: [], fromExternalApi: false, lang: data?.lang || "en" };
+      }
+      recordSupadataTelemetry({ outcome: "api_hit", httpStatus: 200, videoId }).catch(() => {});
       const lastEnd = Math.ceil(segments[segments.length - 1].endSec || 0);
       return {
         segments,
@@ -287,6 +448,22 @@ export async function fetchYouTubeTranscriptFromSupadata(videoId, { apiKey = pro
         lang: String(data?.lang || "en"),
         fromExternalApi: true
       };
+    }
+
+    if (res.status === 402 || res.status === 429) {
+      recordSupadataTelemetry({ outcome: "quota_exceeded", httpStatus: res.status, videoId }).catch(() => {});
+      return null;
+    }
+
+    if (res.status === 401 || res.status === 403) {
+      recordSupadataTelemetry({ outcome: "api_error", httpStatus: res.status, videoId, errorMsg: `Auth HTTP ${res.status}` }).catch(() => {});
+      return null;
+    }
+
+    if (res.status === 206 || res.status === 404) {
+      recordSupadataTelemetry({ outcome: "no_captions", httpStatus: res.status, videoId }).catch(() => {});
+      functions.logger.info(`Supadata transcript lookup for ${videoId} returned HTTP ${res.status} (no native captions)`);
+      return null;
     }
 
     // Optional async polling when mode="auto" or long videos return HTTP 202 { jobId }
@@ -304,6 +481,7 @@ export async function fetchYouTubeTranscriptFromSupadata(videoId, { apiKey = pro
           if (pollData?.status === "completed" && Array.isArray(pollData?.content)) {
             const segments = normalizeSupadataSegments(pollData.content);
             const lastEnd = segments.length ? Math.ceil(segments[segments.length - 1].endSec || 0) : 0;
+            recordSupadataTelemetry({ outcome: "api_hit", httpStatus: 200, videoId }).catch(() => {});
             return { segments, durationSec: lastEnd, lang: String(pollData?.lang || "en"), fromExternalApi: true };
           }
           if (pollData?.status === "failed") break;
@@ -311,9 +489,11 @@ export async function fetchYouTubeTranscriptFromSupadata(videoId, { apiKey = pro
       }
     }
 
+    recordSupadataTelemetry({ outcome: "api_error", httpStatus: res.status, videoId, errorMsg: `HTTP ${res.status}` }).catch(() => {});
     functions.logger.info(`Supadata transcript lookup for ${videoId} returned HTTP ${res.status}`);
     return null;
   } catch (err) {
+    recordSupadataTelemetry({ outcome: "api_error", httpStatus: 0, videoId, errorMsg: err.message }).catch(() => {});
     functions.logger.warn(`Supadata transcript lookup failed for ${videoId}: ${err.message}`);
     return null;
   }
@@ -423,7 +603,10 @@ export async function fetchYouTubeTranscript(videoId, { skipCache = false, mode 
     // 0. Reuse-Before-Generate: Firestore forever cache ($0.00, instant!)
     if (!skipCache) {
       const cached = await readCachedYouTubeTranscript(videoId);
-      if (cached) return cached;
+      if (cached) {
+        recordSupadataTelemetry({ outcome: "cache_hit", httpStatus: 200, videoId }).catch(() => {});
+        return cached;
+      }
     }
 
     // 1. Primary Cloud-Safe API: Supadata (immune to GCP datacenter IP blocks!)
