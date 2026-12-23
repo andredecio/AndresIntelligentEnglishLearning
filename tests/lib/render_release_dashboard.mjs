@@ -61,6 +61,9 @@ export function renderReleaseDashboardHtml({
   runs = [],
   qaRoster = { ready: false, accounts: [], classroomGoogleAccounts: {} },
   interactive = false,
+  unifiedHub = false,
+  pmeAvailable = false,
+  marketingAvailable = false,
   previewUrl = "https://enduring-victor-460703-a2--v1-preview-u2wu2zph.web.app"
 } = {}) {
   const latest = runs[0] || null;
@@ -70,6 +73,9 @@ export function renderReleaseDashboardHtml({
 
   const initialStateJson = JSON.stringify({
     interactive,
+    unifiedHub,
+    pmeAvailable,
+    marketingAvailable,
     previewUrl,
     latest,
     runs: runs.map((r) => ({
@@ -267,6 +273,25 @@ export function renderReleaseDashboardHtml({
       box-shadow: 0 0 22px rgba(239, 68, 68, 0.72);
       transition: left 0.3s ease, top 0.3s ease, opacity 0.2s ease;
     }
+
+    /* Unified Single-Bookmark Top Switcher (AI Learning · Problem Management · Marketing) */
+    .hub-switcher {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .hub-tab-btn {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: #cbd5e1; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .hub-tab-btn:hover { border-color: var(--blue); color: #fff; transform: translateY(-1px); }
+    .hub-tab-btn.active-testing { background: rgba(56, 189, 248, 0.22); border-color: var(--blue); color: #fff; box-shadow: 0 0 18px rgba(56, 189, 248, 0.25); }
+    .hub-tab-btn.active-pme { background: rgba(45, 212, 191, 0.22); border-color: var(--turq); color: #fff; box-shadow: 0 0 18px rgba(45, 212, 191, 0.25); }
+    .hub-tab-btn.active-marketing { background: rgba(251, 146, 60, 0.22); border-color: var(--orange); color: #fff; box-shadow: 0 0 18px rgba(251, 146, 60, 0.25); }
+    .embedded-pane {
+      width: 100%; height: calc(100dvh - 175px); min-height: 640px;
+      border: 1px solid var(--border); border-radius: 18px; background: #060b19;
+    }
   </style>
 </head>
 <body>
@@ -275,8 +300,8 @@ export function renderReleaseDashboardHtml({
       <div class="brand">
         <div class="orb">AI</div>
         <div>
-          <h1>AI Learning — Release &amp; Business Testing Command Hub</h1>
-          <p class="sub" id="hubSubtitle">${interactive ? "Live Interactive Hub (1-click test runner & real-time monitor)" : "Offline Snapshot Dashboard — double-click Open-Release-Hub.bat to run tests live"}</p>
+          <h1>AI Learning — Central Command Hub</h1>
+          <p class="sub" id="hubSubtitle">${unifiedHub ? "One bookmark for AI Learning · Release Testing · Problem Management · Marketing" : interactive ? "Live Interactive Hub (1-click test runner & real-time monitor)" : "Offline Snapshot Dashboard — double-click Open-Release-Hub.bat to run tests live"}</p>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -290,6 +315,20 @@ export function renderReleaseDashboardHtml({
       </div>
     </header>
 
+    ${unifiedHub ? `
+      <nav id="hubSwitcherBar" class="hub-switcher" aria-label="Central Hub Systems">
+        <button id="tabTestingBtn" type="button" class="hub-tab-btn active-testing" data-hub-view="testing">✦ AI Learning &amp; Release Testing</button>
+        ${pmeAvailable ? `<button id="tabPmeBtn" type="button" class="hub-tab-btn" data-hub-view="pme">🛡️ Problem Management (PME)</button>` : ""}
+        ${marketingAvailable ? `<button id="tabMktBtn" type="button" class="hub-tab-btn" data-hub-view="marketing">📣 Marketing Engine</button>` : ""}
+        <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="link-pill" href="${escHtml(previewUrl)}" target="_blank" rel="noopener">Preview App ↗</a>
+          <a class="link-pill" href="${escHtml(previewUrl)}/AdminSystem.html" target="_blank" rel="noopener">Teacher Studio ↗</a>
+          <a class="link-pill" href="https://enduring-victor-460703-a2.web.app" target="_blank" rel="noopener">Live Production ↗</a>
+        </div>
+      </nav>
+    ` : ""}
+
+    <div id="hubTestingView" style="display:flex;flex-direction:column;gap:16px;">
     <section class="action-bar">
       <div class="btn-group">
         ${interactive ? `
@@ -355,6 +394,16 @@ export function renderReleaseDashboardHtml({
         </div>
       </aside>
     </section>
+    </div>
+
+    ${unifiedHub ? `
+      <section id="hubPmeView" class="hidden">
+        <iframe id="pmeFrame" class="embedded-pane" title="Problem Management Engine Console"></iframe>
+      </section>
+      <section id="hubMarketingView" class="hidden">
+        <iframe id="marketingFrame" class="embedded-pane" title="Marketing Engine Console"></iframe>
+      </section>
+    ` : ""}
   </div>
 
   <!-- Animated Spotlight Pointer Arrow -->
@@ -571,6 +620,29 @@ export function renderReleaseDashboardHtml({
       document.getElementById("btnTier2")?.addEventListener("click", () => triggerAction("/api/hub/run?tier=2", "Full Pre-Prod MOT (Tier 2)"));
       document.getElementById("btnQaSeed")?.addEventListener("click", () => triggerAction("/api/hub/seed-qa", "Sync 6 Dedicated QA Accounts"));
       pollJob();
+
+      // Unified 1-Bookmark Tab Switcher (Testing <-> PME <-> Marketing)
+      if (STATE.unifiedHub) {
+        const testingView = document.getElementById("hubTestingView");
+        const pmeView = document.getElementById("hubPmeView");
+        const mktView = document.getElementById("hubMarketingView");
+        const pmeFrame = document.getElementById("pmeFrame");
+        const mktFrame = document.getElementById("marketingFrame");
+        const tabs = [...document.querySelectorAll("[data-hub-view]")];
+
+        const switchHubView = (view) => {
+          testingView?.classList.toggle("hidden", view !== "testing");
+          pmeView?.classList.toggle("hidden", view !== "pme");
+          mktView?.classList.toggle("hidden", view !== "marketing");
+          if (view === "pme" && pmeFrame && !pmeFrame.src) pmeFrame.src = "/pme";
+          if (view === "marketing" && mktFrame && !mktFrame.src) mktFrame.src = "/marketing";
+          tabs.forEach((b) => {
+            b.classList.remove("active-testing", "active-pme", "active-marketing");
+            if (b.dataset.hubView === view) b.classList.add("active-" + view);
+          });
+        };
+        tabs.forEach((b) => b.addEventListener("click", () => switchHubView(b.dataset.hubView)));
+      }
     }
 
     // -------------------------------------------------------------------------
@@ -580,10 +652,15 @@ export function renderReleaseDashboardHtml({
       const MEDIA_BASE = STATE.interactive ? "/assets/studio/guide" : "../../public/assets/studio/guide";
       const STEPS = [
         {
-          title: "Welcome to Your Command Hub",
+          title: "Welcome to Your Central Command Hub",
           target: "#verdictPill",
-          text: "Hello! Welcome to your AI Learning Release Command Hub. At the top right, you always see one clear verdict: green GO when everything is ship-ready, or red NO-GO if anything needs fixing before customers see it."
+          text: "Hello! Welcome to your single AI Learning Central Command Hub. You only ever need this one bookmark to check releases, monitor problems, and manage marketing. At the top right, you always see one clear verdict: green GO when ship-ready, or red NO-GO if anything needs fixing."
         },
+        ...(STATE.unifiedHub ? [{
+          title: "One Bookmark for All Three Systems",
+          target: "#hubSwitcherBar",
+          text: "Use this top bar to jump in one click between AI Learning Release Testing, your Problem Management Engine console, and your Marketing Engine with its thirty-creator CRM — plus quick links to your Preview and Live websites."
+        }] : []),
         {
           title: "Quick Check (Tier 0 · ~1 Minute · Free)",
           target: "#btnTier0, .action-bar",
