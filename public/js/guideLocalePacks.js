@@ -29,6 +29,53 @@ export function adaptPoliteText(text, lang, isMale) {
   return String(text || "");
 }
 
+const FEMALE_VOICE_HINTS = /\b(female|woman|helena|laura|elvira|sabina|paloma|dalia|monica|paulina|lucia|francisca|maria|luciana|raquel|polina|lesya|svetlana|dariya|milena|irina|gadis|damayanti|hoaimy|linh|nanami|haruka|kyoko|ayumi|sunhi|yuna|seoyeon|libby|sonia|maisie|aria|jenny|ava|samantha|victoria|karen|serena|premwadee|xiaoxiao|zariyah|salma)\b/i;
+const MALE_VOICE_HINTS = /\b(male|man|pablo|alvaro|jorge|tomas|raul|diego|antonio|daniel|duarte|ostap|dmitry|pavel|yuri|ardi|andika|namminh|an|keita|ichiro|otoya|injoon|bongjin|george|ryan|oliver|david|mark|guy|niwat|yunxi|hamed)\b/i;
+const ROBOTIC_SAPI_HINTS = /\b(microsoft\s+(?:an|pablo|helena|david|mark|zira|hazel|susan|pavel|irina|andika|heami|haruka|ichiro|paul|hortense|hedda|stefan|cosimo|elsa|pattara)|espeak)\b/i;
+
+/**
+ * Picks the highest-quality gender-matched browser voice for Clara (female) or Oliver (male)
+ * across all Top 12 languages, strongly prioritizing Natural/Neural/Online/Google voices over
+ * legacy robotic offline Windows SAPI voices.
+ */
+export function pickBestGuideVoice(voices, langCode, isMale = false) {
+  const list = Array.isArray(voices) ? voices : [];
+  if (!list.length) return null;
+  const code = normalizeLangCode(langCode);
+  const matching = list.filter((v) => {
+    const vl = String(v.lang || "").toLowerCase().replace("_", "-");
+    if (code === "zh") return vl.startsWith("zh") || vl.startsWith("cmn");
+    return vl.startsWith(code);
+  });
+  if (!matching.length) return null;
+
+  const scoreVoice = (v) => {
+    const name = String(v.name || "");
+    const low = name.toLowerCase();
+    let score = 0;
+    // Strongly prefer Natural / Neural / Online / Google voices over robotic offline SAPI
+    if (/natural|neural|online/i.test(low)) score += 220;
+    else if (low.includes("google")) score += 170;
+    if (ROBOTIC_SAPI_HINTS.test(low) && !/natural|neural|online/i.test(low)) score -= 80;
+
+    // Match Clara (female) vs Oliver (male) strictly whenever a matching-gender voice exists
+    const isFem = FEMALE_VOICE_HINTS.test(low);
+    const isMal = MALE_VOICE_HINTS.test(low);
+    if (isMale) {
+      if (isMal) score += 140;
+      else if (isFem) score -= 120;
+    } else {
+      if (isFem) score += 140;
+      else if (isMal) score -= 120;
+      // Google Chrome's default "Google español" / "Google português do Brasil" / "Google Tiếng Việt" / "Google 日本語" are female!
+      if (low.includes("google") && !isMal) score += 90;
+    }
+    return score;
+  };
+
+  return [...matching].sort((a, b) => scoreVoice(b) - scoreVoice(a))[0] || matching[0];
+}
+
 export const GUIDE_LINK_LABEL = {
   en: "📖 Read full guide →"
 };

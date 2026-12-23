@@ -20,8 +20,9 @@ import {
   detectAutoGuideLang,
   adaptPoliteText,
   ensureGuideLocalePack,
-  hasStudioAudioPack
-} from "./guideLocalePacks.js?v=lang2";
+  hasStudioAudioPack,
+  pickBestGuideVoice
+} from "./guideLocalePacks.js?v=lang3";
 
 const GUIDE_OPEN_KEY = "aiLearning_guideOpen";
 const GUIDE_VOICE_KEY = "aiLearning_guideVoice";
@@ -1294,13 +1295,18 @@ class StudioGuideMedallion {
     try {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
-      const loc = localeForGuideLang(this._langMode());
+      const lang = this._langMode();
+      const loc = localeForGuideLang(lang);
       utter.lang = loc;
       const voices = window.speechSynthesis.getVoices() || [];
-      const prefix = loc.split("-")[0].toLowerCase();
-      const match = voices.find((v) => (v.lang || "").toLowerCase().startsWith(prefix));
-      if (match) utter.voice = match;
+      const isMale = this.hostGender === "male";
+      const match = pickBestGuideVoice(voices, lang, isMale);
+      if (match) {
+        utter.voice = match;
+        utter.lang = match.lang || loc;
+      }
       utter.rate = 0.96;
+      utter.pitch = isMale ? 0.96 : 1.04;
       const seq = ++this.audioPlaySeq;
       this.playingKind = kind;
       this.isAudioPlaying = true;
