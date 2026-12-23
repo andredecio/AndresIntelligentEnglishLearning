@@ -214,6 +214,11 @@ export function renderReleaseDashboardHtml({
     .link-pill:hover { border-color: var(--blue); text-decoration: none; color: #fff; }
     details summary { cursor: pointer; font-size: 12px; color: var(--blue); font-weight: 600; }
     .hidden { display: none !important; }
+    .abbr-tip, abbr[title] {
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(125, 211, 252, 0.58);
+      cursor: help;
+    }
 
     /* Living Help Avatar (Clara / Oliver) — Single <video> decoder, zero frosted glass, 0% idle drain when closed */
     .hub-guide-panel {
@@ -305,11 +310,11 @@ export function renderReleaseDashboardHtml({
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        ${interactive ? `<a id="openHubManualLink" href="/command-guide" target="_blank" rel="noopener" class="btn" aria-label="Open Executive User Guide"><span>📖</span><span>User Guide</span></a>` : ""}
-        <button id="openHubGuideBtn" type="button" class="btn btn-blue" aria-label="Open Living Help Guide">
+        ${interactive ? `<a id="openHubManualLink" href="/command-guide" target="_blank" rel="noopener" class="btn" title="Open the full Executive User Guide & Mnemonics Glossary in a new tab" aria-label="Open Executive User Guide"><span>📖</span><span>User Guide</span></a>` : ""}
+        <button id="openHubGuideBtn" type="button" class="btn btn-blue" title="Open Clara / Oliver Living Avatar for a narrated 4-stage interactive walkthrough" aria-label="Open Living Help Guide">
           <span>✦</span><span>Help Guide</span>
         </button>
-        <div id="verdictPill" class="verdict-pill">
+        <div id="verdictPill" class="verdict-pill" title="Overall automated release status: GO means all checks passed with zero blocking regressions; NO-GO means a gate caught an issue before users saw it.">
           <span class="dot"></span>
           <span id="verdictText">${escHtml(verdictLabel)}</span>
         </div>
@@ -318,12 +323,12 @@ export function renderReleaseDashboardHtml({
 
     ${unifiedHub ? `
       <nav id="hubSwitcherBar" class="hub-switcher" aria-label="Central Hub Systems">
-        <button id="tabTestingBtn" type="button" class="hub-tab-btn active-testing" data-hub-view="testing">✦ AI Learning &amp; Release Testing</button>
-        ${pmeAvailable ? `<button id="tabPmeBtn" type="button" class="hub-tab-btn" data-hub-view="pme">🛡️ Problem Management (PME)</button>` : ""}
-        ${marketingAvailable ? `<button id="tabMktBtn" type="button" class="hub-tab-btn" data-hub-view="marketing">📣 Marketing Engine</button>` : ""}
+        <button id="tabTestingBtn" type="button" class="hub-tab-btn active-testing" data-hub-view="testing" title="Pre-flight automated testing for AI Learning: billing profit margins, Classroom sync, CEFR Intake Grouping, YouTube sync, and 3-viewport mobile visuals">✦ AI Learning &amp; Release Testing</button>
+        ${pmeAvailable ? `<button id="tabPmeBtn" type="button" class="hub-tab-btn" data-hub-view="pme" title="Problem Management Engine (PME) — Single Point of Reference (SPOR) for live incident DamageScores, Circuit Breakers, Cost Watchdog, Backup SLA, and 1-Click Rollbacks">🛡️ Problem Management (<abbr title="Problem Management Engine — your isolated uptime & incident-response hub">PME</abbr>)</button>` : ""}
+        ${marketingAvailable ? `<button id="tabMktBtn" type="button" class="hub-tab-btn" data-hub-view="marketing" title="Marketing Engine — 100% human-gated multilingual Creative Queue, Twin Lead Funnels, UTM/Referral Attribution, and 30-Creator Affiliate CRM">📣 Marketing Engine</button>` : ""}
         <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
-          <a id="hubSignInPreviewLink" class="link-pill" style="border-color:rgba(56,189,248,0.6);color:#e0f2fe;" href="${escHtml(previewUrl)}/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Preview) ↗</a>
-          <a id="hubSignInLiveLink" class="link-pill" style="border-color:rgba(45,212,191,0.55);color:#ccfbf1;" href="https://enduring-victor-460703-a2.web.app/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Live) ↗</a>
+          <a id="hubSignInPreviewLink" class="link-pill" style="border-color:rgba(56,189,248,0.6);color:#e0f2fe;" href="${escHtml(previewUrl)}/index.html" target="_blank" rel="noopener" title="Open the isolated v1-preview staging website — safe for testing without affecting paying users">AI Learning Sign-In (Preview) ↗</a>
+          <a id="hubSignInLiveLink" class="link-pill" style="border-color:rgba(45,212,191,0.55);color:#ccfbf1;" href="https://enduring-victor-460703-a2.web.app/index.html" target="_blank" rel="noopener" title="Open the live production customer-facing website">AI Learning Sign-In (Live) ↗</a>
         </div>
       </nav>
     ` : ""}
@@ -332,10 +337,10 @@ export function renderReleaseDashboardHtml({
     <section class="action-bar">
       <div class="btn-group">
         ${interactive ? `
-          <button id="btnTier0" type="button" class="btn btn-blue">▶ Quick Check (Tier 0 · ~60s · $0)</button>
-          <button id="btnTier1" type="button" class="btn btn-turq">▶ Preview Test Drive (Tier 1 · ~4m)</button>
-          <button id="btnTier2" type="button" class="btn btn-orange">▶ Full Pre-Prod MOT (Tier 2)</button>
-          <button id="btnQaSeed" type="button" class="btn btn-yellow">👤 Sync 6 QA Accounts</button>
+          <button id="btnTier0" type="button" class="btn btn-blue" title="Tier 0 Quick Check (~60s, $0.00 AI cost): runs 10 fast local gates covering syntax, secrets, zero frosted glass, billing profit math, Classroom sync, CEFR Intake Grouping, YouTube clips, Living Docs parity, and PME Preview Gatekeeper">▶ Quick Check (<abbr title="Tier 0: Fast local automated safety gate (~60s, $0 cost)">Tier 0</abbr> · ~60s · $0)</button>
+          <button id="btnTier1" type="button" class="btn btn-turq" title="Tier 1 Preview Test Drive (~4m, $0.00 AI cost): runs all Tier 0 gates plus headless Chrome (CDP) across Desktop, Portrait Phone & Landscape Phone, Arabic RTL check, and live preview smoke tests">▶ Preview Test Drive (<abbr title="Tier 1: Tier 0 + live preview browser smoke & 3-viewport CDP visual checks">Tier 1</abbr> · ~4m)</button>
+          <button id="btnTier2" type="button" class="btn btn-orange" title="Tier 2 Full Pre-Prod MOT (Ministry of Transport roadworthiness check): runs strict Production PME Gatekeeper and verifies all 6 dedicated QA accounts before going live to paying customers">▶ Full Pre-Prod <abbr title="Ministry of Transport test (UK nickname) — full pre-launch roadworthiness certificate">MOT</abbr> (Tier 2)</button>
+          <button id="btnQaSeed" type="button" class="btn btn-yellow" title="Quality Assurance (QA) Roster: creates or syncs 6 dedicated Email+Password test accounts (including a 2-tier referral chain and disposable GDPR account) so real customer accounts stay clean">👤 Sync 6 <abbr title="Quality Assurance — dedicated non-customer test accounts">QA</abbr> Accounts</button>
         ` : `
           <span class="chip">Snapshot Mode</span>
           <span class="sub">Start interactive hub: <code>Open-Release-Hub.bat</code> or <code>node tests/release_hub.mjs</code></span>
@@ -343,9 +348,9 @@ export function renderReleaseDashboardHtml({
       </div>
       <div class="links-row">
         ${unifiedHub ? "" : `<a class="link-pill" href="${escHtml(previewUrl)}/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Preview) ↗</a><a class="link-pill" href="https://enduring-victor-460703-a2.web.app/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Live) ↗</a>`}
-        <a class="link-pill" href="${escHtml(previewUrl)}/AdminSystem.html" target="_blank" rel="noopener">Teacher Studio ↗</a>
-        <a class="link-pill" href="${escHtml(previewUrl)}/level-test" target="_blank" rel="noopener">Level Check ↗</a>
-        <a class="link-pill" href="${escHtml(previewUrl)}/session/an7TcijCJPlCtxQppdZ1?v=3" target="_blank" rel="noopener">YouTube Sync Test ↗</a>
+        <a class="link-pill" href="${escHtml(previewUrl)}/AdminSystem.html" target="_blank" rel="noopener" title="Open the Teacher Launch Hub on Preview">Teacher Studio ↗</a>
+        <a class="link-pill" href="${escHtml(previewUrl)}/level-test" target="_blank" rel="noopener" title="Open the $0.00 A0–C2 CEFR English Placement Diagnostic on Preview">Level Check ↗</a>
+        <a class="link-pill" href="${escHtml(previewUrl)}/session/fzmsp6PgyQSkomeBFsOX?v=3" target="_blank" rel="noopener" title="Open the captioned Gibbons YouTube Live Synced Clips lesson on Preview">YouTube Sync Test ↗</a>
       </div>
     </section>
 
@@ -371,15 +376,15 @@ export function renderReleaseDashboardHtml({
       <aside class="side-stack">
         <div id="pmePanel" class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Problem Management Engine (PME)</h2>
-            <span id="pmeStatusChip" class="chip chip-pass">Connected</span>
+            <h2 class="panel-title" title="Problem Management Engine — monitors uptime, prioritizes incidents by DamageScore, and blocks unsafe releases">Problem Management Engine (<abbr title="Problem Management Engine — isolated reliability & incident hub">PME</abbr>)</h2>
+            <span id="pmeStatusChip" class="chip chip-pass" title="Whether any blocking release incidents are currently open in PME">Connected</span>
           </div>
           <div id="pmeBox" class="check-list"></div>
         </div>
 
         <div id="qaRosterPanel" class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Dedicated Multi-User QA Roster</h2>
+            <h2 class="panel-title" title="Quality Assurance test accounts (6 Email+Password accounts + 3 real Google Classroom accounts) used to test referrals, billing, and GDPR safely">Dedicated Multi-User <abbr title="Quality Assurance — dedicated non-customer test accounts">QA</abbr> Roster</h2>
             <span id="qaCountChip" class="chip">—</span>
           </div>
           <div id="qaRosterBox" class="check-list"></div>
@@ -387,7 +392,7 @@ export function renderReleaseDashboardHtml({
 
         <div id="historyPanel" class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Past Release Runs</h2>
+            <h2 class="panel-title" title="Click any past Tier 0, Tier 1, or Tier 2 scorecard to compare release checks over time">Past Release Runs</h2>
             <span id="historyCountChip" class="chip">0 runs</span>
           </div>
           <div id="historyList" class="check-list"></div>
@@ -493,16 +498,32 @@ export function renderReleaseDashboardHtml({
         verdictPill.style.color = "#f87171";
       }
 
+      const CHECK_TIPS = {
+        "T0-STATIC": "Tier 0 Static Gates: checks 100% JS syntax, zero frosted glass, zero visible CDN jargon, secret guard, media diet, and 4-way Living Docs & Avatar Pointer parity (GATE-7).",
+        "T0-BILLING": "Tier 0 Billing Audit: verifies guaranteed positive profit margins, Stripe settlement rules, and zero unbilled AI/media calls.",
+        "T0-UNIT": "Tier 0 Wave 1 Core Unit Suite: tests A0–C2 placement, 2-tier referrals (10%+1% / 50% HMC), exports, and GDPR account closure.",
+        "T0-CHALLENGER": "Tier 0 Adversarial Challenger Probes: attacks wallet math, duplicate credits, and anti-abuse boundaries.",
+        "T0-PEDAGOGY": "Tier 0 Pedagogy Suite: checks $0.00 Word-Clearing 3-sentence grammar validation, puzzles, and GDPR closure.",
+        "T0-CLASSROOM": "Tier 0 Google Classroom Sync: tests AES-256-GCM tokens, 80/20 grading math, authoritative roster diff, and student member pre-provisioning.",
+        "T0-INTAKE-CEFR": "Tier 0 Year-Intake CEFR Auto-Grouping: tests A0–C2 roster bucketing, private INDIVIDUAL_STUDENTS Classroom targeting, and clone_cefr calibration.",
+        "T0-YOUTUBE": "Tier 0 YouTube Sync: verifies Supadata/XML caption parsing, strictly non-overlapping clip snapping, billing, and PME 80%/429 quota alerts.",
+        "T0-ECOSYSTEM": "Tier 0 Cross-Repo Contracts: verifies events-v1, ops/v1, and domain-email-v1 alignment across Master Program, Marketing Engine, and PME.",
+        "T0-PME-GK": "Tier 0 PME Release Gatekeeper: confirms zero unverified P0/P1 blockers exist before shipping.",
+        "T1-PREVIEW": "Tier 1 Live Preview Smoke: verifies live HTTP 200 responses, sanitized CDN payloads, Cloud Functions, and Arabic RTL rendering.",
+        "T1-VISUAL-CDP": "Tier 1 Visual CDP (Chrome DevTools Protocol) Harness: headless Chrome renders all pages on Desktop, Portrait Phone, and Landscape Phone.",
+        "T2-QA-ROSTER": "Tier 2 QA Roster Gate: verifies all 6 dedicated multi-user QA accounts are provisioned and ready for full pre-production testing."
+      };
+
       const totalSec = cur ? ((cur.results || []).reduce((a, r) => a + (r.durationMs || 0), 0) / 1000).toFixed(1) : "0";
       const kpis = [
-        { label: "Latest Tier Run", val: cur ? "Tier " + cur.tier : "—", sub: cur ? fmtTime(cur.generatedAt) : "Run a check above", col: "#38bdf8" },
-        { label: "Checks Passed", val: cur ? (cur.passedCount + " / " + cur.totalCount) : "0 / 0", sub: cur && cur.failedCount ? (cur.failedCount + " blocking failure(s)") : "Zero regressions", col: cur && cur.failedCount ? "#f87171" : "#2dd4bf" },
-        { label: "Run Duration", val: totalSec + "s", sub: "End-to-end automated time", col: "#fb923c" },
-        { label: "QA Test Accounts", val: (STATE.qaRoster?.accounts?.length || 0) + " + 3 Google", sub: STATE.qaRoster?.ready ? "Multi-user roster ready" : "Click Sync QA Accounts", col: "#facc15" }
+        { label: "Latest Tier Run", tip: "Escalation tier of the most recent automated release check (Tier 0 = 60s local, Tier 1 = Preview browser, Tier 2 = Full Pre-Prod MOT).", val: cur ? "Tier " + cur.tier : "—", sub: cur ? fmtTime(cur.generatedAt) : "Run a check above", col: "#38bdf8" },
+        { label: "Checks Passed", tip: "Automated quality, billing, security, Classroom, and ecosystem gates passed out of total checks.", val: cur ? (cur.passedCount + " / " + cur.totalCount) : "0 / 0", sub: cur && cur.failedCount ? (cur.failedCount + " blocking failure(s)") : "Zero regressions", col: cur && cur.failedCount ? "#f87171" : "#2dd4bf" },
+        { label: "Run Duration", tip: "Total wall-clock time taken to execute all automated gates in this release run.", val: totalSec + "s", sub: "End-to-end automated time", col: "#fb923c" },
+        { label: "QA Test Accounts", tip: "Quality Assurance roster: 6 dedicated Email+Password accounts (referrals + GDPR) plus 3 real Google Classroom accounts.", val: (STATE.qaRoster?.accounts?.length || 0) + " + 3 Google", sub: STATE.qaRoster?.ready ? "Multi-user roster ready" : "Click Sync QA Accounts", col: "#facc15" }
       ];
       document.getElementById("kpiGrid").innerHTML = kpis.map((k) => \`
-        <article class="kpi-card">
-          <div class="kpi-label">\${esc(k.label)}</div>
+        <article class="kpi-card" title="\${esc(k.tip)}">
+          <div class="kpi-label"><span class="abbr-tip">\${esc(k.label)}</span></div>
           <div class="kpi-val" style="color:\${k.col}">\${esc(k.val)}</div>
           <div class="kpi-sub">\${esc(k.sub)}</div>
         </article>
@@ -516,9 +537,9 @@ export function renderReleaseDashboardHtml({
         checkList.innerHTML = '<div class="sub">No release checks recorded yet. Click a Tier button above to run your first check.</div>';
       } else {
         checkList.innerHTML = cur.results.map((r) => \`
-          <article class="check-card \${r.passed ? "pass" : "fail"}">
+          <article class="check-card \${r.passed ? "pass" : "fail"}" title="\${esc(CHECK_TIPS[r.id] || r.name)}">
             <div class="check-top">
-              <span class="check-name">[\${esc(r.id)}] \${esc(r.name)}</span>
+              <span class="check-name"><span class="abbr-tip">[\${esc(r.id)}]</span> \${esc(r.name)}</span>
               <span class="chip \${r.passed ? "chip-pass" : "chip-fail"}">\${r.passed ? "PASS" : "FAIL"} · \${((r.durationMs || 0) / 1000).toFixed(1)}s</span>
             </div>
             <div class="check-meta">
@@ -537,8 +558,8 @@ export function renderReleaseDashboardHtml({
       pmeChip.className = "chip " + (hasInc ? "chip-fail" : "chip-pass");
       pmeChip.textContent = hasInc ? "Incidents Filed" : "0 Open Blockers";
       pmeBox.innerHTML = \`
-        <div class="row-item"><span>Release Gatekeeper</span><span class="chip chip-pass">Wired (ops/v1)</span></div>
-        <div class="row-item"><span>Auto-Runbook Routing</span><span class="chip">Stripe · Classroom · Outage</span></div>
+        <div class="row-item" title="ops/v1 is the standardized JSON bridge used by AI Learning to send incidents and test verdicts to Problem Management Engine (PME)."><span>Release Gatekeeper</span><span class="chip chip-pass abbr-tip">Wired (ops/v1)</span></div>
+        <div class="row-item" title="Failures are automatically matched to step-by-step fix-it playbooks for Stripe billing, Google Classroom OAuth, or emergency rollback."><span>Auto-Runbook Routing</span><span class="chip">Stripe · Classroom · Outage</span></div>
         \${hasInc ? \`<div class="row-item"><span>Incident Bundle</span><span class="chip chip-fail">\${esc(cur.pmeIncidentBundle)}</span></div>\` : ""}
       \`;
 
