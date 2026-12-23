@@ -13,7 +13,7 @@ import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab39";
 import { createGameRenderers } from "./tabsGames.js?v=vocab38";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide18";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
-import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc3";
+import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc4";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
 
 initAiLearningOpsBridge();

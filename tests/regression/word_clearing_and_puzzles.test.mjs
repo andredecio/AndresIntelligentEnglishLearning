@@ -64,6 +64,46 @@ test("PED-2: sentenceChecker rejects missing keyword, near-typo, grammar errors,
   assert.equal(noPunct.valid, false);
 });
 
+test("PED-2B: sentenceChecker catches verb complements, missing articles, missing be-verb & typos without false positives", () => {
+  // Real errors caught in live testing
+  const likeBare = checkWordClearingSentence("I like talk to you.", "you");
+  assert.equal(likeBare.valid, false);
+  assert.match(likeBare.issues.join(" "), /like to talk|like talking/i);
+
+  const missingArt = checkWordClearingSentence("You are good person.", "you");
+  assert.equal(missingArt.valid, false);
+  assert.match(missingArt.issues.join(" "), /Add "a" before "good person"/i);
+
+  const arrTypo = checkWordClearingSentence("You arr Paul and my friend.", "you");
+  assert.equal(arrTypo.valid, false);
+  assert.match(arrTypo.issues.join(" "), /use "are" instead of "arr"/i);
+
+  const missingBe = checkWordClearingSentence("You very happy today.", "you");
+  assert.equal(missingBe.valid, false);
+  assert.match(missingBe.issues.join(" "), /Add "are" after "You"/i);
+
+  const enjoyTo = checkWordClearingSentence("I enjoy to swim with you.", "you");
+  assert.equal(enjoyTo.valid, false);
+
+  const listenNoTo = checkWordClearingSentence("I listen music with you.", "you");
+  assert.equal(listenNoTo.valid, false);
+
+  // Zero false positives on valid sentences
+  for (const validSent of [
+    "You make me happy.",
+    "I like to talk to you.",
+    "I like talking to you.",
+    "You are a good person.",
+    "She makes you happy.",
+    "They are student leaders with you.",
+    "I need help from you.",
+    "We have orange juice for you."
+  ]) {
+    const res = checkWordClearingSentence(validSent, "you");
+    assert.equal(res.valid, true, `Unexpected false positive on "${validSent}": ${res.issues.join("; ")}`);
+  }
+});
+
 test("PED-3: checkAllThreeSentences enforces 3 distinct passing sentences before unlocking Word Inspector", () => {
   const reportPass = checkAllThreeSentences(
     [

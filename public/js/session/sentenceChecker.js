@@ -117,6 +117,64 @@ const COMMON_ENGLISH_VERBS = new Set([
 
 const VALID_CLUSTER_EXCEPTIONS = /(?:strength|lengths|rhythm|twelfth|eighth|warmth|sch|tch|dge|ght|nch|lch|rch|mpts|ndth)/i;
 
+const COMMON_TYPOS = {
+  arr: "are",
+  teh: "the",
+  hte: "the",
+  taht: "that",
+  waht: "what",
+  hwat: "what",
+  becuase: "because",
+  becouse: "because",
+  freind: "friend",
+  freinds: "friends",
+  peopel: "people",
+  studnet: "student",
+  studnets: "students",
+  definately: "definitely",
+  recieve: "receive",
+  seperate: "separate",
+  untill: "until",
+  tommorow: "tomorrow",
+  diffrent: "different",
+  beautifull: "beautiful",
+  thier: "their",
+  woudl: "would",
+  shoudl: "should",
+  coudl: "could",
+  liek: "like",
+  jsut: "just",
+  knwo: "know",
+  writting: "writing",
+  comming: "coming",
+  runing: "running",
+  stoped: "stopped",
+  helpeds: "helped",
+  gooder: "better",
+  badder: "worse"
+};
+
+const CATENATIVE_BARE_VERB_RX = /\b(like|likes|liked|love|loves|loved|hate|hates|hated|want|wants|wanted|need|needs|needed|try|tries|tried|plan|plans|planned|hope|hopes|hoped|decide|decides|decided|prefer|prefers|preferred|learn|learns|learned|learnt|promise|promises|promised|refuse|refuses|refused|agree|agrees|agreed|offer|offers|offered|begin|begins|began|start|starts|started|continue|continues|continued)\s+(go|eat|drink|speak|listen|write|read|buy|sell|make|take|give|get|come|see|hear|know|think|feel|find|tell|ask|say|leave|arrive|live|stay|sit|stand|wake|wear|carry|send|build|create|cook|clean|wash|drive|swim|sing|draw|wait|choose|win|lose|grow|break|catch|hold|move|remember|forget|understand|believe|decide|agree|learn|teach|travel|visit|meet|begin|finish|become|happen|follow|open|close|bring|keep|spend|pay|explain|describe|discuss|enjoy|prefer|improve|talk)\b(?!\s+(?:show|radio)\b)/i;
+
+const CATENATIVE_AMBIG_VERB_RX = /\b(like|likes|liked|love|loves|loved|hate|hates|hated|want|wants|wanted|need|needs|needed|try|tries|tried|prefer|prefers|preferred)\s+(work|help|play|walk|run|watch|look|call|sleep|dance|smile|laugh|cry|study)\s+(to|with|about|at|in|on|for|out|up|down|away|home|here|there|hard|fast|well|now|today|every|me|you|him|her|us|them|it|my|your|his|her|our|their|the|a|an)\b/i;
+
+const GERUND_ONLY_TO_RX = /\b(enjoy|enjoys|enjoyed|finish|finishes|finished|avoid|avoids|avoided|suggest|suggests|suggested|mind|minds|minded|practice|practise|practiced|practised|keep|keeps|kept|miss|misses|missed|imagine|imagines|imagined)\s+to\s+([a-z]{2,})\b/i;
+
+const MISSING_ARTICLE_RX = /\b(am|is|are|was|were|be|become|became|have|has|had|see|saw|buy|bought|want|wants|wanted|need|needs|needed|meet|met|find|found|get|got|make|made|write|wrote|read)\s+(?:(very|really|so|quite|pretty|super|truly|extremely)\s+)?(?:(good|bad|great|nice|kind|happy|sad|big|small|large|little|tall|short|long|new|old|young|smart|clever|funny|friendly|helpful|quiet|loud|fast|slow|hot|cold|warm|cool|clean|dirty|rich|poor|busy|free|easy|hard|simple|strong|weak|brave|honest|polite|rude|lovely|wonderful|amazing|awesome|terrible|horrible|beautiful|pretty|handsome|interesting|boring|important|special|real|true|famous|popular|favorite|favourite|different|similar|perfect|bright|dark|red|blue|green|yellow|white|black|brown|pink|purple|sweet|fresh|healthy|heavy|light|expensive|cheap|safe|dangerous|modern|ancient|local|global|angry|tired|excited)\s+)?(person|student|teacher|doctor|nurse|friend|boy|girl|man|woman|child|baby|parent|brother|sister|father|mother|husband|wife|neighbour|neighbor|driver|writer|artist|singer|player|worker|manager|leader|king|queen|hero|guest|customer|visitor|book|car|bus|train|plane|bike|bicycle|boat|ship|house|flat|apartment|building|office|shop|store|market|park|garden|beach|forest|river|lake|mountain|island|city|village|country|planet|world|dog|cat|bird|horse|cow|lion|tiger|bear|rabbit|elephant|monkey|apple|banana|sandwich|burger|cup|bottle|plate|bowl|spoon|fork|knife|table|chair|desk|sofa|door|window|wall|floor|lamp|clock|phone|computer|laptop|camera|watch|bag|box|key|pen|pencil|notebook|letter|word|sentence|story|poem|song|film|movie|show|game|sport|team|club|party|meeting|lesson|course|test|exam|question|answer|problem|solution|idea|plan|dream|goal|wish|mistake|reason|example|rule|fact|secret|gift|present|prize|ticket|map|photo|picture|painting|flower|tree|star|cloud|job|career|trip|journey|holiday|vacation|day|week|month|year|hour|minute|moment|place|seat|corner|street|road|bridge|station|airport|hotel|restaurant|cafe|library|museum|theatre|theater|cinema|shirt|coat|jacket|dress|hat|shoe|ring)(?=$|[.!?,;:]|\s+(?:in|on|at|for|to|with|from|of|about|who|that|which|because|and|but|or|so|today|now|here|there|too|as|than|when|where|if|since|while|yesterday|tomorrow)\b)/i;
+
+const MISSING_BE_ADJ_RX = /(?:^|[,;]\s*|\b(?:and|but|because|so|that|when|if)\s+)(I|you|we|they|he|she|it)\s+(?:(very|really|so|quite|too|always|never)\s+)?(happy|sad|tired|hungry|thirsty|angry|busy|ready|sorry|late|early|sick|ill|bored|excited|scared|afraid|worried|nervous|proud|glad|sure|kind|nice|polite|friendly|tall|short|young|old|rich|poor|smart|clever|funny|beautiful|pretty|handsome|cold|warm|hot|great|good|bad|wrong|right|fine|okay|ok|alone|awake|asleep|alive|famous|popular|important|careful|helpful|honest|brave|strong|weak)(?=$|[.!?,;:]|\s+(?:today|now|here|there|too|at|in|on|with|about|because|and|but|so|to|for)\b)/i;
+
+const HAVE_PAST_SIMPLE_RX = /\b(have|has|had|'ve|'s)\s+(went|ate|saw|came|wrote|ran|did|took|gave|spoke|broke|chose|drove|flew|grew|knew|sang|swam|wore|woke|forgot|forgave|fell|stole|threw)\b/i;
+
+const UNCOUNTABLE_PLURAL_RX = /\b(informations|advices|furnitures|equipments|homeworks|luggages|baggages|knowledges|peoples|childrens|mans|womans|foots|tooths|sheeps|mouses)\b/i;
+
+function pickArticle(nextWord) {
+  const w = String(nextWord || "").trim();
+  if (/^[aeiou]/i.test(w) && !A_VOWEL_EXCEPTIONS.test(w)) return "an";
+  if (AN_CONSONANT_EXCEPTIONS.test(w)) return "an";
+  return "a";
+}
+
 function looksLikeGibberishToken(tok) {
   const clean = String(tok || "").replace(/[^a-z]/gi, "").toLowerCase();
   if (clean.length < 3) return false;
@@ -263,10 +321,17 @@ export function checkWordClearingSentence(sentence, targetWord) {
     issues.push("Check spelling — repeated letters look like a typo.");
   }
 
-  // Gibberish / keyboard-mash detection ($0.00)
+  // Gibberish / keyboard-mash & common typo detection ($0.00)
   const badTok = words.find((tok) => looksLikeGibberishToken(tok));
   if (badTok) {
     issues.push(`Check spelling of "${badTok.replace(/[^a-zA-Z'-]/g, "")}" — it doesn't look like an English word.`);
+  }
+  for (const rawTok of words) {
+    const cleanTok = rawTok.replace(/[^a-zA-Z]/g, "").toLowerCase();
+    if (cleanTok && Object.prototype.hasOwnProperty.call(COMMON_TYPOS, cleanTok)) {
+      issues.push(`Spelling check: use "${COMMON_TYPOS[cleanTok]}" instead of "${rawTok.replace(/[^a-zA-Z'-]/g, "")}".`);
+      break;
+    }
   }
 
   // Punctuation spacing check
@@ -315,6 +380,76 @@ export function checkWordClearingSentence(sentence, targetWord) {
   const dblComp = raw.match(/\b(more\s+(?:better|worse|bigger|smaller|faster|slower|easier|harder|cheaper|older|younger|nicer|happier)|most\s+(?:best|worst|biggest|smallest|fastest|easiest))\b/i);
   if (dblComp) {
     issues.push(`Avoid double comparative "${dblComp[1]}".`);
+  }
+
+  // Verb complement checks: "I like talk to you." -> "like to talk" / "like talking"
+  const catBare = raw.match(CATENATIVE_BARE_VERB_RX) || raw.match(CATENATIVE_AMBIG_VERB_RX);
+  if (catBare) {
+    const v1 = catBare[1];
+    const v2 = catBare[2];
+    const canGerund = /^(like|love|hate|prefer|start|begin|continue|try)/i.test(v1);
+    const v2Ing = v2.endsWith("e") && v2.length > 2 ? `${v2.slice(0, -1)}ing` : `${v2}ing`;
+    issues.push(
+      canGerund
+        ? `Grammar check: use "${v1} to ${v2}" or "${v1} ${v2Ing}" instead of "${v1} ${v2}".`
+        : `Grammar check: use "${v1} to ${v2}" instead of "${v1} ${v2}".`
+    );
+  }
+
+  // Gerund-only verbs: "I enjoy to swim." -> "enjoy swimming"
+  const gerundOnly = raw.match(GERUND_ONLY_TO_RX);
+  if (gerundOnly) {
+    issues.push(`Grammar check: use the "-ing" form after "${gerundOnly[1]}" instead of "to ${gerundOnly[2]}".`);
+  }
+
+  // Missing indefinite article before singular countable noun: "You are good person." -> "a good person"
+  const missArt = raw.match(MISSING_ARTICLE_RX);
+  if (missArt) {
+    const adv = missArt[2] || "";
+    const adj = missArt[3] || "";
+    const noun = missArt[4];
+    const phrase = [adv, adj, noun].filter(Boolean).join(" ");
+    const art = pickArticle(adv || adj || noun);
+    issues.push(`Add "${art}" before "${phrase}" (e.g., "${art} ${phrase}").`);
+  }
+
+  // Missing "be" verb between subject pronoun and adjective: "You very happy." -> "You are very happy."
+  const missBe = raw.match(MISSING_BE_ADJ_RX);
+  if (missBe) {
+    const subj = missBe[1];
+    const beForm = /^i$/i.test(subj) ? "am" : /^(he|she|it)$/i.test(subj) ? "is" : "are";
+    issues.push(`Add "${beForm}" after "${subj}" (e.g., "${subj} ${beForm} ${[missBe[2], missBe[3]].filter(Boolean).join(" ")}").`);
+  }
+
+  // Wrong past participle after have/has/had ("I have went" -> "have gone")
+  const havePast = raw.match(HAVE_PAST_SIMPLE_RX);
+  if (havePast) {
+    issues.push(`Use the past participle after "${havePast[1]}" instead of "${havePast[2]}".`);
+  }
+
+  // Uncountable / irregular plural errors ("informations", "peoples", "childrens")
+  const uncountPl = raw.match(UNCOUNTABLE_PLURAL_RX);
+  if (uncountPl) {
+    issues.push(`Check plural form "${uncountPl[1]}" (e.g. "information", "advice", "children", "people").`);
+  }
+
+  // Missing preposition / common preposition collocation errors
+  const listenNoTo = raw.match(/\b(listen|listens|listened|listening)\s+(music|radio|me|you|him|her|us|them|the|my|your|his|our|their)\b/i);
+  if (listenNoTo) {
+    issues.push(`Use "${listenNoTo[1]} to ${listenNoTo[2]}" (don't omit "to").`);
+  }
+  if (/\bmarried\s+with\b/i.test(raw)) {
+    issues.push('Use "married to" instead of "married with".');
+  }
+  if (/\bdepend(?:s|ed|ing)?\s+of\b/i.test(raw)) {
+    issues.push('Use "depend on" instead of "depend of".');
+  }
+  if (/\bdiscuss(?:es|ed|ing)?\s+about\b/i.test(raw)) {
+    issues.push('Use "discuss" directly without "about".');
+  }
+  const muchPlural = raw.match(/\bmuch\s+(people|friends|books|students|teachers|cars|things|questions|ideas|days|years|times|apples|dogs|cats)\b/i);
+  if (muchPlural) {
+    issues.push(`Use "many ${muchPlural[1]}" instead of "much ${muchPlural[1]}".`);
   }
 
   // Grammar check: bare target noun dropped immediately after an object pronoun ("I love you argument.")
