@@ -1,14 +1,14 @@
 {
   "schemaVersion": "ops/v1",
   "tenantId": "ai-learning",
-  "version": "v1.0.0-preview.1",
-  "commitSha": "10a490f",
-  "gitTag": "v1.0.0-preview.1",
-  "deployedAt": "2026-12-22T21:11:00Z",
-  "channel": "preview",
+  "version": "v1.0.0",
+  "commitSha": "2863cf6",
+  "gitTag": "v1.0.0",
+  "deployedAt": "2026-12-23T23:46:00Z",
+  "channel": "production",
   "changelog": [
-    "Wave 0 Border Contracts (events/v1, ops/v1, domain-email/v1) and Secret Guard CI",
-    "Wave 1 v1.0.0 feature-complete preview: Layer-3 fixes, A0-C2 calibration, 17 Studio tweaks, Placement Test & Starter Library, 80/20 Auto-Grading, Magazine Exports, Profit-Share Ledger, Section 6D",
-    "Wave 2 W5-V1/W5-V2: fail-safe pme-client.js wiring, pre-compiled static Tailwind CSS (54.2 KB), and WebP asset optimization"
+    "Wave 0-2 Master Program v1.0.0 baseline promoted to main and live production Hosting (enduring-victor-460703-a2.web.app)",
+    "12-language UI & Living Studio Guide (Clara/Oliver) with gender-matched voice selection and unambiguous 3-letter ISO mnemonics",
+    "Google Classroom end-to-end auto-grading, Year-Intake CEFR auto-grouping, Supadata YouTube caption sync, Word-Clearing 3-sentence mastery gate, and zero-frosted-glass Diet Gate (7/7 PASS)"
   ]
 }
