@@ -648,9 +648,10 @@ class StudioSoundEngine {
         const name = (v.name || "").toLowerCase();
         return (lang === "en-gb" || lang === "en_gb" || name.includes("uk english") || name.includes("united kingdom")) && !maleHints.test(name);
       });
-      // Prefer Natural/Neural/Online/Google UK Female when available, else all en-GB female voices
+      // Strictly prefer Natural / Neural / Online / Google UK Female voices whenever even 1 is available
+      // so legacy robotic Windows SAPI voices (Hazel/Susan) are never mixed into rotation!
       const naturalGb = gbFemales.filter((v) => /natural|neural|online|google uk english female|libby|sonia|maisie|serena|martha|kate|abbie|bella|hollie|olivia/i.test(v.name || ""));
-      this.britishFemaleVoices = naturalGb.length >= 2 ? naturalGb : (gbFemales.length ? gbFemales : this.voices.slice(0, 3));
+      this.britishFemaleVoices = naturalGb.length >= 1 ? naturalGb : (gbFemales.length ? gbFemales : this.voices.slice(0, 3));
       if (!this.selectedVoice || !this.voices.some((v) => v.voiceURI === this.selectedVoice.voiceURI)) {
         this.selectedVoice = this.britishFemaleVoices[0] || this.voices[0] || null;
       }
@@ -667,13 +668,13 @@ class StudioSoundEngine {
     if (lang === "en-gb" || lang === "en_gb") score += 100;
     else if (lang.startsWith("en-au") || lang.startsWith("en-ie")) score += 45;
     else if (lang.startsWith("en")) score += 30;
-    if (name.includes("natural") || name.includes("neural") || name.includes("online")) score += 80;
-    if (name.includes("google uk english female")) score += 95;
-    if (name.includes("libby") || name.includes("sonia") || name.includes("maisie")) score += 90;
-    if (name.includes("serena") || name.includes("martha") || name.includes("kate")) score += 75;
-    if (name.includes("hazel") || name.includes("susan")) score += 50;
-    if (name.includes("female")) score += 25;
-    if (name.includes("espeak")) score -= 60;
+    if (name.includes("natural") || name.includes("neural") || name.includes("online")) score += 140;
+    if (name.includes("google uk english female")) score += 135;
+    if (name.includes("libby") || name.includes("sonia") || name.includes("maisie")) score += 110;
+    if (name.includes("serena") || name.includes("martha") || name.includes("kate")) score += 80;
+    if (name.includes("hazel") || name.includes("susan") || name.includes("zira")) score -= 25;
+    if (name.includes("female")) score += 20;
+    if (name.includes("espeak")) score -= 80;
     return score;
   }
 

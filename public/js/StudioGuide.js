@@ -131,7 +131,7 @@ const LOCAL_FAQ = {
     a: "There is no monthly subscription — you only pay small exact usage amounts from your blue Wallet when generating AI lessons or asking custom AI Guide questions. Student visits to standard lessons and Tab-Only Clones cost $0.00."
   },
   intake_cefr: {
-    clipId: null,
+    clipId: "faq_intake_cefr",
     target: "ws_intake_level_check",
     q: "How does CEFR Intake Grouping work?",
     a: "Set a Course's CEFR to All to use it as a whole-year intake container. Click “✦ Assign Level Check” to post the $0.00 A0–C2 diagnostic — students auto-sort into live CEFR groups as they finish (with 1-click teacher override). Then open any lesson, click “✦ Differentiate by CEFR”, and publish: each CEFR version goes privately only to students in its matching CEFR band!"

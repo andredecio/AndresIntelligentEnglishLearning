@@ -682,9 +682,11 @@ export function renderReleaseDashboardHtml({
     // -------------------------------------------------------------------------
     (() => {
       const MEDIA_BASE = STATE.interactive ? "/assets/studio/guide" : "../../public/assets/studio/guide";
+      const AUDIO_BASE = STATE.interactive ? "/assets/audio/hub_guide" : "../../public/assets/audio/hub_guide";
       const STEPS = [
         // --- STAGE 1: CENTRAL COMMAND HUB ---
         {
+          clipId: "step_01",
           stage: "Stage 1 · Central Command Hub",
           view: "testing",
           anchor: "#central-hub",
@@ -693,6 +695,7 @@ export function renderReleaseDashboardHtml({
           text: "Hello! Welcome to your Central Command Hub. You only need this one bookmark at 127.0.0.1 port 4177 to run quality tests, protect live uptime, and grow your user base. At the top right, this Verdict Pill gives you one instant answer: green GO when safe to ship, or red NO-GO if our safety net caught a problem first."
         },
         {
+          clipId: "step_02",
           stage: "Stage 1 · Central Command Hub",
           view: "testing",
           anchor: "#central-hub",
@@ -702,6 +705,7 @@ export function renderReleaseDashboardHtml({
         },
         // --- STAGE 2: AI LEARNING & RELEASE TESTING ---
         {
+          clipId: "step_03",
           stage: "Stage 2 · AI Learning & Release Testing",
           view: "testing",
           anchor: "#release-testing",
@@ -710,6 +714,7 @@ export function renderReleaseDashboardHtml({
           text: "Click Quick Check Tier zero after any small change. It costs zero dollars and runs ten automated gates in about a minute, checking billing profit margins, Classroom sync, CEFR Intake Grouping, YouTube clips, Living Docs parity, and security. After deploying bigger updates to Preview, click Preview Test Drive Tier one so an automated browser checks desktop, portrait phone, landscape phone, and Arabic right-to-left layouts."
         },
         {
+          clipId: "step_04",
           stage: "Stage 2 · AI Learning & Release Testing",
           view: "testing",
           anchor: "#release-testing",
@@ -718,6 +723,7 @@ export function renderReleaseDashboardHtml({
           text: "Before releasing to real paying customers, click Full Pre-Prod MOT — named after the UK roadworthiness check. It runs the strict production Gatekeeper and verifies your six dedicated QA test accounts, including a two-tier referral chain and a disposable GDPR deletion account, so you never pollute real customer data."
         },
         {
+          clipId: "step_05",
           stage: "Stage 2 · AI Learning & Release Testing",
           view: "testing",
           anchor: "#release-testing",
@@ -726,6 +732,7 @@ export function renderReleaseDashboardHtml({
           text: "These cards show every automated gate in green for pass or red for fail with exact timing. If a card ever turns red, click Inspect Error Output to read the exact fault, and click any entry under Past Release Runs on the right to compare releases over time."
         },
         {
+          clipId: "step_06",
           stage: "Stage 2 · AI Learning & Release Testing",
           view: "testing",
           anchor: "#release-testing",
@@ -735,6 +742,7 @@ export function renderReleaseDashboardHtml({
         },
         // --- STAGE 3: PROBLEM MANAGEMENT HUB (PME / SPOR) ---
         {
+          clipId: "step_07",
           stage: "Stage 3 · Problem Management Hub (PME)",
           view: "pme",
           anchor: "#pme-console",
@@ -743,6 +751,7 @@ export function renderReleaseDashboardHtml({
           text: "Welcome to Problem Management — your Single Point of Reference, or SPOR. Instead of raw technical logs, PME groups identical faults into one Problem ranked by live DamageScore from zero to one hundred. Always tackle the highest score first: P0 means an emergency outage or billing fault, P1 is a major broken feature, P2 is an early warning like eighty percent quota, and P3 is minor."
         },
         {
+          clipId: "step_08",
           stage: "Stage 3 · Problem Management Hub (PME)",
           view: "pme",
           anchor: "#pme-console",
@@ -751,6 +760,7 @@ export function renderReleaseDashboardHtml({
           text: "Across the top of PME, MTTR measures Mean Time to Resolution — how fast you fix issues; lower is better. MTBF is Mean Time Between Failures — how many hours you run cleanly; higher is better. On the right, Cost Watchdog guards against runaway trial or API costs, and Backup SLA confirms your database backups are fresher than twenty-six hours; click Verify Backup Now after checking backups."
         },
         {
+          clipId: "step_09",
           stage: "Stage 3 · Problem Management Hub (PME)",
           view: "pme",
           anchor: "#pme-console",
@@ -759,6 +769,7 @@ export function renderReleaseDashboardHtml({
           text: "As Commander, you hold three instant safety levers. Remote Circuit Breakers let you switch off one misbehaving subsystem — like paid AI chat or free trials — without taking the whole app offline. Run Probes Now fires live health checks on demand. And the One-Click Rollback Registry lets you revert a faulty deploy instantly."
         },
         {
+          clipId: "step_10",
           stage: "Stage 3 · Problem Management Hub (PME)",
           view: "pme",
           anchor: "#pme-console",
@@ -768,6 +779,7 @@ export function renderReleaseDashboardHtml({
         },
         // --- STAGE 4: MARKETING ENGINE ---
         {
+          clipId: "step_11",
           stage: "Stage 4 · Marketing Engine",
           view: "marketing",
           anchor: "#marketing-engine",
@@ -776,6 +788,7 @@ export function renderReleaseDashboardHtml({
           text: "Welcome to your Marketing Engine. Tab one is the Human-in-the-Loop Creative Queue. Click Generate Multilingual Batch to draft social posts, carousels, and sixty-second scripts ideal for Google Flow videos across English, Thai, Chinese, and Arabic. Every draft lands as Pending and never publishes automatically until you click Edit, Approve, or Publish."
         },
         {
+          clipId: "step_12",
           stage: "Stage 4 · Marketing Engine",
           view: "marketing",
           anchor: "#marketing-engine",
@@ -784,6 +797,7 @@ export function renderReleaseDashboardHtml({
           text: "Tab two — Twin Lead Funnels — compares your two main Product-Led Growth hooks side by side: your free CEFR Level Check funnel versus your Give-three-dollars, Get-three-dollars referral loop, displaying Leads, Conversions, Conversion Rate, and real Net Revenue."
         },
         {
+          clipId: "step_13",
           stage: "Stage 4 · Marketing Engine",
           view: "marketing",
           anchor: "#marketing-engine",
@@ -792,6 +806,7 @@ export function renderReleaseDashboardHtml({
           text: "Tab three — Real-Outcome Attribution — tracks real paying milestones from Placement to Sign-Up, First Lesson, Classroom Push, and First Stripe Top-Up. UTM tags on your YouTube or Facebook links and unique Creator Ref Codes show you exactly which campaigns produce real net revenue so you double down on winners."
         },
         {
+          clipId: "step_14",
           stage: "Stage 4 · Marketing Engine",
           view: "marketing",
           anchor: "#marketing-engine",
@@ -803,24 +818,28 @@ export function renderReleaseDashboardHtml({
 
       const FAQS = {
         spor: {
+          clipId: "faq_spor",
           title: "What do SPOR, PME, MTTR & MTBF mean?",
           anchor: "#glossary",
           target: "#tabPmeBtn, #pmePanel",
           text: "PME is your Problem Management Engine, and SPOR means Single Point of Reference — one authoritative screen for all incidents and releases. MTTR is Mean Time to Resolution, meaning average minutes to fix a fault; lower is better. MTBF is Mean Time Between Failures, meaning average clean hours between major incidents; higher is better."
         },
         sev: {
+          clipId: "faq_sev",
           title: "What are P0–P3, DamageScore & Circuit Breakers?",
           anchor: "#glossary",
           target: "#tabPmeBtn, #pmePanel",
           text: "DamageScore ranks every active problem from zero to one hundred by business impact. P0 is an outage or billing emergency; P1 is a major broken feature; P2 is an early warning like eighty percent quota; P3 is minor. A Circuit Breaker is a remote kill-switch that safely pauses one failing subsystem without taking AI Learning offline."
         },
         mkt: {
+          clipId: "faq_mkt",
           title: "What do UTM, HMC, PLG & CRM mean?",
           anchor: "#glossary",
           target: "#tabMktBtn, .topbar",
           text: "UTM tags are tracking labels on links that prove which YouTube or Facebook post produced paying customers. PLG means Product-Led Growth through your free Level Check and referrals. CRM is your Creator Relationship Manager. HMC stands for High Master Creator — vetted top partners earning fifty percent net-profit share versus the standard ten percent plus one percent tier."
         },
         routine: {
+          clipId: "faq_routine",
           title: "What is my 15-minute weekly maintenance routine?",
           anchor: "#glossary",
           target: ".action-bar",
@@ -912,8 +931,19 @@ export function renderReleaseDashboardHtml({
         vidEl.play().catch(() => { vidEl.style.opacity = "0"; });
       }
 
+      let currentClipId = "step_01";
+      const hubAudio = new Audio();
+      hubAudio.preload = "auto";
+
       function stopSpeech() {
         activeUtterance = null;
+        try {
+          hubAudio.onplaying = null;
+          hubAudio.onended = null;
+          hubAudio.onerror = null;
+          hubAudio.pause();
+          hubAudio.currentTime = 0;
+        } catch (_) {}
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (_) {}
         }
@@ -926,17 +956,18 @@ export function renderReleaseDashboardHtml({
       function pickBritishVoice() {
         if (!("speechSynthesis" in window)) return null;
         const voices = window.speechSynthesis.getVoices() || [];
-        const gb = voices.filter((v) => /^en-GB/i.test(v.lang));
+        const gb = voices.filter((v) => /^en-GB/i.test(v.lang) || /uk english|united kingdom/i.test(v.name || ""));
         const wantMale = host === "male";
-        const maleRx = /george|daniel|ryan|arthur|oliver|male/i;
-        const femaleRx = /sonia|libby|hazel|serena|martha|kate|female|susan/i;
-        const match = gb.find((v) => (wantMale ? maleRx.test(v.name) : femaleRx.test(v.name))) || gb[0] || voices.find((v) => /^en/i.test(v.lang)) || null;
-        return match;
+        const naturalRx = wantMale
+          ? /google uk english male|ryan.*natural|thomas.*natural|alfie.*natural|neural|online/i
+          : /google uk english female|sonia.*natural|libby.*natural|maisie.*natural|neural|online/i;
+        const fallbackRx = wantMale
+          ? /google uk english male|ryan|daniel|arthur|oliver|george|male/i
+          : /google uk english female|sonia|libby|serena|martha|kate|female/i;
+        return gb.find((v) => naturalRx.test(v.name || "")) || gb.find((v) => fallbackRx.test(v.name || "")) || gb[0] || voices.find((v) => /^en/i.test(v.lang)) || null;
       }
 
-      function speakText(text) {
-        currentSpokenText = text;
-        stopSpeech();
+      function speakFallbackTts(text) {
         if (!voiceOn || !text || !("speechSynthesis" in window)) {
           statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Text Guide";
           playAvatarClip("idle");
@@ -947,7 +978,7 @@ export function renderReleaseDashboardHtml({
         if (v) { utter.voice = v; utter.lang = v.lang; }
         else utter.lang = "en-GB";
         utter.rate = 0.98;
-        utter.pitch = host === "male" ? 0.94 : 1.03;
+        utter.pitch = host === "male" ? 0.95 : 1.02;
         activeUtterance = utter;
         utter.onstart = () => {
           if (!isOpen || activeUtterance !== utter) return;
@@ -973,6 +1004,48 @@ export function renderReleaseDashboardHtml({
         }
       }
 
+      function speakClip(clipId, text) {
+        currentClipId = clipId || null;
+        currentSpokenText = text || "";
+        stopSpeech();
+        if (!voiceOn) {
+          statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Text Guide";
+          playAvatarClip("idle");
+          return;
+        }
+        if (clipId) {
+          const mp3Url = \`\${AUDIO_BASE}/\${host}/\${clipId}.mp3\`;
+          const token = Symbol("clip");
+          activeUtterance = token;
+          hubAudio.onplaying = () => {
+            if (!isOpen || activeUtterance !== token) return;
+            statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Studio HD";
+            playAvatarClip("talking");
+          };
+          hubAudio.onended = () => {
+            if (activeUtterance !== token) return;
+            activeUtterance = null;
+            if (isOpen) {
+              statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Ready";
+              playAvatarClip("idle");
+            }
+          };
+          hubAudio.onerror = () => {
+            if (activeUtterance !== token) return;
+            activeUtterance = null;
+            speakFallbackTts(text);
+          };
+          hubAudio.src = mp3Url;
+          hubAudio.play().catch(() => {
+            if (activeUtterance !== token) return;
+            activeUtterance = null;
+            speakFallbackTts(text);
+          });
+          return;
+        }
+        speakFallbackTts(text);
+      }
+
       function renderStep(idx, { speak = true } = {}) {
         stepIdx = Math.max(0, Math.min(STEPS.length - 1, idx));
         const st = STEPS[stepIdx];
@@ -988,7 +1061,7 @@ export function renderReleaseDashboardHtml({
         prevBtn.disabled = stepIdx === 0;
         nextBtn.textContent = stepIdx === STEPS.length - 1 ? "Finish ✓" : "Next →";
         setTimeout(() => pointAt(st.target), 80);
-        if (speak) speakText(st.text);
+        if (speak) speakClip(st.clipId, st.text);
       }
 
       panel.querySelectorAll("[data-chapter-idx]").forEach((btn) => {
@@ -1020,20 +1093,20 @@ export function renderReleaseDashboardHtml({
         if (stepIdx >= STEPS.length - 1) closeGuide();
         else renderStep(stepIdx + 1);
       });
-      replayBtn?.addEventListener("click", () => speakText(currentSpokenText || STEPS[stepIdx].text));
+      replayBtn?.addEventListener("click", () => speakClip(currentClipId, currentSpokenText || STEPS[stepIdx].text));
       hostToggle?.addEventListener("click", () => {
         host = host === "female" ? "male" : "female";
         localStorage.setItem("aiLearning_hubGuideHost", host);
         updateHostUi();
         playAvatarClip(activeUtterance ? "talking" : "idle");
-        if (voiceOn) speakText(currentSpokenText || STEPS[stepIdx].text);
+        if (voiceOn) speakClip(currentClipId, currentSpokenText || STEPS[stepIdx].text);
       });
       voiceToggle?.addEventListener("click", () => {
         voiceOn = !voiceOn;
         localStorage.setItem("aiLearning_hubGuideVoice", voiceOn ? "on" : "off");
         updateHostUi();
         if (!voiceOn) stopSpeech();
-        else speakText(currentSpokenText || STEPS[stepIdx].text);
+        else speakClip(currentClipId, currentSpokenText || STEPS[stepIdx].text);
       });
       panel.querySelectorAll("[data-faq]").forEach((b) => {
         b.addEventListener("click", () => {
@@ -1044,7 +1117,7 @@ export function renderReleaseDashboardHtml({
           titleEl.textContent = f.title;
           textEl.textContent = f.text;
           pointAt(f.target);
-          speakText(f.text);
+          speakClip(f.clipId, f.text);
         });
       });
 

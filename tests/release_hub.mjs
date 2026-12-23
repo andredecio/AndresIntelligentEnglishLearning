@@ -191,6 +191,7 @@ const MIME_MAP = {
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".mp4": "video/mp4",
+  ".mp3": "audio/mpeg",
   ".webp": "image/webp",
   ".png": "image/png",
   ".svg": "image/svg+xml"
@@ -377,6 +378,17 @@ const server = http.createServer(async (req, res) => {
       });
       fs.createReadStream(fullPath).pipe(res);
     }
+    return;
+  }
+
+  // 1B. Studio Chirp 3 HD Hub Guide MP3 clips (/assets/audio/hub_guide/female|male/*.mp3)
+  if (req.method === "GET" && pathname.startsWith("/assets/audio/hub_guide/")) {
+    const rel = pathname.slice("/assets/audio/hub_guide/".length);
+    if (!/^(?:female|male)\/[a-z0-9_-]+\.mp3$/i.test(rel)) {
+      res.writeHead(400); res.end(); return;
+    }
+    const fullPath = path.join(ROOT, "public", "assets", "audio", "hub_guide", rel);
+    serveStaticFile(res, fullPath);
     return;
   }
 
