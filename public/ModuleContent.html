@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye5" />
   <script defer src="/js/brandEyeBlink.js?v=eye5"></script>
   <script defer src="/js/teacherUiI18n.js?v=ti18n2"></script>
-  <script defer src="/js/langFlagPicker.js?v=flag1"></script>
+  <script defer src="/js/langFlagPicker.js?v=flag2"></script>
   <link rel="stylesheet" href="/css/tailwind.compiled.css?v=v100" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link rel="stylesheet" href="css/LessonBuilderModal.css?v=nofrost1" />
@@ -483,8 +483,7 @@ transition: all 0.2s ease;
               <div class="p-3 rounded-2xl bg-white/5 border border-white/12 space-y-1.5 text-xs">
                 <div data-ti18n="targetVocab" class="font-semibold text-slate-300 uppercase tracking-wider text-[11px]">Target Vocabulary</div>
                 <div id="drawerVocabPills" class="flex flex-wrap gap-1.5"></div>
-                <div data-ti18n="enabledActivities" class="font-semibold text-slate-300 uppercase tracking-wider text-[11px] pt-1">Enabled Lesson Activities</div>
-                <div id="drawerTabsCount" class="text-slate-300 leading-snug"></div>
+                <div id="drawerTabsCount" class="text-slate-300 leading-snug pt-1 font-medium"></div>
                 <div id="drawerAdvAiStatus" class="text-amber-200"></div>
               </div>
 
@@ -586,7 +585,7 @@ transition: all 0.2s ease;
       btnC.addEventListener("click", () => setTab("course"));
     })();
   </script>
-  <script type="module" src="js/ModuleContent_Studio.js?v=rework41"></script>
+  <script type="module" src="js/ModuleContent_Studio.js?v=rework42"></script>
   <script type="module">
     import { initAiLearningOpsBridge } from "./js/telemetryBridge.js";
     initAiLearningOpsBridge();

@@ -1203,12 +1203,12 @@ async function openLessonDrawer(lessonId) {
     : `<span class="text-slate-500">None</span>`;
 
   const tabs = Array.isArray(l.enabledTabs) ? l.enabledTabs : [];
-  el("drawerTabsCount").textContent = `${tabs.length} tabs enabled (${tabs.slice(0, 6).join(", ")}${tabs.length > 6 ? "…" : ""})`;
+  el("drawerTabsCount").textContent = `${tabs.length} ${tabs.length === 1 ? "exercise" : "exercises"}`;
 
   const adv = l.advancedAi || {};
   el("drawerAdvAiStatus").textContent = adv.enabled
     ? `Advanced AI ON (Lite) · Spent $${Number(adv.spendUsd || 0).toFixed(4)} / $${Number(adv.maxBudgetUsd || 0.5).toFixed(2)} cap`
-    : "Advanced AI OFF ($0.00 student visits)";
+    : "Advanced AI OFF";
 
   renderDrawerClassroomGate(lessonId);
 

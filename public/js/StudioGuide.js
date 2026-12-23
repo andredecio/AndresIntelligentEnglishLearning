@@ -1633,19 +1633,6 @@ class StudioGuideMedallion {
           <div id="asgRibbonHead" class="asg-ribbon-head" title="Drag to move anywhere">
             <span id="asgHostLabel" style="font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(meta.label)}</span>
             <span style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0;">
-              <label title="Switch guide &amp; page language" style="display:inline-flex; align-items:center; gap:4px; background:rgba(15,23,42,0.85); color:#bae6fd; border:1px solid rgba(125,211,252,0.35); border-radius:999px; font-size:10px; font-weight:600; padding:1px 6px 1px 4px; cursor:pointer;">
-                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="display:block;flex-shrink:0;">
-                  <circle cx="12" cy="12" r="10.2" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.1"/>
-                  <circle cx="10.5" cy="10.2" r="8.2" fill="#3b82f6" fill-opacity="0.62"/>
-                  <path d="M6.4 7.2c1.1-.9 2.9-1.2 3.8-.4.6.6-.2 1.7.4 2.4.7.8 2.1.4 2.6 1.2.4.7-.6 1.8-.3 2.7.3.8 1.5 1.1 1.3 2.1-.2 1.2-1.8 2.4-2.8 2.1-.9-.3-.8-1.8-1.5-2.5-.8-.8-2.2-.8-2.7-1.8-.4-.8.1-2-.4-2.8-.6-.8-1.4-1.3-.4-3z" fill="#34d399"/>
-                  <path d="M15.1 5.4c1.3.4 2.8 1.4 3.4 2.8.5 1.1-.2 2.4-1.1 2.7-.8.3-1.4-.6-2.1-.4-.8.2-1.3 1.4-2.1 1-.8-.4-.5-1.9.1-2.8.6-.9.8-2.2 1.8-3.3z" fill="#10b981"/>
-                  <path d="M16.4 14.3c.9-.2 2 .4 2.2 1.3.2 1-.6 2.1-1.6 2.4-.9.2-1.7-.4-1.7-1.3 0-1 .3-2.2 1.1-2.4z" fill="#34d399"/>
-                  <ellipse cx="9" cy="7.3" rx="3.4" ry="1.6" transform="rotate(-25 9 7.3)" fill="#ffffff" fill-opacity="0.25"/>
-                </svg>
-                <select id="asgLangSelect" aria-label="Guide language" style="background:transparent; color:#bae6fd; border:none; font-size:10px; font-weight:600; outline:none; cursor:pointer;">
-                  ${SUPPORTED_GUIDE_LANGS.map((l) => `<option value="${l.code}" style="background:#0f172a;color:#f8fafc;" ${this._langMode() === l.code ? "selected" : ""}>${l.shortLabel}</option>`).join("")}
-                </select>
-              </label>
               <span id="asgWave" class="asg-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
             </span>
           </div>

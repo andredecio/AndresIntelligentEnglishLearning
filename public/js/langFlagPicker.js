@@ -9,22 +9,11 @@
 
   const FLAGS = {
     en: `<svg viewBox="0 0 18 12" width="18" height="12" aria-hidden="true" style="border-radius:2px;display:block;flex-shrink:0;box-shadow:0 0 0 1px rgba(255,255,255,0.22);">
-      <defs><clipPath id="flEnUk"><polygon points="0,0 18,0 0,12"/></clipPath><clipPath id="flEnUs"><polygon points="18,0 18,12 0,12"/></clipPath></defs>
-      <g clip-path="url(#flEnUk)">
-        <rect width="18" height="12" fill="#012169"/>
-        <path d="M0,0 L18,12 M18,0 L0,12" stroke="#FFF" stroke-width="2.4"/>
-        <path d="M0,0 L18,12 M18,0 L0,12" stroke="#C8102E" stroke-width="1.2"/>
-        <path d="M9,0 V12 M0,6 H18" stroke="#FFF" stroke-width="3.2"/>
-        <path d="M9,0 V12 M0,6 H18" stroke="#C8102E" stroke-width="1.8"/>
-      </g>
-      <g clip-path="url(#flEnUs)">
-        <rect width="18" height="12" fill="#FFF"/>
-        <rect y="0" width="18" height="1.7" fill="#B22234"/><rect y="3.4" width="18" height="1.7" fill="#B22234"/>
-        <rect y="6.8" width="18" height="1.7" fill="#B22234"/><rect y="10.2" width="18" height="1.8" fill="#B22234"/>
-        <rect x="10" y="0" width="8" height="6.8" fill="#3C3B6E"/>
-        <circle cx="12.2" cy="2" r="0.65" fill="#FFF"/><circle cx="14.5" cy="2" r="0.65" fill="#FFF"/><circle cx="16.5" cy="2" r="0.65" fill="#FFF"/>
-        <circle cx="13.3" cy="4.2" r="0.65" fill="#FFF"/><circle cx="15.6" cy="4.2" r="0.65" fill="#FFF"/>
-      </g>
+      <rect width="18" height="12" fill="#012169"/>
+      <path d="M0,0 L18,12 M18,0 L0,12" stroke="#FFFFFF" stroke-width="2.4"/>
+      <path d="M0,0 L18,12 M18,0 L0,12" stroke="#C8102E" stroke-width="1.2"/>
+      <path d="M9,0 V12 M0,6 H18" stroke="#FFFFFF" stroke-width="3.6"/>
+      <path d="M9,0 V12 M0,6 H18" stroke="#C8102E" stroke-width="2"/>
     </svg>`,
     zh: `<svg viewBox="0 0 18 12" width="18" height="12" aria-hidden="true" style="border-radius:2px;display:block;flex-shrink:0;box-shadow:0 0 0 1px rgba(255,255,255,0.22);">
       <rect width="18" height="12" fill="#DE2910"/>
@@ -260,12 +249,9 @@
       label.classList.add("ai-lang-pill-fixed");
     }
 
-    // Keep native <select> hidden visually so existing JS value & change listeners stay 100% intact
-    selectEl.style.position = "absolute";
-    selectEl.style.width = "1px";
-    selectEl.style.height = "1px";
-    selectEl.style.opacity = "0";
-    selectEl.style.pointerEvents = "none";
+    // Hide native <select> completely so only ONE clean flag dropdown exists while keeping JS listeners 100% intact
+    selectEl.style.display = "none";
+    selectEl.setAttribute("aria-hidden", "true");
     selectEl.tabIndex = -1;
 
     const triggerBtn = document.createElement("button");
