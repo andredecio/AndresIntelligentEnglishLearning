@@ -1305,7 +1305,7 @@ export class LessonBuilderModal {
           </div>
         ` : activeTab === "paste" ? `
           <div style="max-width:760px; margin:0 auto;">
-            <textarea id="lbmRawText" class="lbm-textarea" rows="4" placeholder="Paste or type your reading text / story here (minimum 40 characters)…">${this._esc(s.mainText)}</textarea>
+            <textarea id="lbmRawText" class="lbm-textarea" rows="4" spellcheck="true" lang="en" placeholder="Paste or type your reading text / story here (minimum 40 characters)…">${this._esc(s.mainText)}</textarea>
             <div id="lbmCharCount" style="font-size:0.74rem; color:#94a3b8; text-align:right; margin-top:4px;">${(s.mainText || "").trim().length} / 40+ characters</div>
           </div>
           <div style="margin-top:14px;">
@@ -1317,7 +1317,7 @@ export class LessonBuilderModal {
           </div>
           ${s.mainText ? `
             <div style="max-width:760px; margin:0 auto;">
-              <textarea id="lbmRawText" class="lbm-textarea" rows="5">${this._esc(s.mainText)}</textarea>
+              <textarea id="lbmRawText" class="lbm-textarea" rows="5" spellcheck="true" lang="en">${this._esc(s.mainText)}</textarea>
             </div>
             <div style="margin-top:14px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px;">
               <label style="display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.32); font-size:0.8rem; color:#cbd5e1;">
