@@ -120,9 +120,12 @@
       .ai-lang-flag-menu {
         position: fixed;
         z-index: 9999;
-        width: 196px;
-        max-height: min(350px, 72dvh);
+        width: 204px;
+        max-height: min(460px, 78dvh);
         overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(125, 211, 252, 0.5) rgba(15, 23, 42, 0.4);
         padding: 6px;
         border-radius: 16px;
         background: #0b132b;
@@ -131,6 +134,9 @@
         color: #f8fafc;
         font-family: Inter, system-ui, -apple-system, sans-serif;
       }
+      .ai-lang-flag-menu::-webkit-scrollbar { width: 6px; }
+      .ai-lang-flag-menu::-webkit-scrollbar-track { background: transparent; }
+      .ai-lang-flag-menu::-webkit-scrollbar-thumb { background: rgba(125, 211, 252, 0.45); border-radius: 999px; }
       .ai-lang-flag-opt {
         display: flex;
         align-items: center;
@@ -214,12 +220,16 @@
 
     const anchorEl = triggerBtn.closest("label") || triggerBtn;
     const rect = anchorEl.getBoundingClientRect();
-    const menuW = 196;
+    const menuW = 204;
     const left = Math.max(10, Math.min(window.innerWidth - menuW - 10, rect.right - menuW));
     const spaceBelow = window.innerHeight - rect.bottom - 12;
-    const top = spaceBelow >= 170 ? rect.bottom + 6 : Math.max(10, rect.top - Math.min(350, window.innerHeight * 0.72) - 6);
+    const top = spaceBelow >= 170 ? rect.bottom + 6 : Math.max(10, rect.top - Math.min(460, window.innerHeight * 0.78) - 6);
     menu.style.left = `${Math.round(left)}px`;
     menu.style.top = `${Math.round(top)}px`;
+
+    // Prevent scrollbar drag / clicks inside the menu from closing it
+    menu.addEventListener("mousedown", (ev) => ev.stopPropagation());
+    menu.addEventListener("click", (ev) => ev.stopPropagation());
 
     menu.querySelectorAll("[data-lang-code]").forEach((optBtn) => {
       optBtn.addEventListener("click", (ev) => {
@@ -296,7 +306,10 @@
     if (ev.key === "Escape") closeMenu();
   });
   window.addEventListener("resize", closeMenu);
-  window.addEventListener("scroll", closeMenu, true);
+  window.addEventListener("scroll", (ev) => {
+    if (activeMenu && (ev.target === activeMenu || activeMenu.contains(ev.target))) return;
+    closeMenu();
+  }, true);
 
   window.__aiLearningFlagPicker = { enhanceSelect, scanAll, FLAGS };
 
