@@ -13,6 +13,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 import { buildOpsV1IncidentPayload } from "../functions/helpers/ecosystemBridge.js";
+import { writeStaticDashboardHtml } from "./lib/render_release_dashboard.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -257,10 +258,31 @@ async function main() {
   const jsonPath = path.join(reportDir, `release_scorecard_tier${tier}_${stamp}.json`);
   fs.writeFileSync(mdPath, mdLines.join("\n"), "utf8");
   fs.writeFileSync(jsonPath, JSON.stringify(scorecardJson, null, 2), "utf8");
+  const dashboardPath = writeStaticDashboardHtml(ROOT, reportDir, previewUrl);
+
+  // Optional live push of Release Readiness scorecard into PME SPOR Console API (fail-open <= 2.2s)
+  const pmeConsoleUrl = process.env.PME_CONSOLE_URL || "";
+  if (pmeConsoleUrl && process.env.PME_OPERATOR_TOKEN) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 2200);
+      await fetch(`${pmeConsoleUrl.replace(/\/$/, "")}/api/ops/release-readiness/record`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${process.env.PME_OPERATOR_TOKEN}`
+        },
+        body: JSON.stringify({ tenantId: "ai-learning", ...scorecardJson }),
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+    } catch (_) {}
+  }
 
   console.log(`\n========================================================================`);
   console.log(`  VERDICT: ${verdict}  (${passedCount}/${results.length} passed)`);
-  console.log(`  Scorecard: ${path.relative(ROOT, mdPath)}`);
+  console.log(`  Scorecard : ${path.relative(ROOT, mdPath)}`);
+  console.log(`  Visual GUI: ${path.relative(ROOT, dashboardPath)}`);
   if (incidentFile) console.log(`  PME Incidents: ${path.relative(ROOT, incidentFile)}`);
   console.log(`========================================================================\n`);
 
