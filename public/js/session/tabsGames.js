@@ -5,7 +5,7 @@
 
 import { soundEngine } from "../soundEngine.js?v=perf12";
 import { seededShuffle, hashSeed } from "./roomSync.js";
-import { esc } from "./tabsCore.js?v=vocab38";
+import { esc, normalizeBlankSplit } from "./tabsCore.js?v=vocab39";
 import { functions, storage } from "../../firebase-services.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { ref, uploadBytes } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
@@ -364,9 +364,10 @@ export function createGameRenderers(ctx) {
           return;
         }
         const cur = steps[step];
+        const bSplit = normalizeBlankSplit(cur.before, cur.after);
         const shuffledBridgeChoices = seededShuffle([...(cur.choices || [])], getRoomSeed(`bridge_c_${step}`));
         document.getElementById("bridgeProg").textContent = `Span ${step + 1} / ${steps.length}`;
-        document.getElementById("bridgeSentence").innerHTML = `${esc(cur.before)}<span class="inline-block min-w-[90px] border-b-2 border-sky-400 text-sky-300 px-2">____</span>${esc(cur.after)}`;
+        document.getElementById("bridgeSentence").innerHTML = `${esc(bSplit.before)}<span class="inline-block min-w-[90px] border-b-2 border-sky-400 text-sky-300 px-2">____</span>${esc(bSplit.after)}`;
         document.getElementById("bridgeChoices").innerHTML = shuffledBridgeChoices.map((w) => `<button type="button" data-bw="${esc(w)}" class="glass-pill px-5 py-2.5 rounded-2xl font-bold text-sm text-white text-center">${esc(w)}</button>`).join("");
         stageEl.querySelectorAll("[data-bw]").forEach((b) => {
           b.onclick = () => {

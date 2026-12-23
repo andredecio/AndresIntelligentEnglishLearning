@@ -96,6 +96,63 @@ export function sanitizeUnscrambleItems(items) {
   }).filter((item) => item.target.length > 0);
 }
 
+/**
+ * Ensures { before, after } blank-fill items never embed literal "___" or "[blank]"
+ * markers inside before/after — moving any inline blank cleanly into the split point.
+ */
+export function normalizeBlankSplit(rawBefore, rawAfter) {
+  let before = String(rawBefore ?? "");
+  let after = String(rawAfter ?? "");
+  const BLANK_RE = /_{2,}|\[blank\]/i;
+
+  if (BLANK_RE.test(before)) {
+    const idx = before.search(BLANK_RE);
+    const matchLen = before.match(BLANK_RE)[0].length;
+    const left = before.slice(0, idx);
+    const right = before.slice(idx + matchLen);
+    const cleanAfter = after.replace(BLANK_RE, "").trim();
+    before = left;
+    if (right.trim() && cleanAfter) {
+      after = `${right.replace(/\s+$/, "")} ${cleanAfter}`;
+    } else if (right.trim()) {
+      after = right;
+    } else {
+      after = after.replace(BLANK_RE, "");
+    }
+  } else if (BLANK_RE.test(after)) {
+    const idx = after.search(BLANK_RE);
+    const matchLen = after.match(BLANK_RE)[0].length;
+    const left = after.slice(0, idx);
+    const right = after.slice(idx + matchLen);
+    if (before.trim() && left.trim()) {
+      before = `${before.replace(/\s+$/, "")} ${left.replace(/^\s+/, "")}`;
+    } else if (left.trim()) {
+      before = left;
+    }
+    after = right;
+  }
+
+  before = before.replace(/_{2,}/g, "").replace(/^\s+/, "");
+  if (before.length && !/\s$/.test(before) && !/["'([{-]$/.test(before)) {
+    before = `${before} `;
+  }
+  after = after.replace(/_{2,}/g, "").replace(/\s+$/, "");
+  if (after.length && !/^\s/.test(after) && !/^[.,!?;:'")\]}-]/.test(after)) {
+    after = ` ${after}`;
+  }
+  return { before, after };
+}
+
+export function sanitizeBlankItems(items, onlyWhen = null) {
+  if (!Array.isArray(items)) return [];
+  return items.map((item) => {
+    if (!item || typeof item !== "object") return item;
+    if (onlyWhen && !onlyWhen(item)) return item;
+    const { before, after } = normalizeBlankSplit(item.before, item.after);
+    return { ...item, before, after };
+  });
+}
+
 const VALID_PROFILES = new Set([
   "grammar_tense",
   "grammar_syntax",
@@ -727,6 +784,7 @@ CRITICAL RULES:
 2. Select 5 to 6 lowercase single-word "adaptedVocabulary" words appropriate for CEFR ${cefrLevel} that appear verbatim inside adaptedParagraphs${videoClips.length ? " (and where possible inside the video clip transcripts)" : ""}. Reuse fitting words from the source vocabulary list (${words.join(", ")}) whenever they match CEFR ${cefrLevel}.
 3. Align (a) Form, (b) Meaning, (c) Practice Form, (d) Practice Meaning, Transform, Quiz, Gap-Fill, True/False, Unscramble, Discussion, and Acoustic questions strictly to CEFR ${cefrLevel} and "${learningPointName}".
 4. For unscrambleItems, NEVER put standalone "." periods in the "target" token array.
+5. For practiceFormItems, bridgeSteps, and dropdown quizItems, NEVER put literal "___" underscores inside "before" or "after" — split the sentence strictly around the missing word (e.g., if the missing word is at the start, set "before": "" and "after": " are students.").
 ${videoClips.length ? `5. Because this is a ${videoClips.length}-clip video lesson, generate EXACTLY ${videoClips.length} comprehensionItems — strictly 1 CEFR ${cefrLevel}-calibrated question for EACH clip id (1..${videoClips.length}).` : ""}
 ${a0CalibrationBlock}${profileGuidance}
 
@@ -800,6 +858,7 @@ CRITICAL RULES:
 2. Keep every vocabulary reference lowercase.
 3. Align (a) Form, (b) Meaning, (c) Practice Form, (d) Practice Meaning, and Transform specifically to "${learningPointName}" (Profile: "${learningPointProfile}").
 4. For unscrambleItems, NEVER put standalone "." periods in the "target" token array (strip trailing "." from the final word too).
+5. For practiceFormItems, bridgeSteps, and dropdown quizItems, NEVER put literal "___" underscores inside "before" or "after" — split the sentence strictly around the missing word (e.g., if the missing word is at the start, set "before": "" and "after": " are students.").
 ${a0CalibrationBlock}${profileGuidance}
 ${videoClips.length ? `4. Because this is a video ${videoClips.length}-clip lesson, generate EXACTLY ${videoClips.length} comprehensionItems — strictly 1 question for EACH clip id (1..${videoClips.length}) so no clip is left without a question.` : ""}
 ${blueprintPromptBlock}
@@ -892,6 +951,9 @@ Return STRICT JSON with these exact keys:
 
       // E. Assemble clean final Layer 2 -> Layer 3 JSON contract
       const cleanUnscramble = sanitizeUnscrambleItems(gen.unscrambleItems || []);
+      const cleanPracticeForm = sanitizeBlankItems(gen.practiceFormItems || []);
+      const cleanBridgeSteps = sanitizeBlankItems(gen.bridgeSteps || []);
+      const cleanQuizItems = sanitizeBlankItems(gen.quizItems || [], (q) => q.kind === "dropdown");
       const compiledPayload = isPartial
         ? {
             ...parentPayload,
@@ -913,7 +975,7 @@ Return STRICT JSON with these exact keys:
             },
             formSection: gen.formSection || parentPayload.formSection,
             meaningSection: gen.meaningSection || parentPayload.meaningSection,
-            practiceFormItems: gen.practiceFormItems || parentPayload.practiceFormItems,
+            practiceFormItems: cleanPracticeForm.length ? cleanPracticeForm : parentPayload.practiceFormItems,
             practiceMeaningCards: gen.practiceMeaningCards || parentPayload.practiceMeaningCards,
             transforms: gen.transforms || parentPayload.transforms,
             acousticQuizItems,
@@ -954,12 +1016,12 @@ Return STRICT JSON with these exact keys:
             },
             formSection: gen.formSection || { profile: learningPointProfile, headline: learningPointName, views: [] },
             meaningSection: gen.meaningSection || { profile: learningPointProfile, stops: [], registerVariants: [] },
-            practiceFormItems: gen.practiceFormItems || [],
+            practiceFormItems: cleanPracticeForm,
             practiceMeaningCards: gen.practiceMeaningCards || [],
             transforms: gen.transforms || [],
             comprehensionItems: gen.comprehensionItems || [],
-            quizItems: gen.quizItems || [],
-            bridgeSteps: gen.bridgeSteps || [],
+            quizItems: cleanQuizItems,
+            bridgeSteps: cleanBridgeSteps,
             unscrambleItems: cleanUnscramble,
             trueFalseItems: gen.trueFalseItems || [],
             discussionQuestions: gen.discussionQuestions || [],

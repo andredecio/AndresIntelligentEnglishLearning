@@ -9,8 +9,8 @@ import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebas
 import { soundEngine } from "../soundEngine.js?v=perf12";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
-import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab38";
-import { createGameRenderers } from "./tabsGames.js?v=vocab37";
+import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab39";
+import { createGameRenderers } from "./tabsGames.js?v=vocab38";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide18";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc3";
@@ -2251,7 +2251,20 @@ async function boot() {
 
     document.title = `${state.payload.TITLE || "Lesson"} — AI Learning`;
     document.getElementById("lessonTitleHdr").textContent = state.payload.TITLE || "Lesson";
-    document.getElementById("lessonCefrBadge").textContent = `CEFR ${state.payload.CEFR_LEVEL || "B1"}`;
+    const cefrLvl = String(state.payload.CEFR_LEVEL || "B1").toUpperCase();
+    const CEFR_DESC = {
+      A0: "Pre-Beginner (first words & simple everyday phrases)",
+      A1: "Beginner (everyday expressions & basic sentences)",
+      A2: "Elementary (routine topics & simple conversations)",
+      B1: "Intermediate (independent everyday communication)",
+      B2: "Upper-Intermediate (fluent, detailed discussion)",
+      C1: "Advanced (nuanced academic & professional English)",
+      C2: "Proficiency (near-native mastery)"
+    };
+    const cefrBadgeEl = document.getElementById("lessonCefrBadge");
+    if (cefrBadgeEl) {
+      cefrBadgeEl.innerHTML = `<abbr title="Common European Framework of Reference for Languages — ${CEFR_DESC[cefrLvl] || cefrLvl}" class="no-underline cursor-help">CEFR ${esc(cefrLvl)}</abbr>`;
+    }
     document.getElementById("lessonSubtitleHdr").textContent = `${state.payload.THEME || ""} · ${state.payload.learningPointName || ""}`;
     applyCefrMarbleTheme(state.payload.CEFR_LEVEL || "B1");
 

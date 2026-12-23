@@ -8,6 +8,54 @@ export function esc(str) {
   return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+/**
+ * Normalizes a { before, after } blank-fill split so inline underscore/blank markers
+ * (e.g. before: "___ are students.", after: "") always move the interactive slot
+ * to the exact position of the blank rather than appending it at the end.
+ */
+export function normalizeBlankSplit(rawBefore, rawAfter) {
+  let before = String(rawBefore ?? "");
+  let after = String(rawAfter ?? "");
+  const BLANK_RE = /_{2,}|\[blank\]/i;
+
+  if (BLANK_RE.test(before)) {
+    const idx = before.search(BLANK_RE);
+    const matchLen = before.match(BLANK_RE)[0].length;
+    const left = before.slice(0, idx);
+    const right = before.slice(idx + matchLen);
+    const cleanAfter = after.replace(BLANK_RE, "").trim();
+    before = left;
+    if (right.trim() && cleanAfter) {
+      after = `${right.replace(/\s+$/, "")} ${cleanAfter}`;
+    } else if (right.trim()) {
+      after = right;
+    } else {
+      after = after.replace(BLANK_RE, "");
+    }
+  } else if (BLANK_RE.test(after)) {
+    const idx = after.search(BLANK_RE);
+    const matchLen = after.match(BLANK_RE)[0].length;
+    const left = after.slice(0, idx);
+    const right = after.slice(idx + matchLen);
+    if (before.trim() && left.trim()) {
+      before = `${before.replace(/\s+$/, "")} ${left.replace(/^\s+/, "")}`;
+    } else if (left.trim()) {
+      before = left;
+    }
+    after = right;
+  }
+
+  before = before.replace(/_{2,}/g, "").replace(/^\s+/, "");
+  if (before.length && !/\s$/.test(before) && !/["'([{-]$/.test(before)) {
+    before = `${before} `;
+  }
+  after = after.replace(/_{2,}/g, "").replace(/\s+$/, "");
+  if (after.length && !/^\s/.test(after) && !/^[.,!?;:'")\]}-]/.test(after)) {
+    after = ` ${after}`;
+  }
+  return { before, after };
+}
+
 function shuffleArray(arr) {
   const out = [...(arr || [])];
   for (let i = out.length - 1; i > 0; i--) {
@@ -577,6 +625,7 @@ export function createCoreRenderers(ctx) {
       let cachedForIdx = -1, cachedChoices = [];
       const draw = () => {
         const item = items[idx % items.length];
+        const pfSplit = normalizeBlankSplit(item.before, item.after);
         if (cachedForIdx !== idx) {
           cachedForIdx = idx;
           cachedChoices = shuffleArray(item.choices || []);
@@ -588,7 +637,7 @@ export function createCoreRenderers(ctx) {
             </div>
             <div id="pfCard" class="glass-card rounded-3xl p-7 space-y-5">
               <p class="text-xl sm:text-2xl font-bold leading-relaxed" dir="ltr">
-                ${esc(item.before)}<span class="inline-block min-w-[110px] px-3 py-0.5 mx-1 rounded-xl border-b-2 ${solved ? "border-emerald-400 bg-emerald-500/20 text-emerald-200" : "border-sky-400 bg-sky-500/10 text-sky-300"}">${solved ? esc(item.answer) : "…"}</span>${esc(item.after)}
+                ${esc(pfSplit.before)}<span class="inline-block min-w-[110px] px-3 py-0.5 ${pfSplit.before ? "mx-1" : "me-1"} rounded-xl border-b-2 ${solved ? "border-emerald-400 bg-emerald-500/20 text-emerald-200" : "border-sky-400 bg-sky-500/10 text-sky-300"}">${solved ? esc(item.answer) : "…"}</span>${esc(pfSplit.after)}
               </p>
               <div class="flex flex-wrap justify-center gap-3">
                 ${cachedChoices.map((ch) => `<button type="button" data-pf="${esc(ch)}" class="glass-pill px-5 py-2.5 rounded-2xl text-sm font-bold text-white text-center">${esc(ch)}</button>`).join("")}
@@ -1858,6 +1907,7 @@ export function createCoreRenderers(ctx) {
       let cachedForIdx = -1, cachedQuizOpts = [];
       const draw = () => {
         const q = items[idx % items.length];
+        const qSplit = q.kind === "mcq" ? null : normalizeBlankSplit(q.before, q.after);
         if (cachedForIdx !== idx) {
           cachedForIdx = idx;
           cachedQuizOpts = q.kind === "mcq"
@@ -1878,12 +1928,10 @@ export function createCoreRenderers(ctx) {
               ` : `
                 <div class="text-xs uppercase tracking-wider text-sky-300 font-bold">Complete the Sentence</div>
                 <div class="text-lg sm:text-xl font-bold leading-loose" dir="ltr">
-                  ${esc(q.before)}
-                  <select id="quizSel" class="mx-1 px-3 py-1.5 rounded-xl bg-slate-900 border border-sky-400/60 text-sky-200 text-base font-bold outline-none">
+                  ${esc(qSplit.before)}<select id="quizSel" class="${qSplit.before ? "mx-1" : "me-1"} px-3 py-1.5 rounded-xl bg-slate-900 border border-sky-400/60 text-sky-200 text-base font-bold outline-none">
                     <option value="">Choose…</option>
                     ${cachedQuizOpts.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}
-                  </select>
-                  ${esc(q.after)}
+                  </select>${esc(qSplit.after)}
                 </div>
                 <button id="checkDropBtn" type="button" class="luminous-btn px-5 py-2 rounded-full text-xs">Check Answer</button>
               `}
