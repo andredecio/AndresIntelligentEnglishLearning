@@ -71,6 +71,8 @@ const POINTER_TARGETS = {
   ws_course_title: { sel: "#courseTitleInput", preferDir: "down" },
   ws_course_cefr: { sel: "#courseCefrSelect", preferDir: "down" },
   ws_course_desc: { sel: "#courseDescInput", preferDir: "down" },
+  ws_intake_groups: { sel: "#courseIntakeSection", preferDir: "right" },
+  ws_intake_level_check: { sel: "#assignIntakeLevelCheckBtn", preferDir: "down" },
   ws_classroom_btn: { sel: "#courseClassroomBtn", preferDir: "left" },
   ws_copy_course: { sel: "#copyCourseBtn", preferDir: "up" },
   ws_delete_course: { sel: "#deleteCourseBtn", preferDir: "up" },
@@ -82,6 +84,7 @@ const POINTER_TARGETS = {
   ws_expand: { sel: "#toggleStretchBtn", preferDir: "down" },
   ws_drawer_open: { sel: "#drawerOpenSessionLink", preferDir: "down" },
   ws_drawer_clone: { sel: "#drawerCloneBtn", preferDir: "down" },
+  ws_drawer_diff_cefr: { sel: "#drawerDiffCefrBtn", preferDir: "down" },
   ws_drawer_copy: { sel: "#drawerCopyUrlBtn", preferDir: "down" },
   ws_drawer_attach: { sel: "#drawerAttachCourseBtn", preferDir: "down" },
   ws_drawer_export: { sel: "#drawerExportPptxBtn, #drawerExportPdfBtn", preferDir: "down" },
@@ -126,6 +129,12 @@ const LOCAL_FAQ = {
     target: "wallet",
     q: "How does Pay-As-You-Go work?",
     a: "There is no monthly subscription — you only pay small exact usage amounts from your blue Wallet when generating AI lessons or asking custom AI Guide questions. Student visits to standard lessons and Tab-Only Clones cost $0.00."
+  },
+  intake_cefr: {
+    clipId: null,
+    target: "ws_intake_level_check",
+    q: "How does CEFR Intake Grouping work?",
+    a: "Set a Course's CEFR to All to use it as a whole-year intake container. Click “✦ Assign Level Check” to post the $0.00 A0–C2 diagnostic — students auto-sort into live CEFR groups as they finish (with 1-click teacher override). Then open any lesson, click “✦ Differentiate by CEFR”, and publish: each CEFR version goes privately only to students in its matching CEFR band!"
   }
 };
 
@@ -224,8 +233,8 @@ function buildRunningGuidance(ctx) {
         key: "workspace:drawer",
         clipId: "workspace_drawer",
         target: "ws_drawer_open",
-        text: "Lesson Detail view — launch “Open Student Lesson”, clone & customize with AI, export PDF/PowerPoint/Slides, or inspect Course-scoped student grades.",
-        chips: ["student_grading", "classroom_sync"]
+        text: "Lesson Detail view — launch “Open Student Lesson”, clone & customize with AI, differentiate by CEFR for mixed-level classes, export PDF/PowerPoint/Slides, or inspect Course-scoped student grades.",
+        chips: ["intake_cefr", "student_grading", "classroom_sync"]
       };
     }
     if (ctx?.isExpanded) {
@@ -243,8 +252,8 @@ function buildRunningGuidance(ctx) {
         key: "workspace:red",
         clipId: "workspace_red",
         target: "ws_course_title",
-        text: "Your Course card is slightly Red because no lessons are attached yet. Type a Title and pick a CEFR level (auto-saves), then click “+ Add to Course” on the right.",
-        chips: ["traffic_lights", "classroom_sync"]
+        text: "Your Course card is slightly Red because no lessons are attached yet. Type a Title and pick a CEFR level (or leave it on All for a mixed-level Intake Class), then click “+ Add to Course” on the right.",
+        chips: ["intake_cefr", "traffic_lights", "classroom_sync"]
       };
     }
     if (cs === "amber") {
@@ -253,7 +262,7 @@ function buildRunningGuidance(ctx) {
         clipId: "workspace_amber",
         target: "ws_classroom_btn",
         text: "Your Course card is Amber — lessons are saved here, not synced to Google Classroom yet. Click the greyed-out Classroom icon at top-right of the Course card when ready to push it.",
-        chips: ["classroom_sync", "traffic_lights"]
+        chips: ["classroom_sync", "intake_cefr", "traffic_lights"]
       };
     }
     if (cs === "green") {
@@ -262,7 +271,7 @@ function buildRunningGuidance(ctx) {
         clipId: "workspace_green",
         target: "ws_classroom_btn",
         text: "Your Course card is Green — synced with Google Classroom! Click the Classroom icon to open your class directly, or attach another matching lesson to auto-sync it.",
-        chips: ["student_grading", "traffic_lights"]
+        chips: ["intake_cefr", "student_grading", "traffic_lights"]
       };
     }
     return {
@@ -1886,6 +1895,7 @@ class StudioGuideMedallion {
 
   _matchLocalFaq(q) {
     const low = q.toLowerCase();
+    if (/intake|auto-?group|differenti|level check|group/.test(low)) return LOCAL_FAQ.intake_cefr;
     if (/red|amber|green|traffic|colour|color/.test(low)) return LOCAL_FAQ.traffic_lights;
     if (/re-?invigorate|slides|powerpoint|pptx|pdf|upload/.test(low)) return LOCAL_FAQ.reinvigorate;
     if (/grade|submit|75%|student|mark/.test(low)) return LOCAL_FAQ.student_grading;
