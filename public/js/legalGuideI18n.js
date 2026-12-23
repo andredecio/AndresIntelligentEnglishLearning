@@ -107,7 +107,7 @@
         ${TOP_12.map((l) => `<option value="${l.code}" style="background:#0f172a;color:#f8fafc;">${l.shortLabel}</option>`).join("")}
       </select>
     `;
-    nav.prepend(label);
+    nav.appendChild(label);
     const sel = label.querySelector("#legalLangSelect");
     sel.value = curLang;
     sel.addEventListener("change", () => {
@@ -117,6 +117,7 @@
       } catch (_) {}
       applyLang(pageKey, next);
     });
+    window.__aiLearningFlagPicker?.enhanceSelect(sel);
   }
 
   async function applyLang(pageKey, lang) {

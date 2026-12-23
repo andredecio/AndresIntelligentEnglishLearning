@@ -7,6 +7,7 @@
   <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye5" />
   <script defer src="/js/brandEyeBlink.js?v=eye5"></script>
   <script defer src="/js/teacherUiI18n.js?v=ti18n2"></script>
+  <script defer src="/js/langFlagPicker.js?v=flag1"></script>
   <link rel="stylesheet" href="/css/tailwind.compiled.css?v=v100" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link rel="stylesheet" href="css/LessonBuilderModal.css?v=nofrost1" />
@@ -231,8 +232,11 @@ transition: all 0.2s ease;
           <span>Wallet: <strong id="studioWalletAmount">$0.00 USD</strong></span>
           <span class="ml-1 px-2 py-0.5 rounded-full bg-blue-500/45 border border-blue-300/60 text-white text-[11px] font-bold">+ Top Up</span>
         </button>
-        <button id="createNewLessonTopBtn" data-ti18n="createLessonTop" type="button" class="luminous-btn px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs">✦ Create Lesson</button>
-        <label class="frosted-pill inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1.5 rounded-full text-xs font-semibold text-sky-100 border-sky-300/35 cursor-pointer" title="Choose interface &amp; Help Guide language">
+        <button id="createNewLessonTopBtn" data-ti18n="createLessonTop" type="button" class="luminous-btn px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs whitespace-nowrap shrink-0">✦ Create Lesson</button>
+        <button id="workspaceHelpMeBtn" data-ti18n="helpMe" type="button" title="Open step-by-step live Help Guide" class="frosted-pill px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold text-sky-100 border-sky-300/35 whitespace-nowrap shrink-0">? Help Me</button>
+        <a href="AdminSystem.html" data-ti18n="hub" class="frosted-pill px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-medium no-underline whitespace-nowrap shrink-0">Hub</a>
+        <button id="signOutBtn" data-ti18n="signOut" type="button" class="frosted-pill px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-medium whitespace-nowrap shrink-0">Sign Out</button>
+        <label class="ai-lang-pill-fixed frosted-pill inline-flex items-center gap-1.5 pl-2.5 pr-2 py-1.5 rounded-full text-xs font-semibold text-sky-100 border-sky-300/35 cursor-pointer" title="Choose interface &amp; Help Guide language">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="shrink-0" style="display:block;">
             <circle cx="12" cy="12" r="10.2" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.1"/>
             <circle cx="10.5" cy="10.2" r="8.2" fill="#3b82f6" fill-opacity="0.62"/>
@@ -256,9 +260,6 @@ transition: all 0.2s ease;
             <option value="ko" style="background:#0f172a;color:#f8fafc;">한국어</option>
           </select>
         </label>
-        <button id="workspaceHelpMeBtn" data-ti18n="helpMe" type="button" title="Open step-by-step live Help Guide" class="frosted-pill px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold text-sky-100 border-sky-300/35">? Help Me</button>
-        <a href="AdminSystem.html" data-ti18n="hub" class="frosted-pill px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-medium no-underline">Hub</a>
-        <button id="signOutBtn" data-ti18n="signOut" type="button" class="frosted-pill px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-medium">Sign Out</button>
       </div>
     </header>
 

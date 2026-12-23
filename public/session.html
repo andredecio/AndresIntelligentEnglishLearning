@@ -6,6 +6,7 @@
   <title>AI Learning — Interactive Lesson</title>
   <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye5" />
   <script defer src="/js/brandEyeBlink.js?v=eye5"></script>
+  <script defer src="/js/langFlagPicker.js?v=flag1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -339,7 +340,10 @@
         <button id="audioDrawerBtn" type="button" class="glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-sky-200">
           ♪ <span id="audioDrawerLabelFull" class="max-sm:hidden ml-1">Voice &amp; Sound</span><span id="audioDrawerLabelShort" class="sm:hidden ml-1">Sound</span>
         </button>
-        <label class="glass-pill inline-flex items-center gap-1.5 pl-2 pr-1.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-sky-100 cursor-pointer" title="Choose language for Help Guide &amp; interface">
+        <button id="studentHelpBtn" type="button" class="glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-amber-200 border-amber-300/40 whitespace-nowrap shrink-0" aria-label="Open Student Help Guide" aria-pressed="false">
+          ? <span id="studentHelpLabel" class="ml-1">Help</span>
+        </button>
+        <label class="ai-lang-pill-fixed glass-pill inline-flex items-center gap-1.5 pl-2 pr-1.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-sky-100 cursor-pointer" title="Choose language for Help Guide &amp; interface">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="shrink-0" style="display:block;">
             <circle cx="12" cy="12" r="10.2" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.1"/>
             <circle cx="10.5" cy="10.2" r="8.2" fill="#3b82f6" fill-opacity="0.62"/>
@@ -363,9 +367,6 @@
             <option value="ko" style="background:#0f172a;color:#f8fafc;">한국어</option>
           </select>
         </label>
-        <button id="studentHelpBtn" type="button" class="glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-amber-200 border-amber-300/40" aria-label="Open Student Help Guide" aria-pressed="false">
-          ? <span id="studentHelpLabel" class="ml-1">Help</span>
-        </button>
       </div>
     </header>
 

@@ -7,6 +7,7 @@
   <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye5" />
   <script defer src="/js/brandEyeBlink.js?v=eye5"></script>
   <script defer src="/js/teacherUiI18n.js?v=ti18n2"></script>
+  <script defer src="/js/langFlagPicker.js?v=flag1"></script>
   <link rel="stylesheet" href="/css/tailwind.compiled.css?v=v100" />
   <link rel="stylesheet" href="css/LessonBuilderModal.css?v=nofrost1" />
   <style>
@@ -89,6 +90,17 @@ transition: all 0.24s ease;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     .hidden { display: none !important; }
+    @media (min-width: 1024px) {
+      .hub-header-grid {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+      .hub-header-actions {
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
@@ -141,10 +153,10 @@ transition: all 0.24s ease;
 
   <!-- STUDIO LAUNCH HUB (Borderless, full-width open canvas when signed in) -->
   <section id="generatorSection" style="display: none;" class="page-foreground w-full max-w-[1380px] min-h-[92vh] mx-auto px-4 sm:px-10 py-4 sm:py-6 flex flex-col justify-between text-center">
-    <!-- Expanded Top Bar: Left Brand · Center Eye Emblem · Right Wallet & Sign Out -->
-    <header class="grid grid-cols-1 md:grid-cols-3 items-center gap-5 w-full pt-1">
+    <!-- Expanded Top Bar: Left Brand · Center Eye Emblem · Right Wallet, Help, Sign Out & Fixed Language Pill -->
+    <header class="hub-header-grid grid grid-cols-1 items-center gap-4 w-full pt-1">
       <!-- Top-Left: Eye Icon + AI Learning -->
-      <div class="flex items-center justify-center md:justify-start gap-3.5">
+      <div class="flex items-center justify-center lg:justify-start gap-3.5 min-w-0">
         <img src="/assets/brand/eye-open.webp?v=eye5" alt="AI Learning" class="w-11 h-11 rounded-xl object-cover brand-eye-sm shrink-0" />
         <div class="text-left">
           <h1 class="text-lg sm:text-xl font-medium tracking-wide text-white leading-tight">AI Learning</h1>
@@ -153,17 +165,19 @@ transition: all 0.24s ease;
       </div>
 
       <!-- Top-Center: User Eye Icon Emblem -->
-      <div class="flex items-center justify-center order-first md:order-none">
+      <div class="flex items-center justify-center order-first lg:order-none">
         <img src="/assets/brand/eye-open.webp?v=eye5" alt="AI Learning Emblem" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover brand-eye-hero" />
       </div>
 
-      <!-- Top-Right: Multi-Currency Wallet (+ Top Up), Language, Help Me & Sign Out -->
-      <div class="flex items-center justify-center md:justify-end gap-2.5 flex-wrap">
-        <button id="openWalletBtn" type="button" title="Open Wallet, Top Up &amp; Currency Settings" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-blue-600/30 hover:bg-blue-500/42 border border-blue-400/60 hover:border-blue-300/85 text-xs sm:text-sm font-semibold text-blue-50 shadow-[0_0_16px_rgba(37,99,235,0.24)] transition cursor-pointer">
+      <!-- Top-Right: Multi-Currency Wallet (+ Top Up), Help Me, Sign Out & Pinned Language Pill -->
+      <div class="hub-header-actions flex items-center justify-center gap-2 flex-wrap">
+        <button id="openWalletBtn" type="button" title="Open Wallet, Top Up &amp; Currency Settings" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-blue-600/30 hover:bg-blue-500/42 border border-blue-400/60 hover:border-blue-300/85 text-xs sm:text-sm font-semibold text-blue-50 shadow-[0_0_16px_rgba(37,99,235,0.24)] transition cursor-pointer whitespace-nowrap shrink-0">
           <span>Wallet: <strong id="walletBalanceValue">$0.00 USD</strong></span>
           <span class="ml-1 px-2.5 py-0.5 rounded-full bg-blue-500/45 border border-blue-300/60 text-white text-[11px] font-bold">+ Top Up</span>
         </button>
-        <label class="inline-flex items-center gap-1.5 pl-2.5 pr-2 py-2 rounded-full bg-white/8 hover:bg-sky-500/18 border border-sky-300/35 text-xs sm:text-sm font-semibold text-sky-100 transition cursor-pointer" title="Choose interface &amp; Help Guide language">
+        <button id="hubHelpMeBtn" data-ti18n="helpMe" type="button" title="Open step-by-step live Help Guide" class="px-3.5 py-2 rounded-full bg-white/8 hover:bg-sky-500/20 border border-sky-300/35 text-xs sm:text-sm font-semibold text-sky-100 transition cursor-pointer whitespace-nowrap shrink-0">? Help Me</button>
+        <button id="logoutButton" data-ti18n="signOut" type="button" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-slate-200 transition whitespace-nowrap shrink-0">Sign Out</button>
+        <label class="ai-lang-pill-fixed inline-flex items-center gap-1.5 pl-2.5 pr-2 py-2 rounded-full bg-white/8 hover:bg-sky-500/18 border border-sky-300/35 text-xs sm:text-sm font-semibold text-sky-100 transition cursor-pointer" title="Choose interface &amp; Help Guide language">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="shrink-0" style="display:block;">
             <circle cx="12" cy="12" r="10.2" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.1"/>
             <circle cx="10.5" cy="10.2" r="8.2" fill="#3b82f6" fill-opacity="0.62"/>
@@ -187,8 +201,6 @@ transition: all 0.24s ease;
             <option value="ko" style="background:#0f172a;color:#f8fafc;">한국어</option>
           </select>
         </label>
-        <button id="hubHelpMeBtn" data-ti18n="helpMe" type="button" title="Open step-by-step live Help Guide" class="px-4 py-2 rounded-full bg-white/8 hover:bg-sky-500/20 border border-sky-300/35 text-xs sm:text-sm font-semibold text-sky-100 transition cursor-pointer">? Help Me</button>
-        <button id="logoutButton" data-ti18n="signOut" type="button" class="px-5 py-2 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-slate-200 transition">Sign Out</button>
       </div>
     </header>
 
