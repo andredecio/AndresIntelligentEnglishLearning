@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "code": "ja",
+    "locale": "ja-JP",
+    "guideLocale": "ja-JP",
+    "shortLabel": "日本語",
+    "label": "日本語 (Japanese)",
+    "dir": "ltr",
+    "hasStudioAudio": false
+  },
+  "teacher": {
+    "walletPrefix": "ウォレット:",
+    "topUp": "+ チャージ",
+    "topUpNow": "+ 今すぐチャージ",
+    "helpMe": "? ヘルプ",
+    "hub": "ホーム",
+    "signOut": "ログアウト",
+    "userGuide": "ガイド",
+    "terms": "利用規約",
+    "privacy": "プライバシー",
+    "signInSub": "月額不要の従量課金でインタラクティブな英語レッスンを作成",
+    "continueGoogle": "Google で続行",
+    "continueFacebook": "Facebook で続行",
+    "orEmailPass": "またはメールとパスワード",
+    "emailPlaceholder": "メールアドレス",
+    "emailLabel": "メール",
+    "passwordLabel": "パスワード",
+    "passwordPlaceholder": "パスワード",
+    "signInBtn": "ログイン",
+    "signInEmail": "メールでログイン",
+    "createAccount": "アカウント作成",
+    "continueGuest": "ゲストとして続行",
+    "hubHeadline": "次の英語レッスンを作成しましょう",
+    "hubBody": "最新の記事や動画からカスタム英語レッスンを簡単に作成。テーマ、学習ポイント、語彙、クイズ、ゲームを揃え、Google Classroom で自動採点できます。",
+    "createNewLessonCta": "✦ 新しいレッスンを作成",
+    "manageCoursesCta": "コースとレッスンを管理 →",
+    "workspaceSub": "コース・レッスン管理",
+    "createLessonTop": "✦ レッスン作成",
+    "yourLessons": "マイレッスン",
+    "courseRecord": "コース情報",
+    "prevCourse": "< 前へ",
+    "newCourse": "+ 新規",
+    "nextCourse": "次へ >",
+    "noCourseSelected": "コース未選択",
+    "browseCourses": "コース一覧 →",
+    "newCourseBtn": "+ 新規コース",
+    "courseTitleLabel": "タイトル",
+    "courseTitlePh": "例：B1 日常英語 1学期",
+    "cefrLevelLabel": "CEFR レベル",
+    "cefrAll": "すべて",
+    "descLabel": "説明",
+    "descPh": "コースの概要…",
+    "lessonsInsideCourse": "このコースのレッスン",
+    "copyCourse": "⧉ コースを複製",
+    "deleteCourse": "コースを削除",
+    "classroomSuffix": "件の課題)",
+    "expandBtn": "⤢ 拡大",
+    "backBtn": "← 戻る",
+    "searchTitlePh": "タイトル検索",
+    "allThemes": "すべてのテーマ",
+    "allLps": "すべての学習ポイント",
+    "allCefr": "すべての CEFR",
+    "sortDate": "作成日（新しい順）",
+    "sortTitle": "タイトル（A–Z）",
+    "sortCefr": "CEFR レベル（A0 → C2）",
+    "backToList": "← 一覧に戻る",
+    "openStudentLesson": "▶ 生徒用レッスンを開く",
+    "cloneCustomize": "✦ AI で複製・調整",
+    "copyLink": "🔗 リンクをコピー",
+    "attachCourse": "+ コースに追加",
+    "targetVocab": "ターゲット語彙",
+    "enabledActivities": "有効なアクティビティ",
+    "exportMaterials": "教材を書き出す",
+    "pdfPack": "PDF パック",
+    "powerPoint": "PowerPoint",
+    "googleSlides": "Google スライド",
+    "classroomGrades": "Google Classroom と成績",
+    "postAssignment": "課題を投稿",
+    "studentSubmissions": "提出状況とスピーキング",
+    "deleteLesson": "レッスン削除"
+  },
+  "student": {
+    "signIn": "Google でログイン",
+    "solo": "ソロ",
+    "roomPrefix": "ルーム",
+    "projector": "🖥️ プロジェクター",
+    "voiceSound": "音声と効果音",
+    "sound": "音声",
+    "help": "ヘルプ",
+    "journey": "進捗",
+    "pages": "ページ",
+    "prev": "← 前へ",
+    "next": "次へ →",
+    "restart": "最初から ↺",
+    "submitting": "進捗を保存中…",
+    "doItAgain": "もう一度やる",
+    "gradeLockedLabel": "✓ 100% 完了",
+    "completeSuffix": "完了",
+    "stages": {
+      "evocation": "1. ウェルカム",
+      "intake": "2. 発見",
+      "consolidation": "3. 練習とゲーム",
+      "expansion": "4. 話す・作る"
+    },
+    "tabs": {
+      "first": "ウェルカム",
+      "a_form": "構造",
+      "b_meaning": "意味",
+      "transform": "文の変換",
+      "c_prac_form": "構造練習",
+      "d_prac_meaning": "意味練習",
+      "e_reading": "リーディング / 動画",
+      "f_listening": "リスニング",
+      "g_comp": "内容理解",
+      "h_quiz": "クイズ",
+      "i_gap_sent": "空所補充（文）",
+      "j_unscramble": "並び替え",
+      "k_gap_text": "空所補充（長文）",
+      "l_true_false": "正誤問題",
+      "n_flashcards": "単語帳",
+      "o_img_match": "ランタン語彙",
+      "p_wordsearch": "ワードサーチ",
+      "q_crossword": "クロスワード",
+      "r_cipher": "文字当て",
+      "m_wheel": "質問ルーレット",
+      "ai_chat": "AI チャット",
+      "acoustic_quiz": "スピーキング"
+    }
+  },
+  "legal": {
+    "terms": {
+      "title": "利用規約",
+      "meta": "発効日：2026年12月22日 · プラットフォーム：AI Learning",
+      "navPrivacy": "プライバシーポリシー",
+      "navBack": "ログインへ戻る",
+      "banner": "日本語サマリー：AI Learning は月額不要の従量課金制です。アカウント閉鎖時は30日間の猶予期間後に個人データを完全削除します（匿名税務記録のみ法定6年保管）。"
+    },
+    "privacy": {
+      "title": "プライバシーポリシー",
+      "meta": "発効日：2026年12月22日 · プラットフォーム：AI Learning",
+      "navTerms": "利用規約",
+      "navBack": "ログインへ戻る",
+      "banner": "プライバシー概要：Google API 限定使用ポリシーを遵守し、教師や生徒のデータを第三者へ販売することは一切ありません。"
+    },
+    "guide": {
+      "title": "AI Learning ユーザーガイド",
+      "meta": "教師・教材作成者・生徒向けのわかりやすいガイド（12言語対応）。",
+      "tabTeacher": "教師・作成者ガイド",
+      "tabStudent": "生徒ガイド",
+      "banner": "概要：A0〜C2 レベル対応のインタラクティブ英語レッスンを作成し、単語の音節・発音・語源解析や Google Classroom 自動採点を利用できます。"
+    }
+  },
+  "guide": {
+    "guideLinkLabel": "📖 ガイド全文を読む →",
+    "studentTabs": {
+      "first": "インタラクティブ英語レッスンへようこそ！導入動画を見たら、上のタブから文法・読解・語彙・ゲームを進めましょう。",
+      "a_form": "ここは文の構造ボードです。タブを切り替えて作り方を確認し、単語をタップして自然な発音を聴いてみましょう。",
+      "b_meaning": "ここは意味ボードです。🔊 ボタンをタップして、実際の会話でどう使われるか確認しましょう。",
+      "transform": "文の変換ワークショップへようこそ！ハイライトされた語の変化を段階ごとに確認できます。",
+      "c_prac_form": "構造練習です！文をよく読み、空欄に合う単語チップをタップしてください。",
+      "d_prac_meaning": "意味練習では、文カードを読んで最も意味が合うゾーンへ分類しましょう。",
+      "e_reading": "メインのストーリーまたは動画です。ハイライトされた単語をタップすると意味・音節・発音記号を確認できます。",
+      "f_listening": "再生を押して自然な英語音声を聴きましょう。何度でも繰り返し再生できます。",
+      "g_comp": "内容理解チェックです！質問をよく読んで最も適切な答えを選びましょう。",
+      "h_quiz": "クイズです。選択問題とプルダウン問題に丁寧に答えましょう（最初の回答が最も重要です）。",
+      "i_gap_sent": "文に合う欠けた単語を選んで自然な英語を完成させましょう。",
+      "j_unscramble": "バラバラの単語を正しい順にタップして英文を組み立てましょう。",
+      "k_gap_text": "文脈に合う語を選んで長文の空欄を埋めましょう。",
+      "l_true_false": "各文を読み、ストーリーの内容に基づいて正誤を選びましょう。",
+      "n_flashcards": "カードをめくって意味を確認したり、単語をタップして音節・発音・ゆっくり音声を練習できます。",
+      "o_img_match": "画像ヒントを見て、一致する単語のランタンをタップしましょう。",
+      "p_wordsearch": "縦・横・斜めに文字をなぞって隠れた単語をすべて見つけましょう。",
+      "q_crossword": "ヒントやマスをタップして、当てはまる英単語の文字を入力してください。",
+      "r_cipher": "バケツが倒れる前に、秘密の単語の文字を当てましょう！",
+      "m_wheel": "質問ルーレットを回して話すテーマを引き、下の導入フレーズを使って答えてみましょう。",
+      "ai_chat": "レッスンの AI パートナーと英語で会話しましょう！学んだ語彙を自然に使ってみてください。",
+      "acoustic_quiz": "マイクをタップして短い英語音声を録音し、発音フィードバックを受け取りましょう。"
+    },
+    "studentFaqs": {
+      "faq_word_inspector": {
+        "q": "単語や音節の発音を聴くには？",
+        "a": "レッスン内のハイライトされた単語をタップすると、通常・低速音声、音節、音素ごとの発音を聴けます。"
+      },
+      "faq_classroom_submit": {
+        "q": "Google Classroom に成績を提出するには？",
+        "a": "右上の Google ログインから Classroom アカウントでサインインしてください。75%以上で提出ボタンが有効になり、100%で自動提出されます。"
+      }
+    },
+    "teacherSteps": {
+      "hub": "AI Learning ホームです。「新しいレッスンを作成」または「コースとレッスンを管理」をクリックしてください。",
+      "studio_0": "ステップ形式で新規作成するか、既存のスライド・PDF・画像・動画から自動変換できます。",
+      "studio_1": "ステップ 1/6：A0〜C2 の CEFR レベルを選択します。",
+      "studio_2": "ステップ 2/6：テーマを選ぶか、独自テーマを入力します。",
+      "studio_3": "ステップ 3/6：学習ポイントを選ぶか、独自の文法・発音目標を入力します。",
+      "studio_4": "ステップ 4/6：AI ストーリー、ニュース、YouTube、ファイル、貼り付けテキストから本文を作成します。",
+      "studio_4_reinvigorate": "PowerPoint・PDF・Word・画像・動画をドロップするか、Google スライド / YouTube URL を貼り付けてください。",
+      "studio_5": "ステップ 5/6：3〜15 語のターゲット語彙を確認します。音声・音節・イラストは自動生成されます。",
+      "studio_6": "ステップ 6/6：タイトルと活動を確認し、無料生徒アクセスのため高度 AI はオフのまま作成します。",
+      "workspace_none": "「次へ」で保存済みコースを閲覧、「新規」で作成、または右側からレッスンを開きます。",
+      "workspace_red": "薄い赤：まだレッスンがありません。タイトルを入力し右側から「コースに追加」を押してください。",
+      "workspace_amber": "アンバー：レッスン保存済み（Classroom 未連携）。準備ができたらグレーの Classroom アイコンを押します。",
+      "workspace_green": "グリーン：Google Classroom と連携済みです！緑のアイコンでクラスを直接開けます。",
+      "workspace_expanded": "拡大一覧ビュー：有効なフィルターは赤枠で表示されます。",
+      "workspace_drawer": "レッスン詳細：生徒用画面を開く、CEFR 別複製、PDF / PowerPoint / Google スライド出力が行えます。"
+    },
+    "teacherFaqs": {
+      "traffic_lights": {
+        "q": "赤・アンバー・緑の色分けの意味は？",
+        "a": "薄い赤はレッスン未追加、アンバーはローカル保存済み、緑は Google Classroom 連携済みです。"
+      },
+      "classroom_sync": {
+        "q": "Google Classroom に送信する方法は？",
+        "a": "レッスンを1つ以上追加してアンバー表示になったら、右上の Classroom アイコンをクリックします。"
+      },
+      "reinvigorate": {
+        "q": "既存教材のアップデート機能とは？",
+        "a": "既存のスライド・PDF・Word・画像・動画から自動で最大20種類のインタラクティブ教材を生成します。"
+      },
+      "cefr_levels": {
+        "q": "CEFR レベルの仕組みは？",
+        "a": "A0〜C2 の7段階で読解難易度・語彙・学習ポイントを自動調整します。"
+      },
+      "student_grading": {
+        "q": "生徒の成績連携は？",
+        "a": "Classroom リンクからログインし 75%〜100% 完了すると初回公式スコアが自動送信されます。"
+      },
+      "wallet_cost": {
+        "q": "従量課金ウォレットの仕組みは？",
+        "a": "月額無料。AI レッスン生成時のみ少額の実費を消費し、通常レッスンの生徒利用は $0.00 です。"
+      },
+      "intake_cefr": {
+        "q": "CEFR 自動グループ分けとは？",
+        "a": "混合クラスに無料レベル診断を配信して A0〜C2 グループへ自動分類し、レベル別の課題を個別配信できます。"
+      }
+    }
+  }
+}

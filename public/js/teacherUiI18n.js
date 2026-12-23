@@ -1,18 +1,42 @@
 // public/js/teacherUiI18n.js
-// Lightweight $0.00 Teacher UI language switcher (EN / ไทย / 中文 / العربية)
-// Syncs bi-directionally with StudioGuide.js via localStorage("aiLearning_guideLocale")
+// Zero-bloat $0.00 Teacher UI language switcher for Top 12 Global Languages.
+// English stays inline for 0ms boot; other 11 languages lazy-load on demand from /i18n/packs/<code>.json.
+// Syncs bi-directionally with StudioGuide.js via localStorage("aiLearning_guideLocale").
 (function initTeacherUiI18n() {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   if (window.__aiLearningTeacherI18n) return;
 
   const LOCALE_KEY = "aiLearning_guideLocale";
-  const LOCALE_BY_LANG = { en: "en-GB", th: "th-TH", zh: "zh-CN", ar: "ar-SA" };
+  const PACK_VERSION = "v1";
+  const TOP_12 = [
+    { code: "en", locale: "en-GB", shortLabel: "EN", dir: "ltr" },
+    { code: "zh", locale: "zh-CN", shortLabel: "中文", dir: "ltr" },
+    { code: "es", locale: "es-ES", shortLabel: "ES", dir: "ltr" },
+    { code: "pt", locale: "pt-BR", shortLabel: "PT", dir: "ltr" },
+    { code: "ar", locale: "ar-SA", shortLabel: "العربية", dir: "rtl" },
+    { code: "th", locale: "th-TH", shortLabel: "ไทย", dir: "ltr" },
+    { code: "uk", locale: "uk-UA", shortLabel: "UK", dir: "ltr" },
+    { code: "ru", locale: "ru-RU", shortLabel: "RU", dir: "ltr" },
+    { code: "id", locale: "id-ID", shortLabel: "ID", dir: "ltr" },
+    { code: "vi", locale: "vi-VN", shortLabel: "VI", dir: "ltr" },
+    { code: "ja", locale: "ja-JP", shortLabel: "日本語", dir: "ltr" },
+    { code: "ko", locale: "ko-KR", shortLabel: "한국어", dir: "ltr" }
+  ];
+  const LOCALE_BY_LANG = Object.fromEntries(TOP_12.map((l) => [l.code, l.locale]));
 
   function normalizeLang(raw) {
     const s = String(raw || "").trim().toLowerCase();
-    if (s.startsWith("th")) return "th";
     if (s.startsWith("zh") || s.startsWith("cmn") || s.startsWith("yue")) return "zh";
+    if (s.startsWith("es")) return "es";
+    if (s.startsWith("pt")) return "pt";
     if (s.startsWith("ar")) return "ar";
+    if (s.startsWith("th")) return "th";
+    if (s.startsWith("uk")) return "uk";
+    if (s.startsWith("ru")) return "ru";
+    if (s.startsWith("id") || s.startsWith("in")) return "id";
+    if (s.startsWith("vi")) return "vi";
+    if (s.startsWith("ja")) return "ja";
+    if (s.startsWith("ko")) return "ko";
     return "en";
   }
 
@@ -23,15 +47,22 @@
         : [navigator.language || ""];
       for (const l of langs) {
         const s = String(l || "").toLowerCase();
-        if (s.startsWith("th")) return "th";
-        if (s.startsWith("zh")) return "zh";
-        if (s.startsWith("ar")) return "ar";
         if (s.startsWith("en")) return "en";
+        const n = normalizeLang(s);
+        if (n !== "en") return n;
       }
       const tz = String(Intl.DateTimeFormat().resolvedOptions().timeZone || "");
       if (tz === "Asia/Bangkok") return "th";
       if (/^Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Hong_Kong|Taipei|Macau)/.test(tz)) return "zh";
       if (/^(Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Baghdad|Amman|Beirut|Damascus)|Africa\/(Cairo|Casablanca|Algiers|Tunis))/.test(tz)) return "ar";
+      if (/Sao_Paulo|Recife|Fortaleza|Manaus|Bahia|Belem|Lisbon/i.test(tz)) return "pt";
+      if (/Mexico|Bogota|Lima|Santiago|Buenos_Aires|Madrid|Caracas|Quito/i.test(tz)) return "es";
+      if (/Kyiv|Kiev/i.test(tz)) return "uk";
+      if (/Moscow|Yekaterinburg|Novosibirsk|Almaty/i.test(tz)) return "ru";
+      if (/Jakarta|Makassar|Jayapura/i.test(tz)) return "id";
+      if (/Ho_Chi_Minh|Saigon|Hanoi/i.test(tz)) return "vi";
+      if (/Tokyo/i.test(tz)) return "ja";
+      if (/Seoul/i.test(tz)) return "ko";
     } catch (_) {}
     return "en";
   }
@@ -46,7 +77,6 @@
 
   const STRINGS = {
     en: {
-      // Shared header & footer
       walletPrefix: "Wallet:",
       topUp: "+ Top Up",
       topUpNow: "+ Top Up Now",
@@ -56,7 +86,6 @@
       userGuide: "User Guide",
       terms: "Terms of Service",
       privacy: "Privacy Policy",
-      // Index / Sign-in
       signInSub: "Sign in to build English lessons with Inexpensive, Pay-As-You-Go billing",
       continueGoogle: "Continue with Google",
       continueFacebook: "Continue with Facebook",
@@ -69,12 +98,10 @@
       signInEmail: "Sign In with Email",
       createAccount: "Create Account",
       continueGuest: "Continue as Guest",
-      // Launch Hub (AdminSystem.html)
       hubHeadline: "Build Your Next English Lesson",
       hubBody: "Create your own custom-built lesson using the latest articles or videos. Choose your own THEME, Learning Point, and Vocabulary, Quiz, Games, and more for an engaging student experience. Monitor and grade student performance on your Google Classroom. From Lesson Planning to Grading, AI Learning eases your workload.",
       createNewLessonCta: "✦ Create New Lesson",
       manageCoursesCta: "Manage Courses & Lessons →",
-      // Workspace (ModuleContent.html)
       workspaceSub: "Courses & Lessons Workspace",
       createLessonTop: "✦ Create Lesson",
       yourLessons: "Your Lessons",
@@ -104,7 +131,6 @@
       sortDate: "Date Created (Newest)",
       sortTitle: "Title (A–Z)",
       sortCefr: "CEFR Level (A0 → C2)",
-      // Drawer
       backToList: "← Back to List",
       openStudentLesson: "▶ Open Student Lesson",
       cloneCustomize: "✦ Clone & Customize AI",
@@ -120,223 +146,27 @@
       postAssignment: "Post Assignment",
       studentSubmissions: "Student Submissions & Voice Quiz",
       deleteLesson: "Delete Lesson"
-    },
-    th: {
-      walletPrefix: "กระเป๋าเงิน:",
-      topUp: "+ เติมเงิน",
-      topUpNow: "+ เติมเงินเลย",
-      helpMe: "? ช่วยฉันที",
-      hub: "หน้าหลัก",
-      signOut: "ออกจากระบบ",
-      userGuide: "คู่มือผู้ใช้",
-      terms: "ข้อกำหนดการให้บริการ",
-      privacy: "นโยบายความเป็นส่วนตัว",
-      signInSub: "เข้าสู่ระบบเพื่อสร้างบทเรียนภาษาอังกฤษแบบจ่ายตามจริงสุดคุ้ม",
-      continueGoogle: "ดำเนินการต่อด้วย Google",
-      continueFacebook: "ดำเนินการต่อด้วย Facebook",
-      orEmailPass: "หรือ อีเมลและรหัสผ่าน",
-      emailPlaceholder: "ที่อยู่อีเมล",
-      emailLabel: "อีเมล",
-      passwordLabel: "รหัสผ่าน",
-      passwordPlaceholder: "รหัสผ่าน",
-      signInBtn: "เข้าสู่ระบบ",
-      signInEmail: "เข้าสู่ระบบด้วยอีเมล",
-      createAccount: "สร้างบัญชี",
-      continueGuest: "เข้าใช้งานแบบผู้เยี่ยมชม",
-      hubHeadline: "สร้างบทเรียนภาษาอังกฤษบทต่อไปของคุณ",
-      hubBody: "สร้างบทเรียนเฉพาะตัวจากบทความหรือวิดีโอล่าสุด เลือกหัวข้อ จุดเรียนรู้ คำศัพท์ แบบทดสอบ เกม และกิจกรรมสนุกๆ สำหรับนักเรียน พร้อมติดตามและส่งคะแนนไปยัง Google Classroom ได้ครบจบในที่เดียว",
-      createNewLessonCta: "✦ สร้างบทเรียนใหม่",
-      manageCoursesCta: "จัดการคอร์สและบทเรียน →",
-      workspaceSub: "พื้นที่จัดการคอร์สและบทเรียน",
-      createLessonTop: "✦ สร้างบทเรียน",
-      yourLessons: "บทเรียนของคุณ",
-      courseRecord: "ข้อมูลคอร์ส",
-      prevCourse: "< ก่อนหน้า",
-      newCourse: "+ ใหม่",
-      nextCourse: "ถัดไป >",
-      noCourseSelected: "ยังไม่ได้เลือกคอร์ส",
-      browseCourses: "ดูคอร์สทั้งหมด →",
-      newCourseBtn: "+ สร้างคอร์สใหม่",
-      courseTitleLabel: "ชื่อคอร์ส",
-      courseTitlePh: "เช่น ภาษาอังกฤษระดับ B1 เทอม 1",
-      cefrLevelLabel: "ระดับ CEFR",
-      cefrAll: "ทั้งหมด",
-      descLabel: "รายละเอียด",
-      descPh: "สรุปภาพรวมของคอร์สนี้…",
-      lessonsInsideCourse: "บทเรียนในคอร์สนี้",
-      copyCourse: "⧉ คัดลอกคอร์ส",
-      deleteCourse: "ลบคอร์ส",
-      classroomSuffix: "งานในชั้นเรียน)",
-      expandBtn: "⤢ ขยายเต็มจอ",
-      backBtn: "← ย้อนกลับ",
-      searchTitlePh: "ค้นหาชื่อบทเรียน",
-      allThemes: "ทุกหัวข้อ",
-      allLps: "ทุกจุดเรียนรู้",
-      allCefr: "ทุกระดับ CEFR",
-      sortDate: "วันที่สร้าง (ใหม่ล่าสุด)",
-      sortTitle: "ชื่อบทเรียน (A–Z)",
-      sortCefr: "ระดับ CEFR (A0 → C2)",
-      backToList: "← กลับไปที่รายการ",
-      openStudentLesson: "▶ เปิดบทเรียนนักเรียน",
-      cloneCustomize: "✦ คัดลอกและปรับด้วย AI",
-      copyLink: "🔗 คัดลอกลิงก์",
-      attachCourse: "+ เพิ่มเข้าคอร์ส",
-      targetVocab: "คำศัพท์เป้าหมาย",
-      enabledActivities: "กิจกรรมที่เปิดใช้งาน",
-      exportMaterials: "ส่งออกสื่อการสอน",
-      pdfPack: "ชุดไฟล์ PDF",
-      powerPoint: "PowerPoint",
-      googleSlides: "Google Slides",
-      classroomGrades: "Google Classroom และคะแนน",
-      postAssignment: "โพสต์งาน",
-      studentSubmissions: "งานที่นักเรียนส่งและแบบทดสอบเสียง",
-      deleteLesson: "ลบบทเรียน"
-    },
-    zh: {
-      walletPrefix: "钱包：",
-      topUp: "+ 充值",
-      topUpNow: "+ 立即充值",
-      helpMe: "? 帮助",
-      hub: "主页",
-      signOut: "退出登录",
-      userGuide: "用户指南",
-      terms: "服务条款",
-      privacy: "隐私政策",
-      signInSub: "登录以按需低成本创建专属英语互动课程",
-      continueGoogle: "使用 Google 登录",
-      continueFacebook: "使用 Facebook 登录",
-      orEmailPass: "或使用邮箱和密码",
-      emailPlaceholder: "电子邮箱",
-      emailLabel: "电子邮箱",
-      passwordLabel: "密码",
-      passwordPlaceholder: "密码",
-      signInBtn: "登录",
-      signInEmail: "邮箱登录",
-      createAccount: "创建账号",
-      continueGuest: "以访客身份继续",
-      hubHeadline: "打造您的下一堂英语课",
-      hubBody: "使用最新文章或视频快速定制专属互动课程。自由选择主题、语法要点、词汇、测验与游戏，并无缝对接 Google Classroom 自动同步学生成绩，大幅减轻备课与批改负担。",
-      createNewLessonCta: "✦ 创建新课程",
-      manageCoursesCta: "管理课程与教案 →",
-      workspaceSub: "课程与教案工作区",
-      createLessonTop: "✦ 创建教案",
-      yourLessons: "我的教案",
-      courseRecord: "课程档案",
-      prevCourse: "< 上一个",
-      newCourse: "+ 新建",
-      nextCourse: "下一个 >",
-      noCourseSelected: "未选择课程",
-      browseCourses: "浏览课程 →",
-      newCourseBtn: "+ 新建课程",
-      courseTitleLabel: "标题",
-      courseTitlePh: "例如：B1 日常英语第一学期",
-      cefrLevelLabel: "CEFR 等级",
-      cefrAll: "全部",
-      descLabel: "简介",
-      descPh: "本课程的简要说明…",
-      lessonsInsideCourse: "本课程包含的教案",
-      copyCourse: "⧉ 复制课程",
-      deleteCourse: "删除课程",
-      classroomSuffix: "课堂作业)",
-      expandBtn: "⤢ 展开",
-      backBtn: "← 返回",
-      searchTitlePh: "搜索标题",
-      allThemes: "全部主题",
-      allLps: "全部知识点",
-      allCefr: "全部 CEFR",
-      sortDate: "创建时间（最新）",
-      sortTitle: "标题（A–Z）",
-      sortCefr: "CEFR 等级（A0 → C2）",
-      backToList: "← 返回列表",
-      openStudentLesson: "▶ 打开学生课堂",
-      cloneCustomize: "✦ 复制并用 AI 定制",
-      copyLink: "🔗 复制链接",
-      attachCourse: "+ 添加到课程",
-      targetVocab: "目标词汇",
-      enabledActivities: "已启用活动",
-      exportMaterials: "导出教学资料",
-      pdfPack: "PDF 资料包",
-      powerPoint: "PowerPoint",
-      googleSlides: "Google Slides",
-      classroomGrades: "Google Classroom 与成绩",
-      postAssignment: "发布作业",
-      studentSubmissions: "学生提交与语音测验",
-      deleteLesson: "删除教案"
-    },
-    ar: {
-      walletPrefix: "المحفظة:",
-      topUp: "+ شحن",
-      topUpNow: "+ اشحن الآن",
-      helpMe: "? مساعدة",
-      hub: "الرئيسية",
-      signOut: "تسجيل الخروج",
-      userGuide: "دليل المستخدم",
-      terms: "شروط الخدمة",
-      privacy: "سياسة الخصوصية",
-      signInSub: "سجّل الدخول لإنشاء دروس إنجليزية بتكلفة منخفضة حسب الاستخدام",
-      continueGoogle: "المتابعة باستخدام Google",
-      continueFacebook: "المتابعة باستخدام Facebook",
-      orEmailPass: "أو البريد الإلكتروني وكلمة المرور",
-      emailPlaceholder: "البريد الإلكتروني",
-      emailLabel: "البريد الإلكتروني",
-      passwordLabel: "كلمة المرور",
-      passwordPlaceholder: "كلمة المرور",
-      signInBtn: "تسجيل الدخول",
-      signInEmail: "الدخول بالبريد الإلكتروني",
-      createAccount: "إنشاء حساب",
-      continueGuest: "المتابعة كضيف",
-      hubHeadline: "أنشئ درسك الإنجليزي القادم",
-      hubBody: "صمّم درساً مخصصاً من أحدث المقالات أو الفيديوهات. اختر الموضوع والقاعدة اللغوية والمفردات والاختبارات والألعاب التفاعلية، وتابع درجات الطلاب مباشرة على Google Classroom.",
-      createNewLessonCta: "✦ إنشاء درس جديد",
-      manageCoursesCta: "إدارة الدورات والدروس ←",
-      workspaceSub: "مساحة الدورات والدروس",
-      createLessonTop: "✦ إنشاء درس",
-      yourLessons: "دروسك",
-      courseRecord: "سجل الدورة",
-      prevCourse: "< السابق",
-      newCourse: "+ جديد",
-      nextCourse: "التالي >",
-      noCourseSelected: "لم يتم اختيار دورة",
-      browseCourses: "تصفح الدورات ←",
-      newCourseBtn: "+ دورة جديدة",
-      courseTitleLabel: "العنوان",
-      courseTitlePh: "مثال: الإنجليزية اليومية B1",
-      cefrLevelLabel: "مستوى CEFR",
-      cefrAll: "الكل",
-      descLabel: "الوصف",
-      descPh: "نبذة مختصرة عن هذه الدورة…",
-      lessonsInsideCourse: "الدروس داخل هذه الدورة",
-      copyCourse: "⧉ نسخ الدورة",
-      deleteCourse: "حذف الدورة",
-      classroomSuffix: "واجبات الفصل)",
-      expandBtn: "⤢ توسيع",
-      backBtn: "→ رجوع",
-      searchTitlePh: "ابحث بالعنوان",
-      allThemes: "كل المواضيع",
-      allLps: "كل النقاط التعليمية",
-      allCefr: "كل مستويات CEFR",
-      sortDate: "تاريخ الإنشاء (الأحدث)",
-      sortTitle: "العنوان (A–Z)",
-      sortCefr: "مستوى CEFR (A0 → C2)",
-      backToList: "→ العودة للقائمة",
-      openStudentLesson: "▶ فتح درس الطالب",
-      cloneCustomize: "✦ نسخ وتخصيص بالذكاء",
-      copyLink: "🔗 نسخ الرابط",
-      attachCourse: "+ إلحاق بالدورة",
-      targetVocab: "المفردات المستهدفة",
-      enabledActivities: "الأنشطة المفعّلة",
-      exportMaterials: "تصدير مواد الدرس",
-      pdfPack: "حزمة PDF",
-      powerPoint: "PowerPoint",
-      googleSlides: "Google Slides",
-      classroomGrades: "Google Classroom والدرجات",
-      postAssignment: "نشر الواجب",
-      studentSubmissions: "تسليمات الطلاب والاختبار الصوتي",
-      deleteLesson: "حذف الدرس"
     }
   };
 
   let currentLang = readSavedLang();
+  const inflight = new Map();
+
+  async function ensurePack(code) {
+    const c = normalizeLang(code);
+    if (STRINGS[c]) return STRINGS[c];
+    if (inflight.has(c)) return inflight.get(c);
+    const p = fetch(`/i18n/packs/${c}.json?v=${PACK_VERSION}`, { cache: "default" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.teacher) STRINGS[c] = { ...STRINGS.en, ...data.teacher };
+        return STRINGS[c] || STRINGS.en;
+      })
+      .catch(() => STRINGS.en)
+      .finally(() => inflight.delete(c));
+    inflight.set(c, p);
+    return p;
+  }
 
   function setText(el, text) {
     if (!el || text === undefined) return;
@@ -354,21 +184,23 @@
       outerSpan.firstChild.textContent = `${dict.walletPrefix} `;
     }
     const spans = btn.querySelectorAll(":scope > span");
-    if (spans.length >= 2) {
-      spans[1].textContent = dict.topUp;
-    }
+    if (spans.length >= 2) spans[1].textContent = dict.topUp;
   }
 
-  function applyToPage(langCode) {
-    currentLang = normalizeLang(langCode || currentLang);
-    const d = STRINGS[currentLang] || STRINGS.en;
+  function populateSelectOptions(sel) {
+    if (!sel) return;
+    sel.innerHTML = TOP_12.map(
+      (l) => `<option value="${l.code}" style="background:#0f172a;color:#f8fafc;">${l.shortLabel}</option>`
+    ).join("");
+    sel.value = currentLang;
+  }
 
-    // Sync all mini-Earth language selects on page
+  function applyDictNow(d) {
     document.querySelectorAll("[data-teacher-lang-select]").forEach((sel) => {
+      if (sel.options.length < TOP_12.length) populateSelectOptions(sel);
       if (sel.value !== currentLang) sel.value = currentLang;
     });
 
-    // Generic data-i18n attributes (cleanest way for static copy)
     document.querySelectorAll("[data-ti18n]").forEach((el) => {
       const k = el.getAttribute("data-ti18n");
       if (k && d[k] !== undefined) setText(el, d[k]);
@@ -378,32 +210,41 @@
       if (k && d[k] !== undefined) el.setAttribute("placeholder", d[k]);
     });
 
-    // Wallet pills (AdminSystem & ModuleContent)
     setWalletPill("openWalletBtn", "walletBalanceValue", d);
     setWalletPill("studioWalletPill", "studioWalletAmount", d);
 
-    // Toggle Stretch button respects current aria-pressed state
     const stretchBtn = document.getElementById("toggleStretchBtn");
     if (stretchBtn) {
       const isStretched = stretchBtn.getAttribute("aria-pressed") === "true";
       setText(stretchBtn, isStretched ? d.backBtn : d.expandBtn);
     }
 
-    // Filter dropdown default options (preserve selected value)
-    const themeOpt = document.querySelector('#lessonThemeFilter option[value="ALL"]');
-    if (themeOpt) themeOpt.textContent = d.allThemes;
-    const lpOpt = document.querySelector('#lessonLpFilter option[value="ALL"]');
-    if (lpOpt) lpOpt.textContent = d.allLps;
-    const cefrOpt = document.querySelector('#lessonCefrFilter option[value="ALL"]');
-    if (cefrOpt) cefrOpt.textContent = d.allCefr;
-    const courseCefrAll = document.querySelector('#courseCefrSelect option[value=""]');
-    if (courseCefrAll) courseCefrAll.textContent = d.cefrAll;
-    const sortDate = document.querySelector('#lessonSortSelect option[value="date"]');
-    if (sortDate) sortDate.textContent = d.sortDate;
-    const sortTitle = document.querySelector('#lessonSortSelect option[value="title"]');
-    if (sortTitle) sortTitle.textContent = d.sortTitle;
-    const sortCefr = document.querySelector('#lessonSortSelect option[value="cefr"]');
-    if (sortCefr) sortCefr.textContent = d.sortCefr;
+    const mapOpt = [
+      ['#lessonThemeFilter option[value="ALL"]', d.allThemes],
+      ['#lessonLpFilter option[value="ALL"]', d.allLps],
+      ['#lessonCefrFilter option[value="ALL"]', d.allCefr],
+      ['#courseCefrSelect option[value=""]', d.cefrAll],
+      ['#lessonSortSelect option[value="date"]', d.sortDate],
+      ['#lessonSortSelect option[value="title"]', d.sortTitle],
+      ['#lessonSortSelect option[value="cefr"]', d.sortCefr]
+    ];
+    for (const [selector, text] of mapOpt) {
+      const opt = document.querySelector(selector);
+      if (opt && text) opt.textContent = text;
+    }
+  }
+
+  function applyToPage(langCode) {
+    currentLang = normalizeLang(langCode || currentLang);
+    if (STRINGS[currentLang]) {
+      applyDictNow(STRINGS[currentLang]);
+    } else {
+      ensurePack(currentLang).then((dict) => {
+        if (currentLang === normalizeLang(langCode || currentLang)) {
+          applyDictNow(dict);
+        }
+      });
+    }
   }
 
   function setLang(langCode, { broadcast = true } = {}) {
@@ -420,9 +261,9 @@
 
   function bindControls() {
     document.querySelectorAll("[data-teacher-lang-select]").forEach((sel) => {
+      populateSelectOptions(sel);
       if (sel.dataset.ti18nBound) return;
       sel.dataset.ti18nBound = "1";
-      sel.value = currentLang;
       sel.addEventListener("change", () => setLang(sel.value, { broadcast: true }));
     });
     applyToPage(currentLang);
@@ -430,9 +271,7 @@
 
   window.addEventListener("aiLearning:guideLocaleChanged", (ev) => {
     const code = normalizeLang(ev?.detail?.lang || ev?.detail?.locale);
-    if (code !== currentLang) {
-      applyToPage(code);
-    }
+    if (code !== currentLang) applyToPage(code);
   });
 
   window.__aiLearningTeacherI18n = {

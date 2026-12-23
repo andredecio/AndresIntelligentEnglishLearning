@@ -10,7 +10,7 @@
 
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { functions, signInWithGoogle } from "../../firebase-services.js";
-import { soundEngine } from "../soundEngine.js?v=perf12";
+import { soundEngine } from "../soundEngine.js?v=perf13";
 import {
   STUDENT_TAB_PACKS,
   STUDENT_FAQ_PACKS,
@@ -18,8 +18,10 @@ import {
   normalizeGuideLang,
   localeForGuideLang,
   detectAutoGuideLang,
-  adaptPoliteText
-} from "../guideLocalePacks.js?v=lang1";
+  adaptPoliteText,
+  ensureGuideLocalePack,
+  hasStudioAudioPack
+} from "../guideLocalePacks.js?v=lang2";
 
 const STU_VOICE_KEY = "aiLearning_stuGuideVoice";
 const STU_HOST_KEY = "aiLearning_stuGuideHost";
@@ -91,7 +93,7 @@ const TAB_GUIDANCE = {
   a_form: {
     clipId: "a_form",
     target: "stu_discover_form",
-    text: "Here is the Form board. Explore the tabs to see how this English pattern is built, and tap any word chip to hear clear British pronunciation."
+    text: "Here is the Form board. Explore the tabs to see how this English pattern is built, and tap any word chip to hear clear natural pronunciation."
   },
   b_meaning: {
     clipId: "b_meaning",
@@ -121,7 +123,7 @@ const TAB_GUIDANCE = {
   f_listening: {
     clipId: "f_listening",
     target: "stu_listen_play",
-    text: "Press play to listen to the natural British narration. You can replay any part as many times as you like."
+    text: "Press play to listen to the clear natural English narration. You can replay any part as many times as you like."
   },
   g_comp: {
     clipId: "g_comp",
@@ -156,7 +158,7 @@ const TAB_GUIDANCE = {
   n_flashcards: {
     clipId: "n_flashcards",
     target: "stu_vocab_word",
-    text: "Flip each vocabulary card to check its meaning, or tap any word to drill down into its syllables, sounds, and slow British audio."
+    text: "Flip each vocabulary card to check its meaning, or tap any word to drill down into its syllables, sounds, and slow English audio."
   },
   o_img_match: {
     clipId: "o_img_match",
@@ -857,7 +859,9 @@ class StudentGuideMedallion {
       window.dispatchEvent(new CustomEvent("aiLearning:studentLangChanged", { detail: { lang: nextLang } }));
     }
     if (nextLang !== prevLang && this.currentChips?.length) {
-      this._renderChips(this.currentChips);
+      ensureGuideLocalePack(nextLang).then(() => this._renderChips(this.currentChips));
+    } else if (nextLang !== "en") {
+      ensureGuideLocalePack(nextLang);
     }
   }
 
@@ -1335,8 +1339,41 @@ class StudentGuideMedallion {
     }
   }
 
-  _playClip(clipId, kind = "step_clip") {
+  _speakNativeFallback(text, kind = "step_clip") {
+    if (!text || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const loc = localeForGuideLang(this._langMode());
+      utter.lang = loc;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const prefix = loc.split("-")[0].toLowerCase();
+      const match = voices.find((v) => (v.lang || "").toLowerCase().startsWith(prefix));
+      if (match) utter.voice = match;
+      utter.rate = 0.96;
+      const seq = ++this.audioPlaySeq;
+      this.playingKind = kind;
+      this.isAudioPlaying = true;
+      this._setVisualState("speaking");
+      const done = () => {
+        if (seq !== this.audioPlaySeq) return;
+        this.playingKind = "none";
+        this.isAudioPlaying = false;
+        if (this.isOpen && !this.busy && !this.listening) this._setVisualState("idle");
+      };
+      utter.onend = done;
+      utter.onerror = done;
+      window.speechSynthesis.speak(utter);
+    } catch (_) {}
+  }
+
+  _playClip(clipId, kind = "step_clip", fallbackText = "") {
     if (!clipId) return;
+    const lang = this._langMode();
+    if (!hasStudioAudioPack(lang)) {
+      if (fallbackText) this._speakNativeFallback(fallbackText, kind);
+      return;
+    }
     const meta = this._hostMeta();
     this._playAudioSrc(`${meta.audioBase}/${clipId}.mp3`, kind);
   }
@@ -1717,7 +1754,7 @@ class StudentGuideMedallion {
       if (!this.lastContext.isVideoTab) this._preloadHostVideos(this.hostGender);
       if (this.voiceOn && this.playingKind !== "custom_ai") {
         const lastGuide = [...this.messages].reverse().find((m) => m.role === "guide");
-        if (lastGuide?.clipId) this._playClip(lastGuide.clipId, "step_clip");
+        if (lastGuide?.clipId) this._playClip(lastGuide.clipId, "step_clip", lastGuide.text);
       }
     };
 
@@ -1729,7 +1766,7 @@ class StudentGuideMedallion {
       } else {
         const lastGuide = [...this.messages].reverse().find((m) => m.role === "guide");
         if (lastGuide?.audioSrc) this._playAudioSrc(lastGuide.audioSrc, "custom_ai");
-        else if (lastGuide?.clipId) this._playClip(lastGuide.clipId, "step_clip");
+        else if (lastGuide?.clipId) this._playClip(lastGuide.clipId, "step_clip", lastGuide.text);
       }
       this._renderControls();
     };
@@ -1912,7 +1949,7 @@ class StudentGuideMedallion {
 
     if (playNow && role === "guide" && this.voiceOn) {
       if (audioSrc) this._playAudioSrc(audioSrc, kind);
-      else if (clipId) this._playClip(clipId, kind);
+      else if (clipId) this._playClip(clipId, kind, text);
     }
   }
 
@@ -1982,10 +2019,19 @@ class StudentGuideMedallion {
     });
   }
 
-  _deliverStepGuidance(guidance) {
+  async _deliverStepGuidance(guidance) {
     if (!guidance) return;
+    const lang = this._langMode();
+    if (lang !== "en" && !STUDENT_TAB_PACKS[lang]) {
+      await ensureGuideLocalePack(lang);
+    }
+    const tabPack = STUDENT_TAB_PACKS[lang] || null;
+    const localizedText =
+      tabPack && tabPack[guidance.clipId]
+        ? adaptPoliteText(tabPack[guidance.clipId], lang, this.hostGender === "male")
+        : guidance.text;
     this.lastGuidanceKey = guidance.key;
-    this._appendMessage("guide", guidance.text, {
+    this._appendMessage("guide", localizedText, {
       clipId: guidance.clipId,
       playNow: true,
       kind: "step_clip"

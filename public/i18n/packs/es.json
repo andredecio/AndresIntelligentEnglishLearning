@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "code": "es",
+    "locale": "es-ES",
+    "guideLocale": "es-ES",
+    "shortLabel": "ES",
+    "label": "Español (Spanish)",
+    "dir": "ltr",
+    "hasStudioAudio": false
+  },
+  "teacher": {
+    "walletPrefix": "Saldo:",
+    "topUp": "+ Recargar",
+    "topUpNow": "+ Recargar ahora",
+    "helpMe": "? Ayuda",
+    "hub": "Inicio",
+    "signOut": "Cerrar sesión",
+    "userGuide": "Guía de uso",
+    "terms": "Términos de servicio",
+    "privacy": "Política de privacidad",
+    "signInSub": "Inicia sesión para crear clases de inglés con pago económico por uso",
+    "continueGoogle": "Continuar con Google",
+    "continueFacebook": "Continuar con Facebook",
+    "orEmailPass": "o correo y contraseña",
+    "emailPlaceholder": "Correo electrónico",
+    "emailLabel": "Correo",
+    "passwordLabel": "Contraseña",
+    "passwordPlaceholder": "Contraseña",
+    "signInBtn": "Iniciar sesión",
+    "signInEmail": "Entrar con correo",
+    "createAccount": "Crear cuenta",
+    "continueGuest": "Continuar como invitado",
+    "hubHeadline": "Crea tu próxima clase de inglés",
+    "hubBody": "Diseña clases interactivas a medida con artículos o vídeos actuales. Elige tema, punto de aprendizaje, vocabulario, cuestionarios y juegos, y califica automáticamente en Google Classroom.",
+    "createNewLessonCta": "✦ Crear nueva clase",
+    "manageCoursesCta": "Gestionar cursos y clases →",
+    "workspaceSub": "Espacio de cursos y clases",
+    "createLessonTop": "✦ Crear clase",
+    "yourLessons": "Tus clases",
+    "courseRecord": "Ficha del curso",
+    "prevCourse": "< Anterior",
+    "newCourse": "+ Nuevo",
+    "nextCourse": "Siguiente >",
+    "noCourseSelected": "Ningún curso seleccionado",
+    "browseCourses": "Explorar cursos →",
+    "newCourseBtn": "+ Nuevo curso",
+    "courseTitleLabel": "Título",
+    "courseTitlePh": "p. ej., Inglés cotidiano B1 Trimestre 1",
+    "cefrLevelLabel": "Nivel CEFR",
+    "cefrAll": "Todos",
+    "descLabel": "Descripción",
+    "descPh": "Resumen breve del curso…",
+    "lessonsInsideCourse": "Clases dentro de este curso",
+    "copyCourse": "⧉ Copiar curso",
+    "deleteCourse": "Eliminar curso",
+    "classroomSuffix": "tareas de Classroom)",
+    "expandBtn": "⤢ Ampliar",
+    "backBtn": "← Volver",
+    "searchTitlePh": "Buscar título",
+    "allThemes": "Todos los temas",
+    "allLps": "Todos los puntos",
+    "allCefr": "Todos los CEFR",
+    "sortDate": "Fecha (más reciente)",
+    "sortTitle": "Título (A–Z)",
+    "sortCefr": "Nivel CEFR (A0 → C2)",
+    "backToList": "← Volver a la lista",
+    "openStudentLesson": "▶ Abrir clase del alumno",
+    "cloneCustomize": "✦ Clonar y adaptar con IA",
+    "copyLink": "🔗 Copiar enlace",
+    "attachCourse": "+ Añadir al curso",
+    "targetVocab": "Vocabulario clave",
+    "enabledActivities": "Actividades activas",
+    "exportMaterials": "Exportar materiales",
+    "pdfPack": "Pack PDF",
+    "powerPoint": "PowerPoint",
+    "googleSlides": "Google Slides",
+    "classroomGrades": "Google Classroom y notas",
+    "postAssignment": "Publicar tarea",
+    "studentSubmissions": "Entregas y prueba de voz",
+    "deleteLesson": "Eliminar clase"
+  },
+  "student": {
+    "signIn": "Entrar con Google",
+    "solo": "Solo",
+    "roomPrefix": "Sala",
+    "projector": "🖥️ Proyector",
+    "voiceSound": "Voz y sonido",
+    "sound": "Sonido",
+    "help": "Ayuda",
+    "journey": "Progreso",
+    "pages": "páginas",
+    "prev": "← Ant.",
+    "next": "Siguiente →",
+    "restart": "Reiniciar ↺",
+    "submitting": "Guardando progreso…",
+    "doItAgain": "Hacerlo otra vez",
+    "gradeLockedLabel": "✓ 100% Completado",
+    "completeSuffix": "Completado",
+    "stages": {
+      "evocation": "1. Bienvenida",
+      "intake": "2. Descubre",
+      "consolidation": "3. Práctica y juegos",
+      "expansion": "4. Habla y crea"
+    },
+    "tabs": {
+      "first": "Bienvenida",
+      "a_form": "Forma",
+      "b_meaning": "Significado",
+      "transform": "Transformar",
+      "c_prac_form": "Practicar forma",
+      "d_prac_meaning": "Practicar sentido",
+      "e_reading": "Lectura / Clips",
+      "f_listening": "Escucha",
+      "g_comp": "Comprensión",
+      "h_quiz": "Cuestionario",
+      "i_gap_sent": "Completar frases",
+      "j_unscramble": "Ordenar frases",
+      "k_gap_text": "Texto con huecos",
+      "l_true_false": "Verdadero / Falso",
+      "n_flashcards": "Vocabulario",
+      "o_img_match": "Faroles de palabras",
+      "p_wordsearch": "Sopa de letras",
+      "q_crossword": "Crucigrama",
+      "r_cipher": "Palabra oculta",
+      "m_wheel": "Ruleta de preguntas",
+      "ai_chat": "Chat IA",
+      "acoustic_quiz": "Prueba oral"
+    }
+  },
+  "legal": {
+    "terms": {
+      "title": "Términos de servicio y acuerdo de uso",
+      "meta": "Vigente desde: 22 de diciembre de 2026 · Plataforma: AI Learning",
+      "navPrivacy": "Política de privacidad",
+      "navBack": "Volver al inicio",
+      "banner": "Resumen en español: AI Learning funciona con recarga por uso sin suscripción mensual. Al cerrar tu cuenta dispones de 30 días de gracia antes del borrado definitivo según el RGPD; los registros fiscales anónimos se conservan 6 años por ley."
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "meta": "Vigente desde: 22 de diciembre de 2026 · Plataforma: AI Learning",
+      "navTerms": "Términos de servicio",
+      "navBack": "Volver al inicio",
+      "banner": "Resumen de privacidad: AI Learning cumple la política de uso limitado de Google API, nunca vende datos de docentes ni estudiantes y borra tus datos personales tras 30 días de solicitar el cierre."
+    },
+    "guide": {
+      "title": "Guía de usuario de AI Learning",
+      "meta": "Guía clara para profesores, creadores y estudiantes — disponible en 12 idiomas.",
+      "tabTeacher": "Guía para profesores",
+      "tabStudent": "Guía para estudiantes",
+      "banner": "Resumen rápido: Crea clases interactivas A0–C2 con hasta 20 actividades, exploración instantánea de vocabulario (sílabas, fonemas y raíces) y calificación automática en Google Classroom."
+    }
+  },
+  "guide": {
+    "guideLinkLabel": "📖 Leer la guía completa →",
+    "studentTabs": {
+      "first": "¡Bienvenido a tu clase interactiva de inglés! Mira el vídeo de bienvenida y toca cualquier etapa arriba para practicar gramática, lectura, vocabulario y juegos.",
+      "a_form": "Este es el panel de Forma. Explora las pestañas para ver cómo se construye esta estructura y toca cualquier palabra para escuchar su pronunciación natural.",
+      "b_meaning": "Este es el panel de Significado. Toca los botones 🔊 para descubrir cuándo y cómo se usa esta estructura en situaciones reales.",
+      "transform": "¡Bienvenido al taller de Transformación! Observa paso a paso cómo cambia la frase y fíjate en las palabras resaltadas.",
+      "c_prac_form": "¡Hora de practicar la Forma! Lee cada frase con atención y toca la ficha correcta para completar el hueco.",
+      "d_prac_meaning": "En Practicar sentido, lee cada tarjeta y colócala en la zona que mejor coincida con su significado.",
+      "e_reading": "Aquí tienes el texto o los clips principales. Toca cualquier palabra resaltada para abrir el Inspector de Palabras y escuchar sílabas y sonidos.",
+      "f_listening": "Pulsa reproducir para escuchar la narración natural en inglés. Puedes repetir cada parte tantas veces como quieras.",
+      "g_comp": "¡Pon a prueba tu comprensión! Lee cada pregunta con calma y elige la mejor respuesta.",
+      "h_quiz": "Este es el cuestionario. Responde con cuidado cada pregunta: tu primer intento cuenta más.",
+      "i_gap_sent": "¡Bienvenido a Completar frases! Elige la palabra que falta para completar cada oración con naturalidad.",
+      "j_unscramble": "Toca las palabras desordenadas en el orden correcto para reconstruir cada frase en inglés.",
+      "k_gap_text": "Completa los huecos del texto eligiendo la palabra que mejor encaje según el contexto.",
+      "l_true_false": "Lee cada afirmación y elige Verdadero o Falso según lo que aprendiste en la historia.",
+      "n_flashcards": "Gira cada tarjeta para ver su significado o toca la palabra para practicar sílabas, fonemas y audio lento.",
+      "o_img_match": "¡Bienvenido a Faroles de palabras! Mira la imagen y toca el farol con la palabra correspondiente.",
+      "p_wordsearch": "¡Bienvenido a la Sopa de letras! Arrastra sobre las letras en horizontal, vertical o diagonal para encontrar cada palabra.",
+      "q_crossword": "Toca una pista o casilla del crucigrama y escribe las letras de la palabra en inglés.",
+      "r_cipher": "¡Adivina la palabra oculta antes de que se vuelque el cubo de agua!",
+      "m_wheel": "Gira la ruleta para obtener una pregunta de conversación y usa las frases iniciales de abajo.",
+      "ai_chat": "¡Conversa en inglés con tu compañero de clase IA e intenta usar el vocabulario objetivo!",
+      "acoustic_quiz": "Toca el micrófono para grabar una respuesta breve y recibe comentarios amables sobre tu pronunciación."
+    },
+    "studentFaqs": {
+      "faq_word_inspector": {
+        "q": "¿Cómo escucho palabras y sílabas?",
+        "a": "Toca cualquier palabra resaltada en la clase para abrir el Inspector de Palabras, escuchar audio normal o lento y explorar sílabas y sonidos."
+      },
+      "faq_classroom_submit": {
+        "q": "¿Cómo envío mi nota a Google Classroom?",
+        "a": "Inicia sesión con tu cuenta de Google Classroom arriba. Al completar al menos el 75% se activa el botón verde de envío, o se envía automáticamente al 100%."
+      }
+    },
+    "teacherSteps": {
+      "hub": "Estás en el Centro de Inicio de AI Learning. Pulsa Crear nueva clase para diseñar o renovar materiales, o Gestionar cursos y clases para organizarlos.",
+      "studio_0": "Elige Crear nueva clase paso a paso, o Renovar material existente si ya tienes presentaciones, PDF, imágenes o vídeos.",
+      "studio_1": "Paso 1 de 6: elige el nivel CEFR de A0 a C2 para calibrar lectura, vocabulario y gramática.",
+      "studio_2": "Paso 2 de 6: elige un tema o escribe tu propio tema personalizado.",
+      "studio_3": "Paso 3 de 6: selecciona el punto de aprendizaje o introduce tu propio objetivo.",
+      "studio_4": "Paso 4 de 6: genera el texto desde una historia IA, noticias actuales, YouTube, archivo o texto pegado.",
+      "studio_4_reinvigorate": "Arrastra tu PowerPoint, PDF, Word, imagen o vídeo — o pega un enlace de Google Slides o YouTube — para convertirlo en clase interactiva.",
+      "studio_5": "Paso 5 de 6: revisa entre 3 y 15 palabras clave; audio, sílabas, fonemas e ilustraciones se preparan automáticamente.",
+      "studio_6": "Paso 6 de 6: revisa el título y las actividades; deja la IA avanzada desactivada para visitas gratuitas de alumnos y compila.",
+      "workspace_none": "Usa Siguiente para explorar cursos guardados, Nuevo para crear uno o abre cualquier clase a la derecha.",
+      "workspace_red": "Tarjeta roja clara: aún no hay clases adjuntas. Escribe título y nivel y pulsa Añadir al curso a la derecha.",
+      "workspace_amber": "Tarjeta ámbar: clases adjuntas pero aún sin sincronizar con Google Classroom. Pulsa el icono gris de Classroom cuando estés listo.",
+      "workspace_green": "Tarjeta verde: sincronizada con Google Classroom. Pulsa el icono verde para abrir la clase directamente.",
+      "workspace_expanded": "Vista ampliada de clases: los filtros activos se resaltan en rojo. Pulsa Volver para regresar a la vista dividida.",
+      "workspace_drawer": "Panel de detalles: abre la clase del alumno, diferencia por nivel CEFR o exporta a PDF, PowerPoint y Google Slides."
+    },
+    "teacherFaqs": {
+      "traffic_lights": {
+        "q": "¿Qué significan los colores rojo, ámbar y verde?",
+        "a": "Rojo claro: sin clases aún; ámbar: con clases locales sin sincronizar; verde: sincronizado con Google Classroom."
+      },
+      "classroom_sync": {
+        "q": "¿Cómo envío un curso a Google Classroom?",
+        "a": "Adjunta al menos una clase para que la tarjeta pase a ámbar y pulsa el icono gris de Google Classroom."
+      },
+      "reinvigorate": {
+        "q": "¿Qué es renovar material existente?",
+        "a": "Sube tus presentaciones, PDF, Word, fotos o vídeos y la IA construye hasta 20 actividades interactivas automáticamente."
+      },
+      "cefr_levels": {
+        "q": "¿Cómo funcionan los niveles CEFR?",
+        "a": "Abarcan de A0 a C2, ajustando la dificultad de lectura, el vocabulario y más de 150 puntos de aprendizaje."
+      },
+      "student_grading": {
+        "q": "¿Cómo se sincronizan las notas?",
+        "a": "Cuando el alumno entra con su cuenta de Classroom, su primera calificación oficial se envía automáticamente al completar el 75%–100%."
+      },
+      "wallet_cost": {
+        "q": "¿Cómo funciona el pago por uso?",
+        "a": "Sin cuota mensual: solo pagas pequeños importes exactos al crear clases IA; las visitas de los alumnos son gratuitas ($0.00)."
+      },
+      "intake_cefr": {
+        "q": "¿Cómo funciona la agrupación automática por CEFR?",
+        "a": "Asigna la prueba gratuita de nivel en un curso mixto para agrupar a tus alumnos de A0 a C2 y envía cada versión diferenciada de forma privada."
+      }
+    }
+  }
+}

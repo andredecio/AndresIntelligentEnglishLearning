@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "code": "zh",
+    "locale": "zh-CN",
+    "guideLocale": "cmn-CN",
+    "shortLabel": "中文",
+    "label": "中文 (Chinese)",
+    "dir": "ltr",
+    "hasStudioAudio": true
+  },
+  "teacher": {
+    "walletPrefix": "钱包：",
+    "topUp": "+ 充值",
+    "topUpNow": "+ 立即充值",
+    "helpMe": "? 帮助",
+    "hub": "主页",
+    "signOut": "退出登录",
+    "userGuide": "用户指南",
+    "terms": "服务条款",
+    "privacy": "隐私政策",
+    "signInSub": "登录以按需低成本创建专属英语互动课程",
+    "continueGoogle": "使用 Google 登录",
+    "continueFacebook": "使用 Facebook 登录",
+    "orEmailPass": "或使用邮箱和密码",
+    "emailPlaceholder": "电子邮箱",
+    "emailLabel": "电子邮箱",
+    "passwordLabel": "密码",
+    "passwordPlaceholder": "密码",
+    "signInBtn": "登录",
+    "signInEmail": "邮箱登录",
+    "createAccount": "创建账号",
+    "continueGuest": "以访客身份继续",
+    "hubHeadline": "打造您的下一堂英语课",
+    "hubBody": "使用最新文章或视频快速定制专属互动课程。自由选择主题、语法要点、词汇、测验与游戏，并无缝对接 Google Classroom 自动同步学生成绩，大幅减轻备课与批改负担。",
+    "createNewLessonCta": "✦ 创建新课程",
+    "manageCoursesCta": "管理课程与教案 →",
+    "workspaceSub": "课程与教案工作区",
+    "createLessonTop": "✦ 创建教案",
+    "yourLessons": "我的教案",
+    "courseRecord": "课程档案",
+    "prevCourse": "< 上一个",
+    "newCourse": "+ 新建",
+    "nextCourse": "下一个 >",
+    "noCourseSelected": "未选择课程",
+    "browseCourses": "浏览课程 →",
+    "newCourseBtn": "+ 新建课程",
+    "courseTitleLabel": "标题",
+    "courseTitlePh": "例如：B1 日常英语第一学期",
+    "cefrLevelLabel": "CEFR 等级",
+    "cefrAll": "全部",
+    "descLabel": "简介",
+    "descPh": "本课程的简要说明…",
+    "lessonsInsideCourse": "本课程包含的教案",
+    "copyCourse": "⧉ 复制课程",
+    "deleteCourse": "删除课程",
+    "classroomSuffix": "课堂作业)",
+    "expandBtn": "⤢ 展开",
+    "backBtn": "← 返回",
+    "searchTitlePh": "搜索标题",
+    "allThemes": "全部主题",
+    "allLps": "全部知识点",
+    "allCefr": "全部 CEFR",
+    "sortDate": "创建时间（最新）",
+    "sortTitle": "标题（A–Z）",
+    "sortCefr": "CEFR 等级（A0 → C2）",
+    "backToList": "← 返回列表",
+    "openStudentLesson": "▶ 打开学生课堂",
+    "cloneCustomize": "✦ 复制并用 AI 定制",
+    "copyLink": "🔗 复制链接",
+    "attachCourse": "+ 添加到课程",
+    "targetVocab": "目标词汇",
+    "enabledActivities": "已启用活动",
+    "exportMaterials": "导出教学资料",
+    "pdfPack": "PDF 资料包",
+    "powerPoint": "PowerPoint",
+    "googleSlides": "Google Slides",
+    "classroomGrades": "Google Classroom 与成绩",
+    "postAssignment": "发布作业",
+    "studentSubmissions": "学生提交与语音测验",
+    "deleteLesson": "删除教案"
+  },
+  "student": {
+    "signIn": "Google 登录",
+    "solo": "单人",
+    "roomPrefix": "房间",
+    "projector": "🖥️ 投影模式",
+    "voiceSound": "语音与音效",
+    "sound": "音效",
+    "help": "帮助",
+    "journey": "学习进度",
+    "pages": "页",
+    "prev": "← 上一步",
+    "next": "下一步 →",
+    "restart": "重新开始 ↺",
+    "submitting": "正在保存进度…",
+    "doItAgain": "再做一次",
+    "gradeLockedLabel": "✓ 100% 已完成",
+    "completeSuffix": "已完成",
+    "stages": {
+      "evocation": "1. 欢迎导入",
+      "intake": "2. 探索规律",
+      "consolidation": "3. 练习与游戏",
+      "expansion": "4. 口语与拓展"
+    },
+    "tabs": {
+      "first": "欢迎",
+      "a_form": "句型结构",
+      "b_meaning": "核心语义",
+      "transform": "句型变换",
+      "c_prac_form": "结构练习",
+      "d_prac_meaning": "语义分类",
+      "e_reading": "阅读 / 视频",
+      "f_listening": "听力",
+      "g_comp": "阅读理解",
+      "h_quiz": "小测验",
+      "i_gap_sent": "句子填空",
+      "j_unscramble": "连词成句",
+      "k_gap_text": "短文填空",
+      "l_true_false": "判断题",
+      "n_flashcards": "词汇卡",
+      "o_img_match": "灯笼配对",
+      "p_wordsearch": "星图找词",
+      "q_crossword": "填字游戏",
+      "r_cipher": "水桶猜词",
+      "m_wheel": "问题转盘",
+      "ai_chat": "AI 对话",
+      "acoustic_quiz": "口语评测"
+    }
+  },
+  "legal": {
+    "terms": {
+      "title": "服务条款与使用协议",
+      "meta": "生效日期：2026年12月22日 · 平台：AI Learning",
+      "navPrivacy": "隐私政策",
+      "navBack": "返回登录页",
+      "banner": "中文摘要：AI Learning 采用透明按需预付钱包（无月费）。注销账号提供 30 天宽限期，第 30 天清除个人资料与私密课程，匿名税务账本依法保留 6 年。"
+    },
+    "privacy": {
+      "title": "隐私政策",
+      "meta": "生效日期：2026年12月22日 · 平台：AI Learning",
+      "navTerms": "服务条款",
+      "navBack": "返回登录页",
+      "banner": "中文隐私摘要：AI Learning 严格遵守 Google API 有限使用政策，绝不出售教师或学生数据，申请注销后 30 天内彻底清除个人身份信息。"
+    },
+    "guide": {
+      "title": "AI Learning 用户指南",
+      "meta": "面向课程创作者、教师与学生的清晰使用指南 — 支持 12 种语言即时切换。",
+      "tabTeacher": "教师与创作者指南",
+      "tabStudent": "学生指南",
+      "banner": "中文核心速览：选择 A0–C2 级别、主题与学习要点即可生成互动课堂活动；学生可点击任意单词开启 4 层词义与音标解析，成绩自动同步至 Google Classroom。"
+    }
+  },
+  "guide": {
+    "guideLinkLabel": "📖 查看完整指南 →",
+    "studentTabs": {
+      "first": "欢迎来到你的互动英语课！先观看开场视频，然后点击上方的各个阶段，学习语法、故事、词汇并畅玩小游戏。",
+      "a_form": "这里是句型结构板。切换标签看看这个英语结构是如何组成的，点击任意词块还能听清晰自然的英语发音。",
+      "b_meaning": "这里是语义板。点击带有 🔊 发音的例句卡片与语体变体，直观了解真实语境中何时以及如何使用该表达。",
+      "transform": "欢迎来到句型变换工坊！一步步观察句子如何变形，留意高亮变化的关键词。",
+      "c_prac_form": "现在来练习句型结构！仔细阅读每个句子，点击正确的词块填入空白处。",
+      "d_prac_meaning": "在语义分类练习中，阅读每张句子卡片，并把它归入最符合其含义的区域。",
+      "e_reading": "这是本课的主故事。点击任意高亮词汇即可打开单词解析器，听完整读音、拆解音节和单个音标发音。",
+      "f_listening": "点击播放收听自然流畅的英语朗读，你可以随时重复播放任意片段。",
+      "g_comp": "来测试一下你的理解吧！仔细阅读每道阅读理解题，选出最合适的答案。",
+      "h_quiz": "这里是小测验。认真完成每道选择题和下拉填空题，第一次用心作答最重要。",
+      "i_gap_sent": "欢迎来到造句搭桥游戏！选出缺失的目标词汇，让每个句子完整通顺。",
+      "j_unscramble": "按正确顺序依次点击打乱的单词块，重新拼出完整的英语句子。",
+      "k_gap_text": "结合上下文语境，为短文中的每个空格选出最合适的缺失词汇。",
+      "l_true_false": "仔细阅读每条陈述，根据你在故事中学到的内容判断对错。",
+      "n_flashcards": "翻转每张词汇卡查看释义，或点击单词深入学习音节、音标以及慢速英语发音。",
+      "o_img_match": "欢迎来到词汇灯笼配对！看图猜词，点击与图片线索相匹配的漂浮词汇灯笼。",
+      "p_wordsearch": "欢迎来到星图找词游戏！横向、纵向或斜向拖动字母，标出隐藏的目标词汇。",
+      "q_crossword": "点击填字游戏中的提示或方格，输入对应的英文目标词汇字母。",
+      "r_cipher": "水桶救援猜词开始！在水桶倒下之前，猜出隐藏词汇的正确字母吧。",
+      "m_wheel": "转动问题转盘获取口语话题，并用下方的开头句式自信地开始表达。",
+      "ai_chat": "和课堂对话伙伴用英语聊天吧！试着在回复中自然地运用本课目标词汇。",
+      "acoustic_quiz": "点击麦克风为每道题录制简短的英语口语回答，提交后即可获得友好的发音反馈。"
+    },
+    "studentFaqs": {
+      "faq_word_inspector": {
+        "q": "怎么听单词发音和拆解音节？",
+        "a": "点击课程中任意高亮的目标词汇即可打开单词解析器。你可以听正常或慢速发音，点击每个音节，甚至单独收听每个音标发音。"
+      },
+      "faq_classroom_submit": {
+        "q": "怎么把成绩提交到 Google Classroom？",
+        "a": "点击右上角用你的 Classroom 谷歌账号登录。完成至少 75% 的活动后，绿色的提交成绩按钮就会解锁，完成 100% 时会自动提交。"
+      }
+    },
+    "teacherSteps": {
+      "hub": "你现在位于 AI Learning 主页。点击“创建新课程”即可从头制作或升级现有课件，或点击“管理课程与教案”来整理课程。",
+      "studio_0": "选择“创建新课程”按步骤打造，或上传现有幻灯片、PDF、图片或视频一键升级。",
+      "studio_1": "第 1 步（共 6 步）：选择英语 CEFR 等级（A0 到 C2）以匹配阅读、词汇和语法难度。",
+      "studio_2": "第 2 步（共 6 步）：选择课程主题，或输入自定义主题。",
+      "studio_3": "第 3 步（共 6 步）：选择核心学习要点，或输入自定义语法与发音重点。",
+      "studio_4": "第 4 步（共 6 步）：选择 AI 故事、最新资讯、YouTube、上传文件或粘贴文本来生成主课文。",
+      "studio_4_reinvigorate": "拖入 PPT、PDF、Word、图片或视频，或粘贴 Google Slides/YouTube 链接，AI 将自动生成互动教案。",
+      "studio_5": "第 5 步（共 6 步）：审核 3 到 15 个目标词汇，系统会自动准备自然发音、音节和配图。",
+      "studio_6": "第 6 步（共 6 步）：检查课程标题和活动预设，保持高级 AI 关闭可让所有学生免费访问，然后点击确认生成。",
+      "workspace_none": "点击左侧“下一个”浏览课程，点击“新建”创建课程，或直接在右侧打开教案。",
+      "workspace_red": "课程卡呈微红色，表示尚未关联教案。输入标题和等级自动保存后，点击右侧教案上的“添加到课程”。",
+      "workspace_amber": "课程卡呈琥珀色，表示已关联教案但尚未同步 Google Classroom，点击右上角 Classroom 图标即可一键推送。",
+      "workspace_green": "课程卡呈绿色，已与 Google Classroom 同步！点击绿金色图标即可打开班级。",
+      "workspace_expanded": "全屏教案列表视图：启用中的筛选框会高亮红色，随时可点“返回”切回分栏视图。",
+      "workspace_drawer": "教案详情页：打开学生课堂、按 CEFR 分层复制，或导出 PDF、PowerPoint 和 Google Slides。"
+    },
+    "teacherFaqs": {
+      "traffic_lights": {
+        "q": "课程的红、橙、绿色代表什么？",
+        "a": "微红色表示暂无教案；琥珀色表示已关联教案但未同步 Classroom；绿色表示已同步 Google Classroom。"
+      },
+      "classroom_sync": {
+        "q": "如何推送到 Google Classroom？",
+        "a": "关联至少一节教案使卡片变琥珀色后，点击右上角 Classroom 图标即可一键建班并发布。"
+      },
+      "reinvigorate": {
+        "q": "“焕新现有课件”有什么用？",
+        "a": "上传现有幻灯片、PDF、Word、图片或视频，AI 自动整理成完整的互动英语课。"
+      },
+      "cefr_levels": {
+        "q": "CEFR 等级怎么起作用？",
+        "a": "从 A0 到 C2 共七个等级，精准匹配阅读难度、目标词汇和学习要点。"
+      },
+      "student_grading": {
+        "q": "学生成绩如何同步？",
+        "a": "学生通过 Classroom 链接登录后，完成 75%+ 解锁提交，100% 自动同步首次正式成绩。"
+      },
+      "wallet_cost": {
+        "q": "按量付费钱包怎么计费？",
+        "a": "无月费，仅在生成 AI 教案或自定义提问时按精确用量扣费，普通学生访问完全免费。"
+      },
+      "intake_cefr": {
+        "q": "新生 CEFR 自动分组怎么用？",
+        "a": "在综合班课程中点击“分配水平测试”（免费）自动按 A0–C2 分组，再按 CEFR 分层克隆教案精准推送。"
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 // public/js/session/tabsCore.js
 // Stage 1 (Evocation), Stage 2 (Adaptive Intake), and Stage 3A (Structured Practice, Reading+6-Clips, Listening, Quizzes)
 
-import { soundEngine } from "../soundEngine.js?v=perf12";
+import { soundEngine } from "../soundEngine.js?v=perf13";
 import { pickWelcomeStudioClip } from "./welcomeStudioManifest.js?v=studio1";
 
 export function esc(str) {
@@ -484,7 +484,7 @@ export function createCoreRenderers(ctx) {
               `}
 
               <div class="pt-4 border-t border-white/10 flex justify-center">
-                <button id="speakFormBtn" type="button" class="glass-pill px-4 py-1.5 rounded-full text-xs font-semibold ${curHeard ? "text-emerald-200 border-emerald-400/50" : "text-sky-200"}">${curHeard ? "✓ Heard · Replay British Audio" : "🔊 Hear Natural British Audio"}</button>
+                <button id="speakFormBtn" type="button" class="glass-pill px-4 py-1.5 rounded-full text-xs font-semibold ${curHeard ? "text-emerald-200 border-emerald-400/50" : "text-sky-200"}">${curHeard ? "✓ Heard · Replay Audio" : "🔊 Hear Natural Audio"}</button>
               </div>
             </div>
           </div>
@@ -538,7 +538,7 @@ export function createCoreRenderers(ctx) {
           ];
       const rawRegs = Array.isArray(mSec.registerVariants) && mSec.registerVariants.length >= 3
         ? mSec.registerVariants
-        : ["Casual: Everyday friendly phrasing.", "Neutral: Clear standard British English.", "Formal: Polite professional expression."];
+        : ["Casual: Everyday friendly phrasing.", "Neutral: Clear standard English.", "Formal: Polite professional expression."];
       const cleanRegText = (s) => String(s || "").replace(/^\s*(casual|informal|neutral|standard|formal|polite)\s*:\s*/i, "").replace(/^['"“”]+|['"“”]+$/g, "").trim();
       const findReg = (re, fallbackIdx) => {
         const hit = rawRegs.find((r) => re.test(String(r || "")));
@@ -571,7 +571,7 @@ export function createCoreRenderers(ctx) {
                     <p class="text-lg sm:text-xl font-bold text-white leading-snug pt-1" dir="ltr">${highlightVocabClientSide(s.sentence || "", vocab)}</p>
                     ${s.note ? `<p class="text-xs sm:text-sm text-slate-300">${esc(s.note)}</p>` : ""}
                   </div>
-                  <button type="button" data-meaning-idx="${i}" data-meaning-play="${esc(s.sentence || "")}" class="glass-pill px-3.5 py-2 rounded-full text-xs font-bold text-teal-100 shrink-0 cursor-pointer" aria-label="Play British audio">🔊 Play</button>
+                  <button type="button" data-meaning-idx="${i}" data-meaning-play="${esc(s.sentence || "")}" class="glass-pill px-3.5 py-2 rounded-full text-xs font-bold text-teal-100 shrink-0 cursor-pointer" aria-label="Play audio">🔊 Play</button>
                 </div>
               `).join("")}
             </div>

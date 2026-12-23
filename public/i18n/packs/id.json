@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "code": "id",
+    "locale": "id-ID",
+    "guideLocale": "id-ID",
+    "shortLabel": "ID",
+    "label": "Bahasa Indonesia",
+    "dir": "ltr",
+    "hasStudioAudio": false
+  },
+  "teacher": {
+    "walletPrefix": "Dompet:",
+    "topUp": "+ Isi Saldo",
+    "topUpNow": "+ Isi Saldo Sekarang",
+    "helpMe": "? Bantuan",
+    "hub": "Beranda",
+    "signOut": "Keluar",
+    "userGuide": "Panduan",
+    "terms": "Ketentuan Layanan",
+    "privacy": "Privasi",
+    "signInSub": "Masuk untuk membuat pelajaran bahasa Inggris hemat bayar sesuai pemakaian",
+    "continueGoogle": "Lanjutkan dengan Google",
+    "continueFacebook": "Lanjutkan dengan Facebook",
+    "orEmailPass": "atau Email & Kata Sandi",
+    "emailPlaceholder": "Alamat email",
+    "emailLabel": "Email",
+    "passwordLabel": "Kata sandi",
+    "passwordPlaceholder": "Kata sandi",
+    "signInBtn": "Masuk",
+    "signInEmail": "Masuk dengan Email",
+    "createAccount": "Buat Akun",
+    "continueGuest": "Lanjut sebagai Tamu",
+    "hubHeadline": "Buat Pelajaran Bahasa Inggris Berikutnya",
+    "hubBody": "Susun pelajaran interaktif dari artikel atau video terbaru. Pilih tema, poin belajar, kosakata, kuis, dan permainan, lalu nilai otomatis di Google Classroom.",
+    "createNewLessonCta": "✦ Buat Pelajaran Baru",
+    "manageCoursesCta": "Kelola Kursus & Pelajaran →",
+    "workspaceSub": "Ruang Kerja Kursus & Pelajaran",
+    "createLessonTop": "✦ Buat Pelajaran",
+    "yourLessons": "Pelajaran Anda",
+    "courseRecord": "Data Kursus",
+    "prevCourse": "< Sblm",
+    "newCourse": "+ Baru",
+    "nextCourse": "Brkt >",
+    "noCourseSelected": "Belum Ada Kursus",
+    "browseCourses": "Lihat Kursus →",
+    "newCourseBtn": "+ Kursus Baru",
+    "courseTitleLabel": "Judul",
+    "courseTitlePh": "mis., Bahasa Inggris B1 Semester 1",
+    "cefrLevelLabel": "Level CEFR",
+    "cefrAll": "Semua",
+    "descLabel": "Deskripsi",
+    "descPh": "Ringkasan singkat kursus ini…",
+    "lessonsInsideCourse": "Pelajaran dalam Kursus Ini",
+    "copyCourse": "⧉ Salin Kursus",
+    "deleteCourse": "Hapus Kursus",
+    "classroomSuffix": "tugas Classroom)",
+    "expandBtn": "⤢ Perluas",
+    "backBtn": "← Kembali",
+    "searchTitlePh": "Cari Judul",
+    "allThemes": "Semua Tema",
+    "allLps": "Semua Poin Belajar",
+    "allCefr": "Semua CEFR",
+    "sortDate": "Tanggal (Terbaru)",
+    "sortTitle": "Judul (A–Z)",
+    "sortCefr": "Level CEFR (A0 → C2)",
+    "backToList": "← Kembali ke Daftar",
+    "openStudentLesson": "▶ Buka Pelajaran Siswa",
+    "cloneCustomize": "✦ Klon & Sesuaikan AI",
+    "copyLink": "🔗 Salin Tautan",
+    "attachCourse": "+ Tambah ke Kursus",
+    "targetVocab": "Kosakata Target",
+    "enabledActivities": "Aktivitas Aktif",
+    "exportMaterials": "Ekspor Materi",
+    "pdfPack": "Paket PDF",
+    "powerPoint": "PowerPoint",
+    "googleSlides": "Google Slides",
+    "classroomGrades": "Google Classroom & Nilai",
+    "postAssignment": "Kirim Tugas",
+    "studentSubmissions": "Kiriman Siswa & Kuis Suara",
+    "deleteLesson": "Hapus Pelajaran"
+  },
+  "student": {
+    "signIn": "Masuk (Google)",
+    "solo": "Solo",
+    "roomPrefix": "Ruang",
+    "projector": "🖥️ Proyektor",
+    "voiceSound": "Suara & Audio",
+    "sound": "Audio",
+    "help": "Bantuan",
+    "journey": "Progres",
+    "pages": "hal.",
+    "prev": "← Sblm",
+    "next": "Lanjut →",
+    "restart": "Ulangi ↺",
+    "submitting": "Menyimpan progres…",
+    "doItAgain": "Ulangi lagi",
+    "gradeLockedLabel": "✓ 100% Selesai",
+    "completeSuffix": "Selesai",
+    "stages": {
+      "evocation": "1. Sambutan",
+      "intake": "2. Temukan",
+      "consolidation": "3. Latihan & Game",
+      "expansion": "4. Bicara & Buat"
+    },
+    "tabs": {
+      "first": "Sambutan",
+      "a_form": "Struktur",
+      "b_meaning": "Makna",
+      "transform": "Transformasi",
+      "c_prac_form": "Latih Struktur",
+      "d_prac_meaning": "Latih Makna",
+      "e_reading": "Bacaan / Klip",
+      "f_listening": "Menyimak",
+      "g_comp": "Pemahaman",
+      "h_quiz": "Kuis",
+      "i_gap_sent": "Lengkapi Kalimat",
+      "j_unscramble": "Susun Kalimat",
+      "k_gap_text": "Isi Teks",
+      "l_true_false": "Benar / Salah",
+      "n_flashcards": "Kosakata",
+      "o_img_match": "Lentera Kata",
+      "p_wordsearch": "Cari Kata",
+      "q_crossword": "Teka-Teki Silang",
+      "r_cipher": "Tebak Kata",
+      "m_wheel": "Roda Pertanyaan",
+      "ai_chat": "Chat AI",
+      "acoustic_quiz": "Kuis Suara"
+    }
+  },
+  "legal": {
+    "terms": {
+      "title": "Ketentuan Layanan",
+      "meta": "Berlaku: 22 Desember 2026 · Platform: AI Learning",
+      "navPrivacy": "Privasi",
+      "navBack": "Kembali ke Masuk",
+      "banner": "Ringkasan Bahasa Indonesia: AI Learning menggunakan dompet bayar sesuai pemakaian tanpa langganan bulanan, dengan masa tenggang 30 hari saat penutupan akun sebelum penghapusan data pribadi."
+    },
+    "privacy": {
+      "title": "Kebijakan Privasi",
+      "meta": "Berlaku: 22 Desember 2026 · Platform: AI Learning",
+      "navTerms": "Ketentuan Layanan",
+      "navBack": "Kembali ke Masuk",
+      "banner": "Ringkasan Privasi: AI Learning mematuhi Google API Limited Use, tidak pernah menjual data guru atau siswa, dan menghapus data pribadi dalam 30 hari setelah penutupan."
+    },
+    "guide": {
+      "title": "Panduan Pengguna AI Learning",
+      "meta": "Panduan ringkas untuk guru, pembuat materi, dan siswa — 12 bahasa.",
+      "tabTeacher": "Panduan Guru",
+      "tabStudent": "Panduan Siswa",
+      "banner": "Ringkasan cepat: buat pelajaran A0–C2 interaktif dengan inspeksi kata instan (suku kata, fonem, asal kata) serta penilaian otomatis Google Classroom."
+    }
+  },
+  "guide": {
+    "guideLinkLabel": "📖 Baca panduan lengkap →",
+    "studentTabs": {
+      "first": "Selamat datang di pelajaran bahasa Inggris interaktif! Tonton video pembuka lalu ketuk tahap di atas untuk belajar tata bahasa, bacaan, kosakata, dan permainan.",
+      "a_form": "Ini papan Struktur. Jelajahi tab untuk melihat pola kalimat dan ketuk kata untuk mendengar pelafalan alami.",
+      "b_meaning": "Ini papan Makna. Ketuk tombol 🔊 pada kartu contoh untuk memahami kapan pola ini dipakai sehari-hari.",
+      "transform": "Selamat datang di lokakarya Transformasi! Amati perubahan kalimat langkah demi langkah.",
+      "c_prac_form": "Waktunya berlatih Struktur! Baca setiap kalimat lalu ketuk kata yang tepat untuk melengkapi bagian kosong.",
+      "d_prac_meaning": "Baca setiap kartu kalimat lalu kelompokkan ke zona makna yang paling cocok.",
+      "e_reading": "Ini cerita utama pelajaran. Ketuk kata yang disorot untuk mendengar pelafalan, suku kata, dan bunyi fonemnya.",
+      "f_listening": "Tekan putar untuk mendengarkan narasi bahasa Inggris yang jelas dan alami sesering yang kamu mau.",
+      "g_comp": "Uji pemahamanmu! Baca setiap pertanyaan dengan teliti lalu pilih jawaban terbaik.",
+      "h_quiz": "Ini Kuis. Jawab dengan cermat karena percobaan pertamamu yang paling menentukan.",
+      "i_gap_sent": "Pilih kata yang hilang agar setiap kalimat lengkap dan alami.",
+      "j_unscramble": "Ketuk potongan kata acak sesuai urutan yang benar untuk menyusun kalimat utuh.",
+      "k_gap_text": "Lengkapi bagian kosong pada bacaan dengan kata yang paling sesuai konteks.",
+      "l_true_false": "Baca pernyataan dengan teliti lalu pilih Benar atau Salah sesuai isi cerita.",
+      "n_flashcards": "Balik kartu untuk melihat arti, atau ketuk kata untuk melatih suku kata dan audio lambat.",
+      "o_img_match": "Lihat petunjuk gambar lalu ketuk lentera kata yang cocok.",
+      "p_wordsearch": "Seret huruf secara mendatar, menurun, atau diagonal untuk menemukan semua kata tersembunyi.",
+      "q_crossword": "Ketuk petunjuk atau kotak teka-teki silang lalu ketik huruf kata bahasa Inggrisnya.",
+      "r_cipher": "Tebak huruf kata rahasia sebelum ember air tumpah!",
+      "m_wheel": "Putar Roda Pertanyaan untuk topik berbicara dan gunakan frasa pembuka di bawah.",
+      "ai_chat": "Berbincanglah dalam bahasa Inggris dengan mitra AI pelajaran sambil memakai kosakata target.",
+      "acoustic_quiz": "Ketuk mikrofon untuk merekam jawaban lisan singkat dan dapatkan masukan pelafalan yang ramah."
+    },
+    "studentFaqs": {
+      "faq_word_inspector": {
+        "q": "Bagaimana cara mendengar kata & suku kata?",
+        "a": "Ketuk kata kosakata yang disorot di mana saja untuk membuka Inspektor Kata dengan audio normal, lambat, suku kata, dan fonem."
+      },
+      "faq_classroom_submit": {
+        "q": "Bagaimana cara mengirim nilai ke Google Classroom?",
+        "a": "Masuk dengan akun Google Classroom di atas. Setelah 75%+ selesai tombol hijau aktif, atau otomatis terkirim di 100%."
+      }
+    },
+    "teacherSteps": {
+      "hub": "Anda berada di Beranda AI Learning. Klik Buat Pelajaran Baru atau Kelola Kursus & Pelajaran.",
+      "studio_0": "Pilih buat pelajaran langkah demi langkah atau perbarui slide, PDF, foto, atau video yang sudah ada.",
+      "studio_1": "Langkah 1 dari 6: pilih level CEFR A0 sampai C2.",
+      "studio_2": "Langkah 2 dari 6: pilih tema pelajaran atau ketik tema khusus Anda.",
+      "studio_3": "Langkah 3 dari 6: pilih poin belajar inti atau masukkan fokus pilihan Anda.",
+      "studio_4": "Langkah 4 dari 6: buat teks utama dari cerita AI, berita, YouTube, unggah file, atau tempel teks.",
+      "studio_4_reinvigorate": "Unggah PowerPoint, PDF, Word, foto, atau video — atau tempel tautan Google Slides/YouTube.",
+      "studio_5": "Langkah 5 dari 6: tinjau 3–15 kosakata; audio, suku kata, fonem, dan ilustrasi disiapkan otomatis.",
+      "studio_6": "Langkah 6 dari 6: periksa judul & aktivitas, biarkan AI Lanjutan mati agar akses siswa gratis, lalu kompilasi.",
+      "workspace_none": "Klik Brkt untuk melihat kursus tersimpan, + Baru untuk membuat kursus, atau buka pelajaran di kanan.",
+      "workspace_red": "Kartu merah muda: belum ada pelajaran. Isi judul lalu klik Tambah ke Kursus di kanan.",
+      "workspace_amber": "Kartu kuning: pelajaran sudah tersimpan lokal, belum disinkronkan ke Google Classroom.",
+      "workspace_green": "Kartu hijau: sudah tersinkron dengan Google Classroom! Klik ikon hijau untuk membuka kelas.",
+      "workspace_expanded": "Tampilan daftar diperluas: filter aktif ditandai warna merah.",
+      "workspace_drawer": "Detail pelajaran: buka tampilan siswa, bedakan level CEFR, atau ekspor PDF, PowerPoint, dan Google Slides."
+    },
+    "teacherFaqs": {
+      "traffic_lights": {
+        "q": "Apa arti warna merah, kuning, dan hijau?",
+        "a": "Merah muda: belum ada pelajaran; kuning: tersimpan lokal; hijau: sudah sinkron dengan Google Classroom."
+      },
+      "classroom_sync": {
+        "q": "Bagaimana cara kirim kursus ke Google Classroom?",
+        "a": "Tambahkan minimal satu pelajaran hingga kartu berwarna kuning lalu klik ikon Classroom abu-abu."
+      },
+      "reinvigorate": {
+        "q": "Apa itu fitur perbarui materi lama?",
+        "a": "Unggah slide, PDF, Word, gambar, atau video dan AI otomatis menyusun hingga 20 aktivitas interaktif."
+      },
+      "cefr_levels": {
+        "q": "Bagaimana cara kerja level CEFR?",
+        "a": "Mencakup A0 hingga C2 untuk menyesuaikan tingkat bacaan, kosakata, dan poin belajar."
+      },
+      "student_grading": {
+        "q": "Bagaimana nilai masuk ke Classroom?",
+        "a": "Siswa masuk lewat tautan Classroom dan nilai percobaan pertama otomatis dikirim saat 75%–100% selesai."
+      },
+      "wallet_cost": {
+        "q": "Bagaimana sistem bayar sesuai pemakaian?",
+        "a": "Tanpa biaya bulanan: hanya bayar biaya kecil saat membuat pelajaran AI; akses siswa gratis $0.00."
+      },
+      "intake_cefr": {
+        "q": "Bagaimana pengelompokan otomatis CEFR?",
+        "a": "Kirim tes level gratis ke kelas campuran untuk membagi siswa ke grup A0–C2 lalu bagikan versi pelajaran sesuai level."
+      }
+    }
+  }
+}

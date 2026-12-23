@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "code": "vi",
+    "locale": "vi-VN",
+    "guideLocale": "vi-VN",
+    "shortLabel": "VI",
+    "label": "Tiếng Việt (Vietnamese)",
+    "dir": "ltr",
+    "hasStudioAudio": false
+  },
+  "teacher": {
+    "walletPrefix": "Ví:",
+    "topUp": "+ Nạp tiền",
+    "topUpNow": "+ Nạp ngay",
+    "helpMe": "? Trợ giúp",
+    "hub": "Trang chủ",
+    "signOut": "Đăng xuất",
+    "userGuide": "Hướng dẫn",
+    "terms": "Điều khoản",
+    "privacy": "Bảo mật",
+    "signInSub": "Đăng nhập để tạo bài học tiếng Anh tương tác tiết kiệm, trả theo mức dùng",
+    "continueGoogle": "Tiếp tục với Google",
+    "continueFacebook": "Tiếp tục với Facebook",
+    "orEmailPass": "hoặc Email & Mật khẩu",
+    "emailPlaceholder": "Địa chỉ email",
+    "emailLabel": "Email",
+    "passwordLabel": "Mật khẩu",
+    "passwordPlaceholder": "Mật khẩu",
+    "signInBtn": "Đăng nhập",
+    "signInEmail": "Đăng nhập bằng Email",
+    "createAccount": "Tạo tài khoản",
+    "continueGuest": "Tiếp tục với tư cách Khách",
+    "hubHeadline": "Tạo bài học tiếng Anh tiếp theo của bạn",
+    "hubBody": "Thiết kế bài học tương tác từ bài báo hoặc video mới nhất. Chọn chủ đề, điểm ngữ pháp, từ vựng, trắc nghiệm, trò chơi và chấm điểm tự động trên Google Classroom.",
+    "createNewLessonCta": "✦ Tạo bài học mới",
+    "manageCoursesCta": "Quản lý khóa học & bài học →",
+    "workspaceSub": "Không gian khóa học & bài học",
+    "createLessonTop": "✦ Tạo bài học",
+    "yourLessons": "Bài học của bạn",
+    "courseRecord": "Thông tin khóa học",
+    "prevCourse": "< Trước",
+    "newCourse": "+ Mới",
+    "nextCourse": "Sau >",
+    "noCourseSelected": "Chưa chọn khóa học",
+    "browseCourses": "Xem khóa học →",
+    "newCourseBtn": "+ Khóa học mới",
+    "courseTitleLabel": "Tiêu đề",
+    "courseTitlePh": "VD: Tiếng Anh giao tiếp B1 Học kỳ 1",
+    "cefrLevelLabel": "Trình độ CEFR",
+    "cefrAll": "Tất cả",
+    "descLabel": "Mô tả",
+    "descPh": "Tóm tắt ngắn về khóa học…",
+    "lessonsInsideCourse": "Bài học trong khóa này",
+    "copyCourse": "⧉ Sao chép khóa học",
+    "deleteCourse": "Xóa khóa học",
+    "classroomSuffix": "bài tập Classroom)",
+    "expandBtn": "⤢ Mở rộng",
+    "backBtn": "← Quay lại",
+    "searchTitlePh": "Tìm theo tiêu đề",
+    "allThemes": "Mọi chủ đề",
+    "allLps": "Mọi điểm học",
+    "allCefr": "Mọi trình độ CEFR",
+    "sortDate": "Ngày tạo (Mới nhất)",
+    "sortTitle": "Tiêu đề (A–Z)",
+    "sortCefr": "Trình độ CEFR (A0 → C2)",
+    "backToList": "← Về danh sách",
+    "openStudentLesson": "▶ Mở bài học học viên",
+    "cloneCustomize": "✦ Nhân bản & Tùy chỉnh AI",
+    "copyLink": "🔗 Sao chép liên kết",
+    "attachCourse": "+ Thêm vào khóa",
+    "targetVocab": "Từ vựng mục tiêu",
+    "enabledActivities": "Hoạt động đã bật",
+    "exportMaterials": "Xuất tài liệu",
+    "pdfPack": "Gói PDF",
+    "powerPoint": "PowerPoint",
+    "googleSlides": "Google Slides",
+    "classroomGrades": "Google Classroom & Điểm số",
+    "postAssignment": "Đăng bài tập",
+    "studentSubmissions": "Bài nộp & Kiểm tra nói",
+    "deleteLesson": "Xóa bài học"
+  },
+  "student": {
+    "signIn": "Đăng nhập (Google)",
+    "solo": "Cá nhân",
+    "roomPrefix": "Phòng",
+    "projector": "🖥️ Máy chiếu",
+    "voiceSound": "Giọng & Âm thanh",
+    "sound": "Âm thanh",
+    "help": "Trợ giúp",
+    "journey": "Tiến độ",
+    "pages": "trang",
+    "prev": "← Trước",
+    "next": "Tiếp →",
+    "restart": "Làm lại ↺",
+    "submitting": "Đang lưu tiến độ…",
+    "doItAgain": "Làm lại",
+    "gradeLockedLabel": "✓ 100% Hoàn thành",
+    "completeSuffix": "Hoàn thành",
+    "stages": {
+      "evocation": "1. Khởi động",
+      "intake": "2. Khám phá",
+      "consolidation": "3. Luyện tập & Game",
+      "expansion": "4. Nói & Sáng tạo"
+    },
+    "tabs": {
+      "first": "Chào mừng",
+      "a_form": "Cấu trúc",
+      "b_meaning": "Ý nghĩa",
+      "transform": "Chuyển đổi",
+      "c_prac_form": "Luyện cấu trúc",
+      "d_prac_meaning": "Luyện ý nghĩa",
+      "e_reading": "Đọc / Video",
+      "f_listening": "Nghe",
+      "g_comp": "Đọc hiểu",
+      "h_quiz": "Trắc nghiệm",
+      "i_gap_sent": "Điền câu",
+      "j_unscramble": "Sắp xếp câu",
+      "k_gap_text": "Điền đoạn văn",
+      "l_true_false": "Đúng / Sai",
+      "n_flashcards": "Từ vựng",
+      "o_img_match": "Đèn lồng từ vựng",
+      "p_wordsearch": "Tìm từ",
+      "q_crossword": "Ô chữ",
+      "r_cipher": "Đoán từ",
+      "m_wheel": "Vòng quay câu hỏi",
+      "ai_chat": "Chat AI",
+      "acoustic_quiz": "Luyện nói"
+    }
+  },
+  "legal": {
+    "terms": {
+      "title": "Điều khoản dịch vụ",
+      "meta": "Hiệu lực: 22/12/2026 · Nền tảng: AI Learning",
+      "navPrivacy": "Bảo mật",
+      "navBack": "Quay lại đăng nhập",
+      "banner": "Tóm tắt tiếng Việt: AI Learning dùng ví trả theo mức sử dụng, không thu phí tháng. Khi đóng tài khoản có 30 ngày chờ trước khi xóa vĩnh viễn dữ liệu cá nhân theo GDPR."
+    },
+    "privacy": {
+      "title": "Chính sách bảo mật",
+      "meta": "Hiệu lực: 22/12/2026 · Nền tảng: AI Learning",
+      "navTerms": "Điều khoản",
+      "navBack": "Quay lại đăng nhập",
+      "banner": "Tóm tắt bảo mật: AI Learning tuân thủ Google API Limited Use, không bao giờ bán dữ liệu giáo viên hay học viên và xóa dữ liệu cá nhân sau 30 ngày khi đóng tài khoản."
+    },
+    "guide": {
+      "title": "Hướng dẫn sử dụng AI Learning",
+      "meta": "Hướng dẫn dễ hiểu cho giáo viên và học viên — hỗ trợ 12 ngôn ngữ.",
+      "tabTeacher": "Hướng dẫn Giáo viên",
+      "tabStudent": "Hướng dẫn Học viên",
+      "banner": "Tóm tắt nhanh: tạo bài học tương tác A0–C2 với tra từ tức thì (âm tiết, phiên âm, gốc từ) và chấm điểm tự động trên Google Classroom."
+    }
+  },
+  "guide": {
+    "guideLinkLabel": "📖 Đọc hướng dẫn đầy đủ →",
+    "studentTabs": {
+      "first": "Chào mừng đến với bài học tiếng Anh tương tác! Xem video mở đầu rồi chạm các giai đoạn phía trên để học ngữ pháp, đọc hiểu, từ vựng và chơi game.",
+      "a_form": "Đây là bảng Cấu trúc. Chạm từng thẻ để xem cách tạo câu và nghe phát âm tự nhiên rõ ràng.",
+      "b_meaning": "Đây là bảng Ý nghĩa. Nhấn 🔊 trên từng thẻ ví dụ để hiểu cách dùng cấu trúc này trong thực tế.",
+      "transform": "Chào mừng đến xưởng Chuyển đổi! Quan sát từng bước câu thay đổi và chú ý các từ được làm nổi bật.",
+      "c_prac_form": "Đến giờ luyện Cấu trúc! Đọc kỹ mỗi câu và chạm từ đúng để điền vào chỗ trống.",
+      "d_prac_meaning": "Đọc từng thẻ câu và kéo vào nhóm ý nghĩa phù hợp nhất.",
+      "e_reading": "Đây là bài đọc chính. Chạm bất kỳ từ nổi bật nào để nghe phát âm, tách âm tiết và âm vị.",
+      "f_listening": "Nhấn phát để nghe bài đọc tiếng Anh tự nhiên; bạn có thể nghe lại bao nhiêu lần tùy thích.",
+      "g_comp": "Kiểm tra mức độ hiểu bài! Đọc kỹ từng câu hỏi và chọn đáp án đúng nhất.",
+      "h_quiz": "Đây là bài Trắc nghiệm. Hãy trả lời cẩn thận vì lần thử đầu tiên quan trọng nhất.",
+      "i_gap_sent": "Chọn từ còn thiếu để hoàn thành mỗi câu thật tự nhiên.",
+      "j_unscramble": "Chạm các thẻ từ theo đúng thứ tự để ghép lại câu tiếng Anh hoàn chỉnh.",
+      "k_gap_text": "Điền từ còn thiếu vào đoạn văn sao cho phù hợp với ngữ cảnh.",
+      "l_true_false": "Đọc kỹ từng câu nhận định và chọn Đúng hoặc Sai dựa trên bài học.",
+      "n_flashcards": "Lật thẻ để xem nghĩa hoặc chạm từ để luyện âm tiết, âm vị và nghe tốc độ chậm.",
+      "o_img_match": "Xem hình gợi ý và chạm chiếc đèn lồng có từ khớp nhất.",
+      "p_wordsearch": "Kéo qua các chữ cái theo hàng ngang, dọc hoặc chéo để tìm đủ các từ ẩn.",
+      "q_crossword": "Chạm gợi ý hoặc ô chữ rồi nhập các chữ cái của từ tiếng Anh tương ứng.",
+      "r_cipher": "Đoán các chữ cái của từ bí mật trước khi xô nước đổ xuống!",
+      "m_wheel": "Quay Vòng quay câu hỏi để nhận chủ đề nói và dùng các mẫu câu mở đầu bên dưới.",
+      "ai_chat": "Trò chuyện tiếng Anh cùng bạn học AI và cố gắng dùng các từ vựng mục tiêu.",
+      "acoustic_quiz": "Nhấn micro để ghi âm câu trả lời ngắn và nhận góp ý phát âm thân thiện."
+    },
+    "studentFaqs": {
+      "faq_word_inspector": {
+        "q": "Làm sao nghe từ và âm tiết?",
+        "a": "Chạm vào bất kỳ từ nổi bật nào trong bài để mở trình phân tích từ, nghe tốc độ thường/chậm, từng âm tiết và từng âm."
+      },
+      "faq_classroom_submit": {
+        "q": "Làm sao nộp điểm lên Google Classroom?",
+        "a": "Đăng nhập bằng tài khoản Google Classroom ở góc trên. Hoàn thành từ 75% sẽ mở nút nộp điểm xanh, hoặc tự nộp ở 100%."
+      }
+    },
+    "teacherSteps": {
+      "hub": "Bạn đang ở trang chủ AI Learning. Nhấn Tạo bài học mới hoặc Quản lý khóa học & bài học.",
+      "studio_0": "Chọn tạo bài học từng bước hoặc làm mới slide, PDF, ảnh, video có sẵn.",
+      "studio_1": "Bước 1/6: chọn trình độ CEFR từ A0 đến C2.",
+      "studio_2": "Bước 2/6: chọn chủ đề hoặc nhập chủ đề riêng.",
+      "studio_3": "Bước 3/6: chọn điểm học cốt lõi hoặc nhập mục tiêu của bạn.",
+      "studio_4": "Bước 4/6: tạo bài đọc từ truyện AI, tin tức, YouTube, tệp tải lên hoặc văn bản dán.",
+      "studio_4_reinvigorate": "Kéo thả PowerPoint, PDF, Word, ảnh hoặc video — hay dán link Google Slides/YouTube.",
+      "studio_5": "Bước 5/6: xem lại 3–15 từ mục tiêu; âm thanh, âm tiết, phiên âm và hình minh họa được tạo tự động.",
+      "studio_6": "Bước 6/6: kiểm tra tiêu đề & hoạt động, giữ AI nâng cao tắt để học viên học miễn phí rồi biên soạn.",
+      "workspace_none": "Nhấn Sau để duyệt khóa học, + Mới để tạo khóa hoặc mở bài học bên phải.",
+      "workspace_red": "Thẻ đỏ nhạt: chưa gắn bài học. Nhập tiêu đề rồi nhấn Thêm vào khóa ở bên phải.",
+      "workspace_amber": "Thẻ vàng hổ phách: đã lưu bài học cục bộ, chưa đồng bộ Google Classroom.",
+      "workspace_green": "Thẻ xanh lá: đã đồng bộ Google Classroom! Nhấn biểu tượng xanh để mở lớp.",
+      "workspace_expanded": "Chế độ danh sách mở rộng: bộ lọc đang bật được viền đỏ.",
+      "workspace_drawer": "Chi tiết bài học: mở bài học viên, phân hóa theo CEFR hoặc xuất PDF, PowerPoint, Google Slides."
+    },
+    "teacherFaqs": {
+      "traffic_lights": {
+        "q": "Màu đỏ, vàng, xanh của khóa học nghĩa là gì?",
+        "a": "Đỏ nhạt: chưa có bài; vàng: lưu cục bộ; xanh lá: đã đồng bộ Google Classroom."
+      },
+      "classroom_sync": {
+        "q": "Làm sao đẩy khóa học lên Google Classroom?",
+        "a": "Gắn ít nhất một bài học để thẻ chuyển màu vàng rồi nhấn biểu tượng Google Classroom màu xám."
+      },
+      "reinvigorate": {
+        "q": "Làm mới tài liệu sẵn có là gì?",
+        "a": "Tải lên slide, PDF, Word, ảnh hoặc video để AI tự chuyển thành tối đa 20 hoạt động tương tác."
+      },
+      "cefr_levels": {
+        "q": "Trình độ CEFR hoạt động thế nào?",
+        "a": "Gồm 7 cấp từ A0 đến C2, tự động điều chỉnh độ khó bài đọc, từ vựng và điểm ngữ pháp."
+      },
+      "student_grading": {
+        "q": "Điểm học viên đồng bộ thế nào?",
+        "a": "Khi học viên mở bài qua Classroom và hoàn thành 75%–100%, điểm lần đầu sẽ tự động gửi vào sổ điểm."
+      },
+      "wallet_cost": {
+        "q": "Thanh toán theo mức dùng hoạt động ra sao?",
+        "a": "Không phí tháng: chỉ trả khoản nhỏ chính xác khi tạo bài bằng AI; học viên học miễn phí $0.00."
+      },
+      "intake_cefr": {
+        "q": "Phân nhóm CEFR tự động hoạt động thế nào?",
+        "a": "Giao bài kiểm tra trình độ miễn phí cho lớp hỗn hợp để tự phân nhóm A0–C2 và giao phiên bản bài học phù hợp."
+      }
+    }
+  }
+}

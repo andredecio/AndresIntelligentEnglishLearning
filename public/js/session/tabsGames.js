@@ -3,7 +3,7 @@
 // Lantern Lexicon Canvas, Constellation Wordsearch, Illuminated Crossword, Starlight Cipher)
 // & Stage 4 Expansion (Luminous Question Wheel, Opt-In AI Chat, Opt-In Acoustic Voice Quiz)
 
-import { soundEngine } from "../soundEngine.js?v=perf12";
+import { soundEngine } from "../soundEngine.js?v=perf13";
 import { seededShuffle, hashSeed } from "./roomSync.js";
 import { esc, normalizeBlankSplit } from "./tabsCore.js?v=vocab39";
 import { functions, storage } from "../../firebase-services.js";

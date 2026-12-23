@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "code": "en",
+    "locale": "en-GB",
+    "guideLocale": "en-GB",
+    "shortLabel": "EN",
+    "label": "English",
+    "dir": "ltr",
+    "hasStudioAudio": true
+  },
+  "teacher": {
+    "walletPrefix": "Wallet:",
+    "topUp": "+ Top Up",
+    "topUpNow": "+ Top Up Now",
+    "helpMe": "? Help Me",
+    "hub": "Hub",
+    "signOut": "Sign Out",
+    "userGuide": "User Guide",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "signInSub": "Sign in to build English lessons with Inexpensive, Pay-As-You-Go billing",
+    "continueGoogle": "Continue with Google",
+    "continueFacebook": "Continue with Facebook",
+    "orEmailPass": "or Email & Password",
+    "emailPlaceholder": "Email address",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Password",
+    "signInBtn": "Sign In",
+    "signInEmail": "Sign In with Email",
+    "createAccount": "Create Account",
+    "continueGuest": "Continue as Guest",
+    "hubHeadline": "Build Your Next English Lesson",
+    "hubBody": "Create your own custom-built lesson using the latest articles or videos. Choose your own THEME, Learning Point, and Vocabulary, Quiz, Games, and more for an engaging student experience. Monitor and grade student performance on your Google Classroom. From Lesson Planning to Grading, AI Learning eases your workload.",
+    "createNewLessonCta": "✦ Create New Lesson",
+    "manageCoursesCta": "Manage Courses & Lessons →",
+    "workspaceSub": "Courses & Lessons Workspace",
+    "createLessonTop": "✦ Create Lesson",
+    "yourLessons": "Your Lessons",
+    "courseRecord": "Course Record",
+    "prevCourse": "< Prev",
+    "newCourse": "+ New",
+    "nextCourse": "Next >",
+    "noCourseSelected": "No Course Selected",
+    "browseCourses": "Browse Courses →",
+    "newCourseBtn": "+ New Course",
+    "courseTitleLabel": "Title",
+    "courseTitlePh": "e.g., B1 Everyday English Term 1",
+    "cefrLevelLabel": "CEFR Level",
+    "cefrAll": "All",
+    "descLabel": "Description",
+    "descPh": "Brief overview of this course…",
+    "lessonsInsideCourse": "Lessons Inside This Course",
+    "copyCourse": "⧉ Copy Course",
+    "deleteCourse": "Delete Course",
+    "classroomSuffix": "Coursework Assignments)",
+    "expandBtn": "⤢ Expand",
+    "backBtn": "← Back",
+    "searchTitlePh": "Search Title",
+    "allThemes": "All Themes",
+    "allLps": "All Learning Points",
+    "allCefr": "All CEFR",
+    "sortDate": "Date Created (Newest)",
+    "sortTitle": "Title (A–Z)",
+    "sortCefr": "CEFR Level (A0 → C2)",
+    "backToList": "← Back to List",
+    "openStudentLesson": "▶ Open Student Lesson",
+    "cloneCustomize": "✦ Clone & Customize AI",
+    "copyLink": "🔗 Copy Link",
+    "attachCourse": "+ Attach to Course",
+    "targetVocab": "Target Vocabulary",
+    "enabledActivities": "Enabled Lesson Activities",
+    "exportMaterials": "Export Lesson Materials",
+    "pdfPack": "PDF Pack",
+    "powerPoint": "PowerPoint",
+    "googleSlides": "Google Slides",
+    "classroomGrades": "Google Classroom & Grades",
+    "postAssignment": "Post Assignment",
+    "studentSubmissions": "Student Submissions & Voice Quiz",
+    "deleteLesson": "Delete Lesson"
+  },
+  "student": {
+    "signIn": "Sign in (Google)",
+    "solo": "Solo",
+    "roomPrefix": "Room",
+    "projector": "🖥️ Projector",
+    "voiceSound": "Voice & Sound",
+    "sound": "Sound",
+    "help": "Help",
+    "journey": "Journey",
+    "pages": "pages",
+    "prev": "← Prev",
+    "next": "Next →",
+    "restart": "Restart ↺",
+    "submitting": "Saving Progress…",
+    "doItAgain": "Do it again",
+    "gradeLockedLabel": "✓ 100% Complete",
+    "completeSuffix": "Complete",
+    "stages": {
+      "evocation": "1. Welcome",
+      "intake": "2. Discover",
+      "consolidation": "3. Practice & Games",
+      "expansion": "4. Speak & Create"
+    },
+    "tabs": {
+      "first": "Welcome",
+      "a_form": "Form",
+      "b_meaning": "Meaning",
+      "transform": "Transform",
+      "c_prac_form": "Practice Form",
+      "d_prac_meaning": "Practice Meaning",
+      "e_reading": "Reading / Clips",
+      "f_listening": "Listening",
+      "g_comp": "Comprehension",
+      "h_quiz": "Quiz",
+      "i_gap_sent": "Gap Sentences",
+      "j_unscramble": "Unscramble",
+      "k_gap_text": "Gap-fill Text",
+      "l_true_false": "True / False",
+      "n_flashcards": "Vocabulary",
+      "o_img_match": "Lantern Lexicon",
+      "p_wordsearch": "Wordsearch",
+      "q_crossword": "Crossword",
+      "r_cipher": "Splash Cipher",
+      "m_wheel": "Question Wheel",
+      "ai_chat": "AI Chat",
+      "acoustic_quiz": "Voice Quiz"
+    }
+  },
+  "legal": {
+    "terms": {
+      "title": "Terms of Service & Usage Agreement",
+      "meta": "Effective Date: 22 December 2026 · Platform: AI Learning (Andre's Intelligent Learning)",
+      "navPrivacy": "Privacy Policy",
+      "navBack": "Back to Sign In",
+      "banner": ""
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "meta": "Effective Date: 22 December 2026 · Platform: AI Learning (Andre's Intelligent Learning)",
+      "navTerms": "Terms of Service",
+      "navBack": "Back to Sign In",
+      "banner": ""
+    },
+    "guide": {
+      "title": "AI Learning User Guide",
+      "meta": "Plain-English walkthrough for Material Creators, teachers, and students — printable and free to share.",
+      "tabTeacher": "Teacher & Creator Guide",
+      "tabStudent": "Student Guide",
+      "banner": ""
+    }
+  },
+  "guide": {
+    "guideLinkLabel": "📖 Read full guide →",
+    "studentTabs": {
+      "first": "Welcome to your interactive English lesson! Watch the introduction video, then tap any stage above to explore grammar, stories, vocabulary, and games.",
+      "a_form": "Here is the Form board. Explore the tabs to see how this English pattern is built, and tap any word chip to hear clear natural pronunciation.",
+      "b_meaning": "Here is the Meaning board. Tap the 🔊 audio buttons on the example cards and register variants to see when and how speakers use this pattern in real life.",
+      "transform": "Welcome to the Transform workshop! Watch how sentences change step by step and notice the highlighted words that shift.",
+      "c_prac_form": "Time to practice Form! Read each sentence carefully and tap the matching word chip to snap it into the blank.",
+      "d_prac_meaning": "In Practice Meaning, read each sentence card and sort it into the zone that best matches its meaning.",
+      "e_reading": "Here is the main reading story. Tap any highlighted word to open the Word Inspector and hear the full word, syllables, and individual sounds.",
+      "f_listening": "Press play to listen to the clear natural English narration. You can replay any part as many times as you like.",
+      "g_comp": "Test your comprehension! Read each question carefully and choose the best answer.",
+      "h_quiz": "Here is the Quiz. Answer each multiple-choice and dropdown question thoughtfully — your first careful attempt counts most.",
+      "i_gap_sent": "Welcome to Gap Sentences! Choose the missing word to complete each sentence naturally.",
+      "j_unscramble": "Tap the scrambled word tiles in order to rebuild each complete English sentence.",
+      "k_gap_text": "Fill in the missing words in the passage by picking the best fit for each blank.",
+      "l_true_false": "Read each statement carefully and choose True or False based on what you learned in the story.",
+      "n_flashcards": "Flip each vocabulary card to check its meaning, or tap any word to practice syllables, sounds, and slow English audio.",
+      "o_img_match": "Welcome to Lantern Lexicon! Look at the picture clue and tap the floating word lantern that matches.",
+      "p_wordsearch": "Welcome to Wordsearch! Drag across letters horizontally, vertically, or diagonally to highlight every hidden word.",
+      "q_crossword": "Tap a clue or grid square in the Crossword, then type the letters of the matching English word.",
+      "r_cipher": "Time for Splash Cipher! Guess the letters of the mystery word before the water bucket tips.",
+      "m_wheel": "Spin the Question Wheel for a speaking prompt and use the starter phrases below to answer with confidence.",
+      "ai_chat": "Chat in English with your lesson partner! Try using your target vocabulary naturally in your replies.",
+      "acoustic_quiz": "Tap the microphone to record a short spoken answer for each question, then submit for friendly pronunciation feedback."
+    },
+    "studentFaqs": {
+      "faq_word_inspector": {
+        "q": "How do I hear words & sounds?",
+        "a": "Tap any highlighted vocabulary word anywhere in the lesson to open the Word Inspector. You can hear the full word at normal or slow speed, tap each syllable, and even hear individual sounds."
+      },
+      "faq_classroom_submit": {
+        "q": "How do I submit to Google Classroom?",
+        "a": "To send your grade to Google Classroom, tap Sign in with Google in the top bar using your Classroom email. Once you complete at least 75% of activities, the green Submit Grade button unlocks — or reaches 100% to auto-submit."
+      }
+    },
+    "teacherSteps": {
+      "hub": "You are on the AI Learning Launch Hub. Click Create New Lesson to build or upgrade lesson material, or click Manage Courses & Lessons to organise courses and sync with Google Classroom.",
+      "studio_0": "You are at the start of AI Lesson Studio. Choose Create New Lesson to build step by step, or Re-Invigorate Existing Lesson Material if you already have slides, a PDF, photo, or video.",
+      "studio_1": "Step 1 of 6 — Choose the English CEFR level from A0 to C2 to calibrate reading difficulty, vocabulary, and grammar.",
+      "studio_2": "Step 2 of 6 — Choose a lesson Theme below, or type your own custom theme.",
+      "studio_3": "Step 3 of 6 — Pick the core Learning Point below, or enter your own grammar or pronunciation focus.",
+      "studio_4": "Step 4 of 6 — Build your Main Text from an AI story, live web news, YouTube, uploaded file, or pasted text, then continue to Vocabulary.",
+      "studio_4_reinvigorate": "Drop in your PowerPoint, PDF, Word doc, photo, or video — or paste a Google Slides or YouTube link — and AI will structure the full interactive lesson automatically.",
+      "studio_5": "Step 5 of 6 — Review Target Vocabulary. Pick 3 to 15 words or edit your own; pronunciation audio, syllables, phonemes, and illustrations are prepared automatically.",
+      "studio_6": "Step 6 of 6 — Final Review & Compile. Check the title and activity preset, keep Advanced AI off for $0.00 student visits, and click Confirm & Compile.",
+      "workspace_none": "You are in the Courses & Lessons Workspace with no course selected. Use Next above the left card to browse saved courses, click New to create one, or open any lesson on the right.",
+      "workspace_red": "This course card is tinted light red because no lessons are attached yet. Type a title and level — it autosaves — then click Attach to Course on lessons to the right.",
+      "workspace_amber": "This course card is tinted amber: lessons are attached, not yet synced to Google Classroom. Add or remove lessons freely, or click the grey Classroom icon when ready.",
+      "workspace_green": "This course card is green and synced with Google Classroom! Click the green Classroom icon to open the class directly, or attach new lessons to post them automatically.",
+      "workspace_expanded": "You are in the expanded lessons list view. Active search or filter boxes highlight in red; click Back anytime to return to split view.",
+      "workspace_drawer": "Here is the Lesson Detail Drawer. Open the student lesson, clone & differentiate by CEFR level, or export to PDF, PowerPoint, and Google Slides."
+    },
+    "teacherFaqs": {
+      "traffic_lights": {
+        "q": "What do the Red, Amber & Green course colours mean?",
+        "a": "They are a traffic-light status cue: light red means no lessons attached yet; amber means lessons are saved locally but not synced to Google Classroom; green means synced with Google Classroom."
+      },
+      "classroom_sync": {
+        "q": "How do I push a course to Google Classroom?",
+        "a": "Attach at least one lesson so the card turns amber, then click the grey Google Classroom icon in the top-right corner of the course card to create the class and post all lessons."
+      },
+      "reinvigorate": {
+        "q": "What is Re-Invigorate Existing Lesson Material?",
+        "a": "Upload existing Google Slides, PowerPoint, PDF, Word, images, or video and AI automatically extracts the level, theme, learning point, passage, vocabulary, and up to 20 interactive activities."
+      },
+      "cefr_levels": {
+        "q": "How do CEFR levels work?",
+        "a": "CEFR spans 7 levels from A0 Pre-Beginner to C2 Mastery, calibrating reading complexity, target vocabulary, and over 150 structured learning points."
+      },
+      "student_grading": {
+        "q": "How do student grades sync to Classroom?",
+        "a": "Students open the Classroom assignment link and sign in with their Classroom Google account. Their official first-attempt score syncs automatically once they complete 75%+ (or auto-submits at 100%)."
+      },
+      "wallet_cost": {
+        "q": "How does Pay-As-You-Go billing work?",
+        "a": "There is no monthly subscription. You pay only tiny exact amounts from your blue Wallet when compiling AI lessons or asking custom AI questions; normal student visits and tab-only clones are $0.00."
+      },
+      "intake_cefr": {
+        "q": "How does Year-Intake CEFR Auto-Grouping work?",
+        "a": "Create a Mixed (All) Intake Course synced with Google Classroom, click Assign Level Check ($0.00) to place every student into A0–C2 groups automatically, then Differentiate any lesson by CEFR so each student privately receives only their level's assignment."
+      }
+    }
+  }
+}

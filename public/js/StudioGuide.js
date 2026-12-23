@@ -18,8 +18,10 @@ import {
   normalizeGuideLang,
   localeForGuideLang,
   detectAutoGuideLang,
-  adaptPoliteText
-} from "./guideLocalePacks.js?v=lang1";
+  adaptPoliteText,
+  ensureGuideLocalePack,
+  hasStudioAudioPack
+} from "./guideLocalePacks.js?v=lang2";
 
 const GUIDE_OPEN_KEY = "aiLearning_guideOpen";
 const GUIDE_VOICE_KEY = "aiLearning_guideVoice";
@@ -214,7 +216,7 @@ function buildRunningGuidance(ctx) {
         key: "studio:5",
         clipId: "studio_5",
         target: "studio_vocab",
-        text: "Step 5 of 6 — Vocabulary Review. Check or edit the target words (each gets British pronunciation, syllables, phonemes & art automatically), then click Next.",
+        text: "Step 5 of 6 — Vocabulary Review. Check or edit the target words (each gets clear natural pronunciation, syllables, phonemes & art automatically), then click Next.",
         chips: ["wallet_cost", "student_grading"]
       };
     }
@@ -822,7 +824,9 @@ class StudioGuideMedallion {
     const sel = this.el?.querySelector("#asgLangSelect");
     if (sel) sel.value = nextLang;
     if (nextLang !== prevLang && this.currentChips?.length) {
-      this._renderChips(this.currentChips);
+      ensureGuideLocalePack(nextLang).then(() => this._renderChips(this.currentChips));
+    } else if (nextLang !== "en") {
+      ensureGuideLocalePack(nextLang);
     }
     if (broadcast) {
       window.dispatchEvent(new CustomEvent("aiLearning:guideLocaleChanged", { detail: { lang: nextLang, locale: loc } }));
@@ -1285,8 +1289,41 @@ class StudioGuideMedallion {
     }
   }
 
-  _playClip(clipId, kind = "step_clip") {
+  _speakNativeFallback(text, kind = "step_clip") {
+    if (!text || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const loc = localeForGuideLang(this._langMode());
+      utter.lang = loc;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const prefix = loc.split("-")[0].toLowerCase();
+      const match = voices.find((v) => (v.lang || "").toLowerCase().startsWith(prefix));
+      if (match) utter.voice = match;
+      utter.rate = 0.96;
+      const seq = ++this.audioPlaySeq;
+      this.playingKind = kind;
+      this.isAudioPlaying = true;
+      this._setVisualState("speaking");
+      const done = () => {
+        if (seq !== this.audioPlaySeq) return;
+        this.playingKind = "none";
+        this.isAudioPlaying = false;
+        if (this.isOpen && !this.busy && !this.listening) this._setVisualState("idle");
+      };
+      utter.onend = done;
+      utter.onerror = done;
+      window.speechSynthesis.speak(utter);
+    } catch (_) {}
+  }
+
+  _playClip(clipId, kind = "step_clip", fallbackText = "") {
     if (!clipId) return;
+    const lang = this._langMode();
+    if (!hasStudioAudioPack(lang)) {
+      if (fallbackText) this._speakNativeFallback(fallbackText, kind);
+      return;
+    }
     const meta = this._hostMeta();
     this._playAudioSrc(`${meta.audioBase}/${clipId}.mp3`, kind);
   }
@@ -1709,7 +1746,7 @@ class StudioGuideMedallion {
       // Replay current clip in the newly chosen host voice if voice is ON and a static clip was last shown
       if (this.voiceOn && this.playingKind !== "custom_ai") {
         const lastGuide = [...this.messages].reverse().find((m) => m.role === "guide");
-        if (lastGuide?.clipId) this._playClip(lastGuide.clipId, "step_clip");
+        if (lastGuide?.clipId) this._playClip(lastGuide.clipId, "step_clip", lastGuide.text);
       }
     };
 
@@ -1721,7 +1758,7 @@ class StudioGuideMedallion {
       } else {
         const lastGuide = [...this.messages].reverse().find((m) => m.role === "guide");
         if (lastGuide?.audioSrc) this._playAudioSrc(lastGuide.audioSrc, "custom_ai");
-        else if (lastGuide?.clipId) this._playClip(lastGuide.clipId, "step_clip");
+        else if (lastGuide?.clipId) this._playClip(lastGuide.clipId, "step_clip", lastGuide.text);
       }
       this._renderControls();
     };
@@ -1833,7 +1870,7 @@ class StudioGuideMedallion {
 
     if (playNow && role === "guide" && this.voiceOn) {
       if (audioSrc) this._playAudioSrc(audioSrc, kind);
-      else if (clipId) this._playClip(clipId, kind);
+      else if (clipId) this._playClip(clipId, kind, text);
     }
   }
 
@@ -1905,9 +1942,12 @@ class StudioGuideMedallion {
     return null;
   }
 
-  _deliverStepGuidance(guidance) {
+  async _deliverStepGuidance(guidance) {
     if (!guidance) return;
     const lang = this._langMode();
+    if (lang !== "en" && !TEACHER_STEP_PACKS[lang]) {
+      await ensureGuideLocalePack(lang);
+    }
     const stepPack = TEACHER_STEP_PACKS[lang] || null;
     const localizedText =
       stepPack && stepPack[guidance.clipId]

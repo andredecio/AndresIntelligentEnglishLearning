@@ -33,11 +33,40 @@ class StudioSoundEngine {
     this.speechRate = 0.94;
     this.voices = [];
     this.britishFemaleVoices = [];
+    this.usFemaleVoices = [];
+    this.accentMode = this._loadAccentMode();
     this.autoRotateFemale = true;
     this.lastRotatedUri = null;
     this.selectedVoice = null;
     this.onVoicesReadyCallbacks = [];
     this._initSpeech();
+  }
+
+  _loadAccentMode() {
+    try {
+      const saved = localStorage.getItem("aiStudio_englishAccent");
+      if (saved === "en-US" || saved === "en-GB" || saved === "auto") return saved;
+    } catch (_) {}
+    return "auto";
+  }
+
+  getEffectiveAccent() {
+    if (this.accentMode === "en-US" || this.accentMode === "en-GB") return this.accentMode;
+    try {
+      const appLang = (localStorage.getItem("aiLearning_studentLang") || localStorage.getItem("aiLearning_guideLocale") || "").toLowerCase();
+      if (/^(es|pt|ja|ko|en-us)/.test(appLang)) return "en-US";
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (/^America\//.test(tz)) return "en-US";
+    } catch (_) {}
+    return "en-GB";
+  }
+
+  setAccentMode(mode) {
+    const next = mode === "en-US" || mode === "en-GB" ? mode : "auto";
+    this.accentMode = next;
+    try { localStorage.setItem("aiStudio_englishAccent", next); } catch (_) {}
+    this.autoRotateFemale = true;
+    this._refreshVoicePools?.();
   }
 
   _loadBool(key, fallback) {
@@ -641,37 +670,53 @@ class StudioSoundEngine {
       const english = allVoices.filter((v) => /^en/i.test(v.lang));
       const pool = english.length ? english : allVoices;
       this.voices = [...pool].sort((a, b) => this._scoreVoice(b) - this._scoreVoice(a));
-      // Build dedicated pool of British female voices for random rotation
       const maleHints = /\b(male|george|ryan|daniel|oliver|thomas|arthur|alfie|harry|james|david|mark|guy|christopher|eric|roger|steffan|andrew|brian|william)\b/i;
       const gbFemales = this.voices.filter((v) => {
         const lang = (v.lang || "").toLowerCase();
         const name = (v.name || "").toLowerCase();
         return (lang === "en-gb" || lang === "en_gb" || name.includes("uk english") || name.includes("united kingdom")) && !maleHints.test(name);
       });
-      // Strictly prefer Natural / Neural / Online / Google UK Female voices whenever even 1 is available
-      // so legacy robotic Windows SAPI voices (Hazel/Susan) are never mixed into rotation!
+      const usFemales = this.voices.filter((v) => {
+        const lang = (v.lang || "").toLowerCase();
+        const name = (v.name || "").toLowerCase();
+        return (lang === "en-us" || lang === "en_us" || name.includes("us english") || name.includes("united states")) && !maleHints.test(name);
+      });
       const naturalGb = gbFemales.filter((v) => /natural|neural|online|google uk english female|libby|sonia|maisie|serena|martha|kate|abbie|bella|hollie|olivia/i.test(v.name || ""));
+      const naturalUs = usFemales.filter((v) => /natural|neural|online|google us english|aria|jenny|ava|emma|michelle|samantha|allison|nancy|sara/i.test(v.name || ""));
       this.britishFemaleVoices = naturalGb.length >= 1 ? naturalGb : (gbFemales.length ? gbFemales : this.voices.slice(0, 3));
+      this.usFemaleVoices = naturalUs.length >= 1 ? naturalUs : (usFemales.length ? usFemales : this.voices.slice(0, 3));
+      const activePool = this._getActiveAutoPool();
       if (!this.selectedVoice || !this.voices.some((v) => v.voiceURI === this.selectedVoice.voiceURI)) {
-        this.selectedVoice = this.britishFemaleVoices[0] || this.voices[0] || null;
+        this.selectedVoice = activePool[0] || this.voices[0] || null;
       }
-      this.onVoicesReadyCallbacks.forEach((cb) => cb(this.voices, this.autoRotateFemale ? "__auto_gb_female__" : this.selectedVoice));
+      const autoToken = this.accentMode === "en-US" ? "__auto_en_us__" : this.accentMode === "en-GB" ? "__auto_en_gb__" : "__auto_natural__";
+      this.onVoicesReadyCallbacks.forEach((cb) => cb(this.voices, this.autoRotateFemale ? autoToken : this.selectedVoice));
     };
+    this._refreshVoicePools = load;
     load();
     window.speechSynthesis.onvoiceschanged = load;
+  }
+
+  _getActiveAutoPool() {
+    const eff = this.getEffectiveAccent();
+    if (eff === "en-US" && this.usFemaleVoices.length) return this.usFemaleVoices;
+    if (this.britishFemaleVoices.length) return this.britishFemaleVoices;
+    return this.voices.slice(0, 3);
   }
 
   _scoreVoice(voice) {
     const name = (voice.name || "").toLowerCase();
     const lang = (voice.lang || "").toLowerCase();
+    const pref = this.getEffectiveAccent().toLowerCase();
     let score = 0;
-    if (lang === "en-gb" || lang === "en_gb") score += 100;
-    else if (lang.startsWith("en-au") || lang.startsWith("en-ie")) score += 45;
+    if (lang.replace("_", "-") === pref) score += 100;
+    else if (lang === "en-gb" || lang === "en_gb" || lang === "en-us" || lang === "en_us") score += 75;
+    else if (lang.startsWith("en-au") || lang.startsWith("en-ie") || lang.startsWith("en-ca")) score += 45;
     else if (lang.startsWith("en")) score += 30;
     if (name.includes("natural") || name.includes("neural") || name.includes("online")) score += 140;
-    if (name.includes("google uk english female")) score += 135;
-    if (name.includes("libby") || name.includes("sonia") || name.includes("maisie")) score += 110;
-    if (name.includes("serena") || name.includes("martha") || name.includes("kate")) score += 80;
+    if (name.includes("google uk english female") || name.includes("google us english")) score += 135;
+    if (name.includes("libby") || name.includes("sonia") || name.includes("maisie") || name.includes("aria") || name.includes("jenny") || name.includes("ava")) score += 110;
+    if (name.includes("serena") || name.includes("martha") || name.includes("kate") || name.includes("samantha")) score += 80;
     if (name.includes("hazel") || name.includes("susan") || name.includes("zira")) score -= 25;
     if (name.includes("female")) score += 20;
     if (name.includes("espeak")) score -= 80;
@@ -680,12 +725,21 @@ class StudioSoundEngine {
 
   onVoicesReady(cb) {
     this.onVoicesReadyCallbacks.push(cb);
-    if (this.voices.length) cb(this.voices, this.autoRotateFemale ? "__auto_gb_female__" : this.selectedVoice);
+    const autoToken = this.accentMode === "en-US" ? "__auto_en_us__" : this.accentMode === "en-GB" ? "__auto_en_gb__" : "__auto_natural__";
+    if (this.voices.length) cb(this.voices, this.autoRotateFemale ? autoToken : this.selectedVoice);
   }
 
   setVoiceByURI(uri) {
-    if (uri === "__auto_gb_female__") {
-      this.autoRotateFemale = true;
+    if (uri === "__auto_natural__" || uri === "__auto_gb_female__") {
+      this.setAccentMode("auto");
+      return;
+    }
+    if (uri === "__auto_en_us__") {
+      this.setAccentMode("en-US");
+      return;
+    }
+    if (uri === "__auto_en_gb__") {
+      this.setAccentMode("en-GB");
       return;
     }
     const found = this.voices.find((v) => v.voiceURI === uri);
@@ -696,11 +750,12 @@ class StudioSoundEngine {
   }
 
   _pickSpeechVoice() {
-    if (this.autoRotateFemale && this.britishFemaleVoices.length) {
-      const candidates = this.britishFemaleVoices.length > 1
-        ? this.britishFemaleVoices.filter((v) => v.voiceURI !== this.lastRotatedUri)
-        : this.britishFemaleVoices;
-      const pick = candidates[Math.floor(Math.random() * candidates.length)] || this.britishFemaleVoices[0];
+    const pool = this._getActiveAutoPool();
+    if (this.autoRotateFemale && pool.length) {
+      const candidates = pool.length > 1
+        ? pool.filter((v) => v.voiceURI !== this.lastRotatedUri)
+        : pool;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
       this.lastRotatedUri = pick?.voiceURI || null;
       return pick;
     }
@@ -998,7 +1053,7 @@ class StudioSoundEngine {
         utter.voice = chosenVoice;
         utter.lang = chosenVoice.lang;
       } else {
-        utter.lang = "en-GB";
+        utter.lang = this.getEffectiveAccent();
       }
       utter.rate = rate !== null ? rate : (slow ? Math.max(0.55, this.speechRate - 0.36) : this.speechRate);
       utter.pitch = 1.01;

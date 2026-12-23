@@ -6,7 +6,7 @@
 import { auth, functions, signInWithGoogle, signOutCurrentUser } from "../../firebase-services.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
-import { soundEngine } from "../soundEngine.js?v=perf12";
+import { soundEngine } from "../soundEngine.js?v=perf13";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
 import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab39";
@@ -14,6 +14,7 @@ import { createGameRenderers } from "./tabsGames.js?v=vocab39";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide18";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc4";
+import { normalizeLangCode, guideLocaleForLang, localeForLang, detectAutoLang, populateLangSelect, loadLangPack } from "../langRegistry.js?v=lang12";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
 
 initAiLearningOpsBridge();
@@ -22,47 +23,24 @@ const STUDENT_LANG_KEY = "aiLearning_studentLang";
 const STU_LOCALE_KEY = "aiLearning_stuGuideLocale";
 
 function normalizeStudentLang(raw) {
-  const s = String(raw || "").trim().toLowerCase();
-  if (s.startsWith("th")) return "th";
-  if (s.startsWith("zh") || s.startsWith("cmn")) return "zh";
-  if (s.startsWith("ar")) return "ar";
-  return "en";
+  return normalizeLangCode(raw);
 }
 
 function localeForStudentLang(code) {
-  if (code === "th") return "th-TH";
-  if (code === "zh") return "cmn-CN";
-  if (code === "ar") return "ar-XA";
-  return "en-GB";
+  return guideLocaleForLang(code);
 }
 
 // 3-step detection cascade: (1) explicit manual choice, (2) signed-in profile, (3) browser language + timezone fallback
 function resolveInitialStudentLang(profileLang = null) {
   try {
     const manual = localStorage.getItem(STUDENT_LANG_KEY);
-    if (manual && /^(en|th|zh|ar)$/i.test(manual)) return manual.toLowerCase();
+    if (manual) return normalizeLangCode(manual);
   } catch (_) {}
-  if (profileLang) return normalizeStudentLang(profileLang);
-  try {
-    const langs = Array.isArray(navigator.languages) && navigator.languages.length
-      ? navigator.languages
-      : [navigator.language || ""];
-    for (const l of langs) {
-      const low = String(l || "").toLowerCase();
-      if (low.startsWith("th")) return "th";
-      if (low.startsWith("zh") || low.startsWith("cmn")) return "zh";
-      if (low.startsWith("ar")) return "ar";
-      if (low.startsWith("en")) return "en";
-    }
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    if (/Bangkok/i.test(tz)) return "th";
-    if (/Shanghai|Chongqing|Urumqi|Harbin|Hong_Kong|Macau|Taipei/i.test(tz)) return "zh";
-    if (/Riyadh|Dubai|Cairo|Kuwait|Qatar|Bahrain|Muscat|Amman|Beirut|Baghdad|Casablanca|Tunis|Algiers/i.test(tz)) return "ar";
-  } catch (_) {}
-  return "en";
+  if (profileLang) return normalizeLangCode(profileLang);
+  return detectAutoLang();
 }
 
-// Localized Student Lesson Shell UI (header pills, 4 stage pills, 22 activity sub-tab pills, footer buttons)
+// Localized Student Lesson Shell UI (English inline for 0ms boot; other 11 Top-12 languages lazy-load on demand)
 const STUDENT_SHELL_UI = {
   en: {
     signIn: "Sign in (Google)",
@@ -111,152 +89,31 @@ const STUDENT_SHELL_UI = {
       ai_chat: "AI Chat",
       acoustic_quiz: "Voice Quiz"
     }
-  },
-  th: {
-    signIn: "เข้าสู่ระบบ (Google)",
-    solo: "เรียนเดี่ยว",
-    roomPrefix: "ห้อง",
-    projector: "🖥️ โปรเจกเตอร์",
-    voiceSound: "เสียงและคำบรรยาย",
-    sound: "เสียง",
-    help: "ช่วยเหลือ",
-    journey: "ความคืบหน้า",
-    pages: "หน้า",
-    prev: "← ก่อนหน้า",
-    next: "ถัดไป →",
-    restart: "เริ่มใหม่ ↺",
-    submitting: "กำลังบันทึกความคืบหน้า…",
-    doItAgain: "ทำอีกครั้ง",
-    gradeLocked: () => `✓ 100% สำเร็จ`,
-    progressPct: (pct) => `<span id="liveScorePct">${pct}%</span> สำเร็จ`,
-    stages: {
-      evocation: "1. ยินดีต้อนรับ",
-      intake: "2. เรียนรู้",
-      consolidation: "3. ฝึกฝนและเกม",
-      expansion: "4. พูดและสร้างสรรค์"
-    },
-    tabs: {
-      first: "ยินดีต้อนรับ",
-      a_form: "โครงสร้าง",
-      b_meaning: "ความหมาย",
-      transform: "แปลงประโยค",
-      c_prac_form: "ฝึกโครงสร้าง",
-      d_prac_meaning: "ฝึกความหมาย",
-      e_reading: "อ่านเรื่อง / คลิป",
-      f_listening: "ฝึกฟัง",
-      g_comp: "ความเข้าใจ",
-      h_quiz: "แบบทดสอบ",
-      i_gap_sent: "เติมคำในประโยค",
-      j_unscramble: "เรียงประโยค",
-      k_gap_text: "เติมคำในบทความ",
-      l_true_false: "จริง / เท็จ",
-      n_flashcards: "คำศัพท์",
-      o_img_match: "จับคู่ภาพคำศัพท์",
-      p_wordsearch: "ค้นหาคำศัพท์",
-      q_crossword: "อักษรไขว้",
-      r_cipher: "ทายคำกู้ภัย",
-      m_wheel: "วงล้อคำถาม",
-      ai_chat: "แชตเอไอ",
-      acoustic_quiz: "ทดสอบการพูด"
-    }
-  },
-  zh: {
-    signIn: "Google 登录",
-    solo: "单人",
-    roomPrefix: "房间",
-    projector: "🖥️ 投影模式",
-    voiceSound: "语音与音效",
-    sound: "音效",
-    help: "帮助",
-    journey: "学习进度",
-    pages: "页",
-    prev: "← 上一步",
-    next: "下一步 →",
-    restart: "重新开始 ↺",
-    submitting: "正在保存进度…",
-    doItAgain: "再做一次",
-    gradeLocked: () => `✓ 100% 已完成`,
-    progressPct: (pct) => `<span id="liveScorePct">${pct}%</span> 已完成`,
-    stages: {
-      evocation: "1. 欢迎导入",
-      intake: "2. 探索规律",
-      consolidation: "3. 练习与游戏",
-      expansion: "4. 口语与拓展"
-    },
-    tabs: {
-      first: "欢迎",
-      a_form: "句型结构",
-      b_meaning: "核心语义",
-      transform: "句型变换",
-      c_prac_form: "结构练习",
-      d_prac_meaning: "语义分类",
-      e_reading: "阅读 / 视频",
-      f_listening: "听力",
-      g_comp: "阅读理解",
-      h_quiz: "小测验",
-      i_gap_sent: "句子填空",
-      j_unscramble: "连词成句",
-      k_gap_text: "短文填空",
-      l_true_false: "判断题",
-      n_flashcards: "词汇卡",
-      o_img_match: "灯笼配对",
-      p_wordsearch: "星图找词",
-      q_crossword: "填字游戏",
-      r_cipher: "水桶猜词",
-      m_wheel: "问题转盘",
-      ai_chat: "AI 对话",
-      acoustic_quiz: "口语评测"
-    }
-  },
-  ar: {
-    signIn: "تسجيل الدخول (Google)",
-    solo: "فردي",
-    roomPrefix: "غرفة",
-    projector: "🖥️ العرض",
-    voiceSound: "الصوت والنطق",
-    sound: "الصوت",
-    help: "مساعدة",
-    journey: "التقدم",
-    pages: "صفحات",
-    prev: "← السابق",
-    next: "التالي →",
-    restart: "إعادة ↺",
-    submitting: "جارٍ حفظ التقدم…",
-    doItAgain: "أعد المحاولة",
-    gradeLocked: () => `✓ مكتمل 100%`,
-    progressPct: (pct) => `مكتمل <span id="liveScorePct">${pct}%</span>`,
-    stages: {
-      evocation: "1. مرحباً",
-      intake: "2. اكتشف",
-      consolidation: "3. تدريب وألعاب",
-      expansion: "4. تحدث وأبدع"
-    },
-    tabs: {
-      first: "الترحيب",
-      a_form: "التركيب",
-      b_meaning: "المعنى",
-      transform: "التحويل",
-      c_prac_form: "تدريب التركيب",
-      d_prac_meaning: "تدريب المعنى",
-      e_reading: "القراءة / المقاطع",
-      f_listening: "الاستماع",
-      g_comp: "الفهم",
-      h_quiz: "اختبار",
-      i_gap_sent: "إكمال الجمل",
-      j_unscramble: "ترتيب الجمل",
-      k_gap_text: "ملء الفراغات",
-      l_true_false: "صح / خطأ",
-      n_flashcards: "المفردات",
-      o_img_match: "فوانيس الكلمات",
-      p_wordsearch: "البحث عن الكلمات",
-      q_crossword: "كلمات متقاطعة",
-      r_cipher: "تخمين الكلمة",
-      m_wheel: "عجلة الأسئلة",
-      ai_chat: "محادثة ذكية",
-      acoustic_quiz: "اختبار النطق"
-    }
   }
 };
+
+async function ensureStudentShellPack(rawLang) {
+  const code = normalizeLangCode(rawLang);
+  if (STUDENT_SHELL_UI[code]) return STUDENT_SHELL_UI[code];
+  const pack = await loadLangPack(code);
+  if (pack?.student) {
+    const st = pack.student;
+    const lockedLbl = st.gradeLockedLabel || "✓ 100% Complete";
+    const suffix = st.completeSuffix || "Complete";
+    STUDENT_SHELL_UI[code] = {
+      ...STUDENT_SHELL_UI.en,
+      ...st,
+      gradeLocked: () => lockedLbl,
+      progressPct: (pct) =>
+        code === "ar"
+          ? `${suffix} <span id="liveScorePct">${pct}%</span>`
+          : `<span id="liveScorePct">${pct}%</span> ${suffix}`,
+      stages: { ...STUDENT_SHELL_UI.en.stages, ...(st.stages || {}) },
+      tabs: { ...STUDENT_SHELL_UI.en.tabs, ...(st.tabs || {}) }
+    };
+  }
+  return STUDENT_SHELL_UI[code] || STUDENT_SHELL_UI.en;
+}
 
 function getShellUi() {
   return STUDENT_SHELL_UI[state?.studentLang || "en"] || STUDENT_SHELL_UI.en;
@@ -1177,7 +1034,7 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
         renderWordClearingInspector(resolved, popTrail.length);
       }
     } catch (_) {
-      resolved.definition = `Tap British Audio to hear "${clean}", break it into parts below, and write a sentence with it.`;
+      resolved.definition = `Tap Audio to hear "${clean}", break it into parts below, and write a sentence with it.`;
       renderWordClearingInspector(resolved, popTrail.length);
     }
     return;
@@ -1306,11 +1163,18 @@ bindStudentHelpButton(document.getElementById("studentHelpBtn"));
 const voiceSel = document.getElementById("voiceSelect");
 soundEngine.onVoicesReady((voices, selected) => {
   voiceSel.innerHTML = "";
-  const autoOpt = document.createElement("option");
-  autoOpt.value = "__auto_gb_female__";
-  autoOpt.textContent = "✦ Auto-Rotate British Female Voices (Random)";
-  if (selected === "__auto_gb_female__") autoOpt.selected = true;
-  voiceSel.appendChild(autoOpt);
+  const presets = [
+    { value: "__auto_natural__", label: "✦ Auto (Natural English Voice)" },
+    { value: "__auto_en_us__", label: "✦ Natural US English" },
+    { value: "__auto_en_gb__", label: "✦ Natural UK English" }
+  ];
+  for (const p of presets) {
+    const opt = document.createElement("option");
+    opt.value = p.value;
+    opt.textContent = p.label;
+    if (selected === p.value || (p.value === "__auto_natural__" && selected === "__auto_gb_female__")) opt.selected = true;
+    voiceSel.appendChild(opt);
+  }
 
   voices.forEach((v) => {
     const opt = document.createElement("option");
@@ -1370,8 +1234,13 @@ function syncStudentGuideContext({ suppressAutoSpeak = false } = {}) {
 function applyStudentShellLanguage() {
   const lang = state.studentLang || "en";
   if (typeof document !== "undefined" && document.documentElement) {
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    document.documentElement.lang = localeForLang(lang);
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }
+  if (lang !== "en" && !STUDENT_SHELL_UI[lang]) {
+    ensureStudentShellPack(lang).then(() => {
+      if ((state.studentLang || "en") === lang) applyStudentShellLanguage();
+    });
   }
   const ui = getShellUi();
   if (authBtn && !state.studentUser) authBtn.textContent = ui.signIn;
@@ -1395,11 +1264,11 @@ function applyStudentShellLanguage() {
   if (state.activeTabs?.length) renderNavigation();
 }
 
-// Wire compact 🌐 Language Dropdown (single source of truth for Help Guide + localized navigation pills)
+// Wire compact 🌐 Language Dropdown (Top 12 Global Languages, $0.00 lazy-loaded packs)
 const studentLangSelect = document.getElementById("studentLangSelect");
 state.studentLang = resolveInitialStudentLang();
 if (studentLangSelect) {
-  studentLangSelect.value = state.studentLang;
+  populateLangSelect(studentLangSelect, { short: true, selected: state.studentLang });
   studentLangSelect.addEventListener("change", () => {
     const nextLang = normalizeStudentLang(studentLangSelect.value);
     state.studentLang = nextLang;
@@ -1407,6 +1276,7 @@ if (studentLangSelect) {
       localStorage.setItem(STUDENT_LANG_KEY, nextLang);
       localStorage.setItem(STU_LOCALE_KEY, localeForStudentLang(nextLang));
     } catch (_) {}
+    if (soundEngine.accentMode === "auto") soundEngine._refreshVoicePools?.();
     applyStudentShellLanguage();
     syncStudentGuideContext();
   });

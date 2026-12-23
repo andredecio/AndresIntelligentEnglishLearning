@@ -24,7 +24,7 @@ const STUDIO_SPOTLIGHTS = [
   {
     badge: "✦ Pronunciation Discovery",
     title: "3-Tier Interactive Phonology Built In",
-    body: "Students can click any highlighted vocabulary word to drill all the way down from Word → Syllables → Individual IPA Phonemes with natural British Neural2 audio."
+    body: "Students can click any highlighted vocabulary word to drill all the way down from Word → Syllables → Individual IPA Phonemes with clear natural audio."
   },
   {
     badge: "✦ Zero-Cost Smart Cloning",
@@ -54,7 +54,7 @@ const STUDIO_SPOTLIGHTS = [
 ];
 
 const TECHNO_BABBLE_LINES = [
-  "Reticulating British RP phoneme splines…",
+  "Calibrating clear IPA phoneme splines…",
   "Spinning up the Wordsearch constellation matrix…",
   "Polishing obsidian marble light-shaders…",
   "Calibrating CEFR syntax magnets for instant snapping…",
@@ -71,7 +71,7 @@ function getBusyStagesForContext(step, busyText, isFreeClone) {
       stages: [
         { short: "Grammar & Form", detail: "Structuring CEFR Form, Meaning & Transform boards…" },
         { short: "Reading & Quizzes", detail: "Crafting Reading, Listening, Comprehension & Gap-Fill tasks…" },
-        { short: "British Audio & IPA", detail: "Synthesizing British Neural2 audio & 3-tier syllable/phoneme trees…" },
+        { short: "Audio & IPA", detail: "Synthesizing clear natural audio & 3-tier syllable/phoneme trees…" },
         { short: "Vocabulary Art", detail: "Painting bespoke high-resolution vocabulary illustrations…" },
         { short: "Interactive Games", detail: "Assembling Lantern Lexicon, Wordsearch, Crossword & Splash Cipher…" },
         { short: "Instant Publish", detail: "Packaging and publishing your ultra-fast student lesson…" }
@@ -105,7 +105,7 @@ function getBusyStagesForContext(step, busyText, isFreeClone) {
       stepMs: 2800,
       stages: [
         { short: "Pick Vocabulary", detail: "Selecting high-impact lowercase target words…" },
-        { short: "Check Library", detail: "Matching against the global illustrated & British audio library…" },
+        { short: "Check Library", detail: "Matching against the global illustrated & audio vocabulary library…" },
         { short: "Estimate Ready", detail: "Preparing your vocabulary preview & final review…" }
       ]
     };
