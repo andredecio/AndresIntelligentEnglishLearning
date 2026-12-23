@@ -52,13 +52,13 @@ function getActionSigningSecret() {
   return process.env.STRIPE_WEBHOOK_SECRET || process.env.STRIPE_SECRET_KEY || "ai-learning-action-fallback";
 }
 
-function signActionToken(noticeId, action, expMs) {
+export function signActionToken(noticeId, action, expMs) {
   const payload = `${noticeId}.${action}.${expMs}`;
   const sig = crypto.createHmac("sha256", getActionSigningSecret()).update(payload).digest("base64url");
   return Buffer.from(`${payload}.${sig}`).toString("base64url");
 }
 
-function verifyActionToken(tokenStr) {
+export function verifyActionToken(tokenStr) {
   try {
     const decoded = Buffer.from(String(tokenStr || ""), "base64url").toString("utf8");
     const parts = decoded.split(".");
@@ -81,7 +81,7 @@ function verifyActionToken(tokenStr) {
   }
 }
 
-function sanitizeOrigin(rawOrigin) {
+export function sanitizeOrigin(rawOrigin) {
   try {
     const u = new URL(String(rawOrigin || ""));
     const host = u.hostname.toLowerCase();
@@ -98,7 +98,7 @@ function sanitizeOrigin(rawOrigin) {
   return DEFAULT_PUBLIC_ORIGIN;
 }
 
-function sanitizeReturnPath(rawPath) {
+export function sanitizeReturnPath(rawPath) {
   const s = String(rawPath || "/AdminSystem.html").trim();
   if (s.startsWith("/") && !s.startsWith("//") && !s.includes("://")) {
     return s.split("?")[0];
@@ -116,7 +116,7 @@ async function getLiveFxRates() {
   return { ...FALLBACK_USD_RATES };
 }
 
-function usdToStripeMinorUnits(amountUsd, currencyCode, rates) {
+export function usdToStripeMinorUnits(amountUsd, currencyCode, rates) {
   const code = String(currencyCode || "USD").toUpperCase();
   const rate = Number(rates[code] ?? 1);
   const localAmount = Number(amountUsd) * rate;
