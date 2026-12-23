@@ -205,6 +205,141 @@ function serveStaticFile(res, fullPath) {
   fs.createReadStream(fullPath).pipe(res);
 }
 
+function renderCommandGuideHtml(mdText) {
+  const esc = (s) =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const inlineFmt = (s) =>
+    esc(s)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+  const lines = String(mdText || "").split(/\r?\n/);
+  const out = [];
+  let inUl = false;
+  let inOl = false;
+  let inTable = false;
+  let tableHeaderDone = false;
+
+  const closeListsAndTables = () => {
+    if (inUl) { out.push("</ul>"); inUl = false; }
+    if (inOl) { out.push("</ol>"); inOl = false; }
+    if (inTable) { out.push("</tbody></table></div>"); inTable = false; tableHeaderDone = false; }
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      closeListsAndTables();
+      continue;
+    }
+    if (/^<a id="([a-z0-9_-]+)"><\/a>$/i.test(line)) {
+      closeListsAndTables();
+      const id = line.match(/id="([a-z0-9_-]+)"/i)[1];
+      out.push(`<div id="${id}" class="anchor-target"></div>`);
+      continue;
+    }
+    if (/^---+$/.test(line)) {
+      closeListsAndTables();
+      out.push("<hr/>");
+      continue;
+    }
+    if (line.startsWith("|") && line.endsWith("|")) {
+      const cells = line.slice(1, -1).split("|").map((c) => c.trim());
+      if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+      if (!inTable) {
+        if (inUl) { out.push("</ul>"); inUl = false; }
+        if (inOl) { out.push("</ol>"); inOl = false; }
+        inTable = true;
+        tableHeaderDone = false;
+        out.push('<div class="table-wrap"><table><thead><tr>' + cells.map((c) => `<th>${inlineFmt(c)}</th>`).join("") + "</tr></thead><tbody>");
+        tableHeaderDone = true;
+      } else {
+        out.push("<tr>" + cells.map((c) => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>");
+      }
+      continue;
+    }
+    if (inTable) { out.push("</tbody></table></div>"); inTable = false; tableHeaderDone = false; }
+
+    if (line.startsWith("> ")) {
+      closeListsAndTables();
+      out.push(`<blockquote>${inlineFmt(line.slice(2))}</blockquote>`);
+      continue;
+    }
+    const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
+    if (hMatch) {
+      closeListsAndTables();
+      const lvl = hMatch[1].length;
+      out.push(`<h${lvl}>${inlineFmt(hMatch[2])}</h${lvl}>`);
+      continue;
+    }
+    if (/^[-*]\s+/.test(line)) {
+      if (inOl) { out.push("</ol>"); inOl = false; }
+      if (!inUl) { out.push("<ul>"); inUl = true; }
+      out.push(`<li>${inlineFmt(line.replace(/^[-*]\s+/, ""))}</li>`);
+      continue;
+    }
+    if (/^\d+\.\s+/.test(line)) {
+      if (inUl) { out.push("</ul>"); inUl = false; }
+      if (!inOl) { out.push("<ol>"); inOl = true; }
+      out.push(`<li>${inlineFmt(line.replace(/^\d+\.\s+/, ""))}</li>`);
+      continue;
+    }
+    closeListsAndTables();
+    out.push(`<p>${inlineFmt(line)}</p>`);
+  }
+  closeListsAndTables();
+
+  return `<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Central Command Hub User Guide</title>
+  <style>
+    :root { --bg:#060b19; --surf:#0c142a; --surf2:#121d3b; --border:rgba(148,163,184,0.22); --text:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --turq:#2dd4bf; --yellow:#facc15; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; min-height:100dvh; background:radial-gradient(75% 55% at 15% 0%, #102047 0%, var(--bg) 60%); color:var(--text); font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; line-height:1.6; }
+    .wrap { max-width:1040px; margin:0 auto; padding:20px 18px 48px; }
+    .nav { position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:12px 16px; margin-bottom:20px; border-radius:16px; background:var(--surf); border:1px solid var(--border); }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; }
+    .pill { padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; text-decoration:none; background:var(--surf2); border:1px solid var(--border); color:#bae6fd; }
+    .pill:hover { border-color:var(--blue); color:#fff; }
+    .doc { background:var(--surf); border:1px solid var(--border); border-radius:20px; padding:24px 26px; }
+    h1 { margin:0 0 12px; font-size:24px; color:#fff; }
+    h2 { margin:28px 0 10px; font-size:19px; color:var(--blue); border-bottom:1px solid var(--border); padding-bottom:6px; }
+    h3 { margin:18px 0 8px; font-size:15.5px; color:var(--turq); }
+    h4 { margin:14px 0 6px; font-size:14px; color:var(--yellow); }
+    p, li { font-size:14px; color:#e2e8f0; }
+    blockquote { margin:8px 0 14px; padding:10px 14px; border-left:3px solid var(--turq); background:var(--surf2); border-radius:0 12px 12px 0; font-size:13px; color:#cbd5e1; }
+    code { background:#040813; border:1px solid rgba(148,163,184,0.25); padding:1px 6px; border-radius:6px; font-size:12.5px; color:#7dd3fc; }
+    hr { border:none; border-top:1px solid var(--border); margin:22px 0; }
+    .table-wrap { overflow-x:auto; margin:10px 0 16px; border-radius:12px; border:1px solid var(--border); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { background:var(--surf2); color:#bae6fd; font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; }
+    tr:last-child td { border-bottom:none; }
+    .anchor-target { scroll-margin-top:78px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav" aria-label="User Guide Sections">
+      <a class="pill" href="/">← Back to Central Command Hub</a>
+      <div class="pills">
+        <a class="pill" href="#central-hub">1. Central Hub</a>
+        <a class="pill" href="#release-testing">2. Release Testing</a>
+        <a class="pill" href="#pme-console">3. Problem Management</a>
+        <a class="pill" href="#marketing-engine">4. Marketing Engine</a>
+        <a class="pill" href="#glossary">5. Glossary &amp; Mnemonics</a>
+      </div>
+    </nav>
+    <article class="doc">${out.join("\n")}</article>
+  </div>
+</body>
+</html>`;
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || "/", `http://127.0.0.1:${PORT}`);
   const pathname = url.pathname;
@@ -260,6 +395,15 @@ const server = http.createServer(async (req, res) => {
     });
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
     res.end(html);
+    return;
+  }
+
+  // 2B. Executive Central Command Hub User Guide (/command-guide)
+  if (req.method === "GET" && (pathname === "/command-guide" || pathname === "/guide")) {
+    const guidePath = path.join(ROOT, "COMMAND_HUB_USER_GUIDE.md");
+    const md = fs.existsSync(guidePath) ? fs.readFileSync(guidePath, "utf8") : "# Command Hub User Guide\n\nGuide file not found.";
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(renderCommandGuideHtml(md));
     return;
   }
 

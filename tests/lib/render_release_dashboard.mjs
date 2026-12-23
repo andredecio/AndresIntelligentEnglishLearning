@@ -305,6 +305,7 @@ export function renderReleaseDashboardHtml({
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        ${interactive ? `<a id="openHubManualLink" href="/command-guide" target="_blank" rel="noopener" class="btn" aria-label="Open Executive User Guide"><span>📖</span><span>User Guide</span></a>` : ""}
         <button id="openHubGuideBtn" type="button" class="btn btn-blue" aria-label="Open Living Help Guide">
           <span>✦</span><span>Help Guide</span>
         </button>
@@ -434,13 +435,23 @@ export function renderReleaseDashboardHtml({
       <div id="hubGuideStatusBadge" class="hub-guide-badge">Ready to guide you</div>
     </div>
     <div class="hub-guide-body">
-      <div id="hubGuideStepTag" class="hub-guide-step-tag">Step 1 of 7</div>
-      <h3 id="hubGuideTitle" class="hub-guide-title">Welcome to Your Release Command Hub</h3>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div id="hubGuideStepTag" class="hub-guide-step-tag">Stage 1 · Step 1 of 14</div>
+        ${interactive ? `<a id="hubGuideManualAnchor" href="/command-guide#central-hub" target="_blank" rel="noopener" style="font-size:11.5px;font-weight:700;color:#7dd3fc;">📖 Open User Guide ↗</a>` : ""}
+      </div>
+      <div id="hubGuideChapters" class="hub-guide-faq" style="padding-bottom:2px;">
+        <button type="button" data-chapter-idx="0">1. Hub</button>
+        <button type="button" data-chapter-idx="2">2. Testing</button>
+        <button type="button" data-chapter-idx="6">3. PME</button>
+        <button type="button" data-chapter-idx="10">4. Marketing</button>
+      </div>
+      <h3 id="hubGuideTitle" class="hub-guide-title">Welcome to Your Central Command Hub</h3>
       <p id="hubGuideText" class="hub-guide-text"></p>
       <div class="hub-guide-faq">
-        <button type="button" data-faq="which">Which button do I click?</button>
-        <button type="button" data-faq="red">What if a check turns red?</button>
-        <button type="button" data-faq="cost">Does this cost money?</button>
+        <button type="button" data-faq="spor">SPOR / PME / MTTR?</button>
+        <button type="button" data-faq="sev">P0–P3 &amp; Breakers?</button>
+        <button type="button" data-faq="mkt">UTM / HMC / PLG?</button>
+        <button type="button" data-faq="routine">Weekly Routine</button>
       </div>
       <div class="hub-guide-nav">
         <button id="hubGuidePrevBtn" type="button" class="btn" style="padding:6px 12px;font-size:12px;">← Prev</button>
@@ -640,73 +651,159 @@ export function renderReleaseDashboardHtml({
             if (b.dataset.hubView === view) b.classList.add("active-" + view);
           });
         };
+        window.__switchHubView = switchHubView;
         tabs.forEach((b) => b.addEventListener("click", () => switchHubView(b.dataset.hubView)));
       }
     }
 
     // -------------------------------------------------------------------------
-    // LIVING HELP AVATAR (Clara / Oliver) — Guided Walkthrough + Spotlight + British Voice
+    // LIVING HELP AVATAR (Clara / Oliver) — 4-Stage Executive Walkthrough Across All Hubs
     // -------------------------------------------------------------------------
     (() => {
       const MEDIA_BASE = STATE.interactive ? "/assets/studio/guide" : "../../public/assets/studio/guide";
       const STEPS = [
+        // --- STAGE 1: CENTRAL COMMAND HUB ---
         {
-          title: "Welcome to Your Central Command Hub",
+          stage: "Stage 1 · Central Command Hub",
+          view: "testing",
+          anchor: "#central-hub",
+          title: "1. Your Single Executive Cockpit & GO / NO-GO Light",
           target: "#verdictPill",
-          text: "Hello! Welcome to your single AI Learning Central Command Hub. You only ever need this one bookmark to check releases, monitor problems, and manage marketing. At the top right, you always see one clear verdict: green GO when ship-ready, or red NO-GO if anything needs fixing."
+          text: "Hello! Welcome to your Central Command Hub. You only need this one bookmark at 127.0.0.1 port 4177 to run quality tests, protect live uptime, and grow your user base. At the top right, this Verdict Pill gives you one instant answer: green GO when safe to ship, or red NO-GO if our safety net caught a problem first."
         },
-        ...(STATE.unifiedHub ? [{
-          title: "One Bookmark for All Three Systems",
-          target: "#hubSwitcherBar",
-          text: "Use this top bar to jump in one click between AI Learning Release Testing, your Problem Management Engine console, and your Marketing Engine with its thirty-creator CRM — plus quick links to your Preview and Live websites."
-        }] : []),
         {
-          title: "Quick Check (Tier 0 · ~1 Minute · Free)",
+          stage: "Stage 1 · Central Command Hub",
+          view: "testing",
+          anchor: "#central-hub",
+          title: "2. One-Click Switcher & Preview vs Live Sites",
+          target: "#hubSwitcherBar, .topbar",
+          text: "Use this top bar to switch smoothly between your three engines: AI Learning Release Testing, Problem Management, and Marketing Engine. On the right, Preview opens your safe testing sandbox, while Live opens the real customer website. On localhost you are automatically signed in as Commander, with nothing to type to enter."
+        },
+        // --- STAGE 2: AI LEARNING & RELEASE TESTING ---
+        {
+          stage: "Stage 2 · AI Learning & Release Testing",
+          view: "testing",
+          anchor: "#release-testing",
+          title: "3. Quick Check (Tier 0) & Preview Test Drive (Tier 1)",
           target: "#btnTier0, .action-bar",
-          text: "Click Quick Check after any small code change. It runs locally at zero cost in about a minute, checking your billing math, profit margins, Word-Clearing grammar rules, YouTube sync, and security guardrails."
+          text: "Click Quick Check Tier zero after any small change. It costs zero dollars and runs ten automated gates in about a minute, checking billing profit margins, Classroom sync, CEFR Intake Grouping, YouTube clips, Living Docs parity, and security. After deploying bigger updates to Preview, click Preview Test Drive Tier one so an automated browser checks desktop, portrait phone, landscape phone, and Arabic right-to-left layouts."
         },
         {
-          title: "Preview Test Drive (Tier 1 · ~4 Minutes)",
-          target: "#btnTier1, .action-bar",
-          text: "Click Preview Test Drive after any bigger update to your preview site. An automated browser visits all eleven pages on desktop, portrait phone, and landscape phone, tests Arabic right-to-left layout, and runs your Problem Management Engine Gatekeeper."
+          stage: "Stage 2 · AI Learning & Release Testing",
+          view: "testing",
+          anchor: "#release-testing",
+          title: "4. Full Pre-Prod MOT (Tier 2) & 6 QA Accounts",
+          target: "#btnTier2, #qaRosterPanel",
+          text: "Before releasing to real paying customers, click Full Pre-Prod MOT — named after the UK roadworthiness check. It runs the strict production Gatekeeper and verifies your six dedicated QA test accounts, including a two-tier referral chain and a disposable GDPR deletion account, so you never pollute real customer data."
         },
         {
-          title: "Full Pre-Prod MOT (Tier 2)",
-          target: "#btnTier2, .action-bar",
-          text: "Before releasing to real paying customers, run the Full Pre-Prod MOT. It runs the strict production Gatekeeper and verifies your dedicated multi-user QA accounts are ready for financial and GDPR checks."
-        },
-        {
-          title: "Your Dedicated Multi-User QA Roster",
-          target: "#qaRosterPanel",
-          text: "Here are your six dedicated Email and Password test accounts, including a two-tier referral chain and a disposable GDPR test account, alongside your three real Google Classroom accounts. You never need to create extra Gmail accounts."
-        },
-        {
-          title: "Problem Management Engine (PME) Link",
-          target: "#pmePanel",
-          text: "This hub talks directly to your Problem Management Engine. If any check ever fails, an incident report is filed automatically and linked to the right fix-it runbook for Stripe, Classroom, or rollback."
-        },
-        {
-          title: "Inspecting Checks & Past History",
+          stage: "Stage 2 · AI Learning & Release Testing",
+          view: "testing",
+          anchor: "#release-testing",
+          title: "5. Reading Release Checks, KPIs & Run History",
           target: "#checksPanel",
-          text: "Every test card shows green for pass or red for fail with its exact timing. Click any past run on the right to compare releases over time, or expand any red card to read the exact error details."
+          text: "These cards show every automated gate in green for pass or red for fail with exact timing. If a card ever turns red, click Inspect Error Output to read the exact fault, and click any entry under Past Release Runs on the right to compare releases over time."
+        },
+        {
+          stage: "Stage 2 · AI Learning & Release Testing",
+          view: "testing",
+          anchor: "#release-testing",
+          title: "6. Automatic Bridge to Problem Management (PME)",
+          target: "#pmePanel",
+          text: "Every test verdict here syncs straight to your Problem Management Engine using our ops v1 contract. If a gate fails, PME automatically files an incident and links the matching fix-it runbook for Stripe, Classroom, or rollback. Click Next and I will switch us directly into Problem Management."
+        },
+        // --- STAGE 3: PROBLEM MANAGEMENT HUB (PME / SPOR) ---
+        {
+          stage: "Stage 3 · Problem Management Hub (PME)",
+          view: "pme",
+          anchor: "#pme-console",
+          title: "7. SPOR Cockpit, DamageScore & P0–P3 Severities",
+          target: "#tabPmeBtn, #hubPmeView",
+          text: "Welcome to Problem Management — your Single Point of Reference, or SPOR. Instead of raw technical logs, PME groups identical faults into one Problem ranked by live DamageScore from zero to one hundred. Always tackle the highest score first: P0 means an emergency outage or billing fault, P1 is a major broken feature, P2 is an early warning like eighty percent quota, and P3 is minor."
+        },
+        {
+          stage: "Stage 3 · Problem Management Hub (PME)",
+          view: "pme",
+          anchor: "#pme-console",
+          title: "8. Reliability KPIs: MTTR, MTBF, Cost Watchdog & Backup SLA",
+          target: "#hubPmeView",
+          text: "Across the top of PME, MTTR measures Mean Time to Resolution — how fast you fix issues; lower is better. MTBF is Mean Time Between Failures — how many hours you run cleanly; higher is better. On the right, Cost Watchdog guards against runaway trial or API costs, and Backup SLA confirms your database backups are fresher than twenty-six hours; click Verify Backup Now after checking backups."
+        },
+        {
+          stage: "Stage 3 · Problem Management Hub (PME)",
+          view: "pme",
+          anchor: "#pme-console",
+          title: "9. Emergency Controls: Circuit Breakers, Probes & 1-Click Rollback",
+          target: "#hubPmeView",
+          text: "As Commander, you hold three instant safety levers. Remote Circuit Breakers let you switch off one misbehaving subsystem — like paid AI chat or free trials — without taking the whole app offline. Run Probes Now fires live health checks on demand. And the One-Click Rollback Registry lets you revert a faulty deploy instantly."
+        },
+        {
+          stage: "Stage 3 · Problem Management Hub (PME)",
+          view: "pme",
+          anchor: "#pme-console",
+          title: "10. Maintaining PME: Regression Sign-Off & Entering Live",
+          target: "#hubPmeView",
+          text: "To close any P0, P1, or Shared-Core problem, click Regression Sign-Off and enter four things: the Fix Version in SemVer format like v1.0.1, the tested suites, tick Knock-on regression check passed, and a short verification note, then click Verify and Close. On localhost you are already Commander; on the deployed cloud console, paste your Firebase Operator ID Token once to sign in. Click Next to visit your Marketing Engine."
+        },
+        // --- STAGE 4: MARKETING ENGINE ---
+        {
+          stage: "Stage 4 · Marketing Engine",
+          view: "marketing",
+          anchor: "#marketing-engine",
+          title: "11. Human-Gated Creative Queue (Zero Auto-Spam)",
+          target: "#tabMktBtn, #hubMarketingView",
+          text: "Welcome to your Marketing Engine. Tab one is the Human-in-the-Loop Creative Queue. Click Generate Multilingual Batch to draft social posts, carousels, and sixty-second scripts ideal for Google Flow videos across English, Thai, Chinese, and Arabic. Every draft lands as Pending and never publishes automatically until you click Edit, Approve, or Publish."
+        },
+        {
+          stage: "Stage 4 · Marketing Engine",
+          view: "marketing",
+          anchor: "#marketing-engine",
+          title: "12. Twin Lead Funnels & Product-Led Growth (PLG)",
+          target: "#hubMarketingView",
+          text: "Tab two — Twin Lead Funnels — compares your two main Product-Led Growth hooks side by side: your free CEFR Level Check funnel versus your Give-three-dollars, Get-three-dollars referral loop, displaying Leads, Conversions, Conversion Rate, and real Net Revenue."
+        },
+        {
+          stage: "Stage 4 · Marketing Engine",
+          view: "marketing",
+          anchor: "#marketing-engine",
+          title: "13. Real-Outcome Attribution: UTM Links & Referral Codes",
+          target: "#hubMarketingView",
+          text: "Tab three — Real-Outcome Attribution — tracks real paying milestones from Placement to Sign-Up, First Lesson, Classroom Push, and First Stripe Top-Up. UTM tags on your YouTube or Facebook links and unique Creator Ref Codes show you exactly which campaigns produce real net revenue so you double down on winners."
+        },
+        {
+          stage: "Stage 4 · Marketing Engine",
+          view: "marketing",
+          anchor: "#marketing-engine",
+          title: "14. Partner & Creator CRM & Your 15-Minute Weekly Routine",
+          target: "#hubMarketingView",
+          text: "Tab four — Partner and Creator CRM — organizes your thirty verified YouTube and TikTok ESL creators. Filter by New, click Outreach Draft to generate a tailored invite, click Mark Invited once sent, and click Vet fifty percent to promote top partners to High Master Creator — HMC — fifty percent profit share versus the standard ten plus one percent tier. On cloud deployments, click Operator Key to enter your session admin key. Open the full User Guide anytime for the complete glossary!"
         }
       ];
 
       const FAQS = {
-        which: {
-          title: "Which button should I click?",
+        spor: {
+          title: "What do SPOR, PME, MTTR & MTBF mean?",
+          anchor: "#glossary",
+          target: "#tabPmeBtn, #pmePanel",
+          text: "PME is your Problem Management Engine, and SPOR means Single Point of Reference — one authoritative screen for all incidents and releases. MTTR is Mean Time to Resolution, meaning average minutes to fix a fault; lower is better. MTBF is Mean Time Between Failures, meaning average clean hours between major incidents; higher is better."
+        },
+        sev: {
+          title: "What are P0–P3, DamageScore & Circuit Breakers?",
+          anchor: "#glossary",
+          target: "#tabPmeBtn, #pmePanel",
+          text: "DamageScore ranks every active problem from zero to one hundred by business impact. P0 is an outage or billing emergency; P1 is a major broken feature; P2 is an early warning like eighty percent quota; P3 is minor. A Circuit Breaker is a remote kill-switch that safely pauses one failing subsystem without taking AI Learning offline."
+        },
+        mkt: {
+          title: "What do UTM, HMC, PLG & CRM mean?",
+          anchor: "#glossary",
+          target: "#tabMktBtn, .topbar",
+          text: "UTM tags are tracking labels on links that prove which YouTube or Facebook post produced paying customers. PLG means Product-Led Growth through your free Level Check and referrals. CRM is your Creator Relationship Manager. HMC stands for High Master Creator — vetted top partners earning fifty percent net-profit share versus the standard ten percent plus one percent tier."
+        },
+        routine: {
+          title: "What is my 15-minute weekly maintenance routine?",
+          anchor: "#glossary",
           target: ".action-bar",
-          text: "For day-to-day peace of mind after small edits, click Quick Check Tier zero. After deploying new features to preview, click Preview Test Drive Tier one. Right before launching live to customers, click Full Pre-Prod MOT Tier two."
-        },
-        red: {
-          title: "What happens if a check turns red?",
-          target: "#checksPanel",
-          text: "Don't panic! A red card means the safety net caught an issue before any teacher or student saw it. Click Inspect Error Output on the red card to see the exact cause, and your Problem Management Engine logs an incident with the matching fix-it runbook."
-        },
-        cost: {
-          title: "Does running these checks cost money?",
-          target: "#btnTier0, .action-bar",
-          text: "Tier zero and Tier one cost zero dollars in AI usage because they test your math, puzzles, security, and live preview pages without triggering paid Gemini or image generation calls."
+          text: "After code changes, run Quick Check Tier zero for green GO. Every Monday morning, spend three minutes in Problem Management confirming zero open P0 or P1 issues, Cost Nominal, and Backup Fresh — then spend ten minutes in Marketing Engine approving two or three Creative Queue drafts and messaging three to five New creators in your CRM."
         }
       };
 
@@ -721,6 +818,7 @@ export function renderReleaseDashboardHtml({
       const vidEl = document.getElementById("hubGuideVid");
       const statusBadge = document.getElementById("hubGuideStatusBadge");
       const stepTagEl = document.getElementById("hubGuideStepTag");
+      const manualAnchorEl = document.getElementById("hubGuideManualAnchor");
       const titleEl = document.getElementById("hubGuideTitle");
       const textEl = document.getElementById("hubGuideText");
       const prevBtn = document.getElementById("hubGuidePrevBtn");
@@ -857,14 +955,26 @@ export function renderReleaseDashboardHtml({
       function renderStep(idx, { speak = true } = {}) {
         stepIdx = Math.max(0, Math.min(STEPS.length - 1, idx));
         const st = STEPS[stepIdx];
-        stepTagEl.textContent = \`Step \${stepIdx + 1} of \${STEPS.length}\`;
+        if (STATE.unifiedHub && st.view && typeof window.__switchHubView === "function") {
+          window.__switchHubView(st.view);
+        }
+        stepTagEl.textContent = \`\${st.stage} · \${stepIdx + 1}/\${STEPS.length}\`;
+        if (manualAnchorEl && st.anchor) {
+          manualAnchorEl.href = "/command-guide" + st.anchor;
+        }
         titleEl.textContent = st.title;
         textEl.textContent = st.text;
         prevBtn.disabled = stepIdx === 0;
         nextBtn.textContent = stepIdx === STEPS.length - 1 ? "Finish ✓" : "Next →";
-        pointAt(st.target);
+        setTimeout(() => pointAt(st.target), 80);
         if (speak) speakText(st.text);
       }
+
+      panel.querySelectorAll("[data-chapter-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderStep(Number(btn.dataset.chapterIdx || 0), { speak: true });
+        });
+      });
 
       function openGuide() {
         isOpen = true;
@@ -908,7 +1018,8 @@ export function renderReleaseDashboardHtml({
         b.addEventListener("click", () => {
           const f = FAQS[b.dataset.faq];
           if (!f) return;
-          stepTagEl.textContent = "Quick Answer";
+          stepTagEl.textContent = "Quick Glossary & Reference";
+          if (manualAnchorEl && f.anchor) manualAnchorEl.href = "/command-guide" + f.anchor;
           titleEl.textContent = f.title;
           textEl.textContent = f.text;
           pointAt(f.target);
