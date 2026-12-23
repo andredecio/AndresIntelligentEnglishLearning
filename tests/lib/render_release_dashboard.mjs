@@ -932,18 +932,34 @@ export function renderReleaseDashboardHtml({
       }
 
       let currentClipId = "step_01";
-      const hubAudio = new Audio();
-      hubAudio.preload = "auto";
+      let hubAudioCtx = null;
+      let activeBufferSource = null;
+      let lipTimer = null;
+      const decodedAudioCache = new Map();
+
+      function ensureHubAudioCtx() {
+        if (!hubAudioCtx) {
+          const Ctor = window.AudioContext || window.webkitAudioContext;
+          if (Ctor) hubAudioCtx = new Ctor();
+        }
+        if (hubAudioCtx && hubAudioCtx.state === "suspended") {
+          hubAudioCtx.resume().catch(() => {});
+        }
+        return hubAudioCtx;
+      }
 
       function stopSpeech() {
         activeUtterance = null;
-        try {
-          hubAudio.onplaying = null;
-          hubAudio.onended = null;
-          hubAudio.onerror = null;
-          hubAudio.pause();
-          hubAudio.currentTime = 0;
-        } catch (_) {}
+        clearTimeout(lipTimer);
+        lipTimer = null;
+        if (activeBufferSource) {
+          try {
+            activeBufferSource.onended = null;
+            activeBufferSource.stop();
+            activeBufferSource.disconnect();
+          } catch (_) {}
+          activeBufferSource = null;
+        }
         if ("speechSynthesis" in window) {
           try { window.speechSynthesis.cancel(); } catch (_) {}
         }
@@ -1004,7 +1020,7 @@ export function renderReleaseDashboardHtml({
         }
       }
 
-      function speakClip(clipId, text) {
+      async function speakClip(clipId, text) {
         currentClipId = clipId || null;
         currentSpokenText = text || "";
         stopSpeech();
@@ -1017,31 +1033,67 @@ export function renderReleaseDashboardHtml({
           const mp3Url = \`\${AUDIO_BASE}/\${host}/\${clipId}.mp3\`;
           const token = Symbol("clip");
           activeUtterance = token;
-          hubAudio.onplaying = () => {
+          try {
+            const ctx = ensureHubAudioCtx();
+            if (!ctx) throw new Error("No Web Audio");
+            if (ctx.state === "suspended") await ctx.resume().catch(() => {});
             if (!isOpen || activeUtterance !== token) return;
-            statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Studio HD";
-            playAvatarClip("talking");
-          };
-          hubAudio.onended = () => {
-            if (activeUtterance !== token) return;
-            activeUtterance = null;
-            if (isOpen) {
-              statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Ready";
-              playAvatarClip("idle");
+
+            let audioBuf = decodedAudioCache.get(mp3Url);
+            if (!audioBuf) {
+              const res = await fetch(mp3Url, { credentials: "omit" });
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              const arrBuf = await res.arrayBuffer();
+              audioBuf = await ctx.decodeAudioData(arrBuf.slice(0));
+              decodedAudioCache.set(mp3Url, audioBuf);
             }
-          };
-          hubAudio.onerror = () => {
+            if (!isOpen || activeUtterance !== token) return;
+
+            // 180ms inaudible hardware DAC wake-up lead-in so Windows/Bluetooth speakers NEVER clip the first syllable!
+            const leadInSec = 0.18;
+            const now = ctx.currentTime;
+            const wakeLen = Math.max(1, Math.floor(ctx.sampleRate * (leadInSec + 0.04)));
+            const wakeBuf = ctx.createBuffer(1, wakeLen, ctx.sampleRate);
+            const wakeData = wakeBuf.getChannelData(0);
+            for (let i = 0; i < wakeLen; i++) wakeData[i] = (Math.random() * 2 - 1) * 0.000015;
+            const wakeSrc = ctx.createBufferSource();
+            wakeSrc.buffer = wakeBuf;
+            wakeSrc.connect(ctx.destination);
+            wakeSrc.start(now);
+
+            const voiceSrc = ctx.createBufferSource();
+            voiceSrc.buffer = audioBuf;
+            const gain = ctx.createGain();
+            const startAt = now + leadInSec;
+            gain.gain.setValueAtTime(0.001, startAt);
+            gain.gain.linearRampToValueAtTime(1.0, startAt + 0.004);
+            voiceSrc.connect(gain);
+            gain.connect(ctx.destination);
+
+            activeBufferSource = voiceSrc;
+            statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Studio HD";
+            // Start talking lip-sync flush with the actual 180ms speech onset
+            lipTimer = setTimeout(() => {
+              if (isOpen && activeUtterance === token) playAvatarClip("talking");
+            }, Math.max(0, Math.round(leadInSec * 1000) - 40));
+
+            voiceSrc.onended = () => {
+              if (activeBufferSource === voiceSrc) activeBufferSource = null;
+              if (activeUtterance !== token) return;
+              activeUtterance = null;
+              if (isOpen) {
+                statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Ready";
+                playAvatarClip("idle");
+              }
+            };
+            voiceSrc.start(startAt);
+            return;
+          } catch (_) {
             if (activeUtterance !== token) return;
             activeUtterance = null;
             speakFallbackTts(text);
-          };
-          hubAudio.src = mp3Url;
-          hubAudio.play().catch(() => {
-            if (activeUtterance !== token) return;
-            activeUtterance = null;
-            speakFallbackTts(text);
-          });
-          return;
+            return;
+          }
         }
         speakFallbackTts(text);
       }
