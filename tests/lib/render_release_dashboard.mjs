@@ -257,6 +257,20 @@ export function renderReleaseDashboardHtml({
       background: var(--surface-2); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; cursor: pointer;
     }
     .hub-guide-faq button:hover { border-color: var(--blue); color: #fff; }
+    .hub-guide-ask {
+      display: flex; align-items: center; gap: 6px; padding-top: 4px;
+    }
+    .hub-guide-ask input {
+      flex: 1; min-width: 0; padding: 7px 11px; border-radius: 999px;
+      background: #050a18; border: 1px solid rgba(148, 163, 184, 0.3); color: #f8fafc;
+      font-size: 12px; outline: none;
+    }
+    .hub-guide-ask input:focus { border-color: var(--blue); }
+    .hub-guide-mic-live {
+      background: rgba(239, 68, 68, 0.28) !important;
+      border-color: #f87171 !important;
+      color: #fecaca !important;
+    }
     .hub-guide-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; border-top: 1px solid var(--border); }
     .icon-btn {
       width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--border);
@@ -458,6 +472,13 @@ export function renderReleaseDashboardHtml({
         <button type="button" data-faq="mkt">UTM / HMC / PLG?</button>
         <button type="button" data-faq="routine">Weekly Routine</button>
       </div>
+      ${interactive ? `
+        <form id="hubGuideAskForm" class="hub-guide-ask">
+          <input id="hubGuideAskInput" type="text" maxlength="320" placeholder="Ask Clara or Oliver about any screen or button…" aria-label="Ask the Living Guide" />
+          <button id="hubGuideMicBtn" type="button" class="icon-btn" title="Speak your question into the microphone" aria-label="Speak question">🎤</button>
+          <button id="hubGuideAskSendBtn" type="submit" class="btn btn-blue" style="padding:6px 11px;font-size:12px;">Ask</button>
+        </form>
+      ` : ""}
       <div class="hub-guide-nav">
         <button id="hubGuidePrevBtn" type="button" class="btn" style="padding:6px 12px;font-size:12px;">← Prev</button>
         <button id="hubGuideReplayBtn" type="button" class="btn btn-blue" style="padding:6px 12px;font-size:12px;">🔊 Speak Again</button>
@@ -662,6 +683,7 @@ export function renderReleaseDashboardHtml({
         const tabs = [...document.querySelectorAll("[data-hub-view]")];
 
         const switchHubView = (view) => {
+          window.__activeHubView = view;
           testingView?.classList.toggle("hidden", view !== "testing");
           pmeView?.classList.toggle("hidden", view !== "pme");
           mktView?.classList.toggle("hidden", view !== "marketing");
@@ -672,6 +694,7 @@ export function renderReleaseDashboardHtml({
             if (b.dataset.hubView === view) b.classList.add("active-" + view);
           });
         };
+        window.__activeHubView = "testing";
         window.__switchHubView = switchHubView;
         tabs.forEach((b) => b.addEventListener("click", () => switchHubView(b.dataset.hubView)));
       }
@@ -932,9 +955,13 @@ export function renderReleaseDashboardHtml({
       }
 
       let currentClipId = "step_01";
+      let currentAudioBase64 = null;
       let hubAudioCtx = null;
       let activeBufferSource = null;
       let lipTimer = null;
+      let askHistory = [];
+      let askBusy = false;
+      let activeRecognition = null;
       const decodedAudioCache = new Map();
 
       function ensureHubAudioCtx() {
@@ -946,6 +973,82 @@ export function renderReleaseDashboardHtml({
           hubAudioCtx.resume().catch(() => {});
         }
         return hubAudioCtx;
+      }
+
+      async function playDecodedBufferWithWakeup(audioBuf, token) {
+        const ctx = ensureHubAudioCtx();
+        if (!ctx) throw new Error("No Web Audio");
+        if (ctx.state === "suspended") await ctx.resume().catch(() => {});
+        if (!isOpen || activeUtterance !== token) return;
+
+        // 180ms inaudible hardware DAC wake-up lead-in so Windows/Bluetooth speakers NEVER clip the first syllable!
+        const leadInSec = 0.18;
+        const now = ctx.currentTime;
+        const wakeLen = Math.max(1, Math.floor(ctx.sampleRate * (leadInSec + 0.04)));
+        const wakeBuf = ctx.createBuffer(1, wakeLen, ctx.sampleRate);
+        const wakeData = wakeBuf.getChannelData(0);
+        for (let i = 0; i < wakeLen; i++) wakeData[i] = (Math.random() * 2 - 1) * 0.000015;
+        const wakeSrc = ctx.createBufferSource();
+        wakeSrc.buffer = wakeBuf;
+        wakeSrc.connect(ctx.destination);
+        wakeSrc.start(now);
+
+        const voiceSrc = ctx.createBufferSource();
+        voiceSrc.buffer = audioBuf;
+        const gain = ctx.createGain();
+        const startAt = now + leadInSec;
+        gain.gain.setValueAtTime(0.001, startAt);
+        gain.gain.linearRampToValueAtTime(1.0, startAt + 0.004);
+        voiceSrc.connect(gain);
+        gain.connect(ctx.destination);
+
+        activeBufferSource = voiceSrc;
+        statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Studio HD";
+        lipTimer = setTimeout(() => {
+          if (isOpen && activeUtterance === token) playAvatarClip("talking");
+        }, Math.max(0, Math.round(leadInSec * 1000) - 40));
+
+        voiceSrc.onended = () => {
+          if (activeBufferSource === voiceSrc) activeBufferSource = null;
+          if (activeUtterance !== token) return;
+          activeUtterance = null;
+          if (isOpen) {
+            statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Ready";
+            playAvatarClip("idle");
+          }
+        };
+        voiceSrc.start(startAt);
+      }
+
+      async function speakBase64Mp3(b64, fallbackText) {
+        currentClipId = null;
+        currentAudioBase64 = b64 || null;
+        currentSpokenText = fallbackText || "";
+        stopSpeech();
+        if (!voiceOn) {
+          statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Text Guide";
+          playAvatarClip("idle");
+          return;
+        }
+        if (!b64) {
+          speakFallbackTts(fallbackText);
+          return;
+        }
+        const token = Symbol("b64");
+        activeUtterance = token;
+        try {
+          const ctx = ensureHubAudioCtx();
+          if (!ctx) throw new Error("No Web Audio");
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const audioBuf = await ctx.decodeAudioData(bytes.buffer.slice(0));
+          await playDecodedBufferWithWakeup(audioBuf, token);
+        } catch (_) {
+          if (activeUtterance !== token) return;
+          activeUtterance = null;
+          speakFallbackTts(fallbackText);
+        }
       }
 
       function stopSpeech() {
@@ -1022,6 +1125,7 @@ export function renderReleaseDashboardHtml({
 
       async function speakClip(clipId, text) {
         currentClipId = clipId || null;
+        currentAudioBase64 = null;
         currentSpokenText = text || "";
         stopSpeech();
         if (!voiceOn) {
@@ -1047,46 +1151,7 @@ export function renderReleaseDashboardHtml({
               audioBuf = await ctx.decodeAudioData(arrBuf.slice(0));
               decodedAudioCache.set(mp3Url, audioBuf);
             }
-            if (!isOpen || activeUtterance !== token) return;
-
-            // 180ms inaudible hardware DAC wake-up lead-in so Windows/Bluetooth speakers NEVER clip the first syllable!
-            const leadInSec = 0.18;
-            const now = ctx.currentTime;
-            const wakeLen = Math.max(1, Math.floor(ctx.sampleRate * (leadInSec + 0.04)));
-            const wakeBuf = ctx.createBuffer(1, wakeLen, ctx.sampleRate);
-            const wakeData = wakeBuf.getChannelData(0);
-            for (let i = 0; i < wakeLen; i++) wakeData[i] = (Math.random() * 2 - 1) * 0.000015;
-            const wakeSrc = ctx.createBufferSource();
-            wakeSrc.buffer = wakeBuf;
-            wakeSrc.connect(ctx.destination);
-            wakeSrc.start(now);
-
-            const voiceSrc = ctx.createBufferSource();
-            voiceSrc.buffer = audioBuf;
-            const gain = ctx.createGain();
-            const startAt = now + leadInSec;
-            gain.gain.setValueAtTime(0.001, startAt);
-            gain.gain.linearRampToValueAtTime(1.0, startAt + 0.004);
-            voiceSrc.connect(gain);
-            gain.connect(ctx.destination);
-
-            activeBufferSource = voiceSrc;
-            statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Studio HD";
-            // Start talking lip-sync flush with the actual 180ms speech onset
-            lipTimer = setTimeout(() => {
-              if (isOpen && activeUtterance === token) playAvatarClip("talking");
-            }, Math.max(0, Math.round(leadInSec * 1000) - 40));
-
-            voiceSrc.onended = () => {
-              if (activeBufferSource === voiceSrc) activeBufferSource = null;
-              if (activeUtterance !== token) return;
-              activeUtterance = null;
-              if (isOpen) {
-                statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Ready";
-                playAvatarClip("idle");
-              }
-            };
-            voiceSrc.start(startAt);
+            await playDecodedBufferWithWakeup(audioBuf, token);
             return;
           } catch (_) {
             if (activeUtterance !== token) return;
@@ -1145,20 +1210,126 @@ export function renderReleaseDashboardHtml({
         if (stepIdx >= STEPS.length - 1) closeGuide();
         else renderStep(stepIdx + 1);
       });
-      replayBtn?.addEventListener("click", () => speakClip(currentClipId, currentSpokenText || STEPS[stepIdx].text));
+      replayBtn?.addEventListener("click", () => {
+        if (currentAudioBase64) speakBase64Mp3(currentAudioBase64, currentSpokenText);
+        else speakClip(currentClipId, currentSpokenText || STEPS[stepIdx].text);
+      });
       hostToggle?.addEventListener("click", () => {
         host = host === "female" ? "male" : "female";
         localStorage.setItem("aiLearning_hubGuideHost", host);
         updateHostUi();
         playAvatarClip(activeUtterance ? "talking" : "idle");
-        if (voiceOn) speakClip(currentClipId, currentSpokenText || STEPS[stepIdx].text);
+        if (voiceOn) {
+          if (currentClipId) speakClip(currentClipId, currentSpokenText || STEPS[stepIdx].text);
+          else if (currentSpokenText) submitHubQuestion(askHistory[askHistory.length - 2]?.text || "", { forceReplay: true });
+        }
       });
       voiceToggle?.addEventListener("click", () => {
         voiceOn = !voiceOn;
         localStorage.setItem("aiLearning_hubGuideVoice", voiceOn ? "on" : "off");
         updateHostUi();
         if (!voiceOn) stopSpeech();
+        else if (currentAudioBase64) speakBase64Mp3(currentAudioBase64, currentSpokenText);
         else speakClip(currentClipId, currentSpokenText || STEPS[stepIdx].text);
+      });
+
+      const askForm = document.getElementById("hubGuideAskForm");
+      const askInput = document.getElementById("hubGuideAskInput");
+      const askSendBtn = document.getElementById("hubGuideAskSendBtn");
+      const micBtn = document.getElementById("hubGuideMicBtn");
+      const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      if (micBtn && !SpeechRecCtor) {
+        micBtn.style.display = "none";
+      }
+
+      async function submitHubQuestion(rawQ) {
+        const q = String(rawQ || "").trim();
+        if (q.length < 2 || askBusy) return;
+        askBusy = true;
+        stopSpeech();
+        if (askInput) { askInput.value = ""; askInput.disabled = true; }
+        if (askSendBtn) { askSendBtn.disabled = true; askSendBtn.textContent = "…"; }
+        statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Thinking…";
+        stepTagEl.textContent = "Live Q&A";
+        titleEl.textContent = q;
+        textEl.textContent = "Checking your Central Command Hub and User Guide…";
+
+        try {
+          const res = await fetch("/api/hub/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              question: q,
+              host,
+              wantVoice: voiceOn,
+              activeView: window.__activeHubView || "testing",
+              history: askHistory.slice(-6)
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || "Could not reach Hub AI Guide");
+          }
+          askHistory.push({ role: "user", text: q }, { role: "guide", text: data.answer });
+          askHistory = askHistory.slice(-8);
+
+          if (STATE.unifiedHub && data.targetView && typeof window.__switchHubView === "function") {
+            window.__switchHubView(data.targetView);
+          }
+          if (manualAnchorEl && data.guideAnchor) {
+            manualAnchorEl.href = "/command-guide" + data.guideAnchor;
+          }
+          stepTagEl.textContent = "Live Answer · Studio HD";
+          textEl.textContent = data.answer;
+          setTimeout(() => pointAt(data.highlightTarget), 100);
+          if (voiceOn) {
+            await speakBase64Mp3(data.audioBase64, data.spokenSummary || data.answer);
+          } else {
+            statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Text Guide";
+          }
+        } catch (err) {
+          stepTagEl.textContent = "Guide Notice";
+          textEl.textContent = err.message || "Unable to answer right now.";
+          statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Ready";
+        } finally {
+          askBusy = false;
+          if (askInput) askInput.disabled = false;
+          if (askSendBtn) { askSendBtn.disabled = false; askSendBtn.textContent = "Ask"; }
+        }
+      }
+
+      askForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        submitHubQuestion(askInput?.value || "");
+      });
+
+      micBtn?.addEventListener("click", () => {
+        if (!SpeechRecCtor || askBusy) return;
+        if (activeRecognition) {
+          try { activeRecognition.stop(); } catch (_) {}
+          return;
+        }
+        stopSpeech();
+        ensureHubAudioCtx();
+        const rec = new SpeechRecCtor();
+        rec.lang = "en-GB";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        activeRecognition = rec;
+        micBtn.classList.add("hub-guide-mic-live");
+        statusBadge.textContent = "🎤 Listening…";
+        rec.onresult = (ev) => {
+          const spoken = ev.results?.[0]?.[0]?.transcript || "";
+          if (spoken.trim()) submitHubQuestion(spoken.trim());
+        };
+        rec.onerror = () => {
+          statusBadge.textContent = (host === "male" ? "Oliver" : "Clara") + " · Ready";
+        };
+        rec.onend = () => {
+          activeRecognition = null;
+          micBtn.classList.remove("hub-guide-mic-live");
+        };
+        try { rec.start(); } catch (_) { activeRecognition = null; micBtn.classList.remove("hub-guide-mic-live"); }
       });
       panel.querySelectorAll("[data-faq]").forEach((b) => {
         b.addEventListener("click", () => {

@@ -11,6 +11,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import {
@@ -31,6 +32,239 @@ const PORT = Number(process.argv.find((a) => a.startsWith("--port="))?.split("="
 // --- Lazy-load PME & Marketing Engine local backends so all 3 systems work live in 1 hub ---
 let pmeRuntime = null;
 let mktRuntime = null;
+let hubAiRuntime = null;
+const hubAskCache = new Map();
+
+function loadLocalGeminiKey() {
+  if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY.trim();
+  const envPath = path.join(ROOT, ".local-secrets", "gemini.env");
+  if (!fs.existsSync(envPath)) return "";
+  const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
+  for (const line of lines) {
+    const m = line.match(/^\s*GEMINI_API_KEY\s*=\s*(.+?)\s*$/);
+    if (m) return m[1].replace(/^["']|["']$/g, "").trim();
+  }
+  return "";
+}
+
+function initHubAiRuntime() {
+  if (hubAiRuntime) return hubAiRuntime;
+  const req = createRequire(path.join(ROOT, "functions", "package.json"));
+  const apiKey = loadLocalGeminiKey();
+  const keyFile = path.join(ROOT, ".local-secrets", "key.json");
+  let genaiClient = null;
+  let ttsClient = null;
+  try {
+    if (apiKey) {
+      const { GoogleGenAI } = req("@google/genai");
+      genaiClient = new GoogleGenAI({ apiKey });
+    }
+  } catch (err) {
+    console.warn("[hub] Gemini client init skipped:", err.message);
+  }
+  try {
+    if (fs.existsSync(keyFile)) {
+      const textToSpeech = req("@google-cloud/text-to-speech");
+      ttsClient = new textToSpeech.TextToSpeechClient({ keyFilename: keyFile });
+    }
+  } catch (err) {
+    console.warn("[hub] Chirp 3 HD TTS init skipped:", err.message);
+  }
+  hubAiRuntime = { genaiClient, ttsClient };
+  return hubAiRuntime;
+}
+
+async function buildLiveHubSnapshot(activeView = "testing") {
+  const runs = loadReleaseHistory(REPORT_DIR, 5);
+  const latest = runs[0] || null;
+  const qaRoster = loadQaRosterSafe(ROOT);
+  let pmeOpenCount = 0;
+  let pmeTitles = [];
+  if (pmeRuntime?.store?.listDocs) {
+    try {
+      const probs = await pmeRuntime.store.listDocs("problems");
+      const open = (probs || []).filter((p) => p?.status !== "Verified Closed");
+      pmeOpenCount = open.length;
+      pmeTitles = open.slice(0, 4).map((p) => `${p.severity || "P2"}: ${p.title || p.problemId} (Damage ${p.damageScore ?? 0})`);
+    } catch (_) {}
+  }
+  let mktCreators = 0;
+  let mktQueue = 0;
+  if (mktRuntime?.store?.list) {
+    try {
+      const cr = await mktRuntime.store.list("creators");
+      const qi = await mktRuntime.store.list("creativeQueue");
+      mktCreators = Array.isArray(cr) ? cr.length : 0;
+      mktQueue = Array.isArray(qi) ? qi.length : 0;
+    } catch (_) {}
+  }
+  return {
+    activeView,
+    latestRun: latest
+      ? {
+          tier: latest.tier,
+          verdict: latest.verdict,
+          passedCount: latest.passedCount,
+          totalCount: latest.totalCount,
+          failedIds: (latest.results || []).filter((r) => !r.passed).map((r) => r.id)
+        }
+      : null,
+    qaAccountsCount: qaRoster.accounts?.length || 0,
+    pmeAvailable: Boolean(pmeRuntime),
+    pmeOpenCount,
+    pmeTitles,
+    marketingAvailable: Boolean(mktRuntime),
+    mktCreators,
+    mktQueue
+  };
+}
+
+const HUB_POINTER_ALLOWLIST = new Set([
+  "#verdictPill",
+  "#hubSwitcherBar",
+  "#openHubManualLink",
+  "#btnTier0",
+  "#btnTier1",
+  "#btnTier2",
+  "#btnQaSeed",
+  "#checksPanel",
+  "#pmePanel",
+  "#qaRosterPanel",
+  "#historyPanel",
+  "#tabTestingBtn",
+  "#tabPmeBtn",
+  "#hubPmeView",
+  "#tabMktBtn",
+  "#hubMarketingView"
+]);
+const HUB_ANCHOR_ALLOWLIST = new Set([
+  "#central-hub",
+  "#release-testing",
+  "#pme-console",
+  "#marketing-engine",
+  "#glossary"
+]);
+
+async function handleHubAsk(body) {
+  const question = String(body?.question || "").trim().slice(0, 500);
+  const host = body?.host === "male" ? "male" : "female";
+  const wantVoice = body?.wantVoice !== false;
+  const activeView = ["testing", "pme", "marketing"].includes(body?.activeView) ? body.activeView : "testing";
+  const history = Array.isArray(body?.history) ? body.history.slice(-6) : [];
+
+  if (question.length < 2) {
+    return { status: 400, payload: { ok: false, error: "Please ask a short question." } };
+  }
+
+  const cacheKey = `${host}|${wantVoice ? "v" : "t"}|${activeView}|${question.toLowerCase()}`;
+  if (hubAskCache.has(cacheKey)) {
+    return { status: 200, payload: { ...hubAskCache.get(cacheKey), cached: true } };
+  }
+
+  const { genaiClient, ttsClient } = initHubAiRuntime();
+  if (!genaiClient) {
+    return {
+      status: 503,
+      payload: { ok: false, error: "Local GEMINI_API_KEY not found in .local-secrets/gemini.env." }
+    };
+  }
+
+  const guidePath = path.join(ROOT, "COMMAND_HUB_USER_GUIDE.md");
+  const guideText = fs.existsSync(guidePath) ? fs.readFileSync(guidePath, "utf8").slice(0, 14000) : "";
+  const liveSnap = await buildLiveHubSnapshot(activeView);
+  const historyBlock = history
+    .map((h) => `${h?.role === "user" ? "Founder" : host === "male" ? "Oliver" : "Clara"}: ${String(h?.text || "").slice(0, 220)}`)
+    .filter(Boolean)
+    .join("\n");
+
+  const prompt = `You are ${host === "male" ? "Oliver" : "Clara"}, the warm, articulate British English executive guide inside the AI Learning Central Command Hub.
+Answer the founder's question in highest business terms — plain, practical, concise (2 to 4 crisp sentences, zero technical waffle). Refer to the exact button labels, tabs, and fields on screen, and explain any mnemonic clearly.
+
+LIVE HUB SNAPSHOT:
+${JSON.stringify(liveSnap)}
+
+EXECUTIVE USER GUIDE REFERENCE:
+${guideText}
+
+${historyBlock ? `RECENT CONVERSATION:\n${historyBlock}\n\n` : ""}FOUNDER'S QUESTION:
+"${question}"
+
+Return STRICT JSON ONLY (no markdown fences):
+{
+  "answer": string (2-4 crisp plain-English sentences for reading on screen),
+  "spokenSummary": string (natural warm British English spoken version, max 360 chars, no markdown or symbols),
+  "targetView": "testing" | "pme" | "marketing" | null (set ONLY if switching tabs helps answer the question; otherwise null),
+  "highlightTarget": "#verdictPill" | "#hubSwitcherBar" | "#openHubManualLink" | "#btnTier0" | "#btnTier1" | "#btnTier2" | "#btnQaSeed" | "#checksPanel" | "#pmePanel" | "#qaRosterPanel" | "#historyPanel" | "#tabTestingBtn" | "#tabPmeBtn" | "#hubPmeView" | "#tabMktBtn" | "#hubMarketingView" | null,
+  "guideAnchor": "#central-hub" | "#release-testing" | "#pme-console" | "#marketing-engine" | "#glossary"
+}`;
+
+  let parsed = null;
+  let lastErr = null;
+  for (const model of ["gemini-3.5-flash-lite", "gemini-3.5-flash"]) {
+    try {
+      const resp = await genaiClient.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          responseMimeType: "application/json",
+          temperature: 0.25,
+          maxOutputTokens: 1200
+        }
+      });
+      const rawTxt = String(resp.text || "").trim().replace(/^```json\s*|\s*```$/g, "");
+      parsed = JSON.parse(rawTxt);
+      break;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  if (!parsed) {
+    return { status: 500, payload: { ok: false, error: `AI guide error: ${lastErr?.message || "unavailable"}` } };
+  }
+
+  const answer = String(parsed.answer || "").trim() || "I'm ready to help with any screen or button in your Central Command Hub.";
+  const spokenSummary = String(parsed.spokenSummary || answer)
+    .replace(/[*_`#]/g, "")
+    .trim()
+    .slice(0, 420);
+  const targetView = ["testing", "pme", "marketing"].includes(parsed.targetView) ? parsed.targetView : null;
+  const highlightTarget = HUB_POINTER_ALLOWLIST.has(parsed.highlightTarget) ? parsed.highlightTarget : null;
+  const guideAnchor = HUB_ANCHOR_ALLOWLIST.has(parsed.guideAnchor) ? parsed.guideAnchor : "#central-hub";
+
+  let audioBase64 = null;
+  if (wantVoice && ttsClient && spokenSummary) {
+    const voiceName = host === "male" ? "en-GB-Chirp3-HD-Charon" : "en-GB-Chirp3-HD-Kore";
+    try {
+      const [ttsRes] = await ttsClient.synthesizeSpeech({
+        input: { text: spokenSummary },
+        voice: { languageCode: "en-GB", name: voiceName },
+        audioConfig: { audioEncoding: "MP3", speakingRate: 0.98 }
+      });
+      const buf = Buffer.isBuffer(ttsRes.audioContent)
+        ? ttsRes.audioContent
+        : Buffer.from(ttsRes.audioContent, "base64");
+      audioBase64 = buf.toString("base64");
+    } catch (ttsErr) {
+      console.warn("[hub] Chirp 3 HD live synthesis fallback:", ttsErr.message);
+    }
+  }
+
+  const payload = {
+    ok: true,
+    answer,
+    spokenSummary,
+    targetView,
+    highlightTarget,
+    guideAnchor,
+    audioBase64
+  };
+  if (hubAskCache.size >= 40) {
+    const firstKey = hubAskCache.keys().next().value;
+    hubAskCache.delete(firstKey);
+  }
+  hubAskCache.set(cacheKey, payload);
+  return { status: 200, payload };
+}
 
 async function initIntegratedBackends() {
   // 1. Problem Management Engine (PME)
@@ -496,6 +730,13 @@ const server = http.createServer(async (req, res) => {
     const ok = startSubprocess("Provision / Sync 6 Dedicated QA Accounts", ["tests/setup_qa_accounts.mjs", "--apply"]);
     res.writeHead(ok ? 202 : 409, { "Content-Type": "application/json; charset=utf-8" });
     res.end(JSON.stringify({ ok, busy: !ok }));
+    return;
+  }
+  if (req.method === "POST" && pathname === "/api/hub/ask") {
+    const body = await readRequestBody(req);
+    const result = await handleHubAsk(body);
+    res.writeHead(result.status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(JSON.stringify(result.payload));
     return;
   }
 
