@@ -157,7 +157,7 @@ export class WalletModal {
           <div class="text-xs uppercase tracking-widest text-sky-300 font-semibold">Pay-As-You-Go Wallet</div>
           <div class="flex items-baseline gap-2.5 mt-0.5 flex-wrap">
             <h2 class="text-2xl sm:text-3xl font-light text-white tracking-tight">${esc(formattedBal)}</h2>
-            ${cur !== "USD" ? `<span class="text-xs text-slate-400">(Ledger: $${s.currentBalanceUsd.toFixed(2)} USD)</span>` : ""}
+            ${cur !== "USD" ? `<span class="text-xs text-slate-400">(Ledger: $${s.currentBalanceUsd.toFixed(2)} <abbr title="United States Dollars — the base accounting currency used for your wallet ledger" class="underline decoration-dotted underline-offset-2 cursor-help">USD</abbr>)</span>` : ""}
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -555,9 +555,9 @@ export class WalletModal {
       <div class="space-y-4">
         ${listHtml}
         <details class="rounded-2xl border border-rose-400/20 bg-rose-950/20 p-3 text-xs">
-          <summary class="cursor-pointer font-semibold text-rose-200/90">Account Closure &amp; GDPR Data Lifecycle</summary>
+          <summary class="cursor-pointer font-semibold text-rose-200/90">Account Closure &amp; <abbr title="General Data Protection Regulation — EU/UK data privacy law giving you the right to have your personal data permanently erased" class="underline decoration-dotted underline-offset-2 cursor-help">GDPR</abbr> Data Lifecycle</summary>
           <p class="mt-2 text-slate-300 leading-relaxed">
-            Closing your account revokes Classroom tokens immediately and starts a 30-day grace window before permanent GDPR erasure (tax ledgers are retained anonymously for 6 years; eternalised community lessons remain credited to Community Educator).
+            Closing your account revokes Classroom tokens immediately and starts a 30-day grace window before permanent <abbr title="General Data Protection Regulation — permanent removal of your personal profile and private lessons" class="underline decoration-dotted underline-offset-2 cursor-help">GDPR</abbr> erasure (tax ledgers are retained anonymously for 6 years; eternalised community lessons remain credited to Community Educator).
           </p>
           <button id="wmRequestClosureBtn" type="button" class="mt-3 px-4 py-1.5 rounded-full border border-rose-400/45 bg-rose-500/20 text-rose-100 font-semibold hover:bg-rose-500/30">
             Schedule 30-Day Account Closure
