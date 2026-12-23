@@ -537,7 +537,8 @@ Return STRICT JSON:
         });
 
         const billing = await reconcileUsage(uid, hold.holdId, {
-          aiCalls: [{ model: aiRes.model, usageMetadata: aiRes.usageMetadata }]
+          aiCalls: [{ model: aiRes.model, usageMetadata: aiRes.usageMetadata }],
+          transcriptLookups
         });
 
         const paragraphs = Array.isArray(aiRes.data?.paragraphs) && aiRes.data.paragraphs.length
@@ -585,16 +586,9 @@ Return STRICT JSON:
       }
 
       const canonicalWatchUrl = `https://www.youtube.com/watch?v=${videoId}`;
-      const [meta, yt] = await Promise.all([
-        fetchYouTubeMeta(videoId),
-        fetchYouTubeTranscript(videoId)
-      ]);
-      const videoTitle = (meta?.title && !meta.title.startsWith("YouTube Video ("))
-        ? meta.title
-        : (yt?.title || `YouTube Video (${videoId})`);
-      const hasTranscript = Boolean(yt && yt.segments && yt.segments.length > 0);
-
-      if (!hasTranscript && meta && meta.reachable === false) {
+      // 1. Free reachability & title check via oEmbed ($0.00) BEFORE placing any credit hold or calling Supadata
+      const meta = await fetchYouTubeMeta(videoId);
+      if (meta && meta.reachable === false) {
         return {
           captionsUnavailable: true,
           youtubeVideoId: videoId,
@@ -603,17 +597,25 @@ Return STRICT JSON:
         };
       }
 
+      // 2. Fail-closed pre-authorization hold BEFORE invoking Supadata or Gemini (unused hold refunds atomically!)
       const pricing = await getPricing();
-      // Direct multimodal video watching uses more input tokens than text captions; unused hold refunds atomically
-      const est = hasTranscript
-        ? estimateOperationCost({ flashInputTokens: 2400, flashOutputTokens: 1600 }, pricing)
-        : estimateOperationCost({ flashInputTokens: 55000, flashOutputTokens: 2600 }, pricing);
+      const est = estimateOperationCost(
+        { flashInputTokens: 55000, flashOutputTokens: 2600, transcriptLookups: 1 },
+        pricing
+      );
       const hold = await reserveCredit(uid, est.maxHoldUsd, {
-        operation: hasTranscript ? "prepare_main_text_youtube" : "prepare_main_text_youtube_multimodal",
+        operation: "prepare_main_text_youtube",
         videoId
       });
 
       try {
+        const yt = await fetchYouTubeTranscript(videoId);
+        const videoTitle = (meta?.title && !meta.title.startsWith("YouTube Video ("))
+          ? meta.title
+          : (yt?.title || `YouTube Video (${videoId})`);
+        const hasTranscript = Boolean(yt && yt.segments && yt.segments.length > 0);
+        const transcriptLookups = yt?.fromExternalApi ? 1 : 0;
+
         const brickInstruction = materialFirst
           ? `Infer the ideal CEFR level (A0..C2), concise ESL Theme, concise ESL Learning Point, learningPointProfile, and 6 lowercase single-word target vocabulary words from this video. VOCABULARY RULE (CRITICAL): Every single word in suggestedVocab MUST appear verbatim inside at least one of the 6 selected videoClips transcripts AND in the 4 reading paragraphs.`
           : `Target CEFR Level: ${cefrLevel}\nTheme: "${theme}"\nLearning Point: "${learningPointName}"\n${buildCefrCalibrationRule(cefrLevel)}`;
@@ -714,7 +716,8 @@ ${uncaptionedOutputSpec}`;
         }
 
         const billing = await reconcileUsage(uid, hold.holdId, {
-          aiCalls: [{ model: aiRes.model, usageMetadata: aiRes.usageMetadata }]
+          aiCalls: [{ model: aiRes.model, usageMetadata: aiRes.usageMetadata }],
+          transcriptLookups
         });
 
         const paragraphs = (aiRes.data?.paragraphs || []).map((p) => String(p).trim()).filter(Boolean);

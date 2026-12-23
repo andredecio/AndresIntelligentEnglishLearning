@@ -32,7 +32,8 @@ export const DEFAULT_USD_PRICING = {
   imageFixedGooglePrice: 0.039,                // Safe fallback per image when token count omitted
   audioInputGoogleTokenPrice: 0.000001,        // Gemini 2.5 Flash audio input ($1.00 / 1M, 32 tok/sec)
   ttsCharGooglePrice: 0.000030,                // Google Cloud TTS Chirp 3: HD ($30 / 1M chars)
-  searchGroundingGooglePrice: 0.035            // Google Search grounding ($35 / 1,000 queries)
+  searchGroundingGooglePrice: 0.035,           // Google Search grounding ($35 / 1,000 queries)
+  transcriptLookupGooglePrice: 0.003           // Dedicated YouTube transcript API (Supadata, cached forever after 1st lookup)
 };
 
 let pricingCache = { data: null, expiresAt: 0 };
@@ -87,6 +88,7 @@ export async function getPricing(forceRefresh = false) {
   ensureCustomer("audioInputGoogleTokenPrice", "audioInputTokenPriceToCustomer");
   ensureCustomer("ttsCharGooglePrice", "ttsCharPriceToCustomer");
   ensureCustomer("searchGroundingGooglePrice", "searchGroundingPriceToCustomer");
+  ensureCustomer("transcriptLookupGooglePrice", "transcriptLookupPriceToCustomer");
 
   pricingCache = { data: merged, expiresAt: now + CACHE_TTL_MS };
   return merged;
@@ -173,6 +175,11 @@ export function computeUsageCost(metrics, pricing) {
     rawGoogleCostUsd += searchQueries * Number(pricing.searchGroundingGooglePrice);
   }
 
+  const transcriptLookups = Number(metrics?.transcriptLookups || 0);
+  if (transcriptLookups > 0) {
+    rawGoogleCostUsd += transcriptLookups * Number(pricing.transcriptLookupGooglePrice ?? DEFAULT_USD_PRICING.transcriptLookupGooglePrice);
+  }
+
   const platformFeeUsd = metrics?.applyLessonPlatformFee
     ? Number(pricing.lessonPlatformFeeUsd ?? DEFAULT_USD_PRICING.lessonPlatformFeeUsd)
     : Number(metrics?.platformFeeUsd || 0);
@@ -202,7 +209,8 @@ export function computeUsageCost(metrics, pricing) {
       totalThinkingTokens,
       totalImages,
       ttsChars,
-      searchQueries
+      searchQueries,
+      transcriptLookups
     }
   };
 }
@@ -262,6 +270,7 @@ export function estimateOperationCost(spec, pricing) {
       aiCalls,
       ttsChars: spec.ttsChars || 0,
       searchQueries: spec.searchQueries || 0,
+      transcriptLookups: spec.transcriptLookups || 0,
       applyLessonPlatformFee: Boolean(spec.applyLessonPlatformFee),
       platformFeeUsd: Number(spec.platformFeeUsd || 0)
     },

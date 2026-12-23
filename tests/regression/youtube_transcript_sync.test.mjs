@@ -4,8 +4,9 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseYouTubeCaptionXml } from "../../functions/lessonStudio/mediaHelper.js";
+import { parseYouTubeCaptionXml, normalizeSupadataSegments } from "../../functions/lessonStudio/mediaHelper.js";
 import { snapVideoClipsToTranscriptBoundaries, normalizeContiguousTimedLines, sanitizeVideoClips } from "../../functions/lessonStudio/prepareMainText.js";
+import { computeUsageCost, DEFAULT_USD_PRICING } from "../../functions/helpers/billingService.js";
 
 test("YT-1: parseYouTubeCaptionXml parses Format 3 manual + ASR <s> word tags, decodes entities, strips [Music], and clamps overlaps", () => {
   const xml = `<?xml version="1.0" encoding="utf-8" ?><timedtext format="3"><body>
@@ -80,4 +81,39 @@ test("YT-4: normalizeContiguousTimedLines & sanitizeVideoClips clamp stretched l
   assert.equal(sanitized.length, 1);
   assert.equal(sanitized[0].startSec, 51);
   assert.ok(sanitized[0].endSec <= 70, `expected crisp clip stop <= 70s, got ${sanitized[0].endSec}`);
+});
+
+test("YT-5: normalizeSupadataSegments converts millisecond offsets, strips [Music], decodes entities, and clamps overlaps", () => {
+  const segs = normalizeSupadataSegments([
+    { text: "[Music]", offset: 0, duration: 2000, lang: "en" },
+    { text: "Gibbons are the &quot;fastest&quot; tree-swinging apes.", offset: 4120, duration: 4000, lang: "en" },
+    { text: "They move at 35 miles per hour!", offset: 7800, duration: 2400, lang: "en" }
+  ]);
+  assert.equal(segs.length, 2);
+  assert.equal(segs[0].startSec, 4.12);
+  assert.equal(segs[0].endSec, 7.8); // clamped cleanly to next segment's startSec
+  assert.equal(segs[0].text, 'Gibbons are the "fastest" tree-swinging apes.');
+  assert.equal(segs[1].startSec, 7.8);
+  assert.equal(segs[1].endSec, 10.2);
+});
+
+test("YT-6: billingService bills uncached Supadata transcriptLookups with guaranteed positive overhead margin", () => {
+  const billed = computeUsageCost(
+    {
+      aiCalls: [{ model: "gemini-2.5-flash", usageMetadata: { promptTokenCount: 2000, candidatesTokenCount: 800 } }],
+      transcriptLookups: 1
+    },
+    DEFAULT_USD_PRICING
+  );
+  const cached = computeUsageCost(
+    {
+      aiCalls: [{ model: "gemini-2.5-flash", usageMetadata: { promptTokenCount: 2000, candidatesTokenCount: 800 } }],
+      transcriptLookups: 0
+    },
+    DEFAULT_USD_PRICING
+  );
+  assert.equal(billed.breakdown.transcriptLookups, 1);
+  assert.equal(cached.breakdown.transcriptLookups, 0);
+  assert.ok(billed.rawGoogleCostUsd > cached.rawGoogleCostUsd);
+  assert.ok(billed.customerChargeUsd > billed.rawGoogleCostUsd);
 });

@@ -2,6 +2,7 @@
 // Shared Storage CDN upload, Cloud TTS synthesis, YouTube transcript extraction, and safe URL fetch.
 
 import { getApps, initializeApp } from "firebase-admin/app";
+import { getFirestore, FieldValue } from "firebase-admin/firestore";
 import { getStorage } from "firebase-admin/storage";
 import textToSpeech from "@google-cloud/text-to-speech";
 import fetch from "node-fetch";
@@ -231,6 +232,132 @@ export function parseYouTubeCaptionXml(xml) {
   return segments;
 }
 
+/**
+ * Normalizes Supadata JSON transcript chunks ({ text, offset (ms), duration (ms), lang })
+ * into millisecond-accurate [{ startSec, endSec, text }] with overlap clamping.
+ */
+export function normalizeSupadataSegments(content) {
+  if (!Array.isArray(content) || !content.length) return [];
+  const segments = [];
+  for (const item of content) {
+    const startSec = Number((Math.max(0, Number(item?.offset || 0)) / 1000).toFixed(2));
+    const durSec = Math.max(0.4, Number(item?.duration || 2500) / 1000);
+    const text = decodeXmlEntities(item?.text || "");
+    if (!text || /^\[[^\]]+\]$/.test(text)) continue;
+    segments.push({
+      startSec,
+      endSec: Number((startSec + durSec).toFixed(2)),
+      text
+    });
+  }
+  segments.sort((a, b) => a.startSec - b.startSec);
+  for (let i = 0; i < segments.length - 1; i++) {
+    if (segments[i].endSec > segments[i + 1].startSec) {
+      segments[i].endSec = Number(Math.max(segments[i].startSec + 0.25, segments[i + 1].startSec).toFixed(2));
+    }
+  }
+  return segments;
+}
+
+/**
+ * Fetches YouTube timed captions via Supadata API (immune to GCP datacenter IP blocks).
+ * Default mode="native" uses 1 credit synchronously (<1s) for [CC]-enabled videos.
+ */
+export async function fetchYouTubeTranscriptFromSupadata(videoId, { apiKey = process.env.SUPADATA_API_KEY, mode = "native" } = {}) {
+  const key = String(apiKey || "").trim();
+  if (!key || !videoId) return null;
+
+  const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+  const endpoint = `https://api.supadata.ai/v1/transcript?url=${encodeURIComponent(watchUrl)}&lang=en&text=false&mode=${encodeURIComponent(mode)}`;
+
+  try {
+    const res = await fetch(endpoint, {
+      headers: { "x-api-key": key, Accept: "application/json" },
+      timeout: 15000
+    });
+
+    if (res.status === 200) {
+      const data = await res.json();
+      const segments = normalizeSupadataSegments(data?.content);
+      if (!segments.length) return { segments: [], fromExternalApi: false, lang: data?.lang || "en" };
+      const lastEnd = Math.ceil(segments[segments.length - 1].endSec || 0);
+      return {
+        segments,
+        durationSec: lastEnd,
+        lang: String(data?.lang || "en"),
+        fromExternalApi: true
+      };
+    }
+
+    // Optional async polling when mode="auto" or long videos return HTTP 202 { jobId }
+    if (res.status === 202 && mode !== "native") {
+      const { jobId } = await res.json();
+      if (jobId) {
+        for (let attempt = 0; attempt < 12; attempt++) {
+          await new Promise((r) => setTimeout(r, 2500));
+          const pollRes = await fetch(`https://api.supadata.ai/v1/transcript/${encodeURIComponent(jobId)}`, {
+            headers: { "x-api-key": key, Accept: "application/json" },
+            timeout: 12000
+          });
+          if (!pollRes.ok) break;
+          const pollData = await pollRes.json();
+          if (pollData?.status === "completed" && Array.isArray(pollData?.content)) {
+            const segments = normalizeSupadataSegments(pollData.content);
+            const lastEnd = segments.length ? Math.ceil(segments[segments.length - 1].endSec || 0) : 0;
+            return { segments, durationSec: lastEnd, lang: String(pollData?.lang || "en"), fromExternalApi: true };
+          }
+          if (pollData?.status === "failed") break;
+        }
+      }
+    }
+
+    functions.logger.info(`Supadata transcript lookup for ${videoId} returned HTTP ${res.status}`);
+    return null;
+  } catch (err) {
+    functions.logger.warn(`Supadata transcript lookup failed for ${videoId}: ${err.message}`);
+    return null;
+  }
+}
+
+async function readCachedYouTubeTranscript(videoId) {
+  try {
+    const snap = await getFirestore().collection("youtube_transcripts").doc(videoId).get();
+    if (!snap.exists) return null;
+    const d = snap.data() || {};
+    if (!Array.isArray(d.segments) || !d.segments.length) return null;
+    return {
+      title: String(d.title || `YouTube Video (${videoId})`),
+      durationSec: Number(d.durationSec || 0),
+      segments: d.segments,
+      captionSource: "firestore_cache",
+      fromExternalApi: false
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+async function writeCachedYouTubeTranscript(videoId, { title, durationSec, segments, captionSource, lang = "en" }) {
+  if (!videoId || !Array.isArray(segments) || !segments.length) return;
+  try {
+    await getFirestore().collection("youtube_transcripts").doc(videoId).set(
+      {
+        videoId,
+        title: String(title || `YouTube Video (${videoId})`).slice(0, 160),
+        durationSec: Number(durationSec || 0),
+        lang: String(lang || "en"),
+        captionSource: String(captionSource || "supadata"),
+        segmentCount: segments.length,
+        segments: segments.slice(0, 2000),
+        updatedAt: FieldValue.serverTimestamp()
+      },
+      { merge: true }
+    );
+  } catch (err) {
+    functions.logger.debug(`Transcript cache write skipped for ${videoId}: ${err.message}`);
+  }
+}
+
 function pickPreferredEnglishCaptionTrack(tracks) {
   if (!Array.isArray(tracks) || !tracks.length) return null;
   return (
@@ -285,12 +412,48 @@ async function fetchCaptionTrackSegments(tracks, userAgent = null) {
 }
 
 /**
- * Fetches English timed captions from a public YouTube video using Innertube ANDROID/IOS
- * (immune to YouTube's web PO-token empty-body restriction) with watch-page fallback.
- * Returns { title, durationSec, segments: [{ startSec, endSec, text }], captionSource } or null.
+ * Fetches English timed captions for a public YouTube video using a 3-tier pipeline:
+ * 0. Firestore forever cache (`youtube_transcripts/{videoId}`) -> $0.00, ~40ms
+ * 1. Supadata Transcript API (when `SUPADATA_API_KEY` is configured) -> immune to GCP IP blocks
+ * 2. Innertube ANDROID / IOS + Watch-page fallback -> $0.00 fallback
+ * Returns { title, durationSec, segments: [{ startSec, endSec, text }], captionSource, fromExternalApi } or null.
  */
-export async function fetchYouTubeTranscript(videoId) {
+export async function fetchYouTubeTranscript(videoId, { skipCache = false, mode = "native" } = {}) {
   try {
+    // 0. Reuse-Before-Generate: Firestore forever cache ($0.00, instant!)
+    if (!skipCache) {
+      const cached = await readCachedYouTubeTranscript(videoId);
+      if (cached) return cached;
+    }
+
+    // 1. Primary Cloud-Safe API: Supadata (immune to GCP datacenter IP blocks!)
+    if (process.env.SUPADATA_API_KEY) {
+      const supa = await fetchYouTubeTranscriptFromSupadata(videoId, {
+        apiKey: process.env.SUPADATA_API_KEY,
+        mode
+      });
+      if (supa && supa.segments.length) {
+        const meta = await fetchYouTubeMeta(videoId);
+        const title = meta?.title || `YouTube Video (${videoId})`;
+        const durationSec = Number(supa.durationSec || 0);
+        await writeCachedYouTubeTranscript(videoId, {
+          title,
+          durationSec,
+          segments: supa.segments,
+          captionSource: "supadata",
+          lang: supa.lang
+        });
+        return {
+          title,
+          durationSec,
+          segments: supa.segments,
+          captionSource: "supadata",
+          fromExternalApi: true
+        };
+      }
+    }
+
+    // 2. Free Fallback: Watch page + Innertube ANDROID / IOS player endpoints
     const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&hl=en`;
     const res = await fetch(watchUrl, {
       headers: {
@@ -308,7 +471,6 @@ export async function fetchYouTubeTranscript(videoId) {
     const rawLenMatch = html.match(/"lengthSeconds":"(\d+)"/);
     let durationSec = rawLenMatch ? Number(rawLenMatch[1] || 0) : 0;
 
-    // 1. Primary & Secondary: Innertube ANDROID / IOS player endpoints (deliver full timedtext without web PO token)
     const keyMatch = html.match(/"INNERTUBE_API_KEY":"([^"]+)"/);
     if (keyMatch && keyMatch[1]) {
       const innertubeClients = [
@@ -341,14 +503,20 @@ export async function fetchYouTubeTranscript(videoId) {
           if (!itTracks.length) break; // Video genuinely has no caption tracks at all
           const capOut = await fetchCaptionTrackSegments(itTracks, cfg.ua);
           if (capOut.segments.length) {
-            return { title, durationSec, segments: capOut.segments, captionSource: cfg.source };
+            await writeCachedYouTubeTranscript(videoId, {
+              title,
+              durationSec,
+              segments: capOut.segments,
+              captionSource: cfg.source
+            });
+            return { title, durationSec, segments: capOut.segments, captionSource: cfg.source, fromExternalApi: false };
           }
           if (capOut.rateLimited) break; // Respect YouTube 429 cleanly rather than hammering
         } catch (_) {}
       }
     }
 
-    // 2. Tertiary fallback: Watch-page ytInitialPlayerResponse
+    // 3. Tertiary fallback: Watch-page ytInitialPlayerResponse
     const playerMatch = html.match(/ytInitialPlayerResponse\s*=\s*(\{[\s\S]*?\});/);
     if (playerMatch) {
       try {
@@ -358,12 +526,18 @@ export async function fetchYouTubeTranscript(videoId) {
         const watchTracks = playerData?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
         const capOut = await fetchCaptionTrackSegments(watchTracks);
         if (capOut.segments.length) {
-          return { title, durationSec, segments: capOut.segments, captionSource: "watch" };
+          await writeCachedYouTubeTranscript(videoId, {
+            title,
+            durationSec,
+            segments: capOut.segments,
+            captionSource: "watch"
+          });
+          return { title, durationSec, segments: capOut.segments, captionSource: "watch", fromExternalApi: false };
         }
       } catch (_) {}
     }
 
-    return { title, durationSec, segments: [], captionSource: "none" };
+    return { title, durationSec, segments: [], captionSource: "none", fromExternalApi: false };
   } catch (_) {
     return null;
   }
