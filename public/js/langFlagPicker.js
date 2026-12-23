@@ -73,18 +73,18 @@
   };
 
   const LANG_LIST = [
-    { code: "en", short: "EN", name: "English" },
-    { code: "zh", short: "中文", name: "中文" },
-    { code: "es", short: "ES", name: "Español" },
-    { code: "pt", short: "PT", name: "Português" },
-    { code: "ar", short: "AR", name: "العربية" },
-    { code: "th", short: "TH", name: "ไทย" },
-    { code: "uk", short: "UK", name: "Українська" },
-    { code: "ru", short: "RU", name: "Русский" },
-    { code: "id", short: "ID", name: "Indonesia" },
-    { code: "vi", short: "VI", name: "Tiếng Việt" },
-    { code: "ja", short: "JA", name: "日本語" },
-    { code: "ko", short: "KO", name: "한국어" }
+    { code: "en", short: "ENG", name: "English", enName: "English" },
+    { code: "zh", short: "ZHO", name: "中文", enName: "Chinese (Mandarin)" },
+    { code: "es", short: "ESP", name: "Español", enName: "Spanish" },
+    { code: "pt", short: "POR", name: "Português", enName: "Portuguese (Brazil)" },
+    { code: "ar", short: "ARA", name: "العربية", enName: "Arabic" },
+    { code: "th", short: "THA", name: "ไทย", enName: "Thai" },
+    { code: "uk", short: "UKR", name: "Українська", enName: "Ukrainian" },
+    { code: "ru", short: "RUS", name: "Русский", enName: "Russian" },
+    { code: "id", short: "IND", name: "Indonesia", enName: "Indonesian" },
+    { code: "vi", short: "VIE", name: "Tiếng Việt", enName: "Vietnamese" },
+    { code: "ja", short: "JPN", name: "日本語", enName: "Japanese" },
+    { code: "ko", short: "KOR", name: "한국어", enName: "Korean" }
   ];
 
   let activeMenu = null;
@@ -96,8 +96,8 @@
     style.id = "aiLangFlagStyles";
     style.textContent = `
       .ai-lang-pill-fixed {
-        min-width: 94px !important;
-        width: 94px !important;
+        min-width: 102px !important;
+        width: 102px !important;
         justify-content: space-between !important;
         flex-shrink: 0 !important;
         white-space: nowrap !important;
@@ -194,7 +194,10 @@
 
   function renderTriggerContent(btn, code) {
     const item = getLangItem(code);
-    btn.innerHTML = `${FLAGS[item.code] || FLAGS.en}<span style="font-size:11.5px;font-weight:700;letter-spacing:0.02em;">${item.short}</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" style="opacity:0.75;flex-shrink:0;"><path d="M2.5 4.5 L6 8 L9.5 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    btn.title = `${item.name} (${item.enName} — ${item.short})`;
+    const lbl = btn.closest("label");
+    if (lbl) lbl.title = `Language: ${item.name} (${item.enName} — ${item.short})`;
+    btn.innerHTML = `${FLAGS[item.code] || FLAGS.en}<span style="font-size:11px;font-weight:700;letter-spacing:0.03em;">${item.short}</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" style="opacity:0.75;flex-shrink:0;"><path d="M2.5 4.5 L6 8 L9.5 4.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 
   function openMenuFor(selectEl, triggerBtn) {
@@ -209,10 +212,10 @@
     menu.setAttribute("role", "listbox");
     menu.setAttribute("aria-label", "Choose language");
     menu.innerHTML = LANG_LIST.map((l) => `
-      <button type="button" class="ai-lang-flag-opt" role="option" data-lang-code="${l.code}" aria-selected="${l.code === cur}">
+      <button type="button" class="ai-lang-flag-opt" role="option" data-lang-code="${l.code}" title="${l.name} (${l.enName} — ${l.short})" aria-selected="${l.code === cur}">
         ${FLAGS[l.code] || FLAGS.en}
         <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.name}</span>
-        <span class="ai-lang-flag-code">${l.code.toUpperCase()}</span>
+        <span class="ai-lang-flag-code">${l.short}</span>
       </button>
     `).join("");
 

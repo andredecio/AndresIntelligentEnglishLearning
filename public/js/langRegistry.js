@@ -3,18 +3,18 @@
 // 0 KB extra boot weight for unused languages: packs load on demand from /i18n/packs/<code>.json.
 
 export const TOP_12_LANGS = [
-  { code: "en", locale: "en-GB", guideLocale: "en-GB", shortLabel: "EN", label: "English", dir: "ltr", hasStudioAudio: true },
-  { code: "zh", locale: "zh-CN", guideLocale: "cmn-CN", shortLabel: "中文", label: "中文 (Chinese)", dir: "ltr", hasStudioAudio: true },
-  { code: "es", locale: "es-ES", guideLocale: "es-ES", shortLabel: "ES", label: "Español (Spanish)", dir: "ltr", hasStudioAudio: false },
-  { code: "pt", locale: "pt-BR", guideLocale: "pt-BR", shortLabel: "PT", label: "Português (Brasil)", dir: "ltr", hasStudioAudio: false },
-  { code: "ar", locale: "ar-SA", guideLocale: "ar-XA", shortLabel: "العربية", label: "العربية (Arabic)", dir: "rtl", hasStudioAudio: true },
-  { code: "th", locale: "th-TH", guideLocale: "th-TH", shortLabel: "ไทย", label: "ไทย (Thai)", dir: "ltr", hasStudioAudio: true },
-  { code: "uk", locale: "uk-UA", guideLocale: "uk-UA", shortLabel: "UK", label: "Українська (Ukrainian)", dir: "ltr", hasStudioAudio: false },
-  { code: "ru", locale: "ru-RU", guideLocale: "ru-RU", shortLabel: "RU", label: "Русский (Russian)", dir: "ltr", hasStudioAudio: false },
-  { code: "id", locale: "id-ID", guideLocale: "id-ID", shortLabel: "ID", label: "Bahasa Indonesia", dir: "ltr", hasStudioAudio: false },
-  { code: "vi", locale: "vi-VN", guideLocale: "vi-VN", shortLabel: "VI", label: "Tiếng Việt (Vietnamese)", dir: "ltr", hasStudioAudio: false },
-  { code: "ja", locale: "ja-JP", guideLocale: "ja-JP", shortLabel: "日本語", label: "日本語 (Japanese)", dir: "ltr", hasStudioAudio: false },
-  { code: "ko", locale: "ko-KR", guideLocale: "ko-KR", shortLabel: "한국어", label: "한국어 (Korean)", dir: "ltr", hasStudioAudio: false }
+  { code: "en", locale: "en-GB", guideLocale: "en-GB", shortLabel: "ENG", label: "English", dir: "ltr", hasStudioAudio: true },
+  { code: "zh", locale: "zh-CN", guideLocale: "cmn-CN", shortLabel: "ZHO", label: "中文 (Chinese)", dir: "ltr", hasStudioAudio: true },
+  { code: "es", locale: "es-ES", guideLocale: "es-ES", shortLabel: "ESP", label: "Español (Spanish)", dir: "ltr", hasStudioAudio: false },
+  { code: "pt", locale: "pt-BR", guideLocale: "pt-BR", shortLabel: "POR", label: "Português (Brasil)", dir: "ltr", hasStudioAudio: false },
+  { code: "ar", locale: "ar-SA", guideLocale: "ar-XA", shortLabel: "ARA", label: "العربية (Arabic)", dir: "rtl", hasStudioAudio: true },
+  { code: "th", locale: "th-TH", guideLocale: "th-TH", shortLabel: "THA", label: "ไทย (Thai)", dir: "ltr", hasStudioAudio: true },
+  { code: "uk", locale: "uk-UA", guideLocale: "uk-UA", shortLabel: "UKR", label: "Українська (Ukrainian)", dir: "ltr", hasStudioAudio: false },
+  { code: "ru", locale: "ru-RU", guideLocale: "ru-RU", shortLabel: "RUS", label: "Русский (Russian)", dir: "ltr", hasStudioAudio: false },
+  { code: "id", locale: "id-ID", guideLocale: "id-ID", shortLabel: "IND", label: "Bahasa Indonesia", dir: "ltr", hasStudioAudio: false },
+  { code: "vi", locale: "vi-VN", guideLocale: "vi-VN", shortLabel: "VIE", label: "Tiếng Việt (Vietnamese)", dir: "ltr", hasStudioAudio: false },
+  { code: "ja", locale: "ja-JP", guideLocale: "ja-JP", shortLabel: "JPN", label: "日本語 (Japanese)", dir: "ltr", hasStudioAudio: false },
+  { code: "ko", locale: "ko-KR", guideLocale: "ko-KR", shortLabel: "KOR", label: "한국어 (Korean)", dir: "ltr", hasStudioAudio: false }
 ];
 
 export const STUDIO_AUDIO_LANGS = new Set(["en", "th", "zh", "ar"]);
