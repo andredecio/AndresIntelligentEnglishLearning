@@ -9,8 +9,8 @@ import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebas
 import { soundEngine } from "../soundEngine.js?v=perf12";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
-import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab37";
-import { createGameRenderers } from "./tabsGames.js?v=vocab36";
+import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab38";
+import { createGameRenderers } from "./tabsGames.js?v=vocab37";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide18";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc3";
@@ -446,6 +446,7 @@ function parseLessonId() {
 function hasInlineClipChecks() {
   return Boolean(
     (state.payload?.youtubeVideoId || state.payload?.lessonVideoUrl) &&
+    state.payload?.captionGrounded !== false &&
     Array.isArray(state.payload?.videoClips) &&
     state.payload.videoClips.length > 0
   );

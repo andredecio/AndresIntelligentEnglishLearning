@@ -51,6 +51,7 @@ test("YT-3: snapVideoClipsToTranscriptBoundaries recovers from multi-second time
 
   assert.equal(snapped[0].startSec, 14.2);
   assert.equal(snapped[0].snappedToSentence, true);
+  assert.equal(snapped[0].captionGrounded, true);
   assert.ok(Array.isArray(snapped[0].timedLines) && snapped[0].timedLines.length >= 2);
   assert.equal(snapped[0].timedLines[0].s, 14.2);
 });

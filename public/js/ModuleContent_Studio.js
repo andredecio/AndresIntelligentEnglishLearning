@@ -26,7 +26,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
-import { LessonBuilderModal } from "./LessonBuilderModal.js?v=wallet27";
+import { LessonBuilderModal } from "./LessonBuilderModal.js?v=wallet28";
 import { soundEngine } from "./soundEngine.js?v=perf7";
 import { ensureFxRatesLoaded, formatMoneyFromUsd, setDisplayCurrencyLocal } from "./currencyHelper.js?v=wallet1";
 import { WalletModal } from "./WalletModal.js?v=wallet4";

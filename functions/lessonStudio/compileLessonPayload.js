@@ -588,6 +588,11 @@ export const compileLessonPayload = regionalFunctions
     const transcriptSegments = Array.isArray(data?.transcriptSegments)
       ? data.transcriptSegments
       : (Array.isArray(parentData?.transcriptSegments) ? parentData.transcriptSegments : []);
+    const captionGrounded = typeof data?.captionGrounded === "boolean"
+      ? data.captionGrounded
+      : (typeof parentData?.captionGrounded === "boolean"
+          ? parentData.captionGrounded
+          : videoClips.some((c) => Boolean(c?.captionGrounded)));
     const paragraphs = Array.isArray(data?.paragraphs) && data.paragraphs.length
       ? data.paragraphs.map((p) => String(p).trim()).filter(Boolean)
       : String(data?.mainText || parentData?.Main_Text || "")
@@ -843,6 +848,7 @@ Return STRICT JSON with these exact keys:
             lessonImageUrl,
             videoClips,
             transcriptSegments,
+            captionGrounded,
             Main_Text: paragraphs,
             vocabulary: enrichedVocab,
             enabledTabs: effectiveEnabledTabs,
@@ -898,6 +904,7 @@ Return STRICT JSON with these exact keys:
         lessonImageUrl,
         videoClips,
         transcriptSegments,
+        captionGrounded,
         Main_Text: mainText,
         vocabularyWords: words,
         enabledTabs: effectiveEnabledTabs,

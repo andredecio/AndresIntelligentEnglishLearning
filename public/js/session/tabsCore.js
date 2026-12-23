@@ -62,7 +62,9 @@ export function createCoreRenderers(ctx) {
   const paragraphs = Array.isArray(payload.Main_Text)
     ? payload.Main_Text
     : String(payload.Main_Text || "").split(/\n{2,}/).filter(Boolean);
-  const videoClips = Array.isArray(payload.videoClips) ? payload.videoClips : [];
+  const videoClips = (Array.isArray(payload.videoClips) && payload.captionGrounded !== false)
+    ? payload.videoClips
+    : [];
 
   return {
     // -------------------------------------------------------------------------
@@ -789,7 +791,7 @@ export function createCoreRenderers(ctx) {
       const hasVideo = Boolean(ytId || localVideoUrl);
       const transcriptSegments = Array.isArray(payload.transcriptSegments) ? payload.transcriptSegments : [];
 
-      // Map inline comprehension checks to EVERY clip (1..N): use existing payload.comprehensionItems first,
+      // Map inline comprehension checks to EVERY caption-grounded clip (1..N): use existing payload.comprehensionItems first,
       // and for legacy 4-question video lessons, synthesize a clean $0.00 clip check for any uncovered clip!
       const rawCompItems = Array.isArray(payload.comprehensionItems) ? payload.comprehensionItems : [];
       const clipQuestionsByClipId = new Map();

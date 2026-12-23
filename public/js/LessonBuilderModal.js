@@ -401,6 +401,9 @@ export class LessonBuilderModal {
       lessonImageUrl: cloneSource?.lessonImageUrl || null,
       videoClips: cloneSource?.videoClips || [],
       transcriptSegments: cloneSource?.transcriptSegments || [],
+      captionGrounded: cloneSource?.captionGrounded ?? null,
+      captionsMissing: false,
+      captionNotice: "",
       selectedFile: null,
       selectedFileKind: "",
       selectedFileLabel: "",
@@ -635,7 +638,9 @@ export class LessonBuilderModal {
     if (this.state.mainText) {
       const sm = this.state.sourceMode;
       const label =
-        sm === "youtube" ? `YouTube (${this.state.videoClips.length} clips)` :
+        sm === "youtube"
+          ? (this.state.videoClips.length ? `YouTube (${this.state.videoClips.length} synced clips)` : "YouTube (Full Video · No [CC])")
+          :
         sm === "local_video" ? `Video (${this.state.videoClips.length} clips)` :
         sm === "genie_web_refresh" ? "Genie · Latest Web" :
         sm === "google_slides" ? "Google Slides Deck" :
@@ -1157,6 +1162,9 @@ export class LessonBuilderModal {
     s.paragraphs = data.paragraphs || [];
     s.videoClips = data.videoClips || [];
     s.transcriptSegments = data.transcriptSegments || [];
+    s.captionGrounded = typeof data.captionGrounded === "boolean" ? data.captionGrounded : (s.videoClips.some((c) => c?.captionGrounded) || null);
+    s.captionsMissing = Boolean(data.captionsMissing);
+    s.captionNotice = String(data.captionNotice || "");
     s.youtubeVideoId = data.youtubeVideoId || null;
     s.lessonImageUrl = data.lessonImageUrl || null;
     s.lessonVideoUrl = data.lessonVideoUrl || null;
@@ -1790,6 +1798,13 @@ export class LessonBuilderModal {
         <div style="margin-top:14px; display:flex; justify-content:center; gap:10px;">
           <button id="lbmConfirmVocabBtn" type="button" class="lbm-primary-btn">Lock ${s.inspectedVocab.length || currentCount} Words &amp; Review →</button>
         </div>
+        ${s.captionNotice ? `
+          <div style="margin-top:12px; padding:10px 14px; border-radius:14px; background:rgba(245,158,11,0.12); border:1px solid rgba(251,191,36,0.38); color:#fde68a; font-size:0.78rem; line-height:1.45; text-align:left;">
+            <div style="font-weight:600; margin-bottom:4px;">ℹ No YouTube Captions ([CC] Off)</div>
+            <div>${this._esc(s.captionNotice)}</div>
+            <button id="lbmTryAnotherYtBtn" type="button" style="margin-top:8px; background:rgba(251,191,36,0.18); border:1px solid rgba(251,191,36,0.45); color:#fef3c7; border-radius:999px; padding:4px 12px; font-size:0.75rem; font-weight:600; cursor:pointer;">← Try a [CC]-Enabled YouTube Video</button>
+          </div>
+        ` : ""}
         <div class="lbm-error-msg">${this._esc(s.errorMsg)}</div>
       </div>
     `;
@@ -1818,6 +1833,15 @@ export class LessonBuilderModal {
       soundEngine.playTap();
       this._goToVocabStep(list);
     };
+
+    body.querySelector("#lbmTryAnotherYtBtn")?.addEventListener("click", () => {
+      soundEngine.playTap();
+      s.step = 4;
+      s.sourceMode = "url";
+      s.captionsMissing = false;
+      s.captionNotice = "";
+      this._render();
+    });
 
     body.querySelector("#lbmConfirmVocabBtn").onclick = async () => {
       const typed = parseInputWords();
@@ -1978,6 +2002,7 @@ export class LessonBuilderModal {
           teacherBlueprint: s.teacherBlueprint,
           videoClips: s.videoClips,
           transcriptSegments: s.transcriptSegments || [],
+          captionGrounded: s.captionGrounded,
           paragraphs: s.paragraphs,
           mainText: s.mainText,
           vocabularyWords: s.inspectedVocab.length ? s.inspectedVocab.map((v) => v.word) : s.customVocabInput.split(/[\s,;]+/).filter(Boolean).slice(0, 15),

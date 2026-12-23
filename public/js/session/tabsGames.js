@@ -5,7 +5,7 @@
 
 import { soundEngine } from "../soundEngine.js?v=perf12";
 import { seededShuffle, hashSeed } from "./roomSync.js";
-import { esc } from "./tabsCore.js?v=vocab37";
+import { esc } from "./tabsCore.js?v=vocab38";
 import { functions, storage } from "../../firebase-services.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { ref, uploadBytes } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";

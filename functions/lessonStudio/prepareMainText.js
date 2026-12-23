@@ -202,7 +202,8 @@ export function snapVideoClipsToTranscriptBoundaries(clips, segments) {
       label: `Clip ${clip.id} · ${formatSecLabel(Math.floor(snappedStart))}–${formatSecLabel(Math.ceil(snappedEnd))}`,
       transcript: timedLines.map((l) => l.t).join(" ") || clip.transcript,
       timedLines,
-      snappedToSentence: true
+      snappedToSentence: true,
+      captionGrounded: true
     };
   });
 }
@@ -673,24 +674,17 @@ ${commonOutputSpec}`;
             temperature: 0.2
           });
         } else {
-          // Tier 2: Direct Vertex AI Gemini 2.5 Flash native YouTube video + audio understanding (uncaptioned videos)
-          const multimodalOutputSpec = `Return STRICT JSON:
+          // Tier 2: Uncaptioned YouTube video ([CC] off). Gemini multimodal video sampling drifts by ±20-45s on
+          // uncaptioned videos, so we NEVER fabricate timed clips or Live Synced Transcripts — instead we build
+          // clean full-video reading paragraphs + curriculum bricks and inform the teacher honestly.
+          const uncaptionedBrickInstruction = materialFirst
+            ? `Infer the ideal CEFR level (A0..C2), concise ESL Theme, concise ESL Learning Point, learningPointProfile, and 6 lowercase single-word target vocabulary words that appear verbatim in the 4 reading paragraphs.`
+            : brickInstruction;
+
+          const uncaptionedOutputSpec = `Return STRICT JSON:
 {
   "titleSuggestion": string,
-  "paragraphs": [string, string, string, string],
-  "videoClips": [
-    {
-      "id": 1,
-      "startSec": number,
-      "endSec": number,
-      "title": string (3-6 words),
-      "transcript": string (exact spoken excerpt for this clip),
-      "timedLines": [
-        { "s": number (exact start second heard in THIS audio), "e": number (exact end second), "t": string (exact spoken line) }
-      ],
-      "paraIdx": number (0..3)
-    }
-  ]${materialFirst ? `,
+  "paragraphs": [string, string, string, string]${materialFirst ? `,
   "inferredCefr": "A0"|"A1"|"A2"|"B1"|"B2"|"C1"|"C2",
   "inferredTheme": string,
   "inferredLearningPoint": string,
@@ -698,17 +692,14 @@ ${commonOutputSpec}`;
   "suggestedVocab": [string, string, string, string, string, string]` : ""}
 }`;
 
-          const videoPrompt = `You are an expert ESL video-lesson designer. Listen carefully to the ACTUAL audio track of this specific YouTube upload from 0:00 to the end.
+          const videoPrompt = `You are an expert ESL video-lesson designer. Watch and listen carefully to this public YouTube video.
 Video Title: "${videoTitle}"
-${brickInstruction}
+${uncaptionedBrickInstruction}
 ${PLAIN_PROSE_RULE}
 
-Select up to 6 distinct, pedagogically rich short video clips (each 10–25 seconds long, non-overlapping, ordered chronologically in seconds) that best illustrate the theme and learning point.
-${durationGuardRule}
-STRICT AUDIO-CLOCK GROUNDING (CRITICAL): Transcribe ONLY the exact words spoken at those exact timestamps in THIS video upload. NEVER quote dialogue or timestamps from memory or from a longer/different upload of the same show, sketch, or movie! For every clip, populate "timedLines" with each spoken sentence/turn and its exact start/end seconds heard on the video clock, and set clip startSec/endSec to match timedLines[0].s through timedLines[last].e + 1s at a natural pause — NEVER cut off the opening word or mid-sentence.
-Also compile 4 clean plain-text ESL reading paragraphs (~180-250 words total) capturing the key moments/story of the video, mapping each clip to its corresponding paragraph index (paraIdx 0..3).
+Compile 4 clean plain-text ESL reading paragraphs (~180-250 words total) capturing the key dialogue, ideas, and story of this video so students can watch the full video alongside the reading text and complete comprehension & practice activities.
 
-${multimodalOutputSpec}`;
+${uncaptionedOutputSpec}`;
 
           aiRes = await generateMultimodalJson({
             model: GEMINI_MODELS.FLASH,
@@ -716,9 +707,9 @@ ${multimodalOutputSpec}`;
               { fileData: { fileUri: canonicalWatchUrl, mimeType: "video/mp4" } },
               { text: videoPrompt }
             ],
-            thinkingBudget: 1024,
-            maxOutputTokens: 6144,
-            temperature: 0.15
+            thinkingBudget: 0,
+            maxOutputTokens: 2400,
+            temperature: 0.25
           });
         }
 
@@ -727,17 +718,22 @@ ${multimodalOutputSpec}`;
         });
 
         const paragraphs = (aiRes.data?.paragraphs || []).map((p) => String(p).trim()).filter(Boolean);
-        const baseClips = sanitizeVideoClips(aiRes.data?.videoClips, paragraphs.length, videoDurationSec);
+        const baseClips = hasTranscript
+          ? sanitizeVideoClips(aiRes.data?.videoClips, paragraphs.length, videoDurationSec)
+          : [];
         const videoClips = hasTranscript
           ? snapVideoClipsToTranscriptBoundaries(baseClips, yt.segments)
-          : baseClips;
+          : [];
         const transcriptSegments = hasTranscript
           ? yt.segments.slice(0, 600).map((seg) => ({
               s: Number(Number(seg.startSec || 0).toFixed(1)),
               e: Number(Number(seg.endSec || Number(seg.startSec || 0) + 2.5).toFixed(1)),
               t: String(seg.text || "").replace(/\s+/g, " ").trim()
             })).filter((x) => x.t.length > 0)
-          : videoClips.flatMap((c) => Array.isArray(c.timedLines) ? c.timedLines : []);
+          : [];
+        const captionNotice = hasTranscript
+          ? ""
+          : "This YouTube upload has no closed captions ([CC] is off), so timed Start/Stop clips and Live Synced Transcript aren't available. You can continue with full-video playback + reading & comprehension, or go back and choose a [CC]-enabled YouTube video for Live Synced Clips.";
 
         const inferredBricks = materialFirst
           ? {
@@ -760,6 +756,9 @@ ${multimodalOutputSpec}`;
           mainText: paragraphs.join("\n\n"),
           videoClips,
           transcriptSegments,
+          captionGrounded: hasTranscript,
+          captionsMissing: !hasTranscript,
+          captionNotice,
           inferredBricks,
           citations: [{ title: videoTitle, url: canonicalWatchUrl }],
           billing
