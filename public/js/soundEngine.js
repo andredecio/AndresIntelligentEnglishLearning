@@ -1004,13 +1004,18 @@ class StudioSoundEngine {
       utter.volume = 0.95;
       this._activeUtterance = utter;
       this._duckAmbient(true);
-      const finish = () => {
-        if (this._activeUtterance === utter) this._activeUtterance = null;
+      const finish = (cancelled = false) => {
+        const wasCurrent = this._activeUtterance === utter;
+        if (wasCurrent) this._activeUtterance = null;
         this._duckAmbient(false);
-        if (onEnd) onEnd();
+        if (!cancelled && wasCurrent && onEnd) onEnd();
       };
-      utter.onend = finish;
-      utter.onerror = finish;
+      utter.onend = () => finish(false);
+      utter.onerror = (ev) => {
+        const errCode = String(ev?.error || "").toLowerCase();
+        const wasCancelled = errCode === "interrupted" || errCode === "canceled" || this._activeUtterance !== utter;
+        finish(wasCancelled);
+      };
       const fire = () => {
         try {
           if (window.speechSynthesis.paused) window.speechSynthesis.resume();

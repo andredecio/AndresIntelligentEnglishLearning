@@ -10,7 +10,7 @@
 
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { functions, signInWithGoogle } from "../../firebase-services.js";
-import { soundEngine } from "../soundEngine.js?v=perf11";
+import { soundEngine } from "../soundEngine.js?v=perf12";
 import {
   STUDENT_TAB_PACKS,
   STUDENT_FAQ_PACKS,

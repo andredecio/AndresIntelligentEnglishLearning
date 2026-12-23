@@ -6,12 +6,12 @@
 import { auth, functions, signInWithGoogle, signOutCurrentUser } from "../../firebase-services.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
-import { soundEngine } from "../soundEngine.js?v=perf11";
+import { soundEngine } from "../soundEngine.js?v=perf12";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
-import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab35";
-import { createGameRenderers } from "./tabsGames.js?v=vocab33";
-import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide17";
+import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab37";
+import { createGameRenderers } from "./tabsGames.js?v=vocab36";
+import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide18";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc3";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
@@ -297,9 +297,11 @@ const STAGE_META = [
 
 const DISCOVER_REQUIRED_TABS = new Set(["a_form", "b_meaning", "transform"]);
 
+// Stage 3 Practice & Games (excluding optional Vocabulary n_flashcards) + opt-in Voice Quiz
 const SCORABLE_TABS = new Set([
   "c_prac_form",
   "d_prac_meaning",
+  "f_listening",
   "g_comp",
   "h_quiz",
   "i_gap_sent",
@@ -340,6 +342,7 @@ const state = {
   maxUnlockedIdx: 0,
   visited: new Set(),
   discoverCompleted: new Set(),
+  completedTabs: new Set(),
   tabRenderToken: 0,
   postCompleteTimer: null,
   cleanupFn: null,
@@ -373,6 +376,7 @@ function saveProgressToSessionStorage() {
       activeTabId: state.activeTabId,
       visited: [...state.visited],
       discoverCompleted: [...state.discoverCompleted],
+      completedTabs: [...state.completedTabs],
       sequentialMoves: state.sequentialMoves,
       outOfOrderMoves: state.outOfOrderMoves,
       sequentialConformityPct: state.sequentialConformityPct,
@@ -395,6 +399,8 @@ function restoreProgressFromSessionStorage(lessonId) {
     if (!saved || typeof saved !== "object") return null;
     if (Array.isArray(saved.visited)) state.visited = new Set(saved.visited);
     if (Array.isArray(saved.discoverCompleted)) state.discoverCompleted = new Set(saved.discoverCompleted);
+    if (Array.isArray(saved.completedTabs)) state.completedTabs = new Set(saved.completedTabs);
+    for (const tid of state.discoverCompleted) state.completedTabs.add(tid);
     if (Number.isFinite(saved.sequentialMoves)) state.sequentialMoves = saved.sequentialMoves;
     if (Number.isFinite(saved.outOfOrderMoves)) state.outOfOrderMoves = saved.outOfOrderMoves;
     if (Number.isFinite(saved.sequentialConformityPct)) state.sequentialConformityPct = saved.sequentialConformityPct;
@@ -439,11 +445,28 @@ function parseLessonId() {
 
 function hasInlineClipChecks() {
   return Boolean(
+    (state.payload?.youtubeVideoId || state.payload?.lessonVideoUrl) &&
     Array.isArray(state.payload?.videoClips) &&
-    state.payload.videoClips.length > 0 &&
-    Array.isArray(state.payload?.comprehensionItems) &&
-    state.payload.comprehensionItems.length > 0
+    state.payload.videoClips.length > 0
   );
+}
+
+function getTabSolvedCount(tabId) {
+  let count = 0;
+  for (const [key, entry] of state.itemAttempts.entries()) {
+    if (String(key).split(":")[0] === tabId && entry?.solved) count++;
+  }
+  return count;
+}
+
+function isTabCompleted(tabId) {
+  if (!tabId || tabId === "n_flashcards" || tabId === "first") return false;
+  if (state.completedTabs.has(tabId)) return true;
+  if (DISCOVER_REQUIRED_TABS.has(tabId)) return state.discoverCompleted.has(tabId);
+  if (tabId === "f_listening" || tabId === "e_reading") return false;
+  const expected = state.tabExpectedTotals.get(tabId) || 0;
+  if (expected > 0 && getTabSolvedCount(tabId) >= expected) return true;
+  return false;
 }
 
 function computeCompletionStats() {
@@ -455,40 +478,16 @@ function computeCompletionStats() {
   if (totalCount === 0) {
     return { doneCount: 0, totalCount: 0, completedPct: 100 };
   }
-  const scoredTabs = new Set();
-  const solvedCountByTab = new Map();
-  for (const [key, entry] of state.itemAttempts.entries()) {
-    const tabId = String(key).split(":")[0];
-    if (!SCORABLE_TABS.has(tabId) && !(inlineClipsActive && tabId === "e_reading")) continue;
-    if (entry?.solved) solvedCountByTab.set(tabId, (solvedCountByTab.get(tabId) || 0) + 1);
-  }
-  for (const key of state.scores.keys()) {
-    const tabId = String(key).split(":")[0];
-    if (!SCORABLE_TABS.has(tabId) && !(inlineClipsActive && tabId === "e_reading")) continue;
-    // Wait until all words in Splash Cipher or all inline Clip Checks are completed
-    if (tabId === "r_cipher" || tabId === "e_reading") {
-      const expected = state.tabExpectedTotals.get(tabId) || 1;
-      if ((solvedCountByTab.get(tabId) || 0) >= expected) scoredTabs.add(tabId);
-    } else {
-      scoredTabs.add(tabId);
-    }
-  }
+
   let doneCount = 0;
   let partialUnits = 0;
   for (const t of requiredEnabled) {
-    if (DISCOVER_REQUIRED_TABS.has(t.id)) {
-      if (state.discoverCompleted.has(t.id)) {
-        doneCount++;
-        partialUnits += 1;
-      }
-      continue;
-    }
-    if (scoredTabs.has(t.id)) {
+    if (isTabCompleted(t.id)) {
       doneCount++;
       partialUnits += 1;
-    } else if (t.id === "r_cipher" || t.id === "e_reading") {
-      const expected = state.tabExpectedTotals.get(t.id) || 1;
-      const solved = solvedCountByTab.get(t.id) || 0;
+    } else if (!DISCOVER_REQUIRED_TABS.has(t.id) && t.id !== "f_listening") {
+      const expected = state.tabExpectedTotals.get(t.id) || 0;
+      const solved = getTabSolvedCount(t.id);
       if (solved > 0 && expected > 1) {
         partialUnits += Math.min(0.95, solved / expected);
       }
@@ -500,22 +499,47 @@ function computeCompletionStats() {
   return { doneCount, totalCount, completedPct };
 }
 
-function markDiscoverCompleted(tabId) {
-  if (!DISCOVER_REQUIRED_TABS.has(tabId)) return;
-  if (state.discoverCompleted.has(tabId)) return;
-  state.discoverCompleted.add(tabId);
+function markActivityCompleted(tabId, { celebrate = false, replayAfterBoom = false, onReplay = null } = {}) {
+  if (!tabId) return;
+  const newlyCompleted = !state.completedTabs.has(tabId);
+  state.completedTabs.add(tabId);
+  if (DISCOVER_REQUIRED_TABS.has(tabId)) {
+    state.discoverCompleted.add(tabId);
+  }
   saveProgressToSessionStorage();
   updateSubmitButtonUi();
-  sendCheckpoint();
-  const { completedPct } = computeCompletionStats();
-  if (completedPct >= 100 && !state.officialScoreLocked && !state.submittingGrade && state.studentUser && state.isRosterLesson) {
-    submitScoreToClassroom({ autoSubmitted: true });
+  if (state.activeTabs?.length) renderNavigation();
+  if (newlyCompleted) {
+    sendCheckpoint();
+    const { completedPct } = computeCompletionStats();
+    if (
+      completedPct >= 100 &&
+      !state.officialScoreLocked &&
+      !state.submittingGrade &&
+      state.studentUser &&
+      (state.classroomToken || state.isRosterLesson)
+    ) {
+      submitScoreToClassroom({ autoSubmitted: true });
+    }
   }
+  if (replayAfterBoom) {
+    finishExerciseWithReplay(onReplay);
+  } else if (celebrate) {
+    celebrateActivityComplete();
+  }
+}
+
+function markDiscoverCompleted(tabId) {
+  if (!DISCOVER_REQUIRED_TABS.has(tabId)) return;
+  markActivityCompleted(tabId, { celebrate: true });
 }
 
 function finishExerciseWithReplay(onReplay = null) {
   const token = state.tabRenderToken;
   const replayTabId = state.activeTabId;
+  if (replayTabId) {
+    markActivityCompleted(replayTabId, { celebrate: false, replayAfterBoom: false });
+  }
   if (state.postCompleteTimer) {
     clearTimeout(state.postCompleteTimer);
     state.postCompleteTimer = null;
@@ -624,8 +648,12 @@ function recordScore(tabId, itemIdx, isCorrect, totalItems, explicitPct = null, 
 
   state.itemAttempts.set(key, entry);
   state.scores.set(key, entry.score);
+  if (tabId !== "e_reading" && Number.isFinite(expectedTotal) && expectedTotal > 0 && getTabSolvedCount(tabId) >= expectedTotal) {
+    state.completedTabs.add(tabId);
+  }
   saveProgressToSessionStorage();
   updateSubmitButtonUi();
+  if (state.completedTabs.has(tabId) && state.activeTabs?.length) renderNavigation();
 
   const { doneCount, totalCount } = computeCompletionStats();
   if (
@@ -1829,9 +1857,10 @@ function renderNavigation() {
     subBar.className = `flex items-center gap-2 overflow-x-auto py-0.5 ${stageTabs.length <= 5 ? "justify-center" : "justify-start"}`;
     subBar.innerHTML = stageTabs.map((t) => {
       const locked = !isTabUnlocked(t.id);
+      const completed = !locked && isTabCompleted(t.id);
       return `
-      <button type="button" dir="auto" data-tab="${t.id}" data-stage="${activeTab.stage}" class="subtab-btn inline-flex items-center justify-center text-center shrink-0 px-4 py-2 rounded-full text-xs font-semibold ${t.id === activeTab.id ? "active" : ""} ${locked ? "opacity-50" : ""}">
-        ${locked ? '<span class="mr-1">🔒</span>' : state.visited.has(t.id) ? '<span class="text-emerald-300 mr-1.5">•</span>' : ""}${esc(ui.tabs?.[t.id] || t.label)}
+      <button type="button" dir="auto" data-tab="${t.id}" data-stage="${activeTab.stage}" class="subtab-btn inline-flex items-center justify-center text-center shrink-0 px-4 py-2 rounded-full text-xs font-semibold ${t.id === activeTab.id ? "active" : ""} ${completed ? "completed" : ""} ${locked ? "opacity-50" : ""}">
+        ${locked ? '<span class="mr-1">🔒</span>' : completed ? '<span class="text-emerald-300/90 mr-1.5 font-bold">✓</span>' : state.visited.has(t.id) ? '<span class="text-emerald-300 mr-1.5">•</span>' : ""}${esc(ui.tabs?.[t.id] || t.label)}
       </button>
     `;
     }).join("");
@@ -2251,6 +2280,7 @@ async function boot() {
       refreshNav: () => renderNavigation(),
       celebrateActivityComplete,
       markDiscoverCompleted,
+      markActivityCompleted,
       finishExerciseWithReplay,
       getRoomSeed: (salt) => (state.roomCode ? `${state.lessonId}_${state.roomCode}_${salt}` : null),
       getStudentUser: () => state.studentUser,

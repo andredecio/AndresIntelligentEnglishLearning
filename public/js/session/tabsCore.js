@@ -1,7 +1,7 @@
 // public/js/session/tabsCore.js
 // Stage 1 (Evocation), Stage 2 (Adaptive Intake), and Stage 3A (Structured Practice, Reading+6-Clips, Listening, Quizzes)
 
-import { soundEngine } from "../soundEngine.js?v=perf11";
+import { soundEngine } from "../soundEngine.js?v=perf12";
 import { pickWelcomeStudioClip } from "./welcomeStudioManifest.js?v=studio1";
 
 export function esc(str) {
@@ -57,7 +57,7 @@ export function highlightVocabClientSide(text, vocabList) {
 }
 
 export function createCoreRenderers(ctx) {
-  const { payload, stageEl, bgFx, recordScore, registerCleanup, registerNavInterceptor, refreshNav, celebrateActivityComplete, markDiscoverCompleted, finishExerciseWithReplay } = ctx;
+  const { payload, stageEl, bgFx, recordScore, registerCleanup, registerNavInterceptor, refreshNav, celebrateActivityComplete, markDiscoverCompleted, markActivityCompleted, finishExerciseWithReplay } = ctx;
   const vocab = Array.isArray(payload.vocabulary) ? payload.vocabulary : [];
   const paragraphs = Array.isArray(payload.Main_Text)
     ? payload.Main_Text
@@ -371,6 +371,8 @@ export function createCoreRenderers(ctx) {
         ? formSec.views
         : [{ key: "base", label: "Core Pattern", formula: payload.learningPointName || "Structure", chips: [{ text: "Subject", role: "Actor" }, { text: "Verb", role: "Action" }], examples: [] }];
       let activeIdx = 0;
+      const listenedViews = new Set();
+      let formCompleted = false;
       const chipPalettes = [
         "bg-sky-500/20 border-sky-400/55 text-sky-100",
         "bg-violet-500/25 border-violet-400/60 text-violet-100",
@@ -379,19 +381,32 @@ export function createCoreRenderers(ctx) {
         "bg-amber-400/15 border-amber-300/45 text-amber-100"
       ];
 
+      const markFormViewHeard = () => {
+        listenedViews.add(activeIdx);
+        draw();
+        if (!formCompleted && listenedViews.size >= views.length) {
+          formCompleted = true;
+          markActivityCompleted?.("a_form", { celebrate: true });
+        }
+      };
+
       const draw = () => {
         const cur = views[activeIdx] || views[0];
         const isPhonology = profile === "pronunciation_phonology" && Array.isArray(cur.examples) && cur.examples.length > 0;
+        const curHeard = listenedViews.has(activeIdx);
         stageEl.innerHTML = `
           <div class="glide-in max-w-4xl mx-auto space-y-4 text-center">
             <div class="text-xs text-slate-300 text-center">${esc(payload.learningPointName)}</div>
 
             <div class="flex flex-wrap justify-center gap-2.5">
-              ${views.map((v, i) => `
-                <button type="button" data-vidx="${i}" class="px-4 py-2 rounded-full text-xs font-bold border text-center transition ${i === activeIdx ? "bg-gradient-to-r from-teal-300 to-sky-400 text-slate-950 border-teal-200" : "glass-pill text-slate-200"}">
-                  ${esc(v.label || v.key)}
+              ${views.map((v, i) => {
+                const heard = listenedViews.has(i);
+                return `
+                <button type="button" data-vidx="${i}" class="px-4 py-2 rounded-full text-xs font-bold border text-center transition ${i === activeIdx ? "bg-gradient-to-r from-teal-300 to-sky-400 text-slate-950 border-teal-200" : heard ? "bg-slate-700/45 border-slate-500/50 text-slate-300" : "glass-pill text-slate-200"}">
+                  ${heard ? "✓ " : ""}${esc(v.label || v.key)}
                 </button>
-              `).join("")}
+              `;
+              }).join("")}
             </div>
 
             <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5" dir="ltr">
@@ -419,7 +434,7 @@ export function createCoreRenderers(ctx) {
               `}
 
               <div class="pt-4 border-t border-white/10 flex justify-center">
-                <button id="speakFormBtn" type="button" class="glass-pill px-4 py-1.5 rounded-full text-xs font-semibold text-sky-200">🔊 Hear Natural British Audio</button>
+                <button id="speakFormBtn" type="button" class="glass-pill px-4 py-1.5 rounded-full text-xs font-semibold ${curHeard ? "text-emerald-200 border-emerald-400/50" : "text-sky-200"}">${curHeard ? "✓ Heard · Replay British Audio" : "🔊 Hear Natural British Audio"}</button>
               </div>
             </div>
           </div>
@@ -428,13 +443,13 @@ export function createCoreRenderers(ctx) {
           b.onclick = () => { activeIdx = Number(b.dataset.vidx); soundEngine.ensureContext(); soundEngine.playCorrect(1); bgFx.sparkle("#2dd4bf"); draw(); refreshNav?.(); };
         });
         stageEl.querySelectorAll("[data-speak-word]").forEach((b) => {
-          b.onclick = () => { soundEngine.ensureContext(); soundEngine.speak(b.dataset.speakWord); markDiscoverCompleted?.("a_form"); };
+          b.onclick = () => { soundEngine.ensureContext(); soundEngine.speak(b.dataset.speakWord); markFormViewHeard(); };
         });
         document.getElementById("speakFormBtn").onclick = () => {
           soundEngine.ensureContext();
           const phrase = isPhonology ? cur.examples.map((e) => e.word).join(". ") : (cur.chips || []).map((c) => c.text).join(" ");
           soundEngine.speak(phrase);
-          markDiscoverCompleted?.("a_form");
+          markFormViewHeard();
         };
       };
       if (views.length > 1 && registerNavInterceptor) {
@@ -485,12 +500,15 @@ export function createCoreRenderers(ctx) {
         { tag: "Formal", cls: "border-amber-400/40 text-amber-200", text: findReg(/^\s*(formal|polite)\b/i, 2) }
       ];
 
+      const playedStops = new Set();
+      let meaningCompleted = false;
+
       stageEl.innerHTML = `
         <div class="glide-in max-w-4xl mx-auto space-y-4 text-center">
           <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3.5">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <h2 class="text-sm sm:text-base font-bold text-teal-300 uppercase tracking-wider">When &amp; How We Use It · Tap Any Statement to Hear</h2>
-              <span class="text-xs text-slate-400">British Audio</span>
+              <span id="meaningPlayedCount" class="text-xs text-slate-400">0 / ${stops.length} heard</span>
             </div>
             <div class="grid grid-cols-1 gap-3 text-left">
               ${stops.map((s, i) => `
@@ -503,7 +521,7 @@ export function createCoreRenderers(ctx) {
                     <p class="text-lg sm:text-xl font-bold text-white leading-snug pt-1" dir="ltr">${highlightVocabClientSide(s.sentence || "", vocab)}</p>
                     ${s.note ? `<p class="text-xs sm:text-sm text-slate-300">${esc(s.note)}</p>` : ""}
                   </div>
-                  <button type="button" data-meaning-play="${esc(s.sentence || "")}" class="glass-pill px-3.5 py-2 rounded-full text-xs font-bold text-teal-100 shrink-0 cursor-pointer" aria-label="Play British audio">🔊 Play</button>
+                  <button type="button" data-meaning-idx="${i}" data-meaning-play="${esc(s.sentence || "")}" class="glass-pill px-3.5 py-2 rounded-full text-xs font-bold text-teal-100 shrink-0 cursor-pointer" aria-label="Play British audio">🔊 Play</button>
                 </div>
               `).join("")}
             </div>
@@ -531,7 +549,17 @@ export function createCoreRenderers(ctx) {
           soundEngine.ensureContext();
           soundEngine.playTap();
           soundEngine.speak(btn.dataset.meaningPlay || "");
-          markDiscoverCompleted?.("b_meaning");
+          if (btn.dataset.meaningIdx !== undefined) {
+            playedStops.add(Number(btn.dataset.meaningIdx));
+            btn.classList.add("border-emerald-400/60", "text-emerald-200");
+            btn.textContent = "✓ Played";
+            const cnt = document.getElementById("meaningPlayedCount");
+            if (cnt) cnt.textContent = `${playedStops.size} / ${stops.length} heard`;
+            if (!meaningCompleted && playedStops.size >= stops.length) {
+              meaningCompleted = true;
+              markActivityCompleted?.("b_meaning", { celebrate: true });
+            }
+          }
         };
       });
     },
@@ -679,13 +707,15 @@ export function createCoreRenderers(ctx) {
           }))
         : rawList;
       let idx = 0, morphed = false;
+      const transformedItems = new Set();
+      let transformCompleted = false;
       const draw = () => {
-        const t = list[idx % list.length];
+        const t = list[idx];
         const words = morphed ? (t.after || []) : (t.before || []);
         stageEl.innerHTML = `
           <div class="glide-in max-w-3xl mx-auto space-y-4 text-center">
             <div class="flex items-center justify-end">
-              <span class="text-xs text-slate-400">${(idx % list.length) + 1} / ${list.length}</span>
+              <span class="text-xs text-slate-400">${idx + 1} / ${list.length}${transformedItems.has(idx) ? " · ✓" : ""}</span>
             </div>
             <div class="p-4 rounded-2xl bg-sky-500/12 border border-sky-400/30 text-base sm:text-lg font-semibold text-sky-100">◈ ${esc(formatTransformCue(t.cue))}</div>
             ${isA0 && morphed ? `
@@ -699,7 +729,6 @@ export function createCoreRenderers(ctx) {
             </div>
             <div class="flex justify-center gap-3 flex-wrap">
               <button id="morphBtn" type="button" class="luminous-btn px-6 py-2.5 rounded-full text-xs sm:text-sm">${morphed ? "↺ Original" : "✦ Show Transformation"}</button>
-              <button id="nextMorphBtn" type="button" class="glass-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-200">Next →</button>
             </div>
           </div>
         `;
@@ -707,15 +736,42 @@ export function createCoreRenderers(ctx) {
           soundEngine.ensureContext();
           morphed = !morphed;
           if (morphed) {
+            transformedItems.add(idx);
+            const allTransformed = !transformCompleted && transformedItems.size >= list.length;
+            if (allTransformed) {
+              transformCompleted = true;
+              draw();
+              soundEngine.speak((t.after || []).join(" "));
+              markActivityCompleted?.("transform", { celebrate: true });
+              return;
+            }
             soundEngine.playCorrect(2);
             bgFx.sparkle("#34d399");
             soundEngine.speak((t.after || []).join(" "));
-            markDiscoverCompleted?.("transform");
           } else soundEngine.playTap();
           draw();
         };
-        document.getElementById("nextMorphBtn").onclick = () => { soundEngine.playTap(); morphed = false; idx++; draw(); };
       };
+      if (list.length > 1 && registerNavInterceptor) {
+        registerNavInterceptor({
+          canNext: () => idx < list.length - 1,
+          next: () => {
+            idx = Math.min(list.length - 1, idx + 1);
+            morphed = false;
+            soundEngine.ensureContext();
+            soundEngine.playTap();
+            draw();
+          },
+          canPrev: () => idx > 0,
+          prev: () => {
+            idx = Math.max(0, idx - 1);
+            morphed = false;
+            soundEngine.ensureContext();
+            soundEngine.playTap();
+            draw();
+          }
+        });
+      }
       draw();
     },
 
@@ -782,24 +838,79 @@ export function createCoreRenderers(ctx) {
       }
       const totalClipChecks = clipQuestionsByClipId.size;
       const solvedClipIds = new Set();
+      const visitedClipIds = new Set();
+      let readingCompleted = false;
+
+      const checkReadingClipsCompleted = () => {
+        if (readingCompleted || !hasVideo || !videoClips.length) return false;
+        const allClipsClicked = videoClips.every((c) => visitedClipIds.has(c.id));
+        const allChecksDone = totalClipChecks === 0 || solvedClipIds.size >= totalClipChecks;
+        if (allClipsClicked && allChecksDone) {
+          readingCompleted = true;
+          markActivityCompleted?.("e_reading", { celebrate: true });
+          return true;
+        }
+        return false;
+      };
+
+      const markClipVisited = (clipObj) => {
+        if (!clipObj) return;
+        const added = !visitedClipIds.has(clipObj.id);
+        visitedClipIds.add(clipObj.id);
+        if (added) checkReadingClipsCompleted();
+      };
+
+      const normalizeClipTimedLines = (rawLines) => {
+        if (!Array.isArray(rawLines) || !rawLines.length) return [];
+        const cleaned = rawLines
+          .map((l) => {
+            const s = Math.max(0, Number(l?.s || 0));
+            const t = String(l?.t || "").replace(/\s+/g, " ").trim();
+            const words = t.split(/\s+/).filter(Boolean).length;
+            const maxNaturalDur = Math.max(3.5, Math.min(12, words / 2.1 + 1.8));
+            const e = Number(Math.max(s + 0.5, Math.min(Number(l?.e || s + 2.5), s + maxNaturalDur)).toFixed(1));
+            return { s: Number(s.toFixed(1)), e, t };
+          })
+          .filter((l) => l.t.length > 0 && l.e > l.s + 0.2)
+          .sort((a, b) => a.s - b.s);
+        if (cleaned.length <= 1) return cleaned;
+        const clusters = [[cleaned[0]]];
+        for (let i = 1; i < cleaned.length; i++) {
+          const prev = clusters[clusters.length - 1][clusters[clusters.length - 1].length - 1];
+          if (cleaned[i].s - prev.e > 4.5) clusters.push([cleaned[i]]);
+          else clusters[clusters.length - 1].push(cleaned[i]);
+        }
+        clusters.sort((a, b) => b.length - a.length || a[0].s - b[0].s);
+        return clusters[0];
+      };
 
       const hasExactTiming = (clip) =>
         Boolean(clip?.snappedToSentence || (Array.isArray(clip?.timedLines) && clip.timedLines.length > 0));
       const getClipPreRoll = (clip) => (hasExactTiming(clip) ? 0.4 : 2.0);
       const getEffectiveClipStart = (clip) => {
         if (!clip) return 0;
-        return Math.max(0, Number((Number(clip.startSec || 0) - getClipPreRoll(clip)).toFixed(1)));
+        const normLines = normalizeClipTimedLines(clip.timedLines);
+        const baseStart = normLines.length ? normLines[0].s : Number(clip.startSec || 0);
+        return Math.max(0, Number((baseStart - getClipPreRoll(clip)).toFixed(1)));
       };
 
       const getActiveClip = () => videoClips[activeClipIdx] || null;
       const getEffectiveClipEnd = (clip) => {
         if (!clip) return 0;
+        const normLines = normalizeClipTimedLines(clip.timedLines);
+        if (normLines.length) {
+          const lastEnd = normLines[normLines.length - 1].e;
+          let targetEnd = lastEnd + 0.7;
+          const nextClip = videoClips.find((o) => Number(o.startSec || 0) > normLines[0].s + 4);
+          if (nextClip && Number(nextClip.startSec) > normLines[0].s + 5) {
+            targetEnd = Math.min(targetEnd, Number(nextClip.startSec) - 0.8);
+          }
+          return Number(targetEnd.toFixed(1));
+        }
         const cStart = Math.max(0, Number(clip.startSec || 0));
         const effStart = getEffectiveClipStart(clip);
         const rawEnd = Number(clip.endSec || 0);
         if (!rawEnd) return 0;
-        // Snapped / exact-timed clips end cleanly at a sentence break (+0.6s); unsnapped legacy clips use a natural
-        // conversational duration floor (~3.1 words/sec from effective start) so dialogue finishes cleanly.
         const exact = hasExactTiming(clip);
         const cushionEnd = rawEnd + (exact ? 0.6 : 1.5);
         const transcriptWords = String(clip.transcript || "").trim().split(/\s+/).filter(Boolean).length;
@@ -821,8 +932,9 @@ export function createCoreRenderers(ctx) {
         const cStart = getEffectiveClipStart(clip);
         const rawEffEnd = getEffectiveClipEnd(clip) || Number(clip.endSec || cStart + 10);
         const cEnd = Math.max(cStart + 3.5, rawEffEnd - 0.5);
-        if (Array.isArray(clip.timedLines) && clip.timedLines.length) {
-          return clip.timedLines.map((l) => ({ s: Number(l.s), e: Number(l.e), t: String(l.t || "") }));
+        const normLines = normalizeClipTimedLines(clip.timedLines);
+        if (normLines.length) {
+          return normLines;
         }
         if (transcriptSegments.length) {
           const overlapping = transcriptSegments.filter((seg) => seg.e > cStart && seg.s < rawEffEnd + 0.8);
@@ -1006,10 +1118,13 @@ export function createCoreRenderers(ctx) {
           stripEl.innerHTML = videoClips.map((c, i) => {
             const hasQ = clipQuestionsByClipId.has(c.id);
             const qDone = solvedClipIds.has(c.id);
+            const normL = normalizeClipTimedLines(c.timedLines);
+            const dispStart = normL.length ? fmtClock(Math.floor(normL[0].s)) : c.startLabel;
+            const dispStop = normL.length ? fmtClock(Math.ceil(normL[normL.length - 1].e)) : c.stopLabel;
             return `
               <button type="button" data-cidx="${i}" class="p-2.5 rounded-2xl text-center border transition ${activeClipIdx === i ? "bg-sky-500/22 border-sky-400 text-white" : "glass-soft text-slate-300 hover:border-white/25"}">
                 <div class="text-xs font-bold ${qDone ? "text-emerald-300" : "text-sky-300"}">${qDone ? "✓ " : "▶ "}Clip ${c.id}</div>
-                <div class="text-[11px] text-slate-400">${esc(c.startLabel)}–${esc(c.stopLabel)}</div>
+                <div class="text-[11px] text-slate-400">${esc(dispStart)}–${esc(dispStop)}</div>
                 <div class="text-xs font-medium truncate mt-0.5">${esc(c.title)}</div>
                 ${hasQ && !qDone ? `<div class="text-[10px] text-amber-300/90 mt-0.5">● Clip Check</div>` : ""}
               </button>
@@ -1022,8 +1137,10 @@ export function createCoreRenderers(ctx) {
               allowPlayBeyondClip = false;
               focusOn = true;
               soundEngine.playTap();
-              renderClipSelectorAndPanels();
               const nextClip = getActiveClip();
+              markClipVisited(nextClip);
+              renderClipSelectorAndPanels();
+              refreshNav?.();
               if (nextClip) {
                 seekActivePlayerTo(getEffectiveClipStart(nextClip), { beyondClip: false });
               }
@@ -1057,10 +1174,12 @@ export function createCoreRenderers(ctx) {
           `;
           document.getElementById("replayClipBtn").onclick = () => {
             soundEngine.playTap();
+            markClipVisited(clip);
             seekActivePlayerTo(getEffectiveClipStart(clip), { beyondClip: false });
           };
           document.getElementById("continueWatchBtn").onclick = () => {
             soundEngine.playTap();
+            markClipVisited(clip);
             allowPlayBeyondClip = true;
             const statusEl = document.getElementById("clipPauseStatus");
             if (statusEl) statusEl.classList.add("hidden");
@@ -1110,11 +1229,10 @@ export function createCoreRenderers(ctx) {
                 const picked = qObj._shuffledOpts[Number(btn.dataset.clipOpt)];
                 if (picked?.isCorrect) {
                   solvedClipIds.add(clip.id);
+                  visitedClipIds.add(clip.id);
                   recordScore("e_reading", qObj._qIdx, true, totalClipChecks);
-                  const allDone = solvedClipIds.size >= totalClipChecks;
-                  if (allDone && celebrateActivityComplete) {
-                    celebrateActivityComplete();
-                  } else {
+                  const justCompleted = checkReadingClipsCompleted();
+                  if (!justCompleted) {
                     soundEngine.playCorrect(solvedClipIds.size);
                     bgFx.sparkle("#34d399");
                   }
@@ -1237,6 +1355,7 @@ export function createCoreRenderers(ctx) {
                   if (disposed) return;
                   ytReady = true;
                   if (ev.data === 1) {
+                    markClipVisited(getActiveClip());
                     try { highlightLiveTranscriptAt(Number(ytPlayer?.getCurrentTime?.() || 0)); } catch (_) {}
                     startYtPoll();
                   } else {
@@ -1314,13 +1433,12 @@ export function createCoreRenderers(ctx) {
         activeClipIdx = Math.max(0, Math.min(videoClips.length - 1, nextIdx));
         allowPlayBeyondClip = false;
         focusOn = true;
+        const nextClip = getActiveClip();
+        markClipVisited(nextClip);
         renderClipSelectorAndPanels();
         refreshNav?.();
-        if (autoPlay) {
-          const nextClip = getActiveClip();
-          if (nextClip) {
-            seekActivePlayerTo(getEffectiveClipStart(nextClip), { beyondClip: false });
-          }
+        if (autoPlay && nextClip) {
+          seekActivePlayerTo(getEffectiveClipStart(nextClip), { beyondClip: false });
         }
       };
 
@@ -1359,7 +1477,7 @@ export function createCoreRenderers(ctx) {
     // (f) LISTENING / SPEAKING — COMPACT VOICE-REACTIVE WAVEFORM STUDIO
     // -------------------------------------------------------------------------
     f_listening() {
-      let speed = 0.94, playing = false, rafId = null, fallbackPhase = 0;
+      let speed = 0.94, playing = false, rafId = null, fallbackPhase = 0, manualStop = false, disposed = false, listeningCompleted = false;
       const hasMp3 = Boolean(payload.listeningAudioUrl);
       stageEl.innerHTML = `
         <div class="glide-in max-w-5xl mx-auto space-y-2.5">
@@ -1506,11 +1624,13 @@ export function createCoreRenderers(ctx) {
       document.getElementById("playAudioBtn").onclick = (e) => {
         soundEngine.ensureContext();
         if (playing) {
+          manualStop = true;
           playing = false;
           soundEngine.stopSpeech();
           e.target.textContent = "▶ Play Audio";
           stopWaveLoop();
         } else {
+          manualStop = false;
           playing = true;
           e.target.textContent = "⏹ Stop Audio";
           if (!rafId) rafId = requestAnimationFrame(drawLiveWave);
@@ -1521,6 +1641,10 @@ export function createCoreRenderers(ctx) {
               stopWaveLoop();
               const b = document.getElementById("playAudioBtn");
               if (b) b.textContent = "▶ Play Audio";
+              if (!manualStop && !disposed && !listeningCompleted) {
+                listeningCompleted = true;
+                markActivityCompleted?.("f_listening", { celebrate: true });
+              }
             }
           });
         }
@@ -1542,6 +1666,8 @@ export function createCoreRenderers(ctx) {
         soundEngine.playTap();
       };
       registerCleanup(() => {
+        disposed = true;
+        manualStop = true;
         playing = false;
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         window.removeEventListener("resize", onResize);

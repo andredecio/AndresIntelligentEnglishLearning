@@ -3,9 +3,9 @@
 // Lantern Lexicon Canvas, Constellation Wordsearch, Illuminated Crossword, Starlight Cipher)
 // & Stage 4 Expansion (Luminous Question Wheel, Opt-In AI Chat, Opt-In Acoustic Voice Quiz)
 
-import { soundEngine } from "../soundEngine.js?v=perf11";
+import { soundEngine } from "../soundEngine.js?v=perf12";
 import { seededShuffle, hashSeed } from "./roomSync.js";
-import { esc } from "./tabsCore.js?v=vocab26";
+import { esc } from "./tabsCore.js?v=vocab37";
 import { functions, storage } from "../../firebase-services.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { ref, uploadBytes } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
@@ -468,10 +468,16 @@ export function createGameRenderers(ctx) {
           soundEngine.ensureContext();
           placed = cleanTarget.map((w, i) => ({ id: i, w }));
           pool = [];
+          const isSetEnd = (idx % items.length) === items.length - 1;
           recordScore("j_unscramble", idx % items.length, false, items.length, null, { revealed: true });
           soundEngine.playTap();
           soundEngine.speak(`${cleanTarget.join(" ")}.`);
           draw();
+          if (isSetEnd && finishExerciseWithReplay) {
+            const nb = document.getElementById("unNextBtn");
+            if (nb) nb.remove();
+            finishExerciseWithReplay();
+          }
         };
         const nb = document.getElementById("unNextBtn");
         if (nb) nb.onclick = () => { soundEngine.playTap(); idx++; initItem(); draw(); };
@@ -867,10 +873,25 @@ export function createGameRenderers(ctx) {
       let foundCoords = new Set();
       let dragAnchor = null;
       let dragged = false;
+      let hintActive = false;
+      let hintTargetWord = null;
+      let hintTargetCoords = null;
+      let pendingToggleDeselect = false;
 
       const finishDrag = () => {
         if (!dragAnchor) return;
         dragAnchor = null;
+        if (pendingToggleDeselect && !dragged) {
+          pendingToggleDeselect = false;
+          selected = [];
+          hintActive = false;
+          hintTargetWord = null;
+          hintTargetCoords = null;
+          soundEngine.playTap();
+          syncHighlights();
+          return;
+        }
+        pendingToggleDeselect = false;
         if (dragged) {
           if (checkSelectedMatch()) {
             draw();
@@ -920,7 +941,12 @@ export function createGameRenderers(ctx) {
           found.add(hit.word);
           hit.coords.forEach((ck) => foundCoords.add(ck));
           selected = [];
-          recordScore("p_wordsearch", found.size - 1, true, ws.placed.length);
+          hintActive = false;
+          hintTargetWord = null;
+          hintTargetCoords = null;
+          pendingToggleDeselect = false;
+          const placedIdx = ws.placed.indexOf(hit);
+          recordScore("p_wordsearch", placedIdx >= 0 ? placedIdx : found.size - 1, true, ws.placed.length);
           if (found.size === ws.placed.length) {
             if (finishExerciseWithReplay) finishExerciseWithReplay();
             else if (celebrateActivityComplete) celebrateActivityComplete();
@@ -986,31 +1012,56 @@ export function createGameRenderers(ctx) {
             e.preventDefault();
             soundEngine.ensureContext();
             const [r, c] = b.dataset.rc.split(",").map(Number);
+            const cellKey = `${r}-${c}`;
             dragged = false;
-            // Support clicking letter-by-letter (e.g. 1st -> 2nd -> 3rd letter) OR start -> end without resetting anchor!
+            pendingToggleDeselect = false;
+
             if (selected.length >= 1) {
               const first = selected[0];
+              // Clicking or starting a drag on the single selected cell:
+              // - If it was pre-selected by Hint, keep it locked as the start anchor so BOTH dragging S->H and tapping S->K->E->T->C->H work!
+              // - Otherwise allow drag from it, and only toggle-deselect on stationary pointerup.
               if (first.r === r && first.c === c && selected.length === 1) {
-                selected = [];
-                dragAnchor = null;
-                soundEngine.playTap();
-                syncHighlights();
+                dragAnchor = { r, c };
+                if (hintActive) {
+                  hintActive = false;
+                  soundEngine.playSoftTick();
+                  syncHighlights();
+                } else {
+                  pendingToggleDeselect = true;
+                }
                 return;
               }
-              const ray = buildRayCells(first.r, first.c, r, c);
-              if (ray && ray.length >= 2) {
-                selected = ray;
-                // Keep dragAnchor locked to the first letter so slight mouse movement on click 2/3 never drops letter 1!
-                dragAnchor = { r: first.r, c: first.c };
-                soundEngine.playSoftTick();
-                if (checkSelectedMatch()) { dragAnchor = null; draw(); return; }
-                syncHighlights();
-                return;
+
+              // If Hint pre-selected a different word's start letter, don't let an unrelated click get snared by a stray ray
+              const offHintedWord = hintActive && hintTargetCoords && !hintTargetCoords.has(cellKey);
+              if (!offHintedWord) {
+                const ray = buildRayCells(first.r, first.c, r, c);
+                if (ray && ray.length >= 2) {
+                  // When already tracing 2+ letters, only extend if continuing along the same ray direction
+                  const sameRay = selected.length < 2 || (
+                    Math.sign(ray[1].r - first.r) === Math.sign(selected[1].r - first.r) &&
+                    Math.sign(ray[1].c - first.c) === Math.sign(selected[1].c - first.c)
+                  );
+                  if (sameRay) {
+                    selected = ray;
+                    hintActive = false;
+                    dragAnchor = { r: first.r, c: first.c };
+                    soundEngine.playSoftTick();
+                    if (checkSelectedMatch()) { dragAnchor = null; draw(); return; }
+                    syncHighlights();
+                    return;
+                  }
+                }
               }
             }
+
             // Start a fresh selection from this cell (never gets stuck concatenating unrelated letters!)
+            hintActive = false;
+            hintTargetWord = null;
+            hintTargetCoords = null;
             dragAnchor = { r, c };
-            selected = [{ r, c, k: `${r}-${c}`, ch: ws.grid[r][c] }];
+            selected = [{ r, c, k: cellKey, ch: ws.grid[r][c] }];
             soundEngine.playSoftTick();
             syncHighlights();
           };
@@ -1048,6 +1099,11 @@ export function createGameRenderers(ctx) {
           const startKey = remaining.coords[0];
           const [r, c] = startKey.split("-").map(Number);
           selected = [{ r, c, k: startKey, ch: ws.grid[r][c] }];
+          hintActive = true;
+          hintTargetWord = remaining.word;
+          hintTargetCoords = new Set(remaining.coords);
+          dragAnchor = null;
+          pendingToggleDeselect = false;
           soundEngine.playTap();
           syncHighlights();
           const el = stageEl.querySelector(`[data-k="${startKey}"]`);
@@ -1098,7 +1154,8 @@ export function createGameRenderers(ctx) {
           const allOk = w.cells.every((k) => entered[k] === expectedAt(k));
           if (allOk) {
             solvedWords.add(`${w.num}-${w.dir}`);
-            recordScore("q_crossword", solvedWords.size - 1, true, cw.words.length);
+            const wIdx = cw.words.indexOf(w);
+            recordScore("q_crossword", wIdx >= 0 ? wIdx : solvedWords.size - 1, true, cw.words.length);
             soundEngine.playAudioOrSpeak(w.audioUrl || null, w.rawWord || w.word.toLowerCase());
           }
         }

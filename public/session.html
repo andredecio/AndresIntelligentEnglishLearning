@@ -170,6 +170,27 @@
       box-shadow: 0 0 20px rgba(234, 179, 8, 0.34);
     }
 
+    /* Softly muted completed exercise pill — clear at a glance without feeling disabled */
+    .subtab-btn.completed {
+      background: rgba(148, 163, 184, 0.14) !important;
+      border-color: rgba(148, 163, 184, 0.34) !important;
+      color: rgba(203, 213, 225, 0.78) !important;
+      opacity: 0.74;
+      box-shadow: none !important;
+    }
+    .subtab-btn.completed:hover {
+      opacity: 0.96;
+      color: #f1f5f9 !important;
+      border-color: rgba(203, 213, 225, 0.56) !important;
+    }
+    .subtab-btn.completed.active {
+      opacity: 1 !important;
+      color: #ffffff !important;
+      background: linear-gradient(145deg, rgba(71, 85, 105, 0.74), rgba(51, 65, 85, 0.64)) !important;
+      border-color: rgba(203, 213, 225, 0.80) !important;
+      box-shadow: 0 0 18px rgba(148, 163, 184, 0.28) !important;
+    }
+
     .luminous-btn {
       background: linear-gradient(135deg, rgba(46, 148, 206, 0.90), rgba(92, 104, 214, 0.92) 58%, rgba(124, 92, 204, 0.90));
       color: #f8fafc;
@@ -306,7 +327,7 @@
         <button id="studentAuthBtn" type="button" class="hidden glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-sky-200">
           Sign in (Google)
         </button>
-        <button id="submitGradeBtn" type="button" class="hidden glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-emerald-300 border-emerald-400/40">
+        <button id="submitGradeBtn" type="button" class="hidden glass-pill inline-flex items-center justify-center gap-1 text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-emerald-300 border-emerald-400/40">
           <span id="liveScorePct">0%</span> Complete
         </button>
         <button id="roomModeBtn" type="button" class="glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-emerald-300">
@@ -504,6 +525,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/session/sessionApp.js?v=vocab69"></script>
+  <script type="module" src="/js/session/sessionApp.js?v=vocab71"></script>
 </body>
 </html>

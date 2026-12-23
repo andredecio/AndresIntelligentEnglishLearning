@@ -207,27 +207,47 @@ export function snapVideoClipsToTranscriptBoundaries(clips, segments) {
   });
 }
 
-function sanitizeVideoClips(rawClips, paraCount, maxDurationSec = 0) {
+export function normalizeContiguousTimedLines(rawLines, maxDurationSec = 0) {
+  const safeMax = Number(maxDurationSec || 0) > 10 ? Math.floor(Number(maxDurationSec)) : 0;
+  const cleaned = (Array.isArray(rawLines) ? rawLines : [])
+    .map((l) => {
+      const s = Math.max(0, Number(Number(l?.s ?? l?.startSec ?? 0).toFixed(1)));
+      const t = String(l?.t ?? l?.text ?? "").replace(/\s+/g, " ").trim();
+      const words = t.split(/\s+/).filter(Boolean).length;
+      // Prevent a single line from stretching across 40+ seconds of silence/omitted dialogue
+      const maxNaturalDur = Math.max(3.5, Math.min(12, Number((words / 2.1 + 1.8).toFixed(1))));
+      const rawE = Number(l?.e ?? l?.endSec ?? (s + 2.5));
+      let e = Number(Math.max(s + 0.5, Math.min(rawE, s + maxNaturalDur)).toFixed(1));
+      if (safeMax > 0) e = Math.min(safeMax - 0.5, e);
+      return { s, e, t };
+    })
+    .filter((l) => l.t.length > 0 && (safeMax <= 0 || l.s < safeMax - 3) && l.e > l.s + 0.2)
+    .sort((a, b) => a.s - b.s);
+
+  if (cleaned.length <= 1) return cleaned;
+
+  // Split into contiguous spoken clusters whenever a silent/omitted jump exceeds 4.5s
+  const clusters = [[cleaned[0]]];
+  for (let i = 1; i < cleaned.length; i++) {
+    const prev = clusters[clusters.length - 1][clusters[clusters.length - 1].length - 1];
+    const cur = cleaned[i];
+    if (cur.s - prev.e > 4.5) {
+      clusters.push([cur]);
+    } else {
+      clusters[clusters.length - 1].push(cur);
+    }
+  }
+  // Keep the richest contiguous cluster (most spoken lines, tie-break by earlier start)
+  clusters.sort((a, b) => b.length - a.length || a[0].s - b[0].s);
+  return clusters[0];
+}
+
+export function sanitizeVideoClips(rawClips, paraCount, maxDurationSec = 0) {
   const safeMax = Number(maxDurationSec || 0) > 10 ? Math.floor(Number(maxDurationSec)) : 0;
   return (Array.isArray(rawClips) ? rawClips : [])
     .slice(0, 6)
     .map((c) => {
-      const rawTimed = Array.isArray(c.timedLines)
-        ? c.timedLines
-            .map((l) => ({
-              s: Math.max(0, Number(Number(l?.s ?? l?.startSec ?? 0).toFixed(1))),
-              e: Math.max(0.5, Number(Number(l?.e ?? l?.endSec ?? 0).toFixed(1))),
-              t: String(l?.t ?? l?.text ?? "").replace(/\s+/g, " ").trim()
-            }))
-            .filter((l) => l.t.length > 0 && (safeMax <= 0 || l.s < safeMax - 3))
-            .map((l) => ({
-              s: l.s,
-              e: safeMax > 0 ? Math.min(safeMax - 0.5, Math.max(l.s + 0.5, l.e)) : Math.max(l.s + 0.5, l.e),
-              t: l.t
-            }))
-            .filter((l) => l.e > l.s + 0.2)
-            .sort((a, b) => a.s - b.s)
-        : [];
+      const rawTimed = normalizeContiguousTimedLines(c.timedLines, safeMax);
 
       let startSec = rawTimed.length
         ? Math.max(0, Math.floor(rawTimed[0].s))

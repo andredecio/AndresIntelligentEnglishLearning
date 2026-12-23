@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseYouTubeCaptionXml } from "../../functions/lessonStudio/mediaHelper.js";
-import { snapVideoClipsToTranscriptBoundaries } from "../../functions/lessonStudio/prepareMainText.js";
+import { snapVideoClipsToTranscriptBoundaries, normalizeContiguousTimedLines, sanitizeVideoClips } from "../../functions/lessonStudio/prepareMainText.js";
 
 test("YT-1: parseYouTubeCaptionXml parses Format 3 manual + ASR <s> word tags, decodes entities, strips [Music], and clamps overlaps", () => {
   const xml = `<?xml version="1.0" encoding="utf-8" ?><timedtext format="3"><body>
@@ -53,4 +53,30 @@ test("YT-3: snapVideoClipsToTranscriptBoundaries recovers from multi-second time
   assert.equal(snapped[0].snappedToSentence, true);
   assert.ok(Array.isArray(snapped[0].timedLines) && snapped[0].timedLines.length >= 2);
   assert.equal(snapped[0].timedLines[0].s, 14.2);
+});
+
+test("YT-4: normalizeContiguousTimedLines & sanitizeVideoClips clamp stretched lines and drop 40s silent jumps so clips keep crisp stop points", () => {
+  const dirtyClip = {
+    id: 2,
+    startSec: 51,
+    endSec: 113,
+    title: "Entering the Wrong Room",
+    timedLines: [
+      { s: 51, e: 52, t: "What do you want?" },
+      { s: 53, e: 54, t: "Well, I was told outside..." },
+      { s: 54, e: 58, t: "Don't give me that, you snotty-faced heap of parrot droppings!" },
+      { s: 58, e: 59, t: "What?" },
+      { s: 59, e: 108, t: "Shut your festering gob, you tit! Your type makes me puke, you vacuous, toffee-nosed, malodorous pervert!" },
+      { s: 109, e: 111, t: "What? I came in here for an argument!" },
+      { s: 111, e: 113, t: "Oh, I'm sorry, this is abuse." }
+    ],
+    paraIdx: 1
+  };
+  const norm = normalizeContiguousTimedLines(dirtyClip.timedLines, 370);
+  assert.equal(norm.length, 5);
+  assert.ok(norm[4].e <= 69, `expected clamped line end <= 69s, got ${norm[4].e}`);
+  const sanitized = sanitizeVideoClips([dirtyClip], 4, 370);
+  assert.equal(sanitized.length, 1);
+  assert.equal(sanitized[0].startSec, 51);
+  assert.ok(sanitized[0].endSec <= 70, `expected crisp clip stop <= 70s, got ${sanitized[0].endSec}`);
 });

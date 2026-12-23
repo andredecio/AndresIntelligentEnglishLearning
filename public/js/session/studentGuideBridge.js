@@ -6,7 +6,7 @@ let lastCtx = { tabId: "first", isClassroomAssignment: false, advancedAiEnabled:
 let nudgeListenerBound = false;
 
 function loadGuide() {
-  if (!modPromise) modPromise = import("./StudentGuide.js?v=stuguide17");
+  if (!modPromise) modPromise = import("./StudentGuide.js?v=stuguide18");
   return modPromise;
 }
 
