@@ -36,6 +36,7 @@ const CLASSROOM_SCOPES =
   "https://www.googleapis.com/auth/classroom.courses https://www.googleapis.com/auth/classroom.coursework.students https://www.googleapis.com/auth/classroom.rosters.readonly https://www.googleapis.com/auth/classroom.profile.emails";
 const CLASSROOM_TOKEN_TTL_MS = 50 * 60 * 1000; // 50 minutes in-memory reuse
 const CEFR_ORDER = { A0: 0, A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+const CEFR_BANDS = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"];
 
 const state = {
   user: null,
@@ -43,6 +44,7 @@ const state = {
   courseMode: "none", // "none" (Slot 0 default) | "existing" | "new"
   activeCourseIndex: -1,
   activeCourseLessonIds: [],
+  selectedCefrGroupView: null,
   isCopiedDraft: false,
   isStretched: false,
   manualCefrFilter: "ALL",
@@ -587,11 +589,174 @@ function renderCoursePanel({ preserveDraftInputs = false } = {}) {
   }
 
   renderAttachedLessons();
+  renderIntakeGroupsPanel();
   updateCourseFieldLocks();
 
   if (activeCourse?.classroomCourseId) {
     reconcileActiveCourseClassroom();
   }
+}
+
+function summarizeCourseCefrGroups(course) {
+  const groups = Object.fromEntries(CEFR_BANDS.map((b) => [b, []]));
+  const unplaced = [];
+  const roster = Array.isArray(course?.studentRoster) ? course.studentRoster : [];
+  for (const s of roster) {
+    if (s?.status === "removed") continue;
+    const band = String(s?.cefrGroup || "").trim().toUpperCase();
+    if (CEFR_BANDS.includes(band)) groups[band].push(s);
+    else unplaced.push(s);
+  }
+  return { groups, unplaced, total: roster.filter((s) => s?.status !== "removed").length };
+}
+
+function renderIntakeGroupsPanel() {
+  const sec = el("courseIntakeSection");
+  const chipsEl = el("courseCefrGroupChips");
+  const rosterEl = el("courseCefrGroupRoster");
+  const assignBtn = el("assignIntakeLevelCheckBtn");
+  const copyLinkBtn = el("copyIntakeLinkBtn");
+  const gcLink = el("openIntakeClassroomLink");
+  if (!sec || !chipsEl || !rosterEl) return;
+
+  const activeCourse = getActiveSavedCourse();
+  if (!activeCourse) {
+    sec.classList.add("hidden");
+    return;
+  }
+
+  const summary = summarizeCourseCefrGroups(activeCourse);
+  const hasPlaced = CEFR_BANDS.some((b) => summary.groups[b].length > 0);
+  const isMixedIntake = !String(activeCourse.CEFR_LEVEL || "").trim();
+  const hasPlacement = Boolean(activeCourse.intakePlacement?.sessionLink);
+
+  if (!isMixedIntake && !hasPlacement && !hasPlaced) {
+    sec.classList.add("hidden");
+    return;
+  }
+
+  sec.classList.remove("hidden");
+
+  if (assignBtn) {
+    if (hasPlacement && activeCourse.intakePlacement?.courseWorkId) {
+      assignBtn.textContent = "✓ Level Check Live";
+      assignBtn.disabled = true;
+    } else if (hasPlacement) {
+      assignBtn.textContent = "✦ Post Check to GC";
+      assignBtn.disabled = false;
+    } else {
+      assignBtn.textContent = "✦ Assign Level Check";
+      assignBtn.disabled = false;
+    }
+  }
+  if (copyLinkBtn) {
+    copyLinkBtn.classList.toggle("hidden", !hasPlacement);
+  }
+  if (gcLink) {
+    const alt = activeCourse.intakePlacement?.alternateLink;
+    gcLink.classList.toggle("hidden", !alt);
+    if (alt) gcLink.href = alt;
+  }
+
+  const activeBands = CEFR_BANDS.filter((b) => summary.groups[b].length > 0);
+  if (!activeBands.length && summary.unplaced.length === 0) {
+    chipsEl.innerHTML = `<span class="text-slate-400">Assign the $0.00 Level Check to auto-group students into A0–C2 bands.</span>`;
+    rosterEl.classList.add("hidden");
+    state.selectedCefrGroupView = null;
+    return;
+  }
+
+  const chipParts = activeBands.map((b) => {
+    const isSel = state.selectedCefrGroupView === b;
+    return `<button type="button" data-cefr-chip="${b}" class="px-2.5 py-0.5 rounded-full border font-semibold transition ${
+      isSel
+        ? "bg-teal-400/25 border-teal-300 text-white"
+        : "bg-teal-500/12 border-teal-400/35 text-teal-200 hover:bg-teal-500/25"
+    }">${b} · ${summary.groups[b].length}</button>`;
+  });
+  if (summary.unplaced.length > 0) {
+    const isSel = state.selectedCefrGroupView === "UNPLACED";
+    chipParts.push(
+      `<button type="button" data-cefr-chip="UNPLACED" class="px-2.5 py-0.5 rounded-full border font-medium transition ${
+        isSel
+          ? "bg-amber-400/25 border-amber-300 text-white"
+          : "bg-white/6 border-white/15 text-slate-300 hover:bg-white/12"
+      }">Unplaced · ${summary.unplaced.length}</button>`
+    );
+  }
+  chipsEl.innerHTML = chipParts.join("");
+
+  chipsEl.querySelectorAll("[data-cefr-chip]").forEach((btn) => {
+    btn.onclick = () => {
+      const band = btn.dataset.cefrChip;
+      state.selectedCefrGroupView = state.selectedCefrGroupView === band ? null : band;
+      renderIntakeGroupsPanel();
+    };
+  });
+
+  if (!state.selectedCefrGroupView) {
+    rosterEl.classList.add("hidden");
+    return;
+  }
+
+  const members =
+    state.selectedCefrGroupView === "UNPLACED"
+      ? summary.unplaced
+      : (summary.groups[state.selectedCefrGroupView] || []);
+
+  if (!members.length) {
+    rosterEl.classList.add("hidden");
+    state.selectedCefrGroupView = null;
+    return;
+  }
+
+  rosterEl.classList.remove("hidden");
+  rosterEl.innerHTML = members
+    .map((m) => {
+      const curBand = String(m.cefrGroup || "").toUpperCase();
+      return `
+        <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-xl bg-white/5 border border-white/8 text-[11px]">
+          <div class="min-w-0 truncate text-slate-200" title="${esc(m.email || "")}">
+            <span class="font-medium">${esc(m.name || m.email || "Student")}</span>
+            ${m.email && m.name && m.name !== m.email ? `<span class="text-slate-400 ml-1">${esc(m.email)}</span>` : ""}
+          </div>
+          <select data-override-email="${esc(m.email || "")}" data-override-uid="${esc(m.studentUid || "")}" data-override-gid="${esc(m.googleUserId || "")}" aria-label="Change student CEFR group" class="shrink-0 px-1.5 py-0.5 rounded-lg bg-slate-900 border border-white/15 text-[11px] text-teal-200 outline-none">
+            <option value="">Unplaced</option>
+            ${CEFR_BANDS.map((b) => `<option value="${b}" ${curBand === b ? "selected" : ""}>${b}</option>`).join("")}
+          </select>
+        </div>
+      `;
+    })
+    .join("");
+
+  rosterEl.querySelectorAll("select[data-override-email]").forEach((sel) => {
+    sel.onchange = async () => {
+      const nextBand = sel.value || null;
+      sel.disabled = true;
+      try {
+        const fn = httpsCallable(functions, "updateStudentCefrGroup", { timeout: 60000 });
+        const res = await fn({
+          firestoreCourseId: activeCourse.id,
+          email: sel.dataset.overrideEmail || "",
+          studentUid: sel.dataset.overrideUid || null,
+          googleUserId: sel.dataset.overrideGid || null,
+          cefrGroup: nextBand,
+          accessToken: state.cachedClassroomToken || null
+        });
+        if (Array.isArray(res.data?.studentRoster)) {
+          activeCourse.studentRoster = res.data.studentRoster;
+        }
+        const added = Number(res.data?.addedAssignments || 0);
+        showToast(
+          `Updated student CEFR group to ${nextBand || "Unplaced"}${added ? ` (+${added} Classroom assignment${added === 1 ? "" : "s"} unlocked)` : ""}.`
+        );
+        renderIntakeGroupsPanel();
+      } catch (err) {
+        showToast(`Could not update CEFR group: ${err.message}`, true);
+        renderIntakeGroupsPanel();
+      }
+    };
+  });
 }
 
 function renderAttachedLessons() {
@@ -716,7 +881,7 @@ function compareLessons(a, b, sortBy, q) {
   return String(a.TITLE || "").localeCompare(String(b.TITLE || ""), undefined, { sensitivity: "base" });
 }
 
-function renderLessonRowHtml(l, { inCourse, showAddButton, isPostedInCourse, dense }) {
+function renderLessonRowHtml(l, { inCourse, showAddButton, isPostedInCourse, assignmentMeta, dense }) {
   const isSelected = state.activeLessonId === l.id;
   const dateStr = formatShortDate(l.createdAt);
   const cefr = l.CEFR_LEVEL || "B1";
@@ -724,8 +889,15 @@ function renderLessonRowHtml(l, { inCourse, showAddButton, isPostedInCourse, den
   const theme = l.THEME || "General";
   const lp = l.learningPointName || "Core English";
 
+  const targetTag =
+    isPostedInCourse && assignmentMeta?.assigneeMode === "INDIVIDUAL_STUDENTS" && assignmentMeta?.targetCefrGroup
+      ? ` · GC (${esc(assignmentMeta.targetCefrGroup)}${assignmentMeta.targetedStudentCount ? ` · ${assignmentMeta.targetedStudentCount}` : ""})`
+      : isPostedInCourse
+        ? " · GC"
+        : "";
+
   const statusPill = inCourse
-    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border bg-emerald-500/20 border-emerald-400/40 text-emerald-200 whitespace-nowrap">✓ In Course${isPostedInCourse ? " · GC" : ""}</span>`
+    ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border bg-emerald-500/20 border-emerald-400/40 text-emerald-200 whitespace-nowrap">✓ In Course${targetTag}</span>`
     : showAddButton
       ? `<button type="button" data-add-course="${esc(l.id)}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border bg-white/8 hover:bg-sky-500/20 border-white/15 text-slate-200 transition whitespace-nowrap">+ Add to Course</button>`
       : "";
@@ -853,6 +1025,7 @@ function renderLessonsList() {
               inCourse: true,
               showAddButton: false,
               isPostedInCourse: Boolean(assignments[l.id]?.courseWorkId),
+              assignmentMeta: assignments[l.id] || null,
               dense
             })
           )
@@ -959,24 +1132,35 @@ function renderDrawerClassroomGate(lessonId) {
       syncBtn.disabled = true;
       syncBtn.textContent = "✓ Published";
     }
+    const targetInfo =
+      existingAssign.assigneeMode === "INDIVIDUAL_STUDENTS" && existingAssign.targetCefrGroup
+        ? ` privately to ${existingAssign.targetCefrGroup} group (${existingAssign.targetedStudentCount || 0} student${existingAssign.targetedStudentCount === 1 ? "" : "s"})`
+        : "";
     if (hintEl) {
-      hintEl.textContent = `Published to Google Classroom class for “${activeCourse.TITLE}” (duplicate posts prevented).`;
+      hintEl.textContent = `Published to Google Classroom class for “${activeCourse.TITLE}”${targetInfo} (duplicate posts prevented).`;
     }
     if (infoEl) {
       const linkHtml = existingAssign.alternateLink
         ? ` &middot; <a href="${esc(existingAssign.alternateLink)}" target="_blank" rel="noopener" data-classroom-open-link="1" class="text-emerald-300 underline font-semibold">Open Assignment ↗</a>`
         : "";
-      infoEl.innerHTML = `<span class="text-emerald-200 font-semibold">✓ Published to &ldquo;${esc(activeCourse.TITLE)}&rdquo;</span>${linkHtml}`;
+      infoEl.innerHTML = `<span class="text-emerald-200 font-semibold">✓ Published to &ldquo;${esc(activeCourse.TITLE)}&rdquo;${esc(targetInfo)}</span>${linkHtml}`;
     }
   } else {
+    const lessonObj = state.lessons.find((x) => x.id === lessonId);
+    const lBand = String(lessonObj?.CEFR_LEVEL || "").trim().toUpperCase();
+    const isMixed = !String(activeCourse.CEFR_LEVEL || "").trim();
+    const summary = summarizeCourseCefrGroups(activeCourse);
+    const targetCount = isMixed && CEFR_BANDS.includes(lBand) ? summary.groups[lBand].length : 0;
     if (syncBtn) {
       syncBtn.disabled = false;
-      syncBtn.textContent = "Post Assignment";
+      syncBtn.textContent = targetCount > 0 ? `Post to ${lBand} Group (${targetCount})` : "Post Assignment";
     }
     if (hintEl) {
-      hintEl.textContent = activeCourse.classroomCourseId
-        ? `Ready to publish into linked Google Classroom class “${activeCourse.TITLE}”.`
-        : `Will auto-create Google Classroom class “${activeCourse.TITLE}” and post this lesson as an assignment.`;
+      hintEl.textContent = targetCount > 0
+        ? `Will post privately inside “${activeCourse.TITLE}” ONLY to the ${targetCount} placed ${lBand} student${targetCount === 1 ? "" : "s"}.`
+        : activeCourse.classroomCourseId
+          ? `Ready to publish into linked Google Classroom class “${activeCourse.TITLE}”.`
+          : `Will auto-create Google Classroom class “${activeCourse.TITLE}” and post this lesson as an assignment.`;
     }
     if (infoEl) {
       infoEl.textContent = `Not posted to “${activeCourse.TITLE}” yet.`;
@@ -1497,6 +1681,7 @@ async function reconcileActiveCourseClassroom({ force = false } = {}) {
         );
       } else if (getActiveSavedCourse()?.id === cid) {
         updateCourseClassroomIcon();
+        renderIntakeGroupsPanel();
       }
     }
   } catch (_) {
@@ -1818,7 +2003,7 @@ el("courseCefrSelect").onchange = () => {
   updateStretchLayout();
   renderLessonsList();
   refreshOpenDrawerIfNeeded();
-  persistActiveCourseNow();
+  persistActiveCourseNow().then(() => renderIntakeGroupsPanel());
 };
 
 el("closeDrawerBtn").onclick = () => {
@@ -1830,6 +2015,229 @@ el("signOutBtn").onclick = async () => {
   await signOutCurrentUser();
   window.location.href = "AdminSystem.html";
 };
+
+// --- Year-Intake Level Check & Differentiate by CEFR Modal Handlers ---
+el("assignIntakeLevelCheckBtn")?.addEventListener("click", async () => {
+  await flushCourseAutoSave();
+  const activeCourse = getActiveSavedCourse() || (await persistActiveCourseNow());
+  if (!activeCourse) {
+    showToast("Save your Course first before assigning an Intake Level Check.", true);
+    return;
+  }
+
+  const btn = el("assignIntakeLevelCheckBtn");
+  btn.disabled = true;
+  try {
+    let accessToken = "";
+    let classroomSync = true;
+    try {
+      accessToken = await getClassroomAccessToken();
+    } catch (_) {
+      classroomSync = false;
+    }
+
+    showToast(
+      classroomSync
+        ? `Publishing $0.00 Intake Level Check to Google Classroom (“${activeCourse.TITLE}”)…`
+        : `Creating tracked Intake Level Check link for “${activeCourse.TITLE}”…`
+    );
+    const fn = httpsCallable(functions, "publishIntakeLevelCheckToClassroom", { timeout: 120000 });
+    const res = await fn({
+      firestoreCourseId: activeCourse.id,
+      hostingOrigin: window.location.origin,
+      classroomSync,
+      accessToken
+    });
+    const d = res.data || {};
+    if (d.sessionLink) {
+      navigator.clipboard?.writeText(d.sessionLink).catch(() => {});
+    }
+    soundEngine.playCorrect(1);
+    showToast(
+      d.courseWorkId
+        ? "Intake Level Check posted to Google Classroom & link copied! Students will auto-sort into CEFR groups as they finish."
+        : "Tracked Intake Level Check link created & copied! Share it with your students to auto-sort them into CEFR groups.",
+      false,
+      7000
+    );
+    await loadAllData({ selectCourseId: activeCourse.id });
+  } catch (err) {
+    if (isAuthTokenError(err)) clearCachedClassroomToken();
+    showToast(`Could not publish Intake Level Check: ${err.message}`, true, 6500);
+    btn.disabled = false;
+  }
+});
+
+el("copyIntakeLinkBtn")?.addEventListener("click", () => {
+  const link = getActiveSavedCourse()?.intakePlacement?.sessionLink;
+  if (!link) return;
+  navigator.clipboard?.writeText(link).then(() => showToast(`Copied Intake Level Check link: ${link}`));
+});
+
+let diffModalSourceLesson = null;
+const diffSelectedBands = new Set();
+
+function closeCefrDiffModal() {
+  el("cefrDiffModal")?.classList.add("hidden");
+  diffModalSourceLesson = null;
+  diffSelectedBands.clear();
+}
+
+function openCefrDiffModal(lesson) {
+  if (!lesson) return;
+  diffModalSourceLesson = lesson;
+  diffSelectedBands.clear();
+
+  const srcBand = String(lesson.CEFR_LEVEL || "B1").trim().toUpperCase();
+  const activeCourse = getActiveSavedCourse();
+  const isMixedCourse = Boolean(activeCourse && !String(activeCourse.CEFR_LEVEL || "").trim());
+  const summary = activeCourse ? summarizeCourseCefrGroups(activeCourse) : null;
+  const activeGroupBands = summary ? CEFR_BANDS.filter((b) => summary.groups[b].length > 0) : [];
+
+  // Auto-pre-select active Intake Course CEFR groups (excluding the source lesson's own CEFR band)
+  for (const b of activeGroupBands) {
+    if (b !== srcBand) diffSelectedBands.add(b);
+  }
+
+  el("cefrDiffSourceTitle").textContent = `${lesson.TITLE || "Untitled Lesson"} (${srcBand})`;
+  const hintEl = el("cefrDiffCourseHint");
+  if (hintEl) {
+    hintEl.textContent = activeGroupBands.length
+      ? `Pre-selected from active Intake Course groups: ${activeGroupBands.map((b) => `${b} (${summary.groups[b].length})`).join(", ")}.`
+      : "Pick any target CEFR levels below to create calibrated sibling versions of this lesson.";
+  }
+
+  const attachRow = el("cefrDiffAttachRow");
+  const attachChk = el("cefrDiffAttachChk");
+  const attachLbl = el("cefrDiffAttachLabel");
+  if (attachRow && attachChk && attachLbl) {
+    attachRow.classList.toggle("hidden", !isMixedCourse);
+    attachChk.checked = isMixedCourse;
+    if (isMixedCourse) {
+      attachLbl.textContent = `Auto-attach generated versions to “${activeCourse.TITLE || "Active Intake Course"}”`;
+    }
+  }
+
+  const prog = el("cefrDiffProgress");
+  if (prog) {
+    prog.classList.add("hidden");
+    prog.textContent = "";
+  }
+
+  const renderBandGrid = () => {
+    const grid = el("cefrDiffBandGrid");
+    if (!grid) return;
+    grid.innerHTML = CEFR_BANDS.map((b) => {
+      const isSrc = b === srcBand;
+      const isSel = diffSelectedBands.has(b);
+      const grpCount = summary ? summary.groups[b].length : 0;
+      return `
+        <button type="button" data-diff-band="${b}" ${isSrc ? "disabled" : ""}
+          class="py-2 px-1 rounded-2xl border text-center transition ${
+            isSrc
+              ? "opacity-40 cursor-not-allowed bg-white/5 border-white/10 text-slate-400"
+              : isSel
+                ? "bg-teal-500/25 border-teal-300 text-white font-bold"
+                : "bg-slate-900 border-white/15 text-slate-200 hover:border-sky-400/50"
+          }">
+          <div class="text-xs">${b}</div>
+          <div class="text-[10px] ${isSrc ? "text-slate-500" : grpCount ? "text-teal-200" : "text-slate-400"}">${isSrc ? "Source" : grpCount ? `${grpCount} stu` : "—"}</div>
+        </button>
+      `;
+    }).join("");
+    grid.querySelectorAll("[data-diff-band]").forEach((btn) => {
+      btn.onclick = () => {
+        const b = btn.dataset.diffBand;
+        if (b === srcBand) return;
+        if (diffSelectedBands.has(b)) diffSelectedBands.delete(b);
+        else diffSelectedBands.add(b);
+        soundEngine.playTap();
+        renderBandGrid();
+      };
+    });
+    const runBtn = el("cefrDiffRunBtn");
+    if (runBtn) {
+      runBtn.disabled = diffSelectedBands.size === 0;
+      runBtn.textContent =
+        diffSelectedBands.size > 0
+          ? `Generate ${diffSelectedBands.size} CEFR Version${diffSelectedBands.size === 1 ? "" : "s"}`
+          : "Select at Least 1 Level";
+    }
+  };
+
+  renderBandGrid();
+  el("cefrDiffModal")?.classList.remove("hidden");
+}
+
+el("cefrDiffCloseBtn")?.addEventListener("click", closeCefrDiffModal);
+el("cefrDiffCancelBtn")?.addEventListener("click", closeCefrDiffModal);
+el("drawerDiffCefrBtn")?.addEventListener("click", () => {
+  const l = state.lessons.find((x) => x.id === state.activeLessonId);
+  if (!l) return;
+  openCefrDiffModal(l);
+});
+
+el("cefrDiffRunBtn")?.addEventListener("click", async () => {
+  if (!diffModalSourceLesson || !diffSelectedBands.size) return;
+  const targets = CEFR_BANDS.filter((b) => diffSelectedBands.has(b));
+  const activeCourse = getActiveSavedCourse();
+  const shouldAttach = Boolean(
+    activeCourse && !String(activeCourse.CEFR_LEVEL || "").trim() && el("cefrDiffAttachChk")?.checked
+  );
+
+  const runBtn = el("cefrDiffRunBtn");
+  const cancelBtn = el("cefrDiffCancelBtn");
+  const prog = el("cefrDiffProgress");
+  runBtn.disabled = true;
+  if (cancelBtn) cancelBtn.disabled = true;
+  if (prog) prog.classList.remove("hidden");
+
+  const compileFn = httpsCallable(functions, "compileLessonPayload", { timeout: 540000 });
+  let createdCount = 0;
+  let totalCharged = 0;
+  let lastCreatedId = null;
+
+  try {
+    for (let i = 0; i < targets.length; i++) {
+      const band = targets[i];
+      if (prog) {
+        prog.textContent = `Recalibrating ${band} (${i + 1} of ${targets.length}) — adapting reading gradient, vocabulary & exercises…`;
+      }
+      const res = await compileFn({
+        mode: "clone_cefr",
+        sourceLessonId: diffModalSourceLesson.id,
+        cefrLevel: band,
+        attachToCourseId: shouldAttach ? activeCourse.id : null
+      });
+      createdCount++;
+      lastCreatedId = res.data?.lessonId || lastCreatedId;
+      totalCharged += Number(res.data?.billing?.customerChargeUsd || 0);
+    }
+
+    soundEngine.playCorrect(1);
+    closeCefrDiffModal();
+    showToast(
+      `Created ${createdCount} differentiated CEFR lesson${createdCount === 1 ? "" : "s"} (${targets.join(", ")}) · ${formatMoneyFromUsd(totalCharged)} charged.`,
+      false,
+      7000
+    );
+    await loadAllData({ selectCourseId: activeCourse?.id || null });
+    if (lastCreatedId && targets.length === 1) {
+      openLessonDrawer(lastCreatedId);
+    }
+  } catch (err) {
+    if (prog) {
+      prog.textContent = `Stopped after ${createdCount} of ${targets.length}: ${err.message}`;
+    }
+    showToast(`CEFR differentiation error: ${err.message}`, true, 7000);
+    if (createdCount > 0) {
+      await loadAllData({ selectCourseId: activeCourse?.id || null });
+    }
+  } finally {
+    runBtn.disabled = false;
+    if (cancelBtn) cancelBtn.disabled = false;
+  }
+});
 
 // --- Drawer Actions ---
 el("drawerCloneBtn").onclick = () => {

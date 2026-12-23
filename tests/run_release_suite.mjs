@@ -118,7 +118,8 @@ async function main() {
     { id: "T0-CHALLENGER", name: "Wave 1 Adversarial Challenger Probes (Anti-Abuse & Math)", domain: "billing", tier: 0, cmd: process.execPath, args: ["--test", "tests/regression/wave1_challenger.test.mjs"] },
     { id: "T0-PEDAGOGY", name: "Word-Clearing 3-Sentence Checker, Puzzles & GDPR Closure", domain: "pedagogy", tier: 0, cmd: process.execPath, args: ["--test", "tests/regression/word_clearing_and_puzzles.test.mjs"] },
     { id: "T0-CLASSROOM", name: "Google Classroom Sync, Roster Diff & Member Pre-Provisioning", domain: "classroom", tier: 0, cmd: process.execPath, args: ["--test", "tests/regression/classroom_sync_e2e.test.mjs"] },
-    { id: "T0-YOUTUBE", name: "YouTube Innertube Caption XML & Content-Aware Clip Sync", domain: "pedagogy", tier: 0, cmd: process.execPath, args: ["--test", "tests/regression/youtube_transcript_sync.test.mjs"] },
+    { id: "T0-INTAKE-CEFR", name: "Year-Intake CEFR Auto-Grouping, Private Targeting & Differentiate", domain: "classroom", tier: 0, cmd: process.execPath, args: ["--test", "tests/regression/intake_cefr_grouping.test.mjs"] },
+    { id: "T0-YOUTUBE", name: "YouTube Supadata/Caption Sync, Non-Overlap Clips & Ops Alerting", domain: "pedagogy", tier: 0, cmd: process.execPath, args: ["--test", "tests/regression/youtube_transcript_sync.test.mjs"] },
     { id: "T0-ECOSYSTEM", name: "Cross-Repo Acceptance Contracts (Master / Marketing / PME)", domain: "ecosystem", tier: 0, cmd: process.execPath, args: ["--test", "tests/acceptance/program_acceptance.test.mjs"] }
   ];
 

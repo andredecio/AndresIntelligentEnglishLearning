@@ -74,6 +74,15 @@ export function sanitizeEnabledTabsForCefr(tabs, cefrLevel) {
   return base;
 }
 
+export function buildCefrCloneTitle(sourceTitle, targetCefr) {
+  const band = String(targetCefr || "B1").trim().toUpperCase();
+  const base = String(sourceTitle || "Untitled Lesson")
+    .trim()
+    .replace(/\s*\((?:A0|A1|A2|B1|B2|C1|C2)\)\s*$/i, "")
+    .trim();
+  return `${base || "Untitled Lesson"} (${band})`.slice(0, 180);
+}
+
 export function sanitizeUnscrambleItems(items) {
   if (!Array.isArray(items)) return [];
   return items.map((item) => {
@@ -550,7 +559,7 @@ export const compileLessonPayload = regionalFunctions
       };
     }
 
-    // --- PATHS 2 & 3: NEW LESSON / SMART PARTIAL CLONE / FULL CLONE ---
+    // --- PATHS 2 & 3: NEW LESSON / SMART PARTIAL CLONE / CEFR DIFFERENTIATION CLONE / FULL CLONE ---
     let parentData = null;
     if (sourceLessonId) {
       const pSnap = await db.collection("LESSON").doc(sourceLessonId).get();
@@ -559,15 +568,28 @@ export const compileLessonPayload = regionalFunctions
       }
     }
 
+    const isCloneCefr = mode === "clone_cefr";
+    if (isCloneCefr && !parentData) {
+      throw new functions.https.HttpsError("not-found", "Source lesson not found for CEFR differentiation.");
+    }
+
     const rawCefr = String(data?.cefrLevel || parentData?.CEFR_LEVEL || "B1").toUpperCase();
     const cefrLevel = VALID_CEFR_LEVELS.has(rawCefr) ? rawCefr : "B1";
-    const effectiveEnabledTabs = sanitizeEnabledTabsForCefr(enabledTabs, cefrLevel);
+    const effectiveEnabledTabs = sanitizeEnabledTabsForCefr(
+      isCloneCefr ? (data?.enabledTabs || parentData?.enabledTabs) : enabledTabs,
+      cefrLevel
+    );
     const theme = String(data?.theme || parentData?.THEME || "Everyday English").trim();
     const themeId = data?.themeId || parentData?.themeId || null;
     const learningPointName = String(data?.learningPointName || parentData?.learningPointName || "Present Simple").trim();
     const learningPointId = data?.learningPointId || parentData?.learningPointId || null;
-    const learningPointProfile = inferLearningPointProfile(learningPointName, data?.learningPointProfile);
-    const title = String(data?.title || `${theme} — ${learningPointName}`).trim().slice(0, 180);
+    const learningPointProfile = inferLearningPointProfile(
+      learningPointName,
+      data?.learningPointProfile || parentData?.learningPointProfile
+    );
+    const title = isCloneCefr
+      ? String(data?.title || buildCefrCloneTitle(parentData?.TITLE || `${theme} — ${learningPointName}`, cefrLevel)).trim().slice(0, 180)
+      : String(data?.title || `${theme} — ${learningPointName}`).trim().slice(0, 180);
     const sourceMode = String(data?.sourceMode || parentData?.sourceMode || "paste");
     const sourceUrl = String(data?.sourceUrl || parentData?.sourceUrl || "");
     const sourceTitle = String(data?.sourceTitle || parentData?.sourceTitle || "").trim().slice(0, 180);
@@ -625,13 +647,21 @@ export const compileLessonPayload = regionalFunctions
             ttsChars: 240 + missingVocabImages * 24 + (advancedAi.acousticQuizEnabled ? 300 : 0),
             applyLessonPlatformFee: true
           }
-        : {
-            flashInputTokens: 2600,
-            flashOutputTokens: 3400,
-            imageCount: missingVocabImages + (needsBackdrop ? 1 : 0),
-            ttsChars: Math.max(400, mainText.length + 220) + missingVocabImages * 24 + (advancedAi.acousticQuizEnabled ? 300 : 0),
-            applyLessonPlatformFee: true
-          };
+        : isCloneCefr
+          ? {
+              flashInputTokens: 2800,
+              flashOutputTokens: 3800,
+              imageCount: Math.max(missingVocabImages, 4),
+              ttsChars: Math.max(400, mainText.length + 220) + 120 + (advancedAi.acousticQuizEnabled ? 300 : 0),
+              applyLessonPlatformFee: true
+            }
+          : {
+              flashInputTokens: 2600,
+              flashOutputTokens: 3400,
+              imageCount: missingVocabImages + (needsBackdrop ? 1 : 0),
+              ttsChars: Math.max(400, mainText.length + 220) + missingVocabImages * 24 + (advancedAi.acousticQuizEnabled ? 300 : 0),
+              applyLessonPlatformFee: true
+            };
 
     const est = estimateOperationCost(estSpec, pricing);
     const newLessonRef = db.collection("LESSON").doc();
@@ -645,13 +675,13 @@ export const compileLessonPayload = regionalFunctions
     const metrics = { aiCalls: [], ttsChars: 0, searchQueries: 0, applyLessonPlatformFee: true };
 
     try {
-      // A & B. Enrich any missing lowercase global vocabulary words AND Virtual Broadcast Studio backdrop in parallel
-      const [enrichedVocab, studioBackdropUrl] = await Promise.all([
-        ensureGlobalVocabularyEnriched(words, cefrLevel, metrics),
-        parentData?.compiled_json_payload?.evocation?.studioBackdropUrl
-          ? Promise.resolve(parentData.compiled_json_payload.evocation.studioBackdropUrl)
-          : ensureThemeStudioBackdrop(themeId, theme, metrics)
-      ]);
+      // A & B. For clone_cefr we adapt paragraphs & pick CEFR-calibrated vocab first, then enrich only missing words;
+      // for standard/partial modes we enrich vocab + backdrop immediately in parallel.
+      const studioBackdropUrl = parentData?.compiled_json_payload?.evocation?.studioBackdropUrl
+        ? parentData.compiled_json_payload.evocation.studioBackdropUrl
+        : await ensureThemeStudioBackdrop(themeId, theme, metrics);
+
+      let enrichedVocab = isCloneCefr ? [] : await ensureGlobalVocabularyEnriched(words, cefrLevel, metrics);
 
       // C. Compile lesson exercises in a SINGLE structured Gemini 2.5 Flash pass (thinkingBudget: 0)
       const isPartial = mode === "clone_partial" && parentData?.compiled_json_payload;
@@ -685,8 +715,58 @@ ${teacherBlueprint.discussionPrompts?.length ? `- Teacher's Speaking Scenarios &
 - Every sentence, question, and option MUST be 4 to 7 words long.
 - Quiz/comprehension items: 3 simple choices max (no complex distractors).
 - Transforms: 2 ultra-simple 2-5 word concrete transforms max.\n`
-        : "";
-      const compilePrompt = isPartial
+        : cefrLevel === "A1"
+          ? `\nSTRICT A1 ELEMENTARY CALIBRATION:
+- Use short, clear high-frequency everyday sentences; avoid idioms and nested subordinate clauses.\n`
+          : "";
+      const cefrDiffPrompt = isCloneCefr
+        ? `You are an expert British ESL curriculum differentiator.
+Take the source lesson below (originally CEFR ${parentData?.CEFR_LEVEL || "B1"}) and RECALIBRATE it cleanly to target **CEFR ${cefrLevel}** while keeping the EXACT same Theme ("${theme}"), Learning Point ("${learningPointName}", Profile: "${learningPointProfile}"), and core story/facts so an entire mixed-level class can study the same topic together at each student's exact gradient!
+CRITICAL RULES:
+1. Rewrite "adaptedParagraphs" (3 to 4 crisp plain-text paragraphs, ~${isA0 ? "70-115" : cefrLevel === "A1" ? "110-165" : "170-250"} words total) calibrated naturally to CEFR ${cefrLevel}. NEVER include HTML tags, markdown links, highlight spans, or IPA brackets inside adaptedParagraphs.
+2. Select 5 to 6 lowercase single-word "adaptedVocabulary" words appropriate for CEFR ${cefrLevel} that appear verbatim inside adaptedParagraphs${videoClips.length ? " (and where possible inside the video clip transcripts)" : ""}. Reuse fitting words from the source vocabulary list (${words.join(", ")}) whenever they match CEFR ${cefrLevel}.
+3. Align (a) Form, (b) Meaning, (c) Practice Form, (d) Practice Meaning, Transform, Quiz, Gap-Fill, True/False, Unscramble, Discussion, and Acoustic questions strictly to CEFR ${cefrLevel} and "${learningPointName}".
+4. For unscrambleItems, NEVER put standalone "." periods in the "target" token array.
+${videoClips.length ? `5. Because this is a ${videoClips.length}-clip video lesson, generate EXACTLY ${videoClips.length} comprehensionItems — strictly 1 CEFR ${cefrLevel}-calibrated question for EACH clip id (1..${videoClips.length}).` : ""}
+${a0CalibrationBlock}${profileGuidance}
+
+SOURCE LESSON (${parentData?.CEFR_LEVEL || "B1"}) PARAGRAPHS:
+${paragraphs.map((p, i) => `[P${i}] ${p}`).join("\n")}
+${videoClips.length ? `VIDEO CLIPS:\n${videoClips.map((c) => `Clip ${c.id} (${c.startLabel}-${c.stopLabel}): ${c.transcript}`).join("\n")}` : ""}
+
+Return STRICT JSON with these exact keys:
+{
+  "adaptedParagraphs": [string, string, string, string],
+  "adaptedVocabulary": [string, string, string, string, string, string],
+  "formSection": {
+    "profile": "${learningPointProfile}",
+    "headline": string,
+    "views": [
+      { "key": string, "label": string, "formula": string, "chips": [{ "text": string, "role": string }], "examples": [{ "word": string, "ipa": string, "cue": string }] }
+    ]
+  },
+  "meaningSection": {
+    "profile": "${learningPointProfile}",
+    "stops": [{ "label": string, "tense": string, "sentence": string, "note": string }],
+    "registerVariants": [string, string, string]
+  },
+  "practiceFormItems": [4 items: { "before": string, "answer": string, "after": string, "choices": [string, string, string], "why": string }],
+  "practiceMeaningCards": [4 items: { "sentence": string, "zoneA": string, "zoneB": string, "answer": "A" | "B", "why": string }],
+  "transforms": [${isA0 ? 2 : 3} items: { "cue": string, "before": [string], "after": [string], "changed": [number] }],
+  "comprehensionItems": [${videoClips.length ? videoClips.length : 4} items: { "clip": number, "question": string, "options": [${isA0 ? "string, string, string" : "string, string, string, string"}], "correct": 0 | 1 | 2${isA0 ? "" : " | 3"} }],
+  "quizItems": [4 items alternating "mcq" ({ "kind":"mcq", "prompt":string, "options":[string,string,string], "correct":0|1|2 }) and "dropdown" ({ "kind":"dropdown", "before":string, "options":[string,string,string], "answer":string, "after":string })],
+  "bridgeSteps": [4 items: { "before": string, "answer": string, "after": string, "choices": [string, string, string] }],
+  "unscrambleItems": [3 items: { "target": [string], "hint": string }],
+  "trueFalseItems": [4 items: { "statement": string, "answer": boolean, "explain": string }],
+  "discussionQuestions": [6 engaging CEFR ${cefrLevel} speaking questions],
+  "starterPhrases": [3 CEFR ${cefrLevel} speaking starter phrases ending with "…"],
+  "acousticQuizQuestions": [3 concise spoken questions answerable in <=10 seconds practicing "${learningPointName}" & "${theme}"]
+}`
+        : null;
+
+      const compilePrompt = isCloneCefr
+        ? cefrDiffPrompt
+        : isPartial
         ? `You are adapting an existing CEFR ${cefrLevel} ESL lesson to a NEW Learning Point: "${learningPointName}" (Profile: "${learningPointProfile}").
 Reuse the passage and vocabulary below, and regenerate ONLY the learning-point-specific tabs so they adapt intelligently to "${learningPointName}".
 ${a0CalibrationBlock}${profileGuidance}
@@ -768,6 +848,19 @@ Return STRICT JSON with these exact keys:
 
       const gen = aiRes.data || {};
 
+      // For clone_cefr, adopt the recalibrated paragraphs & enrich any newly selected vocabulary words (reusing cached art/audio at $0.00!)
+      const finalParagraphs =
+        isCloneCefr && Array.isArray(gen.adaptedParagraphs) && gen.adaptedParagraphs.length
+          ? gen.adaptedParagraphs.map((p) => String(p || "").trim()).filter(Boolean)
+          : paragraphs;
+      const finalMainText = finalParagraphs.join("\n\n");
+      const finalWords = isCloneCefr
+        ? normalizeWords(Array.isArray(gen.adaptedVocabulary) && gen.adaptedVocabulary.length ? gen.adaptedVocabulary : words)
+        : words;
+      if (isCloneCefr) {
+        enrichedVocab = await ensureGlobalVocabularyEnriched(finalWords, cefrLevel, metrics);
+      }
+
       // D. Synthesize cached British English MP3s in parallel (Evocation + Listening + optional Acoustic Qs)
       const evocationScript = `Welcome! Today's theme is ${theme}, and our learning point is ${learningPointName}. Let's begin.`;
       const acousticQs = Array.isArray(gen.acousticQuizQuestions)
@@ -780,9 +873,9 @@ Return STRICT JSON with these exact keys:
 
       const [evocationTts, listenTts, acousticQuizItems] = await Promise.all([
         synthesizeAndUploadTts(evocationScript, `lesson_audio/${newLessonRef.id}/evocation_uk.mp3`),
-        parentPayload?.listeningAudioUrl
+        !isCloneCefr && parentPayload?.listeningAudioUrl
           ? Promise.resolve({ url: parentPayload.listeningAudioUrl, charsCount: 0 })
-          : synthesizeAndUploadTts(mainText.slice(0, 2400), `lesson_audio/${newLessonRef.id}/listening_uk.mp3`),
+          : synthesizeAndUploadTts(finalMainText.slice(0, 2400), `lesson_audio/${newLessonRef.id}/listening_uk.mp3`),
         Promise.all(
           acousticQs.map(async (q, qi) => {
             if (!advancedAi.acousticQuizEnabled) {
@@ -849,7 +942,7 @@ Return STRICT JSON with these exact keys:
             videoClips,
             transcriptSegments,
             captionGrounded,
-            Main_Text: paragraphs,
+            Main_Text: finalParagraphs,
             vocabulary: enrichedVocab,
             enabledTabs: effectiveEnabledTabs,
             listeningAudioUrl,
@@ -905,8 +998,8 @@ Return STRICT JSON with these exact keys:
         videoClips,
         transcriptSegments,
         captionGrounded,
-        Main_Text: mainText,
-        vocabularyWords: words,
+        Main_Text: finalMainText,
+        vocabularyWords: finalWords,
         enabledTabs: effectiveEnabledTabs,
         advancedAi,
         compiled_json_payload: cdn.sanitized,
@@ -915,12 +1008,30 @@ Return STRICT JSON with these exact keys:
         cdnStorageUrl: cdn.versionedUrl,
         sessionUrl: cdn.sessionUrl,
         clonedFromLessonId: sourceLessonId,
+        ...(isCloneCefr && sourceLessonId ? { differentiatedFromLessonId: sourceLessonId } : {}),
         COURSE_ID: data?.courseId || null,
         supportLanguage: data?.supportLanguage || null,
         contentSafety: data?.contentSafety || "standard",
         createdAt: FieldValue.serverTimestamp(),
         updatedAt: FieldValue.serverTimestamp()
       });
+
+      // Optionally attach newly differentiated CEFR lesson straight onto the teacher's Intake Course
+      const attachToCourseId = data?.attachToCourseId ? String(data.attachToCourseId).trim() : null;
+      if (attachToCourseId) {
+        try {
+          const cRef = db.collection("COURSE").doc(attachToCourseId);
+          const cSnap = await cRef.get();
+          if (cSnap.exists && (cSnap.data()?.ownerUid === uid || context.auth.token.admin === true)) {
+            await cRef.update({
+              lessonIds: FieldValue.arrayUnion(newLessonRef.id),
+              updatedAt: FieldValue.serverTimestamp()
+            });
+          }
+        } catch (attachErr) {
+          functions.logger.warn("Auto-attach differentiated lesson to Course skipped:", attachErr.message);
+        }
+      }
 
       await db.collection("users").doc(uid).set(
         { lessonsCreatedCount: FieldValue.increment(1), updatedAt: FieldValue.serverTimestamp() },

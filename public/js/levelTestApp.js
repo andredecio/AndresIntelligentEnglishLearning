@@ -13,7 +13,8 @@ import {
   savePlacementProfileToServer
 } from "./profileOnboarding.js";
 import { initAiLearningOpsBridge, emitTelemetryEvent } from "./telemetryBridge.js";
-import { auth, observeAuthState } from "../firebase-services.js";
+import { auth, functions, observeAuthState, signInWithGoogle, signOutCurrentUser } from "../firebase-services.js";
+import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 
 initAiLearningOpsBridge();
 
@@ -35,6 +36,9 @@ const state = {
   marketingConsent: false,
   referrerId: null,
   bypassEmail: false,
+  intakeCt: null,
+  intakeStarted: false,
+  intakeResult: null,
   currentUser: null
 };
 
@@ -44,7 +48,9 @@ function esc(str) {
 
 function hydrateParams() {
   const qs = window.location.search || "";
-  state.bypassEmail = shouldBypassEmailGate(qs);
+  const params = new URLSearchParams(qs);
+  state.intakeCt = (params.get("ct") || "").trim() || null;
+  state.bypassEmail = shouldBypassEmailGate(qs) || Boolean(state.intakeCt);
   const ref = extractReferrerFromSearch(qs);
   if (ref) {
     state.referrerId = ref;
@@ -55,6 +61,82 @@ function hydrateParams() {
       if (saved) state.referrerId = saved;
     } catch (_) {}
   }
+}
+
+function renderIntakeSignInGate() {
+  const root = document.getElementById("ltStage");
+  const u = state.currentUser && !state.currentUser.isAnonymous ? state.currentUser : null;
+
+  root.innerHTML = `
+    <div class="max-w-xl mx-auto">
+      <div class="rounded-3xl border border-sky-400/35 bg-slate-900/95 p-6 sm:p-8 shadow-2xl text-center space-y-5">
+        <div class="inline-flex items-center gap-2 rounded-full border border-teal-400/35 bg-teal-500/15 px-3.5 py-1 text-xs font-semibold text-teal-200">
+          <span>Class CEFR Level Check</span>
+          <span>·</span>
+          <span>A0 – C2</span>
+          <span>·</span>
+          <span>~4 Minutes</span>
+        </div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-light text-white tracking-tight">Ready for Your English Level Check?</h1>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Your result will automatically place you into the right CEFR group for your class so every lesson matches your level.
+          </p>
+        </div>
+
+        ${u ? `
+          <div class="rounded-2xl border border-emerald-400/30 bg-emerald-950/50 px-4 py-3 text-xs text-emerald-100 flex items-center justify-between gap-3 flex-wrap">
+            <span class="truncate">Signed in as <strong>${esc(u.email || u.displayName || "Student")}</strong></span>
+            <button type="button" id="ltSwitchAcctBtn" class="text-sky-300 hover:text-white underline font-semibold shrink-0">Switch account</button>
+          </div>
+          <button type="button" id="ltStartIntakeBtn"
+            class="w-full rounded-2xl bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg hover:opacity-95 transition-opacity">
+            Start Level Check →
+          </button>
+        ` : `
+          <button type="button" id="ltGoogleSignInBtn"
+            class="w-full rounded-2xl bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg hover:opacity-95 transition-opacity">
+            Sign in with Google to Start →
+          </button>
+        `}
+        <div id="ltIntakeAuthErr" class="hidden text-xs text-rose-300"></div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("ltGoogleSignInBtn")?.addEventListener("click", async () => {
+    const errEl = document.getElementById("ltIntakeAuthErr");
+    const btn = document.getElementById("ltGoogleSignInBtn");
+    if (errEl) errEl.classList.add("hidden");
+    if (btn) btn.disabled = true;
+    try {
+      const user = await signInWithGoogle();
+      state.currentUser = user;
+      state.email = user?.email || "";
+      state.intakeStarted = true;
+      soundEngine.playTap();
+      renderQuestion();
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      if (errEl) {
+        errEl.textContent = err?.message || "Google sign-in was cancelled. Please try again.";
+        errEl.classList.remove("hidden");
+      }
+    }
+  });
+
+  document.getElementById("ltStartIntakeBtn")?.addEventListener("click", () => {
+    state.email = state.currentUser?.email || "";
+    state.intakeStarted = true;
+    soundEngine.playTap();
+    renderQuestion();
+  });
+
+  document.getElementById("ltSwitchAcctBtn")?.addEventListener("click", async () => {
+    try { await signOutCurrentUser(); } catch (_) {}
+    state.currentUser = null;
+    renderIntakeSignInGate();
+  });
 }
 
 function renderEmailGate() {
@@ -213,41 +295,52 @@ function renderQuestion() {
 async function renderResult() {
   const qs = state.pack?.questions || [];
   const profile = scorePlacementAnswers(qs, state.answers);
+  const totalQ = qs.length || 1;
+  const correctQ = qs.reduce((acc, q) => acc + (Number(state.answers[q.id]) === Number(q.correct) ? 1 : 0), 0);
+  const pctScore = Math.round((correctQ / totalQ) * 100);
   soundEngine.playRainbowBoom();
 
   const starterSlug = `starter_${profile.overall.toLowerCase()}`;
+  const cleanProfile = {
+    overall: profile.overall,
+    vocab: profile.vocab,
+    grammar: profile.grammar,
+    readingListening: profile.readingListening
+  };
   storePendingPlacement({
-    cefrProfile: {
-      overall: profile.overall,
-      vocab: profile.vocab,
-      grammar: profile.grammar,
-      readingListening: profile.readingListening
-    },
+    cefrProfile: cleanProfile,
     referredBy: state.referrerId,
     marketingConsent: state.marketingConsent,
     email: state.email || null
   });
 
   emitTelemetryEvent("placement_completed", {
-    overall: profile.overall,
-    vocab: profile.vocab,
-    grammar: profile.grammar,
-    readingListening: profile.readingListening,
-    referredBy: state.referrerId || null
+    ...cleanProfile,
+    referredBy: state.referrerId || null,
+    isClassIntake: Boolean(state.intakeCt)
   }, {
     actor: { email: state.email || undefined, uid: state.currentUser?.uid || undefined },
     consent: { emailMarketing: Boolean(state.marketingConsent) }
   }).catch(() => {});
 
-  if (state.currentUser) {
+  let intakeSyncStatus = null;
+  let intakeSyncError = null;
+  if (state.intakeCt && state.currentUser && !state.currentUser.isAnonymous) {
+    try {
+      const submitFn = httpsCallable(functions, "submitIntakePlacementResult", { timeout: 60000 });
+      const res = await submitFn({
+        ct: state.intakeCt,
+        cefrProfile: cleanProfile,
+        pctScore
+      });
+      intakeSyncStatus = res.data || { success: true, cefrGroup: profile.overall };
+    } catch (err) {
+      intakeSyncError = err?.message || "Could not record placement with your class.";
+    }
+  } else if (state.currentUser) {
     try {
       await savePlacementProfileToServer({
-        cefrProfile: {
-          overall: profile.overall,
-          vocab: profile.vocab,
-          grammar: profile.grammar,
-          readingListening: profile.readingListening
-        },
+        cefrProfile: cleanProfile,
         referredBy: state.referrerId,
         marketingConsent: state.marketingConsent
       });
@@ -255,31 +348,26 @@ async function renderResult() {
   }
 
   const root = document.getElementById("ltStage");
-  root.innerHTML = `
-    <div class="max-w-2xl mx-auto space-y-5">
-      <div class="rounded-3xl border border-amber-300/35 bg-slate-900/95 p-6 sm:p-8 shadow-2xl text-center">
-        <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-300 mb-2">Your Calibrated Profile</div>
-        <div class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 px-8 py-3 text-4xl font-extrabold text-slate-950 shadow-xl">
-          CEFR ${esc(profile.overall)}
-        </div>
-        <p class="mt-4 text-sm sm:text-base text-slate-200 max-w-lg mx-auto">${esc(LEVEL_DESCRIPTIONS[profile.overall] || "")}</p>
-
-        <div class="mt-6 grid grid-cols-3 gap-3 text-center">
-          <div class="rounded-2xl border border-sky-400/25 bg-slate-950/90 p-3">
-            <div class="text-[11px] text-sky-300 uppercase font-semibold">Vocabulary</div>
-            <div class="mt-1 text-xl font-bold text-white">${esc(profile.vocab)}</div>
-          </div>
-          <div class="rounded-2xl border border-teal-400/25 bg-slate-950/90 p-3">
-            <div class="text-[11px] text-teal-300 uppercase font-semibold">Grammar</div>
-            <div class="mt-1 text-xl font-bold text-white">${esc(profile.grammar)}</div>
-          </div>
-          <div class="rounded-2xl border border-orange-400/25 bg-slate-950/90 p-3">
-            <div class="text-[11px] text-orange-300 uppercase font-semibold">Reading</div>
-            <div class="mt-1 text-xl font-bold text-white">${esc(profile.readingListening)}</div>
-          </div>
-        </div>
+  const bottomCardHtml = state.intakeCt
+    ? `
+      <div class="rounded-3xl border ${intakeSyncError ? "border-rose-400/40 bg-rose-950/50" : "border-emerald-400/40 bg-emerald-950/60"} p-6 shadow-2xl text-center space-y-3">
+        ${intakeSyncError ? `
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-300">Sync Attention Needed</div>
+          <p class="text-sm text-rose-100">${esc(intakeSyncError)}</p>
+          <button type="button" id="ltRetryIntakeSyncBtn" class="rounded-full bg-amber-400 px-5 py-2 text-xs font-bold text-slate-950 hover:opacity-95">Retry Recording Result</button>
+        ` : `
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">✓ Placed in Your Class CEFR Group</div>
+          <h3 class="text-lg font-semibold text-white">
+            Recorded for ${esc(intakeSyncStatus?.courseTitle || "your class")} — <strong>CEFR ${esc(profile.overall)} Group</strong>
+          </h3>
+          <p class="text-xs text-slate-200 max-w-lg mx-auto">
+            ${intakeSyncStatus?.classroomSynced ? "Your completion has been synced to Google Classroom. " : ""}
+            ${intakeSyncStatus?.latecomerAssignmentsAdded ? `${intakeSyncStatus.latecomerAssignmentsAdded} tailored ${esc(profile.overall)} assignment${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "" : "s"} ${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "has" : "have"} already been unlocked in your Classroom feed.` : "Watch your Google Classroom feed for lessons tailored to your exact CEFR level."}
+          </p>
+        `}
       </div>
-
+    `
+    : `
       <div class="rounded-3xl border border-emerald-400/35 bg-gradient-to-br from-emerald-950/80 to-slate-900/95 p-6 shadow-2xl">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -312,8 +400,40 @@ async function renderResult() {
           </div>
         ` : ""}
       </div>
+    `;
+
+  root.innerHTML = `
+    <div class="max-w-2xl mx-auto space-y-5">
+      <div class="rounded-3xl border border-amber-300/35 bg-slate-900/95 p-6 sm:p-8 shadow-2xl text-center">
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-300 mb-2">Your Calibrated Profile</div>
+        <div class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 px-8 py-3 text-4xl font-extrabold text-slate-950 shadow-xl">
+          CEFR ${esc(profile.overall)}
+        </div>
+        <p class="mt-4 text-sm sm:text-base text-slate-200 max-w-lg mx-auto">${esc(LEVEL_DESCRIPTIONS[profile.overall] || "")}</p>
+
+        <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-2xl border border-sky-400/25 bg-slate-950/90 p-3">
+            <div class="text-[11px] text-sky-300 uppercase font-semibold">Vocabulary</div>
+            <div class="mt-1 text-xl font-bold text-white">${esc(profile.vocab)}</div>
+          </div>
+          <div class="rounded-2xl border border-teal-400/25 bg-slate-950/90 p-3">
+            <div class="text-[11px] text-teal-300 uppercase font-semibold">Grammar</div>
+            <div class="mt-1 text-xl font-bold text-white">${esc(profile.grammar)}</div>
+          </div>
+          <div class="rounded-2xl border border-orange-400/25 bg-slate-950/90 p-3">
+            <div class="text-[11px] text-orange-300 uppercase font-semibold">Reading</div>
+            <div class="mt-1 text-xl font-bold text-white">${esc(profile.readingListening)}</div>
+          </div>
+        </div>
+      </div>
+
+      ${bottomCardHtml}
     </div>
   `;
+
+  document.getElementById("ltRetryIntakeSyncBtn")?.addEventListener("click", () => {
+    renderResult();
+  });
 }
 
 async function boot() {
@@ -321,13 +441,18 @@ async function boot() {
   hydrateParams();
   observeAuthState((user) => {
     state.currentUser = user || null;
+    if (state.intakeCt && state.pack && !state.intakeStarted) {
+      renderIntakeSignInGate();
+    }
   });
 
   try {
     const res = await fetch("/assets/cdn/placement_a0_c2.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.pack = await res.json();
-    if (state.bypassEmail || (auth.currentUser && auth.currentUser.email)) {
+    if (state.intakeCt) {
+      renderIntakeSignInGate();
+    } else if (state.bypassEmail || (auth.currentUser && auth.currentUser.email)) {
       state.email = auth.currentUser?.email || "";
       renderQuestion();
     } else {

@@ -56,6 +56,9 @@ export { gradeAcousticQuiz, lessonChatTurn } from "./lessonStudio/advancedAiFunc
 export { askStudentGuide } from "./lessonStudio/studentGuideAi.js";
 export {
   publishLessonToClassroom,
+  publishIntakeLevelCheckToClassroom,
+  submitIntakePlacementResult,
+  updateStudentCefrGroup,
   verifyClassroomBeforeRemoval,
   syncCourseClassroomRoster,
   submitLessonGradeToClassroom,

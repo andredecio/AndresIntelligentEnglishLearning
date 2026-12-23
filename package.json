@@ -192,7 +192,7 @@
     "zod-to-json-schema": "^3.24.6"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node tests/run_release_suite.mjs --tier=0"
   },
   "repository": {
     "type": "git",

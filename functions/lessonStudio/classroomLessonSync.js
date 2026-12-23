@@ -92,6 +92,92 @@ async function fetchActiveCourseWorkIds(classroom, classroomCourseId) {
   return activeIds;
 }
 
+const VALID_CEFR_GROUPS = new Set(["A0", "A1", "A2", "B1", "B2", "C1", "C2"]);
+const CEFR_GROUP_ORDER = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"];
+
+export function normalizeCefrBand(val) {
+  const s = String(val || "").trim().toUpperCase();
+  return VALID_CEFR_GROUPS.has(s) ? s : null;
+}
+
+export function summarizeRosterCefrGroups(studentRoster) {
+  const groups = Object.fromEntries(CEFR_GROUP_ORDER.map((b) => [b, []]));
+  const unplaced = [];
+  const list = Array.isArray(studentRoster) ? studentRoster : [];
+  for (const s of list) {
+    const band = normalizeCefrBand(s?.cefrGroup);
+    if (band) groups[band].push(s);
+    else unplaced.push(s);
+  }
+  const counts = Object.fromEntries(CEFR_GROUP_ORDER.map((b) => [b, groups[b].length]));
+  const placedTotal = list.length - unplaced.length;
+  return { groups, counts, unplaced, placedTotal, total: list.length };
+}
+
+export function applyPlacementToRoster(existingRoster, entry = {}) {
+  const band = normalizeCefrBand(entry.cefrGroup);
+  const nowIso = entry.cefrAssessedAt || new Date().toISOString();
+  const baseMerged = mergeStudentRoster(existingRoster, [
+    {
+      googleUserId: entry.googleUserId || null,
+      email: entry.email || "",
+      name: entry.name || "",
+      studentUid: entry.studentUid || null,
+      status: entry.status || "active",
+      cefrGroup: band,
+      lastSeenAt: nowIso
+    }
+  ]);
+  const emailNorm = String(entry.email || "").trim().toLowerCase();
+  const uidNorm = entry.studentUid ? String(entry.studentUid).trim() : null;
+  const gNorm = entry.googleUserId ? String(entry.googleUserId).trim() : null;
+  return baseMerged.map((item) => {
+    const isMatch =
+      (emailNorm && item.email && item.email === emailNorm) ||
+      (uidNorm && item.studentUid && item.studentUid === uidNorm) ||
+      (gNorm && item.googleUserId && item.googleUserId === gNorm);
+    if (!isMatch) return item;
+    return {
+      ...item,
+      cefrGroup: band,
+      ...(entry.cefrProfile ? { cefrProfile: entry.cefrProfile } : {}),
+      cefrAssessedAt: band ? nowIso : null
+    };
+  });
+}
+
+export function resolveTargetedClassroomAssignees(studentRoster, targetCefrGroup) {
+  const band = normalizeCefrBand(targetCefrGroup);
+  if (!band) {
+    return { targeted: false, targetCefrGroup: null, matchedStudents: [], googleUserIds: [], missingGoogleIdCount: 0 };
+  }
+  const list = Array.isArray(studentRoster) ? studentRoster : [];
+  const matchedStudents = list.filter(
+    (s) => s?.status !== "removed" && normalizeCefrBand(s?.cefrGroup) === band
+  );
+  const seen = new Set();
+  const googleUserIds = [];
+  let missingGoogleIdCount = 0;
+  for (const s of matchedStudents) {
+    const gid = s?.googleUserId ? String(s.googleUserId).trim() : "";
+    if (gid) {
+      if (!seen.has(gid)) {
+        seen.add(gid);
+        googleUserIds.push(gid);
+      }
+    } else {
+      missingGoogleIdCount++;
+    }
+  }
+  return {
+    targeted: true,
+    targetCefrGroup: band,
+    matchedStudents,
+    googleUserIds,
+    missingGoogleIdCount
+  };
+}
+
 function mergeStudentRoster(existingRoster, incomingEntries) {
   const existing = Array.isArray(existingRoster) ? existingRoster : [];
   const merged = existing.map((item) => ({
@@ -101,6 +187,8 @@ function mergeStudentRoster(existingRoster, incomingEntries) {
     studentUid: item?.studentUid ? String(item.studentUid).trim() : null,
     status: item?.status ? String(item.status).trim() : "active",
     cefrGroup: item?.cefrGroup ? String(item.cefrGroup).trim() : null,
+    ...(item?.cefrProfile ? { cefrProfile: item.cefrProfile } : {}),
+    ...(item?.cefrAssessedAt ? { cefrAssessedAt: item.cefrAssessedAt } : {}),
     lastSeenAt: item?.lastSeenAt || null
   }));
 
@@ -704,18 +792,70 @@ export const publishLessonToClassroom = regionalFunctions.https.onCall(async (da
       : HOSTING_ORIGIN;
     const sessionLink = `${safeOrigin}/session/${lessonId}?v=${lesson.payloadVersion || 1}&ct=${encodeURIComponent(ct)}`;
 
+    // Pull & reconcile roster BEFORE creating courseWork so newly placed students have fresh googleUserIds
+    let mergedRoster = Array.isArray(courseData.studentRoster) ? courseData.studentRoster : [];
+    let removedStudents = Array.isArray(courseData.removedStudents) ? courseData.removedStudents : [];
+    try {
+      const classroomStudents = await fetchClassroomStudents(classroom, classroomCourseId);
+      const reconciled = reconcileAuthoritativeRoster(mergedRoster, classroomStudents, removedStudents);
+      const prov = await provisionRosterStudentsAsMembers(reconciled.studentRoster, {
+        firestoreCourseId,
+        teacherUid: uid
+      });
+      mergedRoster = prov.roster;
+      removedStudents = reconciled.removedStudents;
+    } catch (rosterErr) {
+      functions.logger.warn("publishLessonToClassroom pre-publish roster sync skipped:", rosterErr.message);
+    }
+
+    // Determine whether to privately target a specific CEFR group inside a Mixed / Intake Course
+    const rawTargetParam = String(data?.targetCefrGroup || "").trim().toUpperCase();
+    const lessonBand = normalizeCefrBand(lesson.CEFR_LEVEL);
+    const isMixedIntakeCourse = !String(courseData.CEFR_LEVEL || "").trim();
+    const rosterSummary = summarizeRosterCefrGroups(mergedRoster);
+
+    let effectiveTargetCefr = null;
+    if (rawTargetParam && rawTargetParam !== "ALL") {
+      effectiveTargetCefr = normalizeCefrBand(rawTargetParam);
+    } else if (!rawTargetParam && isMixedIntakeCourse && lessonBand && rosterSummary.counts[lessonBand] > 0) {
+      effectiveTargetCefr = lessonBand;
+    }
+
+    const targeting = resolveTargetedClassroomAssignees(mergedRoster, effectiveTargetCefr);
+    if (targeting.targeted && targeting.googleUserIds.length === 0) {
+      if (rawTargetParam && rawTargetParam !== "ALL") {
+        throw new functions.https.HttpsError(
+          "failed-precondition",
+          targeting.matchedStudents.length > 0
+            ? `Students in the ${targeting.targetCefrGroup} group haven't joined your Google Classroom class yet. Have them join the class first, then publish again.`
+            : `No enrolled Google Classroom students are in the ${targeting.targetCefrGroup} group yet.`
+        );
+      }
+      // Auto-targeting had no Google Classroom userIds yet; gracefully publish to ALL_STUDENTS
+      effectiveTargetCefr = null;
+    }
+
+    const useIndividualStudents = Boolean(effectiveTargetCefr && targeting.googleUserIds.length > 0);
+    const cwBody = {
+      title: lesson.TITLE || "Interactive ESL Lesson",
+      description: `Complete the interactive AI Learning activities for "${lesson.THEME || ""}"${lesson.learningPointName ? ` (${lesson.learningPointName})` : ""}, then submit your score at the top right.`,
+      workType: "ASSIGNMENT",
+      state: "PUBLISHED",
+      maxPoints: 100,
+      materials: [{ link: { url: sessionLink, title: lesson.TITLE || "Open Interactive Lesson" } }],
+      ...(useIndividualStudents
+        ? {
+            assigneeMode: "INDIVIDUAL_STUDENTS",
+            individualStudentsOptions: { studentIds: targeting.googleUserIds }
+          }
+        : { assigneeMode: "ALL_STUDENTS" })
+    };
+
     let cw;
     try {
       cw = await classroom.courses.courseWork.create({
         courseId: classroomCourseId,
-        requestBody: {
-          title: lesson.TITLE || "Interactive ESL Lesson",
-          description: `Complete the interactive AI Learning activities for "${lesson.THEME || ""}"${lesson.learningPointName ? ` (${lesson.learningPointName})` : ""}, then submit your score at the top right.`,
-          workType: "ASSIGNMENT",
-          state: "PUBLISHED",
-          maxPoints: 100,
-          materials: [{ link: { url: sessionLink, title: lesson.TITLE || "Open Interactive Lesson" } }]
-        }
+        requestBody: cwBody
       });
     } catch (cwErr) {
       if (isClassroomNotFoundError(cwErr)) {
@@ -746,24 +886,11 @@ export const publishLessonToClassroom = regionalFunctions.https.onCall(async (da
       classroomCourseId,
       courseWorkId: cw.data.id,
       alternateLink: cw.data.alternateLink || null,
+      assigneeMode: useIndividualStudents ? "INDIVIDUAL_STUDENTS" : "ALL_STUDENTS",
+      targetCefrGroup: useIndividualStudents ? effectiveTargetCefr : null,
+      targetedStudentCount: useIndividualStudents ? targeting.googleUserIds.length : mergedRoster.length,
       publishedAt: new Date().toISOString()
     };
-
-    // Non-blocking roster pull, authoritative diff & student web-app membership pre-provisioning
-    let mergedRoster = Array.isArray(courseData.studentRoster) ? courseData.studentRoster : [];
-    let removedStudents = Array.isArray(courseData.removedStudents) ? courseData.removedStudents : [];
-    try {
-      const classroomStudents = await fetchClassroomStudents(classroom, classroomCourseId);
-      const reconciled = reconcileAuthoritativeRoster(mergedRoster, classroomStudents, removedStudents);
-      const prov = await provisionRosterStudentsAsMembers(reconciled.studentRoster, {
-        firestoreCourseId,
-        teacherUid: uid
-      });
-      mergedRoster = prov.roster;
-      removedStudents = reconciled.removedStudents;
-    } catch (rosterErr) {
-      functions.logger.warn("publishLessonToClassroom roster sync skipped:", rosterErr.message);
-    }
     const rosterCount = mergedRoster.length;
 
     // Save assignment strictly onto COURSE/{firestoreCourseId} (never onto LESSON!)
@@ -800,6 +927,9 @@ export const publishLessonToClassroom = regionalFunctions.https.onCall(async (da
       classroomAlternateLink,
       courseWorkId: cw.data.id,
       alternateLink: cw.data.alternateLink || null,
+      assigneeMode: assignmentEntry.assigneeMode,
+      targetCefrGroup: assignmentEntry.targetCefrGroup,
+      targetedStudentCount: assignmentEntry.targetedStudentCount,
       assignKey,
       rosterCount
     };
@@ -1619,3 +1749,462 @@ export const sweepTimedOutLessonAttempts = regionalFunctions.pubsub
     }
     return null;
   });
+
+/**
+ * Publishes (or returns existing) Year-Intake CEFR Level Check ($0.00 AI cost) for a Course.
+ * When classroomSync !== false and accessToken is provided, auto-creates/uses the Course's Google Classroom
+ * class and posts one ALL_STUDENTS placement assignment pointing to /level-test?ct=...
+ */
+export const publishIntakeLevelCheckToClassroom = regionalFunctions.https.onCall(async (data, context) => {
+  if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
+    throw new functions.https.HttpsError("unauthenticated", "Teacher sign-in required.");
+  }
+
+  const uid = context.auth.uid;
+  const isAdmin = context.auth.token.admin === true;
+  const firestoreCourseId = String(data?.firestoreCourseId || "").trim();
+  const classroomSync = data?.classroomSync !== false;
+  const accessToken = String(data?.accessToken || "").trim();
+
+  if (!firestoreCourseId) {
+    throw new functions.https.HttpsError("invalid-argument", "firestoreCourseId is required.");
+  }
+  if (classroomSync && !accessToken) {
+    throw new functions.https.HttpsError("invalid-argument", "Google Classroom accessToken is required to publish.");
+  }
+
+  const courseRef = db.collection("COURSE").doc(firestoreCourseId);
+  const courseSnap = await courseRef.get();
+  if (!courseSnap.exists) {
+    throw new functions.https.HttpsError("not-found", "Course not found.");
+  }
+  const courseData = courseSnap.data() || {};
+  if (courseData.ownerUid !== uid && !isAdmin) {
+    throw new functions.https.HttpsError("permission-denied", "You can only configure your own Courses.");
+  }
+
+  // Fail fast if token encryption secret is missing
+  getClassroomTokenKey();
+
+  const existing = courseData.intakePlacement || null;
+  if (existing?.sessionLink && (!classroomSync || existing?.courseWorkId)) {
+    return {
+      success: true,
+      alreadyPublished: true,
+      firestoreCourseId,
+      classroomCourseId: courseData.classroomCourseId || existing.classroomCourseId || null,
+      classroomAlternateLink: courseData.classroomAlternateLink || null,
+      ...existing
+    };
+  }
+
+  const reqOrigin = typeof data?.hostingOrigin === "string" ? data.hostingOrigin.trim().replace(/\/$/, "") : "";
+  const safeOrigin = /^https:\/\/enduring-victor-460703-a2(--[a-z0-9-]+)?\.web\.app$/i.test(reqOrigin)
+    ? reqOrigin
+    : HOSTING_ORIGIN;
+
+  let classroomCourseId = courseData.classroomCourseId ? String(courseData.classroomCourseId).trim() : null;
+  let classroomCourseName = String(courseData.classroomCourseName || courseData.TITLE || "AI Learning Intake").trim();
+  let classroomAlternateLink = courseData.classroomAlternateLink || null;
+  let courseWorkId = existing?.courseWorkId || null;
+  let cwAlternateLink = existing?.alternateLink || null;
+  let mergedRoster = Array.isArray(courseData.studentRoster) ? courseData.studentRoster : [];
+  let removedStudents = Array.isArray(courseData.removedStudents) ? courseData.removedStudents : [];
+
+  const assignKey = existing?.assignKey || `p_${crypto.randomBytes(6).toString("hex")}`;
+
+  try {
+    if (classroomSync) {
+      const classroom = buildClassroomClient(accessToken);
+
+      if (!classroomCourseId) {
+        const courseTitle = String(courseData.TITLE || "AI Learning Intake").trim();
+        const created = await classroom.courses.create({
+          requestBody: {
+            name: courseTitle,
+            section: courseData.CEFR_LEVEL ? `CEFR ${courseData.CEFR_LEVEL} · AI Learning` : "Year Intake · AI Learning",
+            descriptionHeading: courseTitle,
+            description: courseData.DESCRIPTION || "Year-intake ESL class powered by AI Learning.",
+            ownerId: "me",
+            courseState: "PROVISIONED"
+          }
+        });
+        classroomCourseId = created.data.id;
+        classroomCourseName = created.data.name || courseTitle;
+        classroomAlternateLink = created.data.alternateLink || null;
+
+        if (created.data?.courseState === "PROVISIONED") {
+          try {
+            const activated = await classroom.courses.patch({
+              id: classroomCourseId,
+              updateMask: "courseState",
+              requestBody: { courseState: "ACTIVE" }
+            });
+            if (activated.data?.alternateLink) classroomAlternateLink = activated.data.alternateLink;
+          } catch (actErr) {
+            functions.logger.warn("Auto-activating PROVISIONED Intake class skipped:", actErr.message);
+          }
+        }
+      }
+
+      const ct = encryptClassroomToken({
+        c: firestoreCourseId,
+        g: classroomCourseId,
+        p: "intake_cefr",
+        k: assignKey
+      });
+      const sessionLink = `${safeOrigin}/level-test?ct=${encodeURIComponent(ct)}`;
+
+      const cw = await classroom.courses.courseWork.create({
+        courseId: classroomCourseId,
+        requestBody: {
+          title: "CEFR English Level Check (A0–C2)",
+          description:
+            "Complete this 4-minute adaptive English Level Check so your teacher can match your lessons to your exact CEFR level. Sign in with your Google school account when prompted.",
+          workType: "ASSIGNMENT",
+          state: "PUBLISHED",
+          assigneeMode: "ALL_STUDENTS",
+          maxPoints: 100,
+          materials: [{ link: { url: sessionLink, title: "Start CEFR Level Check (A0–C2)" } }]
+        }
+      });
+      courseWorkId = cw.data.id;
+      cwAlternateLink = cw.data.alternateLink || null;
+
+      try {
+        const classroomStudents = await fetchClassroomStudents(classroom, classroomCourseId);
+        const reconciled = reconcileAuthoritativeRoster(mergedRoster, classroomStudents, removedStudents);
+        const prov = await provisionRosterStudentsAsMembers(reconciled.studentRoster, {
+          firestoreCourseId,
+          teacherUid: uid
+        });
+        mergedRoster = prov.roster;
+        removedStudents = reconciled.removedStudents;
+      } catch (rosterErr) {
+        functions.logger.warn("publishIntakeLevelCheckToClassroom roster sync skipped:", rosterErr.message);
+      }
+
+      const intakePlacement = {
+        assignKey,
+        classroomCourseId,
+        courseWorkId,
+        alternateLink: cwAlternateLink,
+        sessionLink,
+        publishedAt: new Date().toISOString()
+      };
+
+      await courseRef.update({
+        classroomCourseId,
+        classroomCourseName,
+        classroomAlternateLink,
+        intakePlacement,
+        studentRoster: mergedRoster,
+        removedStudents,
+        updatedAt: FieldValue.serverTimestamp()
+      });
+
+      await db
+        .collection("users")
+        .doc(uid)
+        .collection("private")
+        .doc("classroom")
+        .set({ accessToken, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+
+      return {
+        success: true,
+        alreadyPublished: false,
+        firestoreCourseId,
+        classroomCourseId,
+        classroomCourseName,
+        classroomAlternateLink,
+        rosterCount: mergedRoster.length,
+        ...intakePlacement
+      };
+    }
+
+    // Standalone shareable Intake Level Check link (no Google Classroom required)
+    const ct = encryptClassroomToken({
+      c: firestoreCourseId,
+      g: classroomCourseId || "",
+      p: "intake_cefr",
+      k: assignKey
+    });
+    const sessionLink = `${safeOrigin}/level-test?ct=${encodeURIComponent(ct)}`;
+    const intakePlacement = {
+      assignKey,
+      classroomCourseId: classroomCourseId || null,
+      courseWorkId: courseWorkId || null,
+      alternateLink: cwAlternateLink || null,
+      sessionLink,
+      publishedAt: new Date().toISOString()
+    };
+    await courseRef.update({
+      intakePlacement,
+      updatedAt: FieldValue.serverTimestamp()
+    });
+    return {
+      success: true,
+      alreadyPublished: false,
+      firestoreCourseId,
+      ...intakePlacement
+    };
+  } catch (err) {
+    if (err instanceof functions.https.HttpsError) throw err;
+    functions.logger.error("publishIntakeLevelCheckToClassroom failed:", err);
+    throw new functions.https.HttpsError("internal", `Failed to publish Intake Level Check: ${err.message}`);
+  }
+});
+
+/**
+ * Best-effort helper: adds a newly placed (or reassigned) student to any existing
+ * INDIVIDUAL_STUDENTS Google Classroom assignments in the same Course matching their new CEFR band.
+ */
+async function enrolStudentIntoMatchingCefrAssignments({
+  courseData,
+  classroomCourseId,
+  googleUserId,
+  cefrBand,
+  explicitAccessToken = null
+}) {
+  if (!classroomCourseId || !googleUserId || !cefrBand) return 0;
+  const assignments = courseData?.classroomAssignments || {};
+  const matching = Object.values(assignments).filter(
+    (a) =>
+      a?.courseWorkId &&
+      a?.assigneeMode === "INDIVIDUAL_STUDENTS" &&
+      normalizeCefrBand(a?.targetCefrGroup) === cefrBand
+  );
+  if (!matching.length) return 0;
+
+  const clientWrap = await getAuthorizedClassroomClient(courseData.ownerUid, explicitAccessToken).catch(() => null);
+  const classroom = clientWrap?.classroom;
+  if (!classroom) return 0;
+
+  let added = 0;
+  for (const assign of matching) {
+    try {
+      await classroom.courses.courseWork.modifyAssignees({
+        courseId: classroomCourseId,
+        id: assign.courseWorkId,
+        requestBody: {
+          assigneeMode: "INDIVIDUAL_STUDENTS",
+          modifyIndividualStudentsOptions: {
+            addStudentIds: [String(googleUserId)]
+          }
+        }
+      });
+      added++;
+    } catch (err) {
+      functions.logger.warn(`modifyAssignees skipped for ${assign.courseWorkId}:`, err.message);
+    }
+  }
+  return added;
+}
+
+/**
+ * Records a student's completed Intake Level Check (?ct=...) onto their Course roster CEFR group,
+ * updates their users/{uid} profile, posts diagnostic completion to Google Classroom (best-effort),
+ * and auto-enrols latecomers into already-published lessons matching their placed CEFR band.
+ */
+export const submitIntakePlacementResult = regionalFunctions.https.onCall(async (data, context) => {
+  if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
+    throw new functions.https.HttpsError(
+      "unauthenticated",
+      "Please sign in with your Google account so your teacher receives your CEFR level."
+    );
+  }
+
+  const studentUid = context.auth.uid;
+  const studentEmail = String(context.auth.token.email || "").trim().toLowerCase();
+  const studentName = String(context.auth.token.name || studentEmail || "Student").trim();
+  const ctStr = String(data?.ct || "").trim();
+  const rawProfile = data?.cefrProfile && typeof data.cefrProfile === "object" ? data.cefrProfile : {};
+  const overall = normalizeCefrBand(rawProfile.overall || data?.overall);
+  const pctScore = Math.min(100, Math.max(0, Math.round(Number(data?.pctScore ?? 100))));
+
+  if (!ctStr || !overall) {
+    throw new functions.https.HttpsError("invalid-argument", "Valid class placement token and CEFR band are required.");
+  }
+
+  const token = decryptClassroomToken(ctStr);
+  if (!token || token.p !== "intake_cefr" || !token.c || !token.k) {
+    throw new functions.https.HttpsError("invalid-argument", "Invalid or expired Intake Level Check token.");
+  }
+
+  const firestoreCourseId = String(token.c);
+  const courseRef = db.collection("COURSE").doc(firestoreCourseId);
+  const cleanProfile = {
+    overall,
+    vocab: normalizeCefrBand(rawProfile.vocab) || overall,
+    grammar: normalizeCefrBand(rawProfile.grammar) || overall,
+    readingListening: normalizeCefrBand(rawProfile.readingListening) || overall
+  };
+
+  let courseData = null;
+  let matchedGoogleUserId = null;
+
+  await db.runTransaction(async (tx) => {
+    const snap = await tx.get(courseRef);
+    if (!snap.exists) {
+      throw new functions.https.HttpsError("not-found", "Linked Course not found.");
+    }
+    const d = snap.data() || {};
+    if (!d.intakePlacement || d.intakePlacement.assignKey !== token.k) {
+      throw new functions.https.HttpsError("invalid-argument", "Placement token does not match an active Intake Level Check.");
+    }
+    const nextRoster = applyPlacementToRoster(d.studentRoster, {
+      studentUid,
+      email: studentEmail,
+      name: studentName,
+      cefrGroup: overall,
+      cefrProfile: cleanProfile
+    });
+    const matchedEntry = nextRoster.find(
+      (r) => (studentEmail && r.email === studentEmail) || r.studentUid === studentUid
+    );
+    matchedGoogleUserId = matchedEntry?.googleUserId || null;
+
+    tx.update(courseRef, {
+      studentRoster: nextRoster,
+      updatedAt: FieldValue.serverTimestamp()
+    });
+    courseData = { ...d, studentRoster: nextRoster };
+  });
+
+  // Persist permanent placement record & update user profile in parallel
+  await Promise.all([
+    courseRef.collection("placementResults").doc(studentUid).set(
+      {
+        studentUid,
+        studentEmail,
+        studentName,
+        cefrGroup: overall,
+        cefrProfile: cleanProfile,
+        pctScore,
+        completedAt: FieldValue.serverTimestamp()
+      },
+      { merge: true }
+    ),
+    db.collection("users").doc(studentUid).set(
+      {
+        assessedCefr: overall,
+        cefrProfile: cleanProfile,
+        updatedAt: FieldValue.serverTimestamp()
+      },
+      { merge: true }
+    )
+  ]);
+
+  // Best-effort Classroom grade sync + latecomer auto-enrol into existing CEFR-targeted assignments
+  let classroomSynced = false;
+  let latecomerAssignmentsAdded = 0;
+  const classroomCourseId = courseData?.intakePlacement?.classroomCourseId || courseData?.classroomCourseId || token.g || null;
+  const placementCourseWorkId = courseData?.intakePlacement?.courseWorkId || null;
+
+  if (classroomCourseId && placementCourseWorkId) {
+    const gradeSync = await syncScoreToGoogleClassroom({
+      courseData,
+      classroomCourseId,
+      courseWorkId: placementCourseWorkId,
+      studentUid,
+      studentEmail,
+      combinedScore: pctScore
+    });
+    classroomSynced = gradeSync.classroomSynced;
+  }
+
+  if (classroomCourseId && matchedGoogleUserId) {
+    latecomerAssignmentsAdded = await enrolStudentIntoMatchingCefrAssignments({
+      courseData,
+      classroomCourseId,
+      googleUserId: matchedGoogleUserId,
+      cefrBand: overall
+    });
+  }
+
+  return {
+    success: true,
+    firestoreCourseId,
+    courseTitle: courseData?.TITLE || "Your Class",
+    cefrGroup: overall,
+    cefrProfile: cleanProfile,
+    classroomSynced,
+    latecomerAssignmentsAdded
+  };
+});
+
+/**
+ * Allows a teacher to manually assign or adjust any student's CEFR group on their Course roster
+ * (e.g., nudging a borderline A2/B1 learner) and best-effort enrols them in matching Classroom assignments.
+ */
+export const updateStudentCefrGroup = regionalFunctions.https.onCall(async (data, context) => {
+  if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
+    throw new functions.https.HttpsError("unauthenticated", "Teacher sign-in required.");
+  }
+
+  const uid = context.auth.uid;
+  const isAdmin = context.auth.token.admin === true;
+  const firestoreCourseId = String(data?.firestoreCourseId || "").trim();
+  const targetEmail = String(data?.email || "").trim().toLowerCase();
+  const targetUid = data?.studentUid ? String(data.studentUid).trim() : null;
+  const targetGoogleId = data?.googleUserId ? String(data.googleUserId).trim() : null;
+  const nextBand = data?.cefrGroup ? normalizeCefrBand(data.cefrGroup) : null;
+  const accessToken = data?.accessToken ? String(data.accessToken).trim() : null;
+
+  if (!firestoreCourseId || (!targetEmail && !targetUid && !targetGoogleId)) {
+    throw new functions.https.HttpsError("invalid-argument", "Course ID and student identifier are required.");
+  }
+
+  const courseRef = db.collection("COURSE").doc(firestoreCourseId);
+  let updatedRoster = [];
+  let updatedCourseData = null;
+  let matchedStudent = null;
+
+  await db.runTransaction(async (tx) => {
+    const snap = await tx.get(courseRef);
+    if (!snap.exists) throw new functions.https.HttpsError("not-found", "Course not found.");
+    const d = snap.data() || {};
+    if (d.ownerUid !== uid && !isAdmin) {
+      throw new functions.https.HttpsError("permission-denied", "You can only edit your own Course rosters.");
+    }
+    const existing = Array.isArray(d.studentRoster) ? d.studentRoster : [];
+    let found = false;
+    updatedRoster = existing.map((item) => {
+      const isMatch =
+        (targetEmail && item.email && String(item.email).toLowerCase() === targetEmail) ||
+        (targetUid && item.studentUid && item.studentUid === targetUid) ||
+        (targetGoogleId && item.googleUserId && item.googleUserId === targetGoogleId);
+      if (!isMatch) return item;
+      found = true;
+      matchedStudent = { ...item, cefrGroup: nextBand, cefrOverrideAt: new Date().toISOString() };
+      return matchedStudent;
+    });
+    if (!found) {
+      throw new functions.https.HttpsError("not-found", "Student not found on this Course roster.");
+    }
+    tx.update(courseRef, {
+      studentRoster: updatedRoster,
+      updatedAt: FieldValue.serverTimestamp()
+    });
+    updatedCourseData = { ...d, studentRoster: updatedRoster };
+  });
+
+  let addedAssignments = 0;
+  if (nextBand && updatedCourseData?.classroomCourseId && matchedStudent?.googleUserId) {
+    addedAssignments = await enrolStudentIntoMatchingCefrAssignments({
+      courseData: updatedCourseData,
+      classroomCourseId: updatedCourseData.classroomCourseId,
+      googleUserId: matchedStudent.googleUserId,
+      cefrBand: nextBand,
+      explicitAccessToken: accessToken
+    });
+  }
+
+  return {
+    success: true,
+    firestoreCourseId,
+    cefrGroup: nextBand,
+    studentRoster: updatedRoster,
+    addedAssignments
+  };
+});
