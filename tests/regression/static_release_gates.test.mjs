@@ -156,3 +156,64 @@ test("GATE-6: Media Diet Gate & 3-Way Living Documentation presence", () => {
     assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing Living Documentation artifact: ${rel}`);
   }
 });
+
+test("GATE-7: Living Docs & Avatar Pointer Parity (StudioGuide <-> studioGuideAi <-> guide.html <-> DOM selectors)", () => {
+  const studioGuideJs = fs.readFileSync(path.join(ROOT, "public/js/StudioGuide.js"), "utf8");
+  const studioAiJs = fs.readFileSync(path.join(ROOT, "functions/lessonStudio/studioGuideAi.js"), "utf8");
+  const studentAiJs = fs.readFileSync(path.join(ROOT, "functions/lessonStudio/studentGuideAi.js"), "utf8");
+  const guideHtml = fs.readFileSync(path.join(ROOT, "public/guide.html"), "utf8");
+
+  // 1. Extract POINTER_TARGETS keys + #id selectors from StudioGuide.js
+  const ptMatch = studioGuideJs.match(/const POINTER_TARGETS\s*=\s*\{([\s\S]*?)\n\};/);
+  assert.ok(ptMatch, "Could not locate POINTER_TARGETS in public/js/StudioGuide.js");
+  const clientTargets = new Map();
+  for (const m of ptMatch[1].matchAll(/^\s*([a-z0-9_]+)\s*:\s*\{\s*sel:\s*"([^"]+)"/gm)) {
+    clientTargets.set(m[1], m[2]);
+  }
+  assert.ok(clientTargets.size >= 20, `Expected >= 20 StudioGuide pointer targets, found ${clientTargets.size}`);
+
+  // 2. Extract highlightTarget keys listed in studioGuideAi.js prompt
+  const hlMatch = studioAiJs.match(/OPTIONAL UI POINTER \("highlightTarget"\)[\s\S]*?6\. OPTIONAL ONLINE GUIDE LINK/);
+  assert.ok(hlMatch, "Could not locate highlightTarget catalog in functions/lessonStudio/studioGuideAi.js");
+  const serverTargets = new Set();
+  for (const m of hlMatch[0].matchAll(/"([a-z0-9_]+)"\s*\(/g)) {
+    serverTargets.add(m[1]);
+  }
+
+  // Exact 1-to-1 parity between server AI pointer catalog and client POINTER_TARGETS
+  const missingOnClient = [...serverTargets].filter((k) => !clientTargets.has(k));
+  const missingOnServer = [...clientTargets.keys()].filter((k) => !serverTargets.has(k));
+  assert.deepEqual(missingOnClient, [], `studioGuideAi.js advertises pointer keys missing from StudioGuide.js: ${missingOnClient.join(", ")}`);
+  assert.deepEqual(missingOnServer, [], `StudioGuide.js defines pointer keys not yet taught to studioGuideAi.js: ${missingOnServer.join(", ")}`);
+
+  // 3. Verify every #id in POINTER_TARGETS actually exists in Teacher UI HTML/JS
+  const teacherUiCorpus = [
+    "public/AdminSystem.html",
+    "public/ModuleContent.html",
+    "public/js/LessonBuilderModal.js"
+  ]
+    .map((rel) => fs.readFileSync(path.join(ROOT, rel), "utf8"))
+    .join("\n");
+  const brokenSelectors = [];
+  for (const [key, sel] of clientTargets.entries()) {
+    const ids = [...sel.matchAll(/#([A-Za-z0-9_-]+)/g)].map((x) => x[1]);
+    if (ids.length > 0 && !ids.some((id) => teacherUiCorpus.includes(`id="${id}"`) || teacherUiCorpus.includes(`id='${id}'`))) {
+      brokenSelectors.push(`${key} (${sel})`);
+    }
+  }
+  assert.deepEqual(brokenSelectors, [], `Stale POINTER_TARGETS selectors not found in Teacher UI: ${brokenSelectors.join(", ")}`);
+
+  // 4. Verify every ALLOWED_GUIDE_ANCHORS entry in both AI Guides exists in public/guide.html
+  for (const [label, src] of [["studioGuideAi.js", studioAiJs], ["studentGuideAi.js", studentAiJs]]) {
+    const anchMatch = src.match(/ALLOWED_GUIDE_ANCHORS\s*=\s*new Set\(\[([\s\S]*?)\]\)/);
+    if (!anchMatch) continue;
+    const missingAnchors = [];
+    for (const m of anchMatch[1].matchAll(/"#([a-z0-9_-]+)"/gi)) {
+      const id = m[1];
+      if (!guideHtml.includes(`id="${id}"`) && !guideHtml.includes(`id='${id}'`)) {
+        missingAnchors.push(`#${id}`);
+      }
+    }
+    assert.deepEqual(missingAnchors, [], `${label} references missing guide.html anchors: ${missingAnchors.join(", ")}`);
+  }
+});

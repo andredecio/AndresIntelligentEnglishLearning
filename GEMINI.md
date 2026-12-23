@@ -76,11 +76,12 @@ Every student-facing Layer 3 screen (and teacher studio screen) must run smoothl
   - **Mandatory Cleanup & Pruning:** Every tab, canvas, or modal must tear down its timers, `requestAnimationFrame` loops, `window` listeners, and `blob:` URLs via `registerCleanup()` on exit; immediately prune replaced code and unused assets rather than letting dead weight accumulate.
   - **Pre-Launch Diet Gate:** Before promoting preview to live production, run a final optimisation pass (WebP conversion of static `public/assets/` images + replacing the runtime `cdn.tailwindcss.com` JIT script with pre-compiled static CSS).
 
-## 10. Living Documentation & Guide Sync Rule (Mandatory on Feature Changes)
-- Whenever user-facing functionality, UI controls, pricing/limits, or workflows are added or changed, update **all three** in the same release before declaring done:
-  1. `public/guide.html` (Teacher Guide & Student Guide sections + cost tables).
-  2. Server-side AI Guide knowledge bases & pointer/anchor catalogs (`functions/lessonStudio/studioGuideAi.js` and `functions/lessonStudio/studentGuideAi.js`).
-  3. Client-side step guidance, pointer target selectors, and (if a step script meaningfully changed) pre-recorded EN/TH clips in `public/js/StudioGuide.js` and `public/js/session/StudentGuide.js`.
+## 10. Living Documentation & Guide Sync Rule (Mandatory on Every Feature Release)
+- **Zero-Drift Release Checklist:** Whenever ANY new user-facing feature, UI button, pricing/limit rule, or workflow is added or completed, hook up **all four** in the same release before declaring done (enforced automatically by `GATE-7` in `tests/regression/static_release_gates.test.mjs` inside `T0-STATIC`):
+  1. **Online User Manual (`public/guide.html`):** Update the Teacher Guide & Student Guide sections, anchors, and cost tables.
+  2. **System Description & Handoff (`PROJECT_STATUS.md`):** Record the completed capability, endpoints, and verification status.
+  3. **Server-Side Living Avatar Knowledge & Pointer/Anchor Catalogs (`functions/lessonStudio/studioGuideAi.js` & `functions/lessonStudio/studentGuideAi.js`):** Update `APP_KNOWLEDGE_BASE`, `ALLOWED_GUIDE_ANCHORS`, and every `highlightTarget` key (and include `askStudioGuide` / `askStudentGuide` in the Cloud Functions deploy!).
+  4. **Client-Side Living Avatar Controls (`public/js/StudioGuide.js`, `public/js/guideBridge.js`, `public/js/session/StudentGuide.js`):** Add matching `POINTER_TARGETS` selectors, `$0.00` `LOCAL_FAQ` quick-help chips, step guidance, and bump the cache-buster `?v=` string.
 
 ## 11. Core Learning Psychology & Deep Vocabulary Mastery Axioms (Pedagogical Constitution)
 Every lesson generator prompt, activity design, vocabulary card, and Living Teacher-Avatar interaction MUST actively prevent the **4 fundamental barriers** that cause students to stop, get stuck, or give up:
