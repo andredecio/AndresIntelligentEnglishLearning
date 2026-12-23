@@ -98,7 +98,7 @@ export function renderReleaseDashboardHtml({
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Learning — Release &amp; Business Testing Command Hub</title>
+  <title>AI Learning — Central Command Hub</title>
   <style>
     :root {
       --bg: #060b19;
@@ -321,9 +321,8 @@ export function renderReleaseDashboardHtml({
         ${pmeAvailable ? `<button id="tabPmeBtn" type="button" class="hub-tab-btn" data-hub-view="pme">🛡️ Problem Management (PME)</button>` : ""}
         ${marketingAvailable ? `<button id="tabMktBtn" type="button" class="hub-tab-btn" data-hub-view="marketing">📣 Marketing Engine</button>` : ""}
         <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="link-pill" href="${escHtml(previewUrl)}" target="_blank" rel="noopener">Preview App ↗</a>
-          <a class="link-pill" href="${escHtml(previewUrl)}/AdminSystem.html" target="_blank" rel="noopener">Teacher Studio ↗</a>
-          <a class="link-pill" href="https://enduring-victor-460703-a2.web.app" target="_blank" rel="noopener">Live Production ↗</a>
+          <a id="hubSignInPreviewLink" class="link-pill" style="border-color:rgba(56,189,248,0.6);color:#e0f2fe;" href="${escHtml(previewUrl)}/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Preview) ↗</a>
+          <a id="hubSignInLiveLink" class="link-pill" style="border-color:rgba(45,212,191,0.55);color:#ccfbf1;" href="https://enduring-victor-460703-a2.web.app/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Live) ↗</a>
         </div>
       </nav>
     ` : ""}
@@ -342,10 +341,10 @@ export function renderReleaseDashboardHtml({
         `}
       </div>
       <div class="links-row">
-        <a class="link-pill" href="${escHtml(previewUrl)}" target="_blank" rel="noopener">Preview App</a>
-        <a class="link-pill" href="${escHtml(previewUrl)}/level-test" target="_blank" rel="noopener">Level Check</a>
-        <a class="link-pill" href="${escHtml(previewUrl)}/session/an7TcijCJPlCtxQppdZ1?v=3" target="_blank" rel="noopener">YouTube Sync Test</a>
-        <a class="link-pill" href="https://enduring-victor-460703-a2.web.app" target="_blank" rel="noopener">Live Production</a>
+        ${unifiedHub ? "" : `<a class="link-pill" href="${escHtml(previewUrl)}/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Preview) ↗</a><a class="link-pill" href="https://enduring-victor-460703-a2.web.app/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Live) ↗</a>`}
+        <a class="link-pill" href="${escHtml(previewUrl)}/AdminSystem.html" target="_blank" rel="noopener">Teacher Studio ↗</a>
+        <a class="link-pill" href="${escHtml(previewUrl)}/level-test" target="_blank" rel="noopener">Level Check ↗</a>
+        <a class="link-pill" href="${escHtml(previewUrl)}/session/an7TcijCJPlCtxQppdZ1?v=3" target="_blank" rel="noopener">YouTube Sync Test ↗</a>
       </div>
     </section>
 
