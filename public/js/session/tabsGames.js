@@ -3,7 +3,7 @@
 // Lantern Lexicon Canvas, Constellation Wordsearch, Illuminated Crossword, Starlight Cipher)
 // & Stage 4 Expansion (Luminous Question Wheel, Opt-In AI Chat, Opt-In Acoustic Voice Quiz)
 
-import { soundEngine } from "../soundEngine.js?v=perf10";
+import { soundEngine } from "../soundEngine.js?v=perf11";
 import { seededShuffle, hashSeed } from "./roomSync.js";
 import { esc } from "./tabsCore.js?v=vocab26";
 import { functions, storage } from "../../firebase-services.js";
@@ -275,7 +275,7 @@ function buildClassicCrossword(vocabList) {
 }
 
 export function createGameRenderers(ctx) {
-  const { payload, stageEl, bgFx, recordScore, registerCleanup, getRoomSeed, getStudentUser, onRoomScore, celebrateActivityComplete } = ctx;
+  const { payload, stageEl, bgFx, recordScore, registerCleanup, getRoomSeed, getStudentUser, onRoomScore, celebrateActivityComplete, finishExerciseWithReplay } = ctx;
   const vocab = Array.isArray(payload.vocabulary) ? payload.vocabulary : [];
   const paragraphs = Array.isArray(payload.Main_Text)
     ? payload.Main_Text
@@ -355,12 +355,12 @@ export function createGameRenderers(ctx) {
 
       const renderStep = () => {
         if (step >= steps.length) {
-          if (celebrateActivityComplete) celebrateActivityComplete();
-          else { soundEngine.playCelebration(); bgFx.sparkle("#34d399"); }
           document.getElementById("bridgeProg").textContent = "Bridge Complete ✦";
           document.getElementById("bridgeSentence").innerHTML = `<span class="text-emerald-300">✦ You illuminated every bridge span!</span>`;
-          document.getElementById("bridgeChoices").innerHTML = `<button id="bridgeReset" type="button" class="luminous-btn px-5 py-2 rounded-full text-xs">Play Again</button>`;
-          document.getElementById("bridgeReset").onclick = () => { step = 0; targetBoatX = 0.08; soundEngine.playTap(); renderStep(); };
+          document.getElementById("bridgeChoices").innerHTML = "";
+          if (finishExerciseWithReplay) finishExerciseWithReplay();
+          else if (celebrateActivityComplete) celebrateActivityComplete();
+          else { soundEngine.playCelebration(); bgFx.sparkle("#34d399"); }
           return;
         }
         const cur = steps[step];
@@ -443,12 +443,16 @@ export function createGameRenderers(ctx) {
             if (done) {
               const isSetEnd = (idx % items.length) === items.length - 1;
               recordScore("j_unscramble", idx % items.length, true, items.length);
-              if (isSetEnd && celebrateActivityComplete) {
-                celebrateActivityComplete();
+              soundEngine.speak(`${cleanTarget.join(" ")}.`);
+              draw();
+              if (isSetEnd && finishExerciseWithReplay) {
+                const nb = document.getElementById("unNextBtn");
+                if (nb) nb.remove();
+                finishExerciseWithReplay();
               } else {
                 soundEngine.playCorrect(3); bgFx.sparkle("#34d399");
               }
-              soundEngine.speak(`${cleanTarget.join(" ")}.`);
+              return;
             } else if (placed.length === cleanTarget.length) {
               soundEngine.playGentleMiss();
             } else soundEngine.playTap();
@@ -532,8 +536,11 @@ export function createGameRenderers(ctx) {
               const next = filled.findIndex((x) => !x);
               activeSlot = next >= 0 ? next : activeSlot;
               if (filled.every(Boolean)) {
-                if (celebrateActivityComplete) celebrateActivityComplete();
+                draw();
+                if (finishExerciseWithReplay) finishExerciseWithReplay();
+                else if (celebrateActivityComplete) celebrateActivityComplete();
                 else soundEngine.playCelebration();
+                return;
               } else {
                 soundEngine.playCorrect(filled.filter(Boolean).length); bgFx.sparkle("#7dd3fc");
               }
@@ -704,11 +711,6 @@ export function createGameRenderers(ctx) {
           recordScore("o_img_match", roundIdx, true, order.length);
           onRoomScore(score);
           const isSetEnd = roundIdx === order.length - 1;
-          if (isSetEnd && celebrateActivityComplete) {
-            celebrateActivityComplete();
-          } else {
-            soundEngine.playCorrect(streak);
-          }
           soundEngine.playAudioOrSpeak(target.audioUrl || null, target.word);
           bgFx.sparkle(l.pal.top);
           ripples.push({ x: l.x, y: l.y, r: 40, a: 0.9, col: l.pal.rim });
@@ -720,7 +722,12 @@ export function createGameRenderers(ctx) {
           banner.classList.remove("hidden");
           document.getElementById("llScore").textContent = `Score ${score}`;
           document.getElementById("llStreak").textContent = `Streak ${streak}`;
-          roundTimer = setTimeout(() => { if (document.getElementById("llRound")) loadRound(roundIdx + 1); }, 1500);
+          if (isSetEnd && finishExerciseWithReplay) {
+            finishExerciseWithReplay();
+          } else {
+            soundEngine.playCorrect(streak);
+            roundTimer = setTimeout(() => { if (document.getElementById("llRound")) loadRound(roundIdx + 1); }, 1500);
+          }
         } else {
           streak = 0; l.dimmed = true; l.wobble = 1;
           recordScore("o_img_match", roundIdx, false, order.length);
@@ -915,7 +922,8 @@ export function createGameRenderers(ctx) {
           selected = [];
           recordScore("p_wordsearch", found.size - 1, true, ws.placed.length);
           if (found.size === ws.placed.length) {
-            if (celebrateActivityComplete) celebrateActivityComplete();
+            if (finishExerciseWithReplay) finishExerciseWithReplay();
+            else if (celebrateActivityComplete) celebrateActivityComplete();
             else { soundEngine.playCelebration(); bgFx.sparkle("#fde047"); }
           } else {
             soundEngine.playCorrect(found.size);
@@ -966,7 +974,7 @@ export function createGameRenderers(ctx) {
               <button id="wsClearBtn" type="button" class="glass-pill px-3.5 py-1 rounded-full text-xs text-slate-200">${selected.length ? "Clear Trace" : "Clear Board"}</button>
               <button id="wsHintBtn" type="button" class="glass-pill px-3.5 py-1 rounded-full text-xs text-amber-200">◈ Hint</button>
               <button id="wsShuffleBtn" type="button" class="glass-pill px-3.5 py-1 rounded-full text-xs text-sky-200">↻ New Grid</button>
-              <span class="text-[11px] text-slate-400 hidden sm:inline">Drag across a word, or click start → end letter</span>
+              <span class="text-[11px] text-slate-400 hidden sm:inline">Drag across a word, click letter by letter, or click start → end</span>
             </div>
           </div>
         `;
@@ -978,9 +986,8 @@ export function createGameRenderers(ctx) {
             e.preventDefault();
             soundEngine.ensureContext();
             const [r, c] = b.dataset.rc.split(",").map(Number);
-            dragAnchor = { r, c };
             dragged = false;
-            // If user already had a 1-cell start anchor and clicks an inline end cell, auto-fill entire straight ray!
+            // Support clicking letter-by-letter (e.g. 1st -> 2nd -> 3rd letter) OR start -> end without resetting anchor!
             if (selected.length >= 1) {
               const first = selected[0];
               if (first.r === r && first.c === c && selected.length === 1) {
@@ -993,6 +1000,8 @@ export function createGameRenderers(ctx) {
               const ray = buildRayCells(first.r, first.c, r, c);
               if (ray && ray.length >= 2) {
                 selected = ray;
+                // Keep dragAnchor locked to the first letter so slight mouse movement on click 2/3 never drops letter 1!
+                dragAnchor = { r: first.r, c: first.c };
                 soundEngine.playSoftTick();
                 if (checkSelectedMatch()) { dragAnchor = null; draw(); return; }
                 syncHighlights();
@@ -1000,6 +1009,7 @@ export function createGameRenderers(ctx) {
               }
             }
             // Start a fresh selection from this cell (never gets stuck concatenating unrelated letters!)
+            dragAnchor = { r, c };
             selected = [{ r, c, k: `${r}-${c}`, ch: ws.grid[r][c] }];
             soundEngine.playSoftTick();
             syncHighlights();
@@ -1093,7 +1103,8 @@ export function createGameRenderers(ctx) {
           }
         }
         if (solvedWords.size === cw.words.length) {
-          if (celebrateActivityComplete) celebrateActivityComplete();
+          if (finishExerciseWithReplay) finishExerciseWithReplay();
+          else if (celebrateActivityComplete) celebrateActivityComplete();
           else { soundEngine.playCelebration(); bgFx.sparkle("#34d399"); }
         }
       };
@@ -1405,7 +1416,11 @@ export function createGameRenderers(ctx) {
           if (justWon) {
             const allWordsDone = solvedCipherWords.size + missedCipherWords.size >= pool.length;
             recordScore("r_cipher", wordIdx % pool.length, true, pool.length);
-            if (allWordsDone && celebrateActivityComplete) {
+            if (allWordsDone && finishExerciseWithReplay) {
+              const nb = document.getElementById("nextCipherBtn");
+              if (nb) nb.remove();
+              finishExerciseWithReplay();
+            } else if (allWordsDone && celebrateActivityComplete) {
               celebrateActivityComplete();
             } else {
               soundEngine.playCelebration();
@@ -1415,8 +1430,14 @@ export function createGameRenderers(ctx) {
           } else if (isHit) {
             soundEngine.playCorrect(1);
           } else if (justLost) {
+            const allWordsDone = solvedCipherWords.size + missedCipherWords.size >= pool.length;
             recordScore("r_cipher", wordIdx % pool.length, false, pool.length, null, { revealed: true });
             bgFx.coolDown();
+            if (allWordsDone && finishExerciseWithReplay) {
+              const nb = document.getElementById("nextCipherBtn");
+              if (nb) nb.remove();
+              finishExerciseWithReplay();
+            }
           } else {
             soundEngine.playGentleMiss();
           }

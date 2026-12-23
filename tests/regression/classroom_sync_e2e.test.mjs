@@ -13,7 +13,9 @@ import {
   verifyAttemptBeaconToken,
   computeServer8020Score,
   syncScoreToGoogleClassroom,
-  beaconLessonProgress
+  beaconLessonProgress,
+  reconcileAuthoritativeRoster,
+  provisionRosterStudentsAsMembers
 } from "../../functions/lessonStudio/classroomLessonSync.js";
 import {
   computeSequentialConformityPct,
@@ -246,4 +248,89 @@ test("GC-6: Full-stack Classroom synchronicity contract (traffic-light reconcili
   assert.match(session, /saveLessonProgressCheckpoint/, "Session must send automatic progress checkpoints");
   assert.match(session, /sendBeacon/, "Session must flush progress via navigator.sendBeacon on unload");
   assert.match(session, /submitLessonGradeToClassroom/, "Session must lock & submit final 80/20 score");
+});
+
+test("GC-7: reconcileAuthoritativeRoster archives dropped Classroom students cleanly, preserves pre-enrolled & restores re-joined students", () => {
+  const existing = [
+    { googleUserId: "g1", email: "alice@school.edu", name: "Alice", studentUid: "uid_alice", status: "active", cefrGroup: "A2" },
+    { googleUserId: "g2", email: "bob@school.edu", name: "Bob", studentUid: "uid_bob", status: "active", cefrGroup: "B1" },
+    { googleUserId: null, email: "pending@school.edu", name: "Pending", studentUid: "uid_pending", status: "pre_enrolled" }
+  ];
+  // Bob was deleted from Google Classroom; Alice remains; Cara joined
+  const remote = [
+    { googleUserId: "g1", email: "alice@school.edu", name: "Alice Smith" },
+    { googleUserId: "g3", email: "cara@school.edu", name: "Cara" }
+  ];
+  const r1 = reconcileAuthoritativeRoster(existing, remote, []);
+  assert.equal(r1.newlyRemovedCount, 1);
+  assert.deepEqual(r1.studentRoster.map((x) => x.email), ["alice@school.edu", "cara@school.edu", "pending@school.edu"]);
+  assert.equal(r1.studentRoster.find((x) => x.email === "alice@school.edu").studentUid, "uid_alice");
+  assert.equal(r1.studentRoster.find((x) => x.email === "alice@school.edu").cefrGroup, "A2");
+  assert.equal(r1.removedStudents.length, 1);
+  assert.equal(r1.removedStudents[0].email, "bob@school.edu");
+  assert.equal(r1.removedStudents[0].studentUid, "uid_bob");
+  assert.ok(r1.removedStudents[0].removedAt);
+
+  // If Bob is later re-added in Google Classroom, his studentUid & cefrGroup are restored and he leaves removedStudents
+  const r2 = reconcileAuthoritativeRoster(r1.studentRoster, [...remote, { googleUserId: "g2", email: "bob@school.edu", name: "Bob" }], r1.removedStudents);
+  assert.equal(r2.removedStudents.length, 0);
+  const bobBack = r2.studentRoster.find((x) => x.email === "bob@school.edu");
+  assert.equal(bobBack.studentUid, "uid_bob");
+  assert.equal(bobBack.cefrGroup, "B1");
+});
+
+test("GC-8: provisionRosterStudentsAsMembers pre-provisions new student members and links existing accounts without overwriting roles", async () => {
+  const createdUsers = [];
+  const writtenDocs = new Map();
+  const mockAuth = {
+    async getUserByEmail(email) {
+      if (email === "existing@school.edu") return { uid: "uid_existing_1" };
+      const e = new Error("user-not-found");
+      e.code = "auth/user-not-found";
+      throw e;
+    },
+    async createUser(opts) {
+      const uid = `uid_new_${createdUsers.length + 1}`;
+      createdUsers.push({ uid, ...opts });
+      return { uid };
+    }
+  };
+  const mockDb = {
+    collection(col) {
+      return {
+        doc(id) {
+          return {
+            async set(data, opts) {
+              writtenDocs.set(`${col}/${id}`, { data, opts });
+            }
+          };
+        }
+      };
+    }
+  };
+
+  const out = await provisionRosterStudentsAsMembers(
+    [
+      { email: "existing@school.edu", name: "Existing Student" },
+      { email: "brandnew@school.edu", name: "Brand New" }
+    ],
+    { firestoreCourseId: "course_123", teacherUid: "teacher_99", authOverride: mockAuth, dbOverride: mockDb }
+  );
+
+  assert.equal(out.linkedExistingCount, 1);
+  assert.equal(out.provisionedCount, 1);
+  assert.equal(out.roster[0].studentUid, "uid_existing_1");
+  assert.equal(out.roster[1].studentUid, "uid_new_1");
+  assert.equal(createdUsers[0].emailVerified, false);
+
+  const newDoc = writtenDocs.get("users/uid_new_1").data;
+  assert.equal(newDoc.role, "student");
+  assert.equal(newDoc.accountStatus, "pre_provisioned");
+  assert.equal(newDoc.marketingConsent, false);
+  assert.deepEqual(newDoc.enrolledCourseIds, ["course_123"]);
+
+  // Existing user update must NEVER overwrite role/balance!
+  const existingDoc = writtenDocs.get("users/uid_existing_1").data;
+  assert.equal(existingDoc.role, undefined);
+  assert.equal(existingDoc.currentBalance, undefined);
 });

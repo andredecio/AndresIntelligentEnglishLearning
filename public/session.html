@@ -40,10 +40,10 @@
       transition: background 0.65s ease;
     }
     #stageAuraVeil[data-stage-aura="evocation"] {
-      background: radial-gradient(74% 58% at 50% 18%, rgba(56, 189, 248, 0.22), rgba(6, 9, 20, 0.72) 100%);
+      background: radial-gradient(74% 58% at 50% 18%, rgba(37, 99, 235, 0.34), rgba(6, 9, 20, 0.72) 100%);
     }
     #stageAuraVeil[data-stage-aura="intake"] {
-      background: radial-gradient(74% 58% at 50% 18%, rgba(45, 212, 191, 0.21), rgba(6, 9, 20, 0.72) 100%);
+      background: radial-gradient(74% 58% at 50% 18%, rgba(20, 184, 166, 0.26), rgba(6, 9, 20, 0.72) 100%);
     }
     #stageAuraVeil[data-stage-aura="consolidation"] {
       background: radial-gradient(74% 58% at 50% 18%, rgba(251, 146, 60, 0.20), rgba(6, 9, 20, 0.74) 100%);
@@ -102,8 +102,9 @@
 
     .stage-btn { transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
     .stage-btn:hover { transform: translateY(-2px); }
-    .stage-btn[data-stage="evocation"].active { background: linear-gradient(145deg, rgba(37, 99, 235, 0.38), rgba(56, 189, 248, 0.22)); border-color: rgba(96, 165, 250, 0.80); box-shadow: 0 0 26px rgba(56, 189, 248, 0.24); }
-    .stage-btn[data-stage="intake"].active { background: linear-gradient(145deg, rgba(13, 148, 136, 0.38), rgba(45, 212, 191, 0.22)); border-color: rgba(45, 212, 191, 0.80); box-shadow: 0 0 26px rgba(20, 184, 166, 0.24); }
+    .stage-title-evocation { color: #60a5fa; }
+    .stage-btn[data-stage="evocation"].active { background: linear-gradient(145deg, rgba(29, 78, 216, 0.62), rgba(37, 99, 235, 0.38)); border-color: rgba(96, 165, 250, 0.94); box-shadow: 0 0 28px rgba(37, 99, 235, 0.38); }
+    .stage-btn[data-stage="intake"].active { background: linear-gradient(145deg, rgba(13, 148, 136, 0.48), rgba(45, 212, 191, 0.26)); border-color: rgba(45, 212, 191, 0.88); box-shadow: 0 0 26px rgba(20, 184, 166, 0.30); }
     .stage-btn[data-stage="consolidation"].active { background: linear-gradient(145deg, rgba(234, 88, 12, 0.36), rgba(251, 146, 60, 0.22)); border-color: rgba(251, 146, 60, 0.80); box-shadow: 0 0 26px rgba(249, 115, 22, 0.24); }
     .stage-btn[data-stage="expansion"].active { background: linear-gradient(145deg, rgba(234, 179, 8, 0.32), rgba(250, 204, 21, 0.18)); border-color: rgba(250, 204, 21, 0.80); box-shadow: 0 0 26px rgba(234, 179, 8, 0.24); }
 
@@ -125,15 +126,15 @@
 
     /* Stage-matched sub-tab pills with higher contrast against dark marble */
     .subtab-btn[data-stage="evocation"] {
-      background: rgba(37, 99, 235, 0.20);
-      border-color: rgba(96, 165, 250, 0.48);
-      color: #e0f2fe;
+      background: rgba(29, 78, 216, 0.30);
+      border-color: rgba(96, 165, 250, 0.58);
+      color: #dbeafe;
     }
     .subtab-btn[data-stage="evocation"].active {
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.62), rgba(56, 189, 248, 0.42));
-      border-color: rgba(147, 197, 253, 0.95);
+      background: linear-gradient(145deg, rgba(29, 78, 216, 0.78), rgba(59, 130, 246, 0.54));
+      border-color: rgba(147, 197, 253, 0.96);
       color: #ffffff;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.34);
+      box-shadow: 0 0 22px rgba(37, 99, 235, 0.44);
     }
     .subtab-btn[data-stage="intake"] {
       background: rgba(13, 148, 136, 0.20);
@@ -197,6 +198,26 @@
     .gentle-sway { animation: gentleSway 0.36s ease; }
 
     .reading-para { transition: opacity 0.3s ease, transform 0.3s ease; }
+    .live-tx-line { transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease; }
+    @media (min-width: 900px) {
+      .reading-video-transcript-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .reading-video-transcript-grid > :first-child { grid-column: auto !important; }
+      .reading-video-transcript-grid > :last-child { grid-column: auto !important; }
+    }
+    .live-tx-line.active {
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.30), rgba(56, 189, 248, 0.22)) !important;
+      border-color: rgba(45, 212, 191, 0.92) !important;
+      border-left: 3px solid #2dd4bf !important;
+      color: #ffffff !important;
+      font-weight: 600;
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.22);
+      transform: translateX(3px);
+    }
     .focus-ruler-on .reading-para { opacity: 0.3; }
     .focus-ruler-on .reading-para.focused { opacity: 1; transform: scale(1.006); }
     .blur-line { opacity: 0.45; cursor: pointer; transition: all 0.34s ease; user-select: none; }
@@ -224,6 +245,20 @@
     .ipa-font {
       font-family: "Noto Sans", "Doulos SIL", "Charis SIL", "Lucida Sans Unicode", "Segoe UI", sans-serif;
       font-variant-ligatures: none;
+    }
+    /* Fixed-width footer bar so Prev / Next buttons NEVER shift horizontally across tabs */
+    .session-footer-bar {
+      width: min(360px, 94vw);
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 92px;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .session-footer-bar #prevTabBtn,
+    .session-footer-bar #nextTabBtn {
+      width: 100%;
+      text-align: center;
+      white-space: nowrap;
     }
     /* Mobile & Short-Landscape Responsive Ergonomics (Phones 390x844 & 844x390) */
     @media (max-width: 1023px), (max-height: 540px) {
@@ -272,7 +307,7 @@
           Sign in (Google)
         </button>
         <button id="submitGradeBtn" type="button" class="hidden glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-emerald-300 border-emerald-400/40">
-          Your Progress: <span id="liveScorePct">0%</span> Complete
+          <span id="liveScorePct">0%</span> Complete
         </button>
         <button id="roomModeBtn" type="button" class="glass-pill inline-flex items-center justify-center text-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-emerald-300">
           📱 <span id="roomModeLabel" class="ml-1">Solo</span>
@@ -326,17 +361,17 @@
 
     <!-- Main Stage Container (Flex-fills remaining viewport height cleanly with zero forced overflow) -->
     <main id="tabStage" class="main-stage-area flex-1 rounded-3xl p-1 sm:p-2.5 pb-2 lg:pb-6 relative">
-      <div class="h-full flex items-center justify-center text-sm text-slate-400 py-24">Loading lesson from CDN…</div>
+      <div class="h-full flex items-center justify-center text-sm text-slate-400 py-24">Loading lesson…</div>
     </main>
 
-    <!-- Compact Pagination (Fixed bottom-left on desktop; non-overlapping centered bar on phones & short landscape!) -->
-    <footer class="session-footer-bar fixed bottom-3 left-3 sm:left-5 z-20 w-auto max-w-[94vw] glass-panel rounded-full px-2.5 py-1.5 flex items-center gap-2.5">
-      <button id="prevTabBtn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 transition shrink-0">← Prev</button>
+    <!-- Compact Pagination (Fixed bottom-left on desktop; locked fixed width so Next/Prev never shift horizontally!) -->
+    <footer class="session-footer-bar fixed bottom-3 left-3 sm:left-5 z-20 glass-panel rounded-full px-2.5 py-1.5">
+      <button id="prevTabBtn" type="button" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/10 transition">← Prev</button>
       <div class="text-center min-w-0 px-1">
         <div id="footerTabTitle" class="text-[11px] font-semibold text-slate-100 truncate"></div>
         <div id="footerTabSpec" class="hidden"></div>
       </div>
-      <button id="nextTabBtn" type="button" class="luminous-btn px-3 py-1 rounded-full text-xs shrink-0">Next →</button>
+      <button id="nextTabBtn" type="button" class="luminous-btn px-2.5 py-1 rounded-full text-xs">Next →</button>
     </footer>
   </div>
 
@@ -440,7 +475,7 @@
           <!-- Step 3: Speak & Write 3 Sentences Practice Box -->
           <div id="popSentencePractice" class="pt-2.5 border-t border-white/10 space-y-2 text-start">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">Make It Yours · Speak &amp; Write 3 Sentences</span>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">Optional Practice · Make It Yours (3 Sentences)</span>
               <span id="popPracticeModeBadge" class="text-[11px] text-slate-400"></span>
             </div>
             <div class="grid grid-cols-1 gap-2" dir="ltr">
@@ -469,6 +504,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/session/sessionApp.js?v=vocab58"></script>
+  <script type="module" src="/js/session/sessionApp.js?v=vocab69"></script>
 </body>
 </html>

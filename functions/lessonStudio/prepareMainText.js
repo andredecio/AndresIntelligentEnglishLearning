@@ -97,22 +97,173 @@ function normalizeVocabSuggestions(list) {
   return out;
 }
 
-function sanitizeVideoClips(rawClips, paraCount) {
-  return (Array.isArray(rawClips) ? rawClips : []).slice(0, 6).map((c, i) => {
-    const startSec = Math.max(0, Math.floor(Number(c.startSec || 0)));
-    const endSec = Math.max(startSec + 5, Math.floor(Number(c.endSec || startSec + 15)));
+export function snapVideoClipsToTranscriptBoundaries(clips, segments) {
+  if (!Array.isArray(clips) || !clips.length || !Array.isArray(segments) || !segments.length) {
+    return clips;
+  }
+  const cleanSegs = segments
+    .map((s) => ({
+      s: Math.max(0, Number(s.startSec || 0)),
+      e: Math.max(Number(s.startSec || 0) + 0.5, Number(s.endSec || Number(s.startSec || 0) + 2.5)),
+      t: String(s.text || "").replace(/\s+/g, " ").trim()
+    }))
+    .filter((x) => x.t.length > 0)
+    .sort((a, b) => a.s - b.s);
+
+  if (!cleanSegs.length) return clips;
+
+  const endsSentence = (txt) => /[.!?]["'”’)\]]*$/.test(String(txt || "").trim());
+  const tokenize = (txt) =>
+    String(txt || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 3);
+
+  return clips.map((clip) => {
+    const rawStart = Number(clip.startSec || 0);
+    const rawEnd = Math.max(rawStart + 5, Number(clip.endSec || rawStart + 15));
+    const clipDuration = Math.max(6, rawEnd - rawStart);
+
+    // Find segment covering rawStart
+    let sIdx = cleanSegs.findIndex((seg) => seg.e > rawStart);
+    if (sIdx < 0) sIdx = 0;
+
+    // Content-aware anchor: if clip.transcript starts with recognizable words, verify within ±20s
+    // so even a multi-second timestamp drift snaps to the exact spoken opening sentence.
+    const openingWords = tokenize(clip.transcript).slice(0, 7);
+    if (openingWords.length >= 3) {
+      let bestIdx = sIdx;
+      let bestHits = 0;
+      for (let i = 0; i < cleanSegs.length; i++) {
+        if (Math.abs(cleanSegs[i].s - rawStart) > 20) continue;
+        const winText = `${cleanSegs[i].t} ${cleanSegs[i + 1]?.t || ""}`.toLowerCase();
+        let hits = 0;
+        for (const w of openingWords) {
+          if (winText.includes(w)) hits++;
+        }
+        if (hits > bestHits || (hits === bestHits && hits >= 3 && Math.abs(cleanSegs[i].s - rawStart) < Math.abs(cleanSegs[bestIdx].s - rawStart))) {
+          bestHits = hits;
+          bestIdx = i;
+        }
+      }
+      if (bestHits >= 3) {
+        sIdx = bestIdx;
+      }
+    }
+
+    // Walk backward up to 2 segments (max 4s) if the previous segment didn't end a sentence
+    let backSteps = 0;
+    while (
+      sIdx > 0 &&
+      backSteps < 2 &&
+      !endsSentence(cleanSegs[sIdx - 1].t) &&
+      cleanSegs[sIdx].s - cleanSegs[sIdx - 1].e < 0.55 &&
+      cleanSegs[sIdx].s - cleanSegs[sIdx - 1].s <= 4.0
+    ) {
+      sIdx--;
+      backSteps++;
+    }
+
+    const targetEndSec = Math.max(rawEnd, cleanSegs[sIdx].s + clipDuration);
+
+    // Find segment covering targetEndSec
+    let eIdx = cleanSegs.findIndex((seg) => seg.e >= targetEndSec);
+    if (eIdx < 0) eIdx = cleanSegs.length - 1;
+    if (eIdx < sIdx) eIdx = sIdx;
+
+    // Walk forward (up to +12s) until we reach a complete sentence ending OR a natural silence gap >= 0.55s
+    while (eIdx < cleanSegs.length - 1) {
+      const cur = cleanSegs[eIdx];
+      const nxt = cleanSegs[eIdx + 1];
+      const silenceGap = nxt.s - cur.e;
+      if (endsSentence(cur.t) || silenceGap >= 0.55) break;
+      if (nxt.e - targetEndSec > 12) break;
+      eIdx++;
+    }
+
+    const snappedStart = Math.max(0, Number(cleanSegs[sIdx].s.toFixed(1)));
+    const nextSegAfter = cleanSegs[eIdx + 1];
+    const maxSafeEnd = nextSegAfter ? Math.min(cleanSegs[eIdx].e + 0.65, nextSegAfter.s - 0.08) : cleanSegs[eIdx].e + 0.65;
+    const snappedEnd = Math.max(snappedStart + 5, Number(Math.max(cleanSegs[eIdx].e, maxSafeEnd).toFixed(1)));
+
+    const timedLines = cleanSegs.slice(sIdx, eIdx + 1).map((seg) => ({
+      s: Number(seg.s.toFixed(1)),
+      e: Number(seg.e.toFixed(1)),
+      t: seg.t
+    }));
+
     return {
-      id: i + 1,
-      startSec,
-      endSec,
-      startLabel: formatSecLabel(startSec),
-      stopLabel: formatSecLabel(endSec),
-      label: `Clip ${i + 1} · ${formatSecLabel(startSec)}–${formatSecLabel(endSec)}`,
-      title: String(c.title || `Key Moment ${i + 1}`).slice(0, 60),
-      transcript: String(c.transcript || "").trim(),
-      paraIdx: Math.min(Math.max(0, Number(c.paraIdx || 0)), Math.max(0, paraCount - 1))
+      ...clip,
+      startSec: snappedStart,
+      endSec: snappedEnd,
+      startLabel: formatSecLabel(Math.floor(snappedStart)),
+      stopLabel: formatSecLabel(Math.ceil(snappedEnd)),
+      label: `Clip ${clip.id} · ${formatSecLabel(Math.floor(snappedStart))}–${formatSecLabel(Math.ceil(snappedEnd))}`,
+      transcript: timedLines.map((l) => l.t).join(" ") || clip.transcript,
+      timedLines,
+      snappedToSentence: true
     };
   });
+}
+
+function sanitizeVideoClips(rawClips, paraCount, maxDurationSec = 0) {
+  const safeMax = Number(maxDurationSec || 0) > 10 ? Math.floor(Number(maxDurationSec)) : 0;
+  return (Array.isArray(rawClips) ? rawClips : [])
+    .slice(0, 6)
+    .map((c) => {
+      const rawTimed = Array.isArray(c.timedLines)
+        ? c.timedLines
+            .map((l) => ({
+              s: Math.max(0, Number(Number(l?.s ?? l?.startSec ?? 0).toFixed(1))),
+              e: Math.max(0.5, Number(Number(l?.e ?? l?.endSec ?? 0).toFixed(1))),
+              t: String(l?.t ?? l?.text ?? "").replace(/\s+/g, " ").trim()
+            }))
+            .filter((l) => l.t.length > 0 && (safeMax <= 0 || l.s < safeMax - 3))
+            .map((l) => ({
+              s: l.s,
+              e: safeMax > 0 ? Math.min(safeMax - 0.5, Math.max(l.s + 0.5, l.e)) : Math.max(l.s + 0.5, l.e),
+              t: l.t
+            }))
+            .filter((l) => l.e > l.s + 0.2)
+            .sort((a, b) => a.s - b.s)
+        : [];
+
+      let startSec = rawTimed.length
+        ? Math.max(0, Math.floor(rawTimed[0].s))
+        : Math.max(0, Math.floor(Number(c.startSec || 0)));
+      // Drop hallucinated clips whose real start lies at or past the end of the video
+      if (safeMax > 0 && startSec >= safeMax - 4) return null;
+
+      const transcript = rawTimed.length
+        ? rawTimed.map((l) => l.t).join(" ")
+        : String(c.transcript || "").trim();
+      const wordCount = transcript.split(/\s+/).filter(Boolean).length;
+      const minWordDur = wordCount >= 8 ? Math.ceil(wordCount / 2.3) + 1 : 5;
+      let endSec = rawTimed.length
+        ? Math.max(startSec + 4, Math.ceil(rawTimed[rawTimed.length - 1].e))
+        : Math.max(startSec + minWordDur, Math.floor(Number(c.endSec || startSec + 15)));
+      if (safeMax > 0) {
+        endSec = Math.min(safeMax - 1, endSec);
+        if (endSec - startSec < 4) return null;
+      }
+      return {
+        startSec,
+        endSec,
+        title: String(c.title || "Key Moment").slice(0, 60),
+        transcript,
+        ...(rawTimed.length ? { timedLines: rawTimed, snappedToSentence: true } : {}),
+        paraIdx: Math.min(Math.max(0, Number(c.paraIdx || 0)), Math.max(0, paraCount - 1))
+      };
+    })
+    .filter(Boolean)
+    .map((c, i) => ({
+      ...c,
+      id: i + 1,
+      startLabel: formatSecLabel(c.startSec),
+      stopLabel: formatSecLabel(c.endSec),
+      label: `Clip ${i + 1} · ${formatSecLabel(c.startSec)}–${formatSecLabel(c.endSec)}`
+    }));
 }
 
 function sanitizeBlueprint(raw, linkedVideoNote = "") {
@@ -443,8 +594,13 @@ Return STRICT JSON:
 
       try {
         const brickInstruction = materialFirst
-          ? `Infer the ideal CEFR level (A0..C2), concise ESL Theme, concise ESL Learning Point, learningPointProfile, and 6 lowercase single-word target vocabulary words from this video.`
+          ? `Infer the ideal CEFR level (A0..C2), concise ESL Theme, concise ESL Learning Point, learningPointProfile, and 6 lowercase single-word target vocabulary words from this video. VOCABULARY RULE (CRITICAL): Every single word in suggestedVocab MUST appear verbatim inside at least one of the 6 selected videoClips transcripts AND in the 4 reading paragraphs.`
           : `Target CEFR Level: ${cefrLevel}\nTheme: "${theme}"\nLearning Point: "${learningPointName}"\n${buildCefrCalibrationRule(cefrLevel)}`;
+
+        const videoDurationSec = Number(yt?.durationSec || 0);
+        const durationGuardRule = videoDurationSec > 10
+          ? `STRICT VIDEO DURATION LIMIT: This video is EXACTLY ${videoDurationSec} seconds (${formatSecLabel(videoDurationSec)}) long. EVERY startSec and endSec MUST be strictly less than ${videoDurationSec - 2} seconds — NEVER invent timestamps past the end of the video.`
+          : "";
 
         const commonOutputSpec = `Return STRICT JSON:
 {
@@ -470,10 +626,10 @@ Return STRICT JSON:
         let aiRes;
         if (hasTranscript) {
           const condensedTranscript = yt.segments
-            .slice(0, 140)
-            .map((s) => `[${Math.floor(s.startSec)}s-${Math.ceil(s.endSec)}s] ${s.text}`)
+            .slice(0, 450)
+            .map((s) => `[${Number(s.startSec).toFixed(1)}s-${Number(s.endSec).toFixed(1)}s] ${s.text}`)
             .join("\n")
-            .slice(0, 6500);
+            .slice(0, 12000);
 
           const prompt = `You are an expert ESL video-lesson designer.
 Video Title: "${videoTitle}"
@@ -481,7 +637,7 @@ ${brickInstruction}
 ${PLAIN_PROSE_RULE}
 
 From the timestamped transcript below, select up to 6 distinct, pedagogically rich short video clips (each 10–25 seconds long, non-overlapping, ordered chronologically) that best illustrate the theme and learning point.
-CLIP BOUNDARY RULE (CRITICAL): Every clip MUST begin cleanly at the start of a spoken sentence and end 1–2 seconds AFTER the speaker finishes a complete sentence at a natural pause — NEVER cut off mid-sentence or mid-clause. Double-check that (endSec - startSec) is long enough to cover the full spoken transcript at ~2.5 words/second.
+CLIP BOUNDARY RULE (CRITICAL): Every clip MUST begin cleanly at the start of a spoken sentence and end 1–2 seconds AFTER the speaker finishes a complete sentence at a natural pause — NEVER cut off mid-sentence or mid-clause. Copy startSec/endSec directly from the bracketed timestamps in the transcript below so every word matches the video clock.
 Also compile 4 clean plain-text reading paragraphs summarizing/capturing the key transcript moments, mapping each clip to its corresponding paragraph index (paraIdx 0..3).
 
 TIMED TRANSCRIPT:
@@ -493,21 +649,46 @@ ${commonOutputSpec}`;
             model: GEMINI_MODELS.FLASH,
             prompt,
             thinkingBudget: 0,
-            maxOutputTokens: 2600,
-            temperature: 0.25
+            maxOutputTokens: 2800,
+            temperature: 0.2
           });
         } else {
-          // Tier 2: Direct Vertex AI Gemini 2.5 Flash native YouTube video + audio understanding (zero scraping!)
-          const videoPrompt = `You are an expert ESL video-lesson designer. Watch and listen carefully to this public YouTube video.
+          // Tier 2: Direct Vertex AI Gemini 2.5 Flash native YouTube video + audio understanding (uncaptioned videos)
+          const multimodalOutputSpec = `Return STRICT JSON:
+{
+  "titleSuggestion": string,
+  "paragraphs": [string, string, string, string],
+  "videoClips": [
+    {
+      "id": 1,
+      "startSec": number,
+      "endSec": number,
+      "title": string (3-6 words),
+      "transcript": string (exact spoken excerpt for this clip),
+      "timedLines": [
+        { "s": number (exact start second heard in THIS audio), "e": number (exact end second), "t": string (exact spoken line) }
+      ],
+      "paraIdx": number (0..3)
+    }
+  ]${materialFirst ? `,
+  "inferredCefr": "A0"|"A1"|"A2"|"B1"|"B2"|"C1"|"C2",
+  "inferredTheme": string,
+  "inferredLearningPoint": string,
+  "inferredLearningPointProfile": "grammar_tense"|"grammar_syntax"|"pronunciation_phonology"|"functional"|"vocabulary",
+  "suggestedVocab": [string, string, string, string, string, string]` : ""}
+}`;
+
+          const videoPrompt = `You are an expert ESL video-lesson designer. Listen carefully to the ACTUAL audio track of this specific YouTube upload from 0:00 to the end.
 Video Title: "${videoTitle}"
 ${brickInstruction}
 ${PLAIN_PROSE_RULE}
 
 Select up to 6 distinct, pedagogically rich short video clips (each 10–25 seconds long, non-overlapping, ordered chronologically in seconds) that best illustrate the theme and learning point.
-CLIP BOUNDARY RULE (CRITICAL): Every clip MUST begin cleanly at the start of a spoken sentence and end 1–2 seconds AFTER the speaker finishes a complete sentence at a natural pause — NEVER cut off mid-sentence or mid-clause. Provide accurate startSec/endSec timestamps (in whole seconds) and the exact spoken transcript for each clip.
+${durationGuardRule}
+STRICT AUDIO-CLOCK GROUNDING (CRITICAL): Transcribe ONLY the exact words spoken at those exact timestamps in THIS video upload. NEVER quote dialogue or timestamps from memory or from a longer/different upload of the same show, sketch, or movie! For every clip, populate "timedLines" with each spoken sentence/turn and its exact start/end seconds heard on the video clock, and set clip startSec/endSec to match timedLines[0].s through timedLines[last].e + 1s at a natural pause — NEVER cut off the opening word or mid-sentence.
 Also compile 4 clean plain-text ESL reading paragraphs (~180-250 words total) capturing the key moments/story of the video, mapping each clip to its corresponding paragraph index (paraIdx 0..3).
 
-${commonOutputSpec}`;
+${multimodalOutputSpec}`;
 
           aiRes = await generateMultimodalJson({
             model: GEMINI_MODELS.FLASH,
@@ -515,9 +696,9 @@ ${commonOutputSpec}`;
               { fileData: { fileUri: canonicalWatchUrl, mimeType: "video/mp4" } },
               { text: videoPrompt }
             ],
-            thinkingBudget: 0,
-            maxOutputTokens: 2800,
-            temperature: 0.25
+            thinkingBudget: 1024,
+            maxOutputTokens: 6144,
+            temperature: 0.15
           });
         }
 
@@ -526,7 +707,17 @@ ${commonOutputSpec}`;
         });
 
         const paragraphs = (aiRes.data?.paragraphs || []).map((p) => String(p).trim()).filter(Boolean);
-        const videoClips = sanitizeVideoClips(aiRes.data?.videoClips, paragraphs.length);
+        const baseClips = sanitizeVideoClips(aiRes.data?.videoClips, paragraphs.length, videoDurationSec);
+        const videoClips = hasTranscript
+          ? snapVideoClipsToTranscriptBoundaries(baseClips, yt.segments)
+          : baseClips;
+        const transcriptSegments = hasTranscript
+          ? yt.segments.slice(0, 600).map((seg) => ({
+              s: Number(Number(seg.startSec || 0).toFixed(1)),
+              e: Number(Number(seg.endSec || Number(seg.startSec || 0) + 2.5).toFixed(1)),
+              t: String(seg.text || "").replace(/\s+/g, " ").trim()
+            })).filter((x) => x.t.length > 0)
+          : videoClips.flatMap((c) => Array.isArray(c.timedLines) ? c.timedLines : []);
 
         const inferredBricks = materialFirst
           ? {
@@ -548,6 +739,7 @@ ${commonOutputSpec}`;
           paragraphs,
           mainText: paragraphs.join("\n\n"),
           videoClips,
+          transcriptSegments,
           inferredBricks,
           citations: [{ title: videoTitle, url: canonicalWatchUrl }],
           billing

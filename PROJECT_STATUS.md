@@ -11,7 +11,7 @@
 - **Firebase Project:** `enduring-victor-460703-a2` (Blaze Plan · Region `asia-east2` · Default Bucket `enduring-victor-460703-a2.firebasestorage.app`)
 - **Active Isolated Hosting Preview Channel (`v1-preview`):**
   - URL: `https://enduring-victor-460703-a2--v1-preview-u2wu2zph.web.app`
-  - **Latest Deployed Version:** `48197a34921c531a` (commit `598c608`, expires `2027-01-22`)
+  - **Latest Deployed Version:** `50ff4efe446b83cb` (expires `2027-01-22`)
   - **Google OAuth Preview Origin:** Authorized in Google Cloud Console for OAuth Client `190391960875-g53jhbjrkbp0u42bg7bb9trufjjbmk1d.apps.googleusercontent.com`.
   - Key Entry Points:
     - Sign-In / Entry: `/index.html`
@@ -64,19 +64,24 @@
   - Real-time `$0.00` English keyword + grammar checker (`public/js/session/sentenceChecker.js`) refuses to speak broken/missing-keyword sentences and locks `closePop()` until all 3 sentences pass.
 - **Splash Cipher Resilience, Single `soundEngine` & Clean Progress Pill (`8fa2519`, `598c608`):**
   - Fixed Splash Cipher final-letter lockup (`renderControls()` runs before isolated `try/catch` side effects), unified `soundEngine.js?v=perf10` across all session modules, added `e.code` (`KeyA–KeyZ`) non-Latin keyboard layout fallback, waited for all 3 words before auto-submitting, and added `sessionStorage` progress persistence across reloads.
-  - Replaced `"Submit Score (XX%)"` pill with **`Your Progress: XX% Complete`** (`✓ Your Progress: 100% Complete` when saved) — removed `"Submit"` text and hid the numeric score from the student across all 4 languages, synced to `guide.html`, `StudentGuide.js`, and `studentGuideAi.js`.
+  - Replaced `"Submit Score (XX%)"` pill with **`XX% Complete`** (`✓ 100% Complete` when saved) — visible on all lessons across all 4 languages, synced to `guide.html`, `StudentGuide.js`, and `studentGuideAi.js`.
+
+### C. Live Classroom Gradebook Sign-Off, YouTube Sync Overhaul & UX Polish (Deployed to `v1-preview` + Cloud Functions `asia-east2`)
+- **Live End-to-End Classroom Gradebook Sync — PASSED:** Verified live for `lunateq101@gmail.com` on `Live Classroom Sync Test` / `Saturday Market Routine (Sync Test)` (`rRjrPsM1iguFL9VKf8gj`): locked `officialFirstScore: 97`, `completedPct: 100`, `autoSubmitted: true`, `classroomSynced: true`. Fixed expired teacher Classroom token reconnect in `ModuleContent_Studio.js`.
+- **Phase 1 Classroom Sync Backend & 12 Cloud Functions Deployed (`asia-east2`):** Added `reconcileAuthoritativeRoster` + `provisionRosterStudentsAsMembers` (`8/8` tests PASS in `tests/regression/classroom_sync_e2e.test.mjs`) and deployed `beaconLessonProgress`, `saveLessonProgressCheckpoint`, `exchangeClassroomAuthCode`, `sweepTimedOutLessonAttempts`, and updated Classroom/Lesson Studio/Guide functions.
+- **Global YouTube Caption & Timestamp Sync Overhaul:**
+  - Upgraded `functions/lessonStudio/mediaHelper.js` `fetchYouTubeTranscript()` to Innertube ANDROID/IOS + Format 3 XML parser (`parseYouTubeCaptionXml`) to bypass YouTube's web PO-token empty-body restriction (`3/3` tests PASS in `tests/regression/youtube_transcript_sync.test.mjs`).
+  - Upgraded `prepareMainText.js` & `compileLessonPayload.js` with ±20s word-overlap content snapping, Tier-2 audio-clock `timedLines` (`thinkingBudget: 1024`, `maxOutputTokens: 6144`, strict duration cap & post-EOF filter), and 1 comprehension question per clip.
+  - Resynced `The Argument Clinic` (`an7TcijCJPlCtxQppdZ1`) to `v3` (`6` clips strictly within `0:10–5:49`, `54` timed lines, `6` clip checks).
+- **Layer 3 UX & Audio Polish:** Side-by-side YouTube + Live Synced Transcript layout, clip-by-clip `Next →` navigation, fixed horizontal `← Prev` / `Next →` footer grid, royal blue Welcome vs turquoise Discover contrast, interactive Discover completion, post-completion clean replay screen (`↺ Do it again`), Wordsearch 3-letter click fix, upgraded `$0.00` grammar/syntax checker (`sentenceChecker.js`), Global Single-Voice Audio Arbiter (`soundEngine.js` + `StudentGuide.js`), and scrubbed all visible `"CDN"` UI text.
 
 ---
 
 ## 3. Immediate Next Actions (Pick Up Right Here!)
 
-1. **Complete Live Google Classroom Gradebook Sync Verification (`lunateq101@gmail.com`):**
-   - Student `lunateq101@gmail.com` reloads `v1-preview` lesson `rRjrPsM1iguFL9VKf8gj` (`Ctrl + Shift + R`), plays through to **`✓ Your Progress: 100% Complete`** without manually clicking Submit.
-   - Verify in Teacher `/ModuleContent` (`Live Classroom Sync Test` → **`Saturday Market Routine (Sync Test)`** Detail Drawer → **Submissions & Grades**) that `lunateq101@gmail.com`'s locked 80/20 1st-attempt score shows **`✓ Synced to Google Classroom`**.
-   - Verify in Google Classroom (`https://classroom.google.com/c/ODk0NDc5NzczODc5` → **Marks**) that `lunateq101@gmail.com`'s exact score appears live in the gradebook.
-2. **Optional Post-QA Full Regression Sweep:** Re-run `32/32` AI Learning tests + `6/6` Classroom sync tests after live walkthrough sign-off.
+1. **Backfill Remaining 8 Older Captioned YouTube Lessons (`$0.00` AI cost):** Run `backfill_youtube_captions.mjs --apply` once local IP YouTube `timedtext` `429` cooldown clears (or via one-off Cloud Function).
+2. **Classroom Sync Phase 2 (Per Integration Report):** Lock governance policy decisions, add Pub/Sub push receiver + eager class creation on Course save + Year-Intake CEFR Auto-Grouping & External Class Migration.
 3. **Production Go-Live Gate (Only When User Approves):**
-   - Deploy additive Cloud Functions (`exchangeClassroomAuthCode`, `saveLessonProgressCheckpoint`, `beaconLessonProgress`, `sweepTimedOutLessonAttempts`) when approved.
    - Switch to UK Ltd live Stripe keys, Resend domain email (`domain-email-v1`), USD Cloud Billing, and promote `feature/3-layer-consolidation` → `main` / live production hosting (`enduring-victor-460703-a2.web.app`).
 
 ---

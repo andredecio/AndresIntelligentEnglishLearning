@@ -61,8 +61,122 @@ const A_VOWEL_EXCEPTIONS = /^(uni[a-z]*|user|use[a-z]*|euro[a-z]*|one|once|utens
 const AN_CONSONANT_EXCEPTIONS = /^(hour[a-z]*|honest[a-z]*|honou?r[a-z]*|heir[a-z]*|herb[a-z]*)$/i;
 const AUX_BEFORE_SUBJECT = /\b(?:can|could|will|would|shall|should|may|might|must|does|doesn't|did|didn't|to)\s+$/i;
 
+const COMMON_ENGLISH_VERBS = new Set([
+  "am", "is", "are", "was", "were", "be", "been", "being",
+  "have", "has", "had", "having", "do", "does", "did", "done", "doing",
+  "can", "could", "will", "would", "shall", "should", "may", "might", "must",
+  "go", "goes", "went", "gone", "going", "walk", "walks", "walked", "walking",
+  "buy", "buys", "bought", "buying", "read", "reads", "reading",
+  "write", "writes", "wrote", "written", "writing", "eat", "eats", "ate", "eaten", "eating",
+  "drink", "drinks", "drank", "drunk", "drinking", "run", "runs", "ran", "running",
+  "see", "sees", "saw", "seen", "seeing", "look", "looks", "looked", "looking",
+  "watch", "watches", "watched", "watching", "listen", "listens", "listened", "listening",
+  "hear", "hears", "heard", "hearing", "speak", "speaks", "spoke", "spoken", "speaking",
+  "talk", "talks", "talked", "talking", "say", "says", "said", "saying",
+  "tell", "tells", "told", "telling", "ask", "asks", "asked", "asking",
+  "answer", "answers", "answered", "take", "takes", "took", "taken", "taking",
+  "make", "makes", "made", "making", "come", "comes", "came", "coming",
+  "give", "gives", "gave", "given", "giving", "get", "gets", "got", "gotten", "getting",
+  "find", "finds", "found", "finding", "think", "thinks", "thought", "thinking",
+  "know", "knows", "knew", "known", "knowing", "feel", "feels", "felt", "feeling",
+  "want", "wants", "wanted", "need", "needs", "needed", "like", "likes", "liked",
+  "love", "loves", "loved", "hate", "hates", "hated", "enjoy", "enjoys", "enjoyed",
+  "prefer", "prefers", "preferred", "work", "works", "worked", "working",
+  "study", "studies", "studied", "studying", "learn", "learns", "learned", "learnt", "learning",
+  "teach", "teaches", "taught", "teaching", "play", "plays", "played", "playing",
+  "live", "lives", "lived", "living", "stay", "stays", "stayed", "staying",
+  "sleep", "sleeps", "slept", "sleeping", "wake", "wakes", "woke", "woken", "waking",
+  "sit", "sits", "sat", "sitting", "stand", "stands", "stood", "standing",
+  "leave", "leaves", "left", "leaving", "arrive", "arrives", "arrived", "arriving",
+  "visit", "visits", "visited", "visiting", "meet", "meets", "met", "meeting",
+  "help", "helps", "helped", "helping", "use", "uses", "used", "using",
+  "try", "tries", "tried", "trying", "start", "starts", "started", "starting",
+  "begin", "begins", "began", "begun", "beginning", "finish", "finishes", "finished",
+  "stop", "stops", "stopped", "open", "opens", "opened", "close", "closes", "closed",
+  "pay", "pays", "paid", "paying", "sell", "sells", "sold", "selling",
+  "spend", "spends", "spent", "spending", "keep", "keeps", "kept", "keeping",
+  "bring", "brings", "brought", "bringing", "carry", "carries", "carried",
+  "send", "sends", "sent", "sending", "receive", "receives", "received",
+  "build", "builds", "built", "building", "create", "creates", "created",
+  "cook", "cooks", "cooked", "cooking", "clean", "cleans", "cleaned", "cleaning",
+  "wash", "washes", "washed", "wear", "wears", "wore", "worn", "wearing",
+  "drive", "drives", "drove", "driven", "driving", "ride", "rides", "rode", "ridden", "riding",
+  "fly", "flies", "flew", "flown", "flying", "swim", "swims", "swam", "swum", "swimming",
+  "sing", "sings", "sang", "sung", "singing", "dance", "dances", "danced", "dancing",
+  "draw", "draws", "drew", "drawn", "wait", "waits", "waiting", "waited",
+  "call", "calls", "called", "check", "checks", "checked", "choose", "chooses", "chose", "chosen",
+  "win", "wins", "won", "lose", "loses", "lost", "grow", "grows", "grew", "grown",
+  "break", "breaks", "broke", "broken", "catch", "catches", "caught", "hold", "holds", "held",
+  "turn", "turns", "turned", "move", "moves", "moved", "show", "shows", "showed", "shown",
+  "remember", "remembers", "remembered", "forget", "forgets", "forgot", "forgotten",
+  "understand", "understands", "understood", "believe", "believes", "believed",
+  "hope", "hopes", "hoped", "wish", "wishes", "wished", "plan", "plans", "planned",
+  "decide", "decides", "decided", "agree", "agrees", "agreed", "enjoy", "smile", "smiles", "smiled",
+  "laugh", "laughs", "laughed", "cry", "cries", "cried", "rain", "rains", "rained", "snow", "snows", "snowed"
+]);
+
+const VALID_CLUSTER_EXCEPTIONS = /(?:strength|lengths|rhythm|twelfth|eighth|warmth|sch|tch|dge|ght|nch|lch|rch|mpts|ndth)/i;
+
+function looksLikeGibberishToken(tok) {
+  const clean = String(tok || "").replace(/[^a-z]/gi, "").toLowerCase();
+  if (clean.length < 3) return false;
+  if (!/[aeiouy]/.test(clean) && !/^(mr|mrs|ms|dr|st|tv|uk|us|pm|am|ok|cd|dj|id|hr|km|cm|kg|lb|th|rd|nd|gps|sms|pdf|gym|cry|fly|try|sky|dry|shy|fry|why|my|by)$/.test(clean)) {
+    return true;
+  }
+  if (/[bcdfghjklmnpqrstvwxz]{5,}/.test(clean) && !VALID_CLUSTER_EXCEPTIONS.test(clean)) {
+    return true;
+  }
+  return false;
+}
+
+function hasLikelyEnglishVerb(raw, targetWord) {
+  if (/\b[a-z]+(?:'m|'s|'re|'ve|'ll|'d|n't)\b/i.test(raw)) return true;
+  const tokens = raw.toLowerCase().replace(/[^a-z\s'-]/g, " ").split(/\s+/).filter(Boolean);
+  for (const tok of tokens) {
+    if (COMMON_ENGLISH_VERBS.has(tok)) return true;
+    if (tok.length >= 5 && /(?:ed|ing|ize|ise|ify|ate)$/.test(tok)) return true;
+  }
+  // If the target word itself appears in the sentence and is a known/likely verb stem (e.g. a lesson verb not in the static set)
+  const wLow = String(targetWord || "").trim().toLowerCase();
+  if (wLow && COMMON_ENGLISH_VERBS.has(wLow)) return true;
+  return false;
+}
+
 function escRx(str) {
   return String(str || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function levenshtein(a, b) {
+  const s = String(a || ""), t = String(b || "");
+  if (s === t) return 0;
+  if (!s.length) return t.length;
+  if (!t.length) return s.length;
+  const dp = Array.from({ length: s.length + 1 }, (_, i) => i);
+  for (let j = 1; j <= t.length; j++) {
+    let prev = dp[0];
+    dp[0] = j;
+    for (let i = 1; i <= s.length; i++) {
+      const tmp = dp[i];
+      dp[i] = Math.min(dp[i] + 1, dp[i - 1] + 1, prev + (s[i - 1] === t[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return dp[s.length];
+}
+
+function findNearTargetWordTypo(sentence, targetWord) {
+  const w = String(targetWord || "").trim().toLowerCase();
+  if (!w || w.includes(" ") || w.length < 4) return null;
+  const maxDist = w.length >= 6 ? 2 : 1;
+  const tokens = String(sentence || "").match(/[A-Za-z]+/g) || [];
+  for (const rawTok of tokens) {
+    const low = rawTok.toLowerCase();
+    if (low === w) return null;
+    if (Math.abs(low.length - w.length) <= maxDist && levenshtein(low, w) <= maxDist) {
+      return rawTok;
+    }
+  }
+  return null;
 }
 
 export function sentenceContainsTargetWord(sentence, targetWord) {
@@ -113,8 +227,14 @@ export function checkWordClearingSentence(sentence, targetWord) {
   }
 
   const hasKeyword = sentenceContainsTargetWord(raw, w);
+  let typoMatch = null;
   if (!hasKeyword) {
-    issues.push(`Missing keyword "${w}" — include "${w}" in this sentence.`);
+    typoMatch = findNearTargetWordTypo(raw, w);
+    if (typoMatch) {
+      issues.push(`Spelling check: you wrote "${typoMatch}" — spell the target word "${w}".`);
+    } else {
+      issues.push(`Missing keyword "${w}" — include "${w}" in this sentence.`);
+    }
   }
 
   const words = raw.split(/\s+/).filter(Boolean);
@@ -143,6 +263,17 @@ export function checkWordClearingSentence(sentence, targetWord) {
     issues.push("Check spelling — repeated letters look like a typo.");
   }
 
+  // Gibberish / keyboard-mash detection ($0.00)
+  const badTok = words.find((tok) => looksLikeGibberishToken(tok));
+  if (badTok) {
+    issues.push(`Check spelling of "${badTok.replace(/[^a-zA-Z'-]/g, "")}" — it doesn't look like an English word.`);
+  }
+
+  // Punctuation spacing check
+  if (/[,;:][A-Za-z]/.test(raw)) {
+    issues.push("Add a space after commas or semicolons.");
+  }
+
   // Article check: "a" + vowel sound vs "an" + consonant sound
   const aVowel = raw.match(/\ba\s+([aeiou][a-z]{1,})\b/i);
   if (aVowel && !A_VOWEL_EXCEPTIONS.test(aVowel[1])) {
@@ -166,6 +297,37 @@ export function checkWordClearingSentence(sentence, targetWord) {
     if (!AUX_BEFORE_SUBJECT.test(before) && !/^(does|did|can|could|will|would|should|may|might|must)\s+/i.test(before.trim())) {
       issues.push(`Check verb agreement after "${heSheBase[1]}" (e.g. "${heSheBase[1]} ${heSheBase[2]}s" or "${heSheBase[1]} has/does").`);
     }
+  }
+
+  // ESL syntax & tense-auxiliary checks ($0.00)
+  const beBase = raw.match(/\b(am|is|are|was|were)\s+(go|walk|buy|eat|drink|play|work|study|sleep|run|write|speak|live|come|make|take|see|watch|listen)\b/i);
+  if (beBase) {
+    issues.push(`Check verb form after "${beBase[1]}" — use "${beBase[1]} ${beBase[2]}ing" or remove "${beBase[1]}".`);
+  }
+  const auxInflected = raw.match(/\b(did|didn't|does|doesn't|don't|can|cannot|can't|will|won't|would|should|could|must)(?:\s+not)?\s+(went|bought|ate|drank|wrote|saw|came|took|made|gave|ran|slept|spoke|walked|played|worked|studied|walks|buys|reads|goes|eats|plays|works|likes|wants|has)\b/i);
+  if (auxInflected) {
+    issues.push(`Use the base verb after "${auxInflected[1]}" (instead of "${auxInflected[2]}").`);
+  }
+  const toIng = raw.match(/\b(want|wants|wanted|need|needs|needed|like|likes|try|tries|tried|plan|plans|hope|hopes|going|decide|decided)\s+to\s+([a-z]{3,}ing)\b/i);
+  if (toIng) {
+    issues.push(`Use "to" + base verb after "${toIng[1]}" (instead of "to ${toIng[2]}").`);
+  }
+  const dblComp = raw.match(/\b(more\s+(?:better|worse|bigger|smaller|faster|slower|easier|harder|cheaper|older|younger|nicer|happier)|most\s+(?:best|worst|biggest|smallest|fastest|easiest))\b/i);
+  if (dblComp) {
+    issues.push(`Avoid double comparative "${dblComp[1]}".`);
+  }
+
+  // Grammar check: bare target noun dropped immediately after an object pronoun ("I love you argument.")
+  if (hasKeyword && w && !w.includes(" ") && !COMMON_ENGLISH_VERBS.has(w.toLowerCase())) {
+    const objPronBare = raw.match(new RegExp(`\\b(me|you|him|her|us|them)\\s+(${escRx(w)})\\b`, "i"));
+    if (objPronBare) {
+      issues.push(`Grammar check: "${objPronBare[1]} ${objPronBare[2]}" needs a connector or article (e.g. "about an ${w}" or "had an ${w}").`);
+    }
+  }
+
+  // Clause completeness: ensure a real English verb / action is present (reject verbless fragments)
+  if (words.length >= 4 && !hasLikelyEnglishVerb(raw, w)) {
+    issues.push("Include a clear action or verb so this forms a complete English sentence.");
   }
 
   return {

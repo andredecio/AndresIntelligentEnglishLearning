@@ -1,7 +1,7 @@
 // public/js/session/tabsCore.js
 // Stage 1 (Evocation), Stage 2 (Adaptive Intake), and Stage 3A (Structured Practice, Reading+6-Clips, Listening, Quizzes)
 
-import { soundEngine } from "../soundEngine.js?v=perf10";
+import { soundEngine } from "../soundEngine.js?v=perf11";
 import { pickWelcomeStudioClip } from "./welcomeStudioManifest.js?v=studio1";
 
 export function esc(str) {
@@ -57,7 +57,7 @@ export function highlightVocabClientSide(text, vocabList) {
 }
 
 export function createCoreRenderers(ctx) {
-  const { payload, stageEl, bgFx, recordScore, registerCleanup, registerNavInterceptor, refreshNav, celebrateActivityComplete } = ctx;
+  const { payload, stageEl, bgFx, recordScore, registerCleanup, registerNavInterceptor, refreshNav, celebrateActivityComplete, markDiscoverCompleted, finishExerciseWithReplay } = ctx;
   const vocab = Array.isArray(payload.vocabulary) ? payload.vocabulary : [];
   const paragraphs = Array.isArray(payload.Main_Text)
     ? payload.Main_Text
@@ -428,12 +428,13 @@ export function createCoreRenderers(ctx) {
           b.onclick = () => { activeIdx = Number(b.dataset.vidx); soundEngine.ensureContext(); soundEngine.playCorrect(1); bgFx.sparkle("#2dd4bf"); draw(); refreshNav?.(); };
         });
         stageEl.querySelectorAll("[data-speak-word]").forEach((b) => {
-          b.onclick = () => { soundEngine.ensureContext(); soundEngine.speak(b.dataset.speakWord); };
+          b.onclick = () => { soundEngine.ensureContext(); soundEngine.speak(b.dataset.speakWord); markDiscoverCompleted?.("a_form"); };
         });
         document.getElementById("speakFormBtn").onclick = () => {
           soundEngine.ensureContext();
           const phrase = isPhonology ? cur.examples.map((e) => e.word).join(". ") : (cur.chips || []).map((c) => c.text).join(" ");
           soundEngine.speak(phrase);
+          markDiscoverCompleted?.("a_form");
         };
       };
       if (views.length > 1 && registerNavInterceptor) {
@@ -530,6 +531,7 @@ export function createCoreRenderers(ctx) {
           soundEngine.ensureContext();
           soundEngine.playTap();
           soundEngine.speak(btn.dataset.meaningPlay || "");
+          markDiscoverCompleted?.("b_meaning");
         };
       });
     },
@@ -573,14 +575,14 @@ export function createCoreRenderers(ctx) {
               const isSetEnd = (idx % items.length) === items.length - 1;
               solved = true; streak++;
               recordScore("c_prac_form", idx % items.length, true, items.length);
-              if (isSetEnd && celebrateActivityComplete) {
-                celebrateActivityComplete();
-              } else {
-                soundEngine.playCorrect(streak); bgFx.sparkle("#38bdf8");
-              }
               msg = `<span class="text-emerald-300 font-bold">✦ Spot on!</span> ${esc(item.why || "")}`;
               draw();
-              nextTimer = setTimeout(() => { idx++; solved = false; msg = ""; draw(); }, isSetEnd ? 2400 : 1400);
+              if (isSetEnd && finishExerciseWithReplay) {
+                finishExerciseWithReplay();
+              } else {
+                soundEngine.playCorrect(streak); bgFx.sparkle("#38bdf8");
+                nextTimer = setTimeout(() => { idx++; solved = false; msg = ""; draw(); }, 1400);
+              }
             } else {
               streak = 0;
               recordScore("c_prac_form", idx % items.length, false, items.length);
@@ -602,7 +604,7 @@ export function createCoreRenderers(ctx) {
       const cards = Array.isArray(payload.practiceMeaningCards) && payload.practiceMeaningCards.length
         ? payload.practiceMeaningCards
         : [{ sentence: paragraphs[0] || "Practice sentence.", zoneA: "Category A", zoneB: "Category B", answer: "A", why: "Matches core pattern." }];
-      let idx = 0, streak = 0, fb = "";
+      let idx = 0, streak = 0, fb = "", completedSet = false;
       let cachedForIdx = -1, swapSides = false;
       const draw = () => {
         const card = cards[idx % cards.length];
@@ -630,19 +632,23 @@ export function createCoreRenderers(ctx) {
           </div>
         `;
         const pick = (choice) => {
+          if (completedSet) return;
           soundEngine.ensureContext();
           const expected = String(card.answer || "A").toUpperCase();
           if (choice === expected) {
             const isSetEnd = (idx % cards.length) === cards.length - 1;
             streak++;
             recordScore("d_prac_meaning", idx % cards.length, true, cards.length);
-            if (isSetEnd && celebrateActivityComplete) {
-              celebrateActivityComplete();
+            fb = `<span class="text-emerald-300 font-bold">✦ Luminous!</span> ${esc(card.why || "")}`;
+            if (isSetEnd && finishExerciseWithReplay) {
+              completedSet = true;
+              const fbEl = document.getElementById("sortFb");
+              if (fbEl) fbEl.innerHTML = fb;
+              finishExerciseWithReplay();
             } else {
               soundEngine.playCorrect(streak); bgFx.sparkle("#34d399");
+              idx++; draw();
             }
-            fb = `<span class="text-emerald-300 font-bold">✦ Luminous!</span> ${esc(card.why || "")}`;
-            idx++; draw();
           } else {
             streak = 0;
             recordScore("d_prac_meaning", idx % cards.length, false, cards.length);
@@ -700,8 +706,12 @@ export function createCoreRenderers(ctx) {
         document.getElementById("morphBtn").onclick = () => {
           soundEngine.ensureContext();
           morphed = !morphed;
-          if (morphed) { soundEngine.playCorrect(2); bgFx.sparkle("#34d399"); soundEngine.speak((t.after || []).join(" ")); }
-          else soundEngine.playTap();
+          if (morphed) {
+            soundEngine.playCorrect(2);
+            bgFx.sparkle("#34d399");
+            soundEngine.speak((t.after || []).join(" "));
+            markDiscoverCompleted?.("transform");
+          } else soundEngine.playTap();
           draw();
         };
         document.getElementById("nextMorphBtn").onclick = () => { soundEngine.playTap(); morphed = false; idx++; draw(); };
@@ -710,41 +720,462 @@ export function createCoreRenderers(ctx) {
     },
 
     // -------------------------------------------------------------------------
-    // (e) READING / VIEWING — IMMERSIVE READER + YOUTUBE / LOCAL 6-CLIP PLAYER + SCENE IMAGE
+    // (e) READING / VIEWING — IMMERSIVE READER + YOUTUBE IFRAME API (NATURAL PAUSE)
+    //     + ESLFLIX-STYLE LIVE MOVING TRANSCRIPT + INLINE CLIP COMPREHENSION CHECKS
     // -------------------------------------------------------------------------
     e_reading() {
-      let focusOn = false, activeClipIdx = 0;
+      let focusOn = false;
+      let activeClipIdx = 0;
+      let allowPlayBeyondClip = false;
       const ytId = payload.youtubeVideoId || null;
       const localVideoUrl = !ytId ? (payload.lessonVideoUrl || null) : null;
       const lessonImageUrl = !ytId && !localVideoUrl ? (payload.lessonImageUrl || null) : null;
+      const hasVideo = Boolean(ytId || localVideoUrl);
+      const transcriptSegments = Array.isArray(payload.transcriptSegments) ? payload.transcriptSegments : [];
+
+      // Map inline comprehension checks to EVERY clip (1..N): use existing payload.comprehensionItems first,
+      // and for legacy 4-question video lessons, synthesize a clean $0.00 clip check for any uncovered clip!
+      const rawCompItems = Array.isArray(payload.comprehensionItems) ? payload.comprehensionItems : [];
+      const clipQuestionsByClipId = new Map();
+      if (hasVideo && videoClips.length) {
+        rawCompItems.forEach((q, qIdx) => {
+          const targetClipId = Number(q?.clip) || videoClips[qIdx % videoClips.length]?.id || 1;
+          if (!clipQuestionsByClipId.has(targetClipId)) {
+            clipQuestionsByClipId.set(targetClipId, {
+              ...q,
+              _qIdx: qIdx,
+              _shuffledOpts: shuffleArray((q.options || []).map((opt, origIdx) => ({ text: opt, isCorrect: origIdx === q.correct })))
+            });
+          }
+        });
+        let nextFallbackIdx = rawCompItems.length;
+        const pickQuote = (clipObj) => {
+          const sents = String(clipObj?.transcript || "")
+            .split(/(?<=[.!?])\s+/)
+            .map((s) => s.trim())
+            .filter((s) => s.length >= 16);
+          const best = sents.sort((a, b) => Math.abs(a.length - 52) - Math.abs(b.length - 52))[0] || String(clipObj?.transcript || "").trim();
+          return best.length > 92 ? `${best.slice(0, 89).trim()}…` : best;
+        };
+        for (const c of videoClips) {
+          if (clipQuestionsByClipId.has(c.id)) continue;
+          const correctQuote = pickQuote(c) || c.title || `Key moment in Clip ${c.id}`;
+          const otherQuotes = shuffleArray(
+            videoClips
+              .filter((o) => o.id !== c.id)
+              .map((o) => pickQuote(o))
+              .filter((q) => q && q !== correctQuote)
+          ).slice(0, 3);
+          while (otherQuotes.length < 3) {
+            otherQuotes.push(`A line from another part of the video (${otherQuotes.length + 1})`);
+          }
+          const options = [correctQuote, ...otherQuotes];
+          clipQuestionsByClipId.set(c.id, {
+            clip: c.id,
+            question: `Listen closely — which line is actually spoken in Clip ${c.id}?`,
+            options,
+            correct: 0,
+            _qIdx: nextFallbackIdx++,
+            _shuffledOpts: shuffleArray(options.map((opt, origIdx) => ({ text: opt, isCorrect: origIdx === 0 })))
+          });
+        }
+      }
+      const totalClipChecks = clipQuestionsByClipId.size;
+      const solvedClipIds = new Set();
+
+      const hasExactTiming = (clip) =>
+        Boolean(clip?.snappedToSentence || (Array.isArray(clip?.timedLines) && clip.timedLines.length > 0));
+      const getClipPreRoll = (clip) => (hasExactTiming(clip) ? 0.4 : 2.0);
+      const getEffectiveClipStart = (clip) => {
+        if (!clip) return 0;
+        return Math.max(0, Number((Number(clip.startSec || 0) - getClipPreRoll(clip)).toFixed(1)));
+      };
+
+      const getActiveClip = () => videoClips[activeClipIdx] || null;
+      const getEffectiveClipEnd = (clip) => {
+        if (!clip) return 0;
+        const cStart = Math.max(0, Number(clip.startSec || 0));
+        const effStart = getEffectiveClipStart(clip);
+        const rawEnd = Number(clip.endSec || 0);
+        if (!rawEnd) return 0;
+        // Snapped / exact-timed clips end cleanly at a sentence break (+0.6s); unsnapped legacy clips use a natural
+        // conversational duration floor (~3.1 words/sec from effective start) so dialogue finishes cleanly.
+        const exact = hasExactTiming(clip);
+        const cushionEnd = rawEnd + (exact ? 0.6 : 1.5);
+        const transcriptWords = String(clip.transcript || "").trim().split(/\s+/).filter(Boolean).length;
+        const wordFloorEnd = (!exact && transcriptWords >= 8)
+          ? effStart + Math.ceil(transcriptWords / 3.1) + 0.6
+          : cushionEnd;
+        let targetEnd = Math.max(cushionEnd, wordFloorEnd);
+        // Never overrun into the next clip's start time
+        const nextClip = videoClips.find((o) => Number(o.startSec || 0) > cStart + 4);
+        if (nextClip && Number(nextClip.startSec) > cStart + 5) {
+          targetEnd = Math.min(targetEnd, Number(nextClip.startSec) - 0.8);
+        }
+        return Number(targetEnd.toFixed(1));
+      };
+
+      // Build timed transcript lines anchored to effective playback start so each speaker turn lights up in sync!
+      const buildLiveTranscriptLines = (clip) => {
+        if (!clip) return [];
+        const cStart = getEffectiveClipStart(clip);
+        const rawEffEnd = getEffectiveClipEnd(clip) || Number(clip.endSec || cStart + 10);
+        const cEnd = Math.max(cStart + 3.5, rawEffEnd - 0.5);
+        if (Array.isArray(clip.timedLines) && clip.timedLines.length) {
+          return clip.timedLines.map((l) => ({ s: Number(l.s), e: Number(l.e), t: String(l.t || "") }));
+        }
+        if (transcriptSegments.length) {
+          const overlapping = transcriptSegments.filter((seg) => seg.e > cStart && seg.s < rawEffEnd + 0.8);
+          if (overlapping.length) return overlapping;
+        }
+        // Keep each full sentence (>= 4 words) on its own speaker-turn row; only merge tiny 1-3 word
+        // micro-fragments (e.g., "I see." or "Didn't. Yes, I did.") so turns highlight one by one!
+        const sourceText = String(clip.transcript || paragraphs[clip.paraIdx ?? 0] || "").trim();
+        if (!sourceText) return [];
+        const sentences = sourceText
+          .split(/(?<=[.!?])\s+/)
+          .map((x) => x.trim())
+          .filter(Boolean);
+        const chunks = [];
+        let buf = "";
+        let bufWords = 0;
+        for (const sent of sentences) {
+          const w = sent.split(/\s+/).filter(Boolean).length;
+          if (!buf) {
+            buf = sent;
+            bufWords = w;
+          } else if (bufWords <= 2) {
+            // Short acknowledgement ("I see.", "Didn't.") pairs forward with the next phrase
+            buf = `${buf} ${sent}`;
+            bufWords += w;
+          } else if (bufWords <= 3 && w <= 3 && bufWords + w <= 7) {
+            // Rapid-fire micro-exchanges ("Yes, I did. Didn't.") stay compact instead of 1 word per line
+            buf = `${buf} ${sent}`;
+            bufWords += w;
+          } else {
+            chunks.push(buf);
+            buf = sent;
+            bufWords = w;
+          }
+        }
+        if (buf) chunks.push(buf);
+
+        const totalWords = chunks.reduce((acc, s) => acc + Math.max(1, s.split(/\s+/).length), 0);
+        const dur = Math.max(3.5, cEnd - cStart);
+        let cursor = cStart;
+        return chunks.map((txt, i) => {
+          const wCount = Math.max(1, txt.split(/\s+/).length);
+          const span = i === chunks.length - 1 ? Math.max(1.0, cEnd - cursor) : (wCount / totalWords) * dur;
+          const seg = { s: Number(cursor.toFixed(1)), e: Number((cursor + span).toFixed(1)), t: txt };
+          cursor += span;
+          return seg;
+        });
+      };
+
+      const fmtClock = (sec) => {
+        const s = Math.max(0, Math.floor(Number(sec || 0)));
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      };
+
+      let ytPlayer = null;
+      let ytReady = false;
+      let ytPollTimer = null;
       let stopTimeHandler = null;
+      let disposed = false;
+      let activeLineIdx = -1;
+      let currentLines = [];
 
-      const draw = () => {
-        const clip = videoClips[activeClipIdx] || null;
-        const embedUrl = ytId
-          ? `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0&modestbranding=1${clip ? `&start=${clip.startSec}&end=${clip.endSec}&autoplay=1` : ""}`
-          : null;
-        const hasVideo = Boolean(ytId || localVideoUrl);
+      const stopYtPoll = () => {
+        if (ytPollTimer) { clearInterval(ytPollTimer); ytPollTimer = null; }
+      };
 
+      const ensureYouTubeApi = () =>
+        new Promise((resolve) => {
+          if (window.YT && typeof window.YT.Player === "function") { resolve(window.YT); return; }
+          const prev = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = () => {
+            try { if (typeof prev === "function") prev(); } catch (_) {}
+            resolve(window.YT);
+          };
+          if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+            const tag = document.createElement("script");
+            tag.src = "https://www.youtube.com/iframe_api";
+            tag.async = true;
+            document.head.appendChild(tag);
+          }
+        });
+
+      const highlightLiveTranscriptAt = (nowSec) => {
+        if (!currentLines.length) return;
+        let matchIdx = -1;
+        for (let i = 0; i < currentLines.length; i++) {
+          if (nowSec >= currentLines[i].s - 0.2 && nowSec < currentLines[i].e) {
+            matchIdx = i;
+            break;
+          }
+        }
+        if (matchIdx < 0 && nowSec < currentLines[0].s && nowSec >= currentLines[0].s - 1.5) {
+          matchIdx = 0;
+        } else if (matchIdx < 0 && nowSec >= currentLines[currentLines.length - 1].s) {
+          matchIdx = currentLines.length - 1;
+        }
+        if (matchIdx === activeLineIdx) return;
+        activeLineIdx = matchIdx;
+        const container = document.getElementById("liveTranscriptList");
+        if (!container) return;
+        container.querySelectorAll("[data-tx-idx]").forEach((row) => {
+          const isAct = Number(row.dataset.txIdx) === activeLineIdx;
+          row.classList.toggle("active", isAct);
+          if (isAct) {
+            try { row.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (_) {}
+          }
+        });
+      };
+
+      const startYtPoll = () => {
+        stopYtPoll();
+        ytPollTimer = setInterval(() => {
+          if (disposed || document.hidden || !ytPlayer || !ytReady) return;
+          try {
+            const st = ytPlayer.getPlayerState?.();
+            if (st !== 1) return; // Only track while actively PLAYING (0% idle drain!)
+            const now = Number(ytPlayer.getCurrentTime?.() || 0);
+            highlightLiveTranscriptAt(now);
+            const clip = getActiveClip();
+            const clipEnd = getEffectiveClipEnd(clip);
+            if (!allowPlayBeyondClip && clipEnd > 0) {
+              const remain = clipEnd - now;
+              if (remain <= 0) {
+                ytPlayer.pauseVideo?.();
+                ytPlayer.setVolume?.(100);
+                stopYtPoll();
+                const statusEl = document.getElementById("clipPauseStatus");
+                if (statusEl) statusEl.classList.remove("hidden");
+              } else if (remain < 0.65) {
+                ytPlayer.setVolume?.(Math.max(12, Math.round((remain / 0.65) * 100)));
+              } else {
+                ytPlayer.setVolume?.(100);
+              }
+            }
+          } catch (_) {}
+        }, 140);
+      };
+
+      const seekActivePlayerTo = (sec, { beyondClip = false, preRoll = 0 } = {}) => {
+        allowPlayBeyondClip = beyondClip;
+        const statusEl = document.getElementById("clipPauseStatus");
+        if (statusEl) {
+          statusEl.classList.add("hidden");
+          statusEl.textContent = "✦ Clip finished cleanly at natural break — answer the Clip Check below, replay, or click Keep Watching.";
+        }
+        const safeSec = Math.max(0, Number(sec || 0) - Number(preRoll || 0));
+        if (ytId && ytPlayer && ytReady) {
+          try {
+            const realDur = Number(ytPlayer.getDuration?.() || 0);
+            // Prevent YouTube wrapping back to 0:00 if a legacy clip timestamp exceeds the video's true duration!
+            if (realDur > 5 && safeSec >= realDur - 3) {
+              ytPlayer.pauseVideo?.();
+              stopYtPoll();
+              if (statusEl) {
+                statusEl.textContent = `This clip's timestamp (${fmtClock(safeSec)}) is past the YouTube video's ${fmtClock(realDur)} end — read the transcript on the right and answer the Clip Check below.`;
+                statusEl.classList.remove("hidden");
+              }
+              return;
+            }
+            ytPlayer.setVolume?.(100);
+            ytPlayer.seekTo?.(safeSec, true);
+            ytPlayer.playVideo?.();
+            startYtPoll();
+          } catch (_) {}
+        } else {
+          const v = document.getElementById("localClipVideo");
+          if (v) {
+            try { v.volume = 1; v.currentTime = safeSec; v.play().catch(() => {}); } catch (_) {}
+          }
+        }
+      };
+
+      const renderClipSelectorAndPanels = () => {
+        const clip = getActiveClip();
+        currentLines = buildLiveTranscriptLines(clip);
+        activeLineIdx = -1;
+
+        // Update Clip buttons strip
+        const stripEl = document.getElementById("readingClipStrip");
+        if (stripEl) {
+          stripEl.innerHTML = videoClips.map((c, i) => {
+            const hasQ = clipQuestionsByClipId.has(c.id);
+            const qDone = solvedClipIds.has(c.id);
+            return `
+              <button type="button" data-cidx="${i}" class="p-2.5 rounded-2xl text-center border transition ${activeClipIdx === i ? "bg-sky-500/22 border-sky-400 text-white" : "glass-soft text-slate-300 hover:border-white/25"}">
+                <div class="text-xs font-bold ${qDone ? "text-emerald-300" : "text-sky-300"}">${qDone ? "✓ " : "▶ "}Clip ${c.id}</div>
+                <div class="text-[11px] text-slate-400">${esc(c.startLabel)}–${esc(c.stopLabel)}</div>
+                <div class="text-xs font-medium truncate mt-0.5">${esc(c.title)}</div>
+                ${hasQ && !qDone ? `<div class="text-[10px] text-amber-300/90 mt-0.5">● Clip Check</div>` : ""}
+              </button>
+            `;
+          }).join("");
+
+          stripEl.querySelectorAll("[data-cidx]").forEach((b) => {
+            b.onclick = () => {
+              activeClipIdx = Number(b.dataset.cidx);
+              allowPlayBeyondClip = false;
+              focusOn = true;
+              soundEngine.playTap();
+              renderClipSelectorAndPanels();
+              const nextClip = getActiveClip();
+              if (nextClip) {
+                seekActivePlayerTo(getEffectiveClipStart(nextClip), { beyondClip: false });
+              }
+            };
+          });
+        }
+
+        // Update Live Synchronized Moving Transcript panel
+        const txWrap = document.getElementById("liveTranscriptWrap");
+        if (txWrap && clip && currentLines.length) {
+          txWrap.classList.remove("hidden");
+          txWrap.innerHTML = `
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-300">✦ Live Synced Transcript · Clip ${clip.id}</div>
+              <div class="flex items-center gap-2">
+                <button id="replayClipBtn" type="button" class="glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-sky-200">↺ Replay Clip</button>
+                <button id="continueWatchBtn" type="button" class="glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-amber-200">▶ Keep Watching</button>
+              </div>
+            </div>
+            <div id="clipPauseStatus" class="hidden text-[11px] text-teal-200 bg-teal-500/12 border border-teal-400/35 rounded-xl px-3 py-1.5">
+              ✦ Clip finished cleanly at natural break — answer the Clip Check below, replay, or click Keep Watching.
+            </div>
+            <div id="liveTranscriptList" class="flex-1 space-y-1.5 max-h-[260px] lg:max-h-[340px] overflow-y-auto pr-1" dir="ltr">
+              ${currentLines.map((line, i) => `
+                <div data-tx-idx="${i}" data-seek="${line.s}" class="live-tx-line px-3 py-2 rounded-xl border border-white/10 bg-white/5 hover:border-sky-400/45 cursor-pointer flex items-start gap-2.5 text-left text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <span class="font-mono text-[10px] text-sky-300/90 pt-0.5 shrink-0">${fmtClock(line.s)}</span>
+                  <span class="flex-1">${highlightVocabClientSide(line.t, vocab)}</span>
+                </div>
+              `).join("")}
+            </div>
+          `;
+          document.getElementById("replayClipBtn").onclick = () => {
+            soundEngine.playTap();
+            seekActivePlayerTo(getEffectiveClipStart(clip), { beyondClip: false });
+          };
+          document.getElementById("continueWatchBtn").onclick = () => {
+            soundEngine.playTap();
+            allowPlayBeyondClip = true;
+            const statusEl = document.getElementById("clipPauseStatus");
+            if (statusEl) statusEl.classList.add("hidden");
+            if (ytId && ytPlayer && ytReady) {
+              try { ytPlayer.setVolume?.(100); ytPlayer.playVideo?.(); startYtPoll(); } catch (_) {}
+            } else {
+              const v = document.getElementById("localClipVideo");
+              if (v) { v.volume = 1; v.play().catch(() => {}); }
+            }
+          };
+          txWrap.querySelectorAll("[data-tx-idx]").forEach((row) => {
+            row.onclick = (ev) => {
+              if (ev.target?.closest?.(".pre-highlighted-vocab")) return; // Preserve instant Word-Clearing Inspector!
+              soundEngine.playTap();
+              seekActivePlayerTo(Number(row.dataset.seek || 0), { beyondClip: false });
+            };
+          });
+        } else if (txWrap) {
+          txWrap.classList.add("hidden");
+        }
+
+        // Update Inline Clip Comprehension Check panel
+        const qcWrap = document.getElementById("inlineClipCheckWrap");
+        const qObj = clip ? clipQuestionsByClipId.get(clip.id) : null;
+        if (qcWrap && clip && qObj) {
+          const isSolved = solvedClipIds.has(clip.id);
+          qcWrap.classList.remove("hidden");
+          qcWrap.innerHTML = `
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-300">◈ Clip ${clip.id} Check (${solvedClipIds.size} / ${totalClipChecks} complete)</div>
+              ${isSolved ? `<span class="text-xs font-bold text-emerald-300">✓ Completed</span>` : `<span class="text-[11px] text-slate-400">Watch Clip ${clip.id}, then answer</span>`}
+            </div>
+            <p class="text-sm sm:text-base font-bold text-white text-left" dir="ltr">${esc(qObj.question)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" dir="ltr">
+              ${qObj._shuffledOpts.map((opt, oi) => `
+                <button type="button" data-clip-opt="${oi}" ${isSolved ? "disabled" : ""} class="px-3.5 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-semibold transition ${isSolved && opt.isCorrect ? "bg-emerald-500/25 border-emerald-400 text-emerald-100" : isSolved ? "opacity-35 border-white/10 text-slate-400" : "glass-soft hover:border-sky-400/70 hover:bg-sky-500/12 text-slate-100"}">
+                  <span class="text-sky-300 font-bold mr-1">${oi + 1}.</span> ${esc(opt.text)}
+                </button>
+              `).join("")}
+            </div>
+            <div id="inlineClipFb" class="text-xs min-h-[18px] text-left">${isSolved ? `<span class="text-emerald-300 font-bold">✦ Spot on!</span>` : ""}</div>
+          `;
+          if (!isSolved) {
+            qcWrap.querySelectorAll("[data-clip-opt]").forEach((btn) => {
+              btn.onclick = () => {
+                soundEngine.ensureContext();
+                const picked = qObj._shuffledOpts[Number(btn.dataset.clipOpt)];
+                if (picked?.isCorrect) {
+                  solvedClipIds.add(clip.id);
+                  recordScore("e_reading", qObj._qIdx, true, totalClipChecks);
+                  const allDone = solvedClipIds.size >= totalClipChecks;
+                  if (allDone && celebrateActivityComplete) {
+                    celebrateActivityComplete();
+                  } else {
+                    soundEngine.playCorrect(solvedClipIds.size);
+                    bgFx.sparkle("#34d399");
+                  }
+                  renderClipSelectorAndPanels();
+                } else {
+                  recordScore("e_reading", qObj._qIdx, false, totalClipChecks);
+                  soundEngine.playGentleMiss();
+                  bgFx.coolDown();
+                  btn.classList.add("gentle-sway", "opacity-45", "border-rose-400/50");
+                  const fb = document.getElementById("inlineClipFb");
+                  if (fb) fb.innerHTML = `<span class="text-rose-300">Not quite — replay Clip ${clip.id} and listen closely!</span>`;
+                }
+              };
+            });
+          }
+        } else if (qcWrap) {
+          qcWrap.classList.add("hidden");
+        }
+
+        // Sync reading passage focus highlight to active clip paragraph
+        const paraWrap = document.getElementById("readingParaWrap");
+        if (paraWrap) {
+          paraWrap.classList.toggle("focus-ruler-on", focusOn);
+          paraWrap.querySelectorAll("[data-para]").forEach((p) => {
+            const pIdx = Number(p.dataset.para);
+            const isClipPara = Boolean(clip && clip.paraIdx === pIdx);
+            p.classList.toggle("focused", isClipPara);
+            p.classList.toggle("bg-sky-500/12", isClipPara);
+            p.classList.toggle("border-l-2", isClipPara);
+            p.classList.toggle("border-sky-400", isClipPara);
+            p.classList.toggle("pl-4", isClipPara);
+            p.classList.toggle("py-2", isClipPara);
+            p.classList.toggle("rounded-r-2xl", isClipPara);
+          });
+        }
+      };
+
+      const renderShell = () => {
+        const clip = getActiveClip();
         stageEl.innerHTML = `
           <div class="glide-in max-w-6xl mx-auto space-y-3">
-            <div class="flex items-center justify-end">
-              <button id="rulerToggleBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${focusOn ? "bg-sky-400 text-slate-950 border-sky-300" : "glass-pill text-slate-200"}">
-                ${focusOn ? "✦ Focus Ruler: ON" : "Focus Ruler: OFF"}
-              </button>
-            </div>
-
-            ${ytId ? `
-              <div class="aspect-video w-full max-w-4xl mx-auto rounded-3xl overflow-hidden border border-sky-400/30 bg-slate-950">
-                <iframe id="ytClipFrame" src="${embedUrl}" class="w-full h-full" allow="autoplay; encrypted-media" allowfullscreen title="Lesson Video Clip"></iframe>
-              </div>
-            ` : localVideoUrl ? `
-              <div class="relative aspect-video w-full max-w-4xl mx-auto rounded-3xl overflow-hidden border border-sky-400/30 bg-slate-950">
-                <video id="localClipVideo" src="${esc(localVideoUrl)}" controls playsinline class="w-full h-full object-contain bg-black"></video>
-                <div id="localClipErr" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-950/90 space-y-2">
-                  <div class="text-sm font-bold text-amber-200">This browser cannot decode this video format directly</div>
-                  <p class="text-xs text-slate-300 max-w-md">Older formats like <code>.mpg</code>/<code>.avi</code> or HEVC require converting to standard <strong>MP4 (H.264)</strong> or <strong>WebM</strong> for inline browser playback. All AI reading text &amp; clips remain ready below.</p>
+            ${hasVideo ? `
+              <div class="${videoClips.length ? "reading-video-transcript-grid grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch" : "max-w-4xl mx-auto"}">
+                <div class="${videoClips.length ? "lg:col-span-7 flex flex-col justify-center" : ""}">
+                  ${ytId ? `
+                    <div class="aspect-video w-full rounded-3xl overflow-hidden border border-sky-400/30 bg-slate-950 shadow-2xl">
+                      <div id="ytClipPlayer" class="w-full h-full"></div>
+                    </div>
+                  ` : `
+                    <div class="relative aspect-video w-full rounded-3xl overflow-hidden border border-sky-400/30 bg-slate-950 shadow-2xl">
+                      <video id="localClipVideo" src="${esc(localVideoUrl)}" controls playsinline class="w-full h-full object-contain bg-black"></video>
+                      <div id="localClipErr" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-950/90 space-y-2">
+                        <div class="text-sm font-bold text-amber-200">This browser cannot decode this video format directly</div>
+                        <p class="text-xs text-slate-300 max-w-md">Older formats like <code>.mpg</code>/<code>.avi</code> or HEVC require converting to standard <strong>MP4 (H.264)</strong> or <strong>WebM</strong> for inline browser playback. All AI reading text &amp; clips remain ready below.</p>
+                      </div>
+                    </div>
+                  `}
                 </div>
+                ${videoClips.length ? `
+                  <div id="liveTranscriptWrap" class="hidden lg:col-span-5 glass-card rounded-3xl p-3.5 sm:p-4 flex flex-col space-y-2.5 min-h-0"></div>
+                ` : ""}
               </div>
             ` : lessonImageUrl ? `
               <div class="w-full max-w-3xl mx-auto rounded-3xl overflow-hidden border border-white/15 bg-slate-950/60 shadow-2xl">
@@ -752,19 +1183,11 @@ export function createCoreRenderers(ctx) {
               </div>
             ` : ""}
 
-            ${hasVideo && videoClips.length ? `
-              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-                ${videoClips.map((c, i) => `
-                  <button type="button" data-cidx="${i}" class="p-2.5 rounded-2xl text-center border transition ${activeClipIdx === i ? "bg-sky-500/22 border-sky-400 text-white" : "glass-soft text-slate-300 hover:border-white/25"}">
-                    <div class="text-xs font-bold text-sky-300">▶ Clip ${c.id}</div>
-                    <div class="text-[11px] text-slate-400">${esc(c.startLabel)}–${esc(c.stopLabel)}</div>
-                    <div class="text-xs font-medium truncate mt-0.5">${esc(c.title)}</div>
-                  </button>
-                `).join("")}
-              </div>
-            ` : ""}
+            ${hasVideo && videoClips.length ? `<div id="readingClipStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>` : ""}
 
-            <div class="${focusOn ? "focus-ruler-on" : ""} py-2 px-2 sm:px-4 space-y-4 leading-relaxed text-base sm:text-[1.06rem] font-light text-slate-100" dir="ltr">
+            ${hasVideo && totalClipChecks > 0 ? `<div id="inlineClipCheckWrap" class="hidden glass-card rounded-2xl p-4 sm:p-5 space-y-3 border-amber-400/30"></div>` : ""}
+
+            <div id="readingParaWrap" class="${focusOn ? "focus-ruler-on" : ""} py-2 px-2 sm:px-4 space-y-4 leading-relaxed text-base sm:text-[1.06rem] font-light text-slate-100" dir="ltr">
               ${paragraphs.map((p, i) => `
                 <p data-para="${i}" class="reading-para ${clip && clip.paraIdx === i ? "focused bg-sky-500/12 border-l-2 border-sky-400 pl-4 py-2 rounded-r-2xl" : "py-0.5"} cursor-pointer">
                   ${highlightVocabClientSide(p, vocab)}
@@ -792,7 +1215,40 @@ export function createCoreRenderers(ctx) {
           </div>
         `;
 
-        // Wire HTML5 local video clip start/end auto-seek with natural sentence-finish buffer & smooth audio fade-out
+        // Initialize official YouTube IFrame Player API once for smooth natural-pause playback + live transcript sync
+        if (ytId) {
+          ensureYouTubeApi().then((YT) => {
+            if (disposed || !document.getElementById("ytClipPlayer")) return;
+            const startClip = getActiveClip();
+            ytPlayer = new YT.Player("ytClipPlayer", {
+              videoId: ytId,
+              playerVars: {
+                rel: 0,
+                modestbranding: 1,
+                playsinline: 1,
+                start: Math.max(0, Math.floor(getEffectiveClipStart(startClip)))
+              },
+              events: {
+                onReady: () => {
+                  if (disposed) return;
+                  ytReady = true;
+                },
+                onStateChange: (ev) => {
+                  if (disposed) return;
+                  ytReady = true;
+                  if (ev.data === 1) {
+                    try { highlightLiveTranscriptAt(Number(ytPlayer?.getCurrentTime?.() || 0)); } catch (_) {}
+                    startYtPoll();
+                  } else {
+                    stopYtPoll();
+                  }
+                }
+              }
+            });
+          });
+        }
+
+        // Wire HTML5 local video clip start/end auto-seek with natural sentence-finish buffer + live transcript sync
         const vidEl = document.getElementById("localClipVideo");
         const vidErr = document.getElementById("localClipErr");
         if (vidEl) {
@@ -802,29 +1258,28 @@ export function createCoreRenderers(ctx) {
             if (vidEl.readyState >= 1 && vidEl.videoWidth === 0) showCodecErr();
           };
           vidEl.addEventListener("loadedmetadata", checkVideoTrack, { once: true });
-        }
-        if (vidEl && clip) {
-          const clipStart = Math.max(0, Number(clip.startSec || 0));
-          const clipEnd = clip.endSec ? Number(clip.endSec) + 1.8 : 0; // +1.8s natural tail so speaker finishes sentence cleanly
-          const fadeWindow = 0.65;
 
           const seekToClip = () => {
-            try {
-              vidEl.volume = 1;
-              vidEl.currentTime = clipStart;
-            } catch (_) {}
+            const c = getActiveClip();
+            if (!c) return;
+            try { vidEl.volume = 1; vidEl.currentTime = Math.max(0, Number(c.startSec || 0)); } catch (_) {}
           };
           if (vidEl.readyState >= 1) seekToClip();
           else vidEl.addEventListener("loadedmetadata", seekToClip, { once: true });
 
           stopTimeHandler = () => {
-            if (!clipEnd) return;
+            highlightLiveTranscriptAt(vidEl.currentTime);
+            const c = getActiveClip();
+            const clipEnd = getEffectiveClipEnd(c);
+            if (allowPlayBeyondClip || !clipEnd) return;
             const remain = clipEnd - vidEl.currentTime;
             if (remain <= 0) {
               vidEl.pause();
               vidEl.volume = 1;
-            } else if (remain < fadeWindow) {
-              vidEl.volume = Math.max(0.05, remain / fadeWindow);
+              const statusEl = document.getElementById("clipPauseStatus");
+              if (statusEl) statusEl.classList.remove("hidden");
+            } else if (remain < 0.65) {
+              vidEl.volume = Math.max(0.05, remain / 0.65);
             } else if (vidEl.volume < 0.99) {
               vidEl.volume = 1;
             }
@@ -832,22 +1287,17 @@ export function createCoreRenderers(ctx) {
           vidEl.addEventListener("timeupdate", stopTimeHandler);
         }
 
-        document.getElementById("rulerToggleBtn").onclick = () => { focusOn = !focusOn; soundEngine.playTap(); draw(); };
-        stageEl.querySelectorAll("[data-cidx]").forEach((b) => {
-          b.onclick = () => {
-            activeClipIdx = Number(b.dataset.cidx);
-            focusOn = true;
+        const rulerBtn = document.getElementById("rulerToggleBtn");
+        if (rulerBtn) {
+          rulerBtn.onclick = () => {
+            focusOn = !focusOn;
             soundEngine.playTap();
-            draw();
-            const v = document.getElementById("localClipVideo");
-            const nextClip = videoClips[activeClipIdx];
-            if (v && nextClip) {
-              v.volume = 1;
-              v.currentTime = Math.max(0, Number(nextClip.startSec || 0));
-              v.play().catch(() => {});
-            }
+            rulerBtn.textContent = focusOn ? "✦ Focus Ruler: ON" : "Focus Ruler: OFF";
+            rulerBtn.className = `px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${focusOn ? "bg-sky-400 text-slate-950 border-sky-300" : "glass-pill text-slate-200"}`;
+            const wrap = document.getElementById("readingParaWrap");
+            if (wrap) wrap.classList.toggle("focus-ruler-on", focusOn);
           };
-        });
+        }
         stageEl.querySelectorAll("[data-para]").forEach((p) => {
           p.onclick = () => {
             if (!focusOn) return;
@@ -855,9 +1305,48 @@ export function createCoreRenderers(ctx) {
             p.classList.add("focused");
           };
         });
+
+        renderClipSelectorAndPanels();
       };
-      draw();
+
+      const selectClipAt = (nextIdx, { autoPlay = true } = {}) => {
+        if (!videoClips.length) return;
+        activeClipIdx = Math.max(0, Math.min(videoClips.length - 1, nextIdx));
+        allowPlayBeyondClip = false;
+        focusOn = true;
+        renderClipSelectorAndPanels();
+        refreshNav?.();
+        if (autoPlay) {
+          const nextClip = getActiveClip();
+          if (nextClip) {
+            seekActivePlayerTo(getEffectiveClipStart(nextClip), { beyondClip: false });
+          }
+        }
+      };
+
+      if (hasVideo && videoClips.length > 1 && registerNavInterceptor) {
+        registerNavInterceptor({
+          canNext: () => activeClipIdx < videoClips.length - 1,
+          next: () => {
+            soundEngine.playTap();
+            selectClipAt(activeClipIdx + 1, { autoPlay: true });
+          },
+          canPrev: () => activeClipIdx > 0,
+          prev: () => {
+            soundEngine.playTap();
+            selectClipAt(activeClipIdx - 1, { autoPlay: true });
+          }
+        });
+      }
+
+      renderShell();
       registerCleanup(() => {
+        disposed = true;
+        stopYtPoll();
+        if (ytPlayer) {
+          try { ytPlayer.destroy(); } catch (_) {}
+          ytPlayer = null;
+        }
         const v = document.getElementById("localClipVideo");
         if (v) {
           v.pause();
@@ -1184,14 +1673,14 @@ export function createCoreRenderers(ctx) {
               const isSetEnd = (idx % items.length) === items.length - 1;
               locked = true; score += 100;
               recordScore("g_comp", idx % items.length, true, items.length);
-              if (isSetEnd && celebrateActivityComplete) {
-                celebrateActivityComplete();
-              } else {
-                soundEngine.playCorrect(2); bgFx.sparkle("#34d399");
-              }
               b.className = "p-3.5 rounded-2xl border text-center text-sm font-bold bg-emerald-500/25 border-emerald-400 text-emerald-100";
               document.getElementById("compFb").innerHTML = `<span class="text-emerald-300 font-bold">✦ Spot on!</span>`;
-              nextTimer = setTimeout(() => { idx++; hintUsed = false; locked = false; showVideo = false; draw(); }, isSetEnd ? 2350 : 1100);
+              if (isSetEnd && finishExerciseWithReplay) {
+                finishExerciseWithReplay();
+              } else {
+                soundEngine.playCorrect(2); bgFx.sparkle("#34d399");
+                nextTimer = setTimeout(() => { idx++; hintUsed = false; locked = false; showVideo = false; draw(); }, 1100);
+              }
             } else {
               recordScore("g_comp", idx % items.length, false, items.length);
               soundEngine.playGentleMiss(); bgFx.coolDown();
@@ -1261,13 +1750,13 @@ export function createCoreRenderers(ctx) {
                 const isSetEnd = (idx % items.length) === items.length - 1;
                 locked = true; score += 100;
                 recordScore("h_quiz", idx % items.length, true, items.length);
-                if (isSetEnd && celebrateActivityComplete) {
-                  celebrateActivityComplete();
+                b.classList.add("bg-emerald-500/25", "border-emerald-400", "text-emerald-100");
+                if (isSetEnd && finishExerciseWithReplay) {
+                  finishExerciseWithReplay();
                 } else {
                   soundEngine.playCorrect(2); bgFx.sparkle("#7dd3fc");
+                  nextTimer = setTimeout(() => { idx++; locked = false; draw(); }, 1050);
                 }
-                b.classList.add("bg-emerald-500/25", "border-emerald-400", "text-emerald-100");
-                nextTimer = setTimeout(() => { idx++; locked = false; draw(); }, isSetEnd ? 2350 : 1050);
               } else {
                 recordScore("h_quiz", idx % items.length, false, items.length);
                 soundEngine.playGentleMiss(); b.classList.add("gentle-sway", "opacity-45");
@@ -1282,12 +1771,12 @@ export function createCoreRenderers(ctx) {
               const isSetEnd = (idx % items.length) === items.length - 1;
               locked = true; score += 100;
               recordScore("h_quiz", idx % items.length, true, items.length);
-              if (isSetEnd && celebrateActivityComplete) {
-                celebrateActivityComplete();
+              if (isSetEnd && finishExerciseWithReplay) {
+                finishExerciseWithReplay();
               } else {
                 soundEngine.playCorrect(2); bgFx.sparkle("#34d399");
+                nextTimer = setTimeout(() => { idx++; locked = false; draw(); }, 1050);
               }
-              nextTimer = setTimeout(() => { idx++; locked = false; draw(); }, isSetEnd ? 2350 : 1050);
             } else {
               recordScore("h_quiz", idx % items.length, false, items.length);
               soundEngine.playGentleMiss();
@@ -1309,7 +1798,7 @@ export function createCoreRenderers(ctx) {
         stageEl.innerHTML = `<div class="p-10 text-center text-sm text-slate-400">No True/False items in this lesson.</div>`;
         return;
       }
-      let idx = 0, streak = 0, fb = "";
+      let idx = 0, streak = 0, fb = "", completedSet = false;
       const draw = () => {
         const cur = items[idx % items.length];
         stageEl.innerHTML = `
@@ -1326,18 +1815,22 @@ export function createCoreRenderers(ctx) {
           </div>
         `;
         const judge = (val) => {
+          if (completedSet) return;
           soundEngine.ensureContext();
           if (val === Boolean(cur.answer)) {
             const isSetEnd = (idx % items.length) === items.length - 1;
             streak++;
             recordScore("l_true_false", idx % items.length, true, items.length);
-            if (isSetEnd && celebrateActivityComplete) {
-              celebrateActivityComplete();
+            fb = `<span class="text-emerald-300 font-bold">✦ Spot on!</span> ${esc(cur.explain || "")}`;
+            if (isSetEnd && finishExerciseWithReplay) {
+              completedSet = true;
+              const fbEl = document.getElementById("tfFb");
+              if (fbEl) fbEl.innerHTML = fb;
+              finishExerciseWithReplay();
             } else {
               soundEngine.playCorrect(streak); bgFx.sparkle("#34d399");
+              idx++; draw();
             }
-            fb = `<span class="text-emerald-300 font-bold">✦ Spot on!</span> ${esc(cur.explain || "")}`;
-            idx++; draw();
           } else {
             streak = 0;
             recordScore("l_true_false", idx % items.length, false, items.length);

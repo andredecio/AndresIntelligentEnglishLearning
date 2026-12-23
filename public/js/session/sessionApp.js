@@ -6,14 +6,14 @@
 import { auth, functions, signInWithGoogle, signOutCurrentUser } from "../../firebase-services.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
-import { soundEngine } from "../soundEngine.js?v=perf10";
+import { soundEngine } from "../soundEngine.js?v=perf11";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
-import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab26";
-import { createGameRenderers } from "./tabsGames.js?v=vocab31";
-import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide15";
+import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab35";
+import { createGameRenderers } from "./tabsGames.js?v=vocab33";
+import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide17";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
-import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc1";
+import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc3";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
 
 initAiLearningOpsBridge();
@@ -78,8 +78,9 @@ const STUDENT_SHELL_UI = {
     next: "Next →",
     restart: "Restart ↺",
     submitting: "Saving Progress…",
-    gradeLocked: () => `✓ Your Progress: 100% Complete`,
-    progressPct: (pct) => `Your Progress: <span id="liveScorePct">${pct}%</span> Complete`,
+    doItAgain: "Do it again",
+    gradeLocked: () => `✓ 100% Complete`,
+    progressPct: (pct) => `<span id="liveScorePct">${pct}%</span> Complete`,
     stages: {
       evocation: "1. Welcome",
       intake: "2. Discover",
@@ -125,8 +126,9 @@ const STUDENT_SHELL_UI = {
     next: "ถัดไป →",
     restart: "เริ่มใหม่ ↺",
     submitting: "กำลังบันทึกความคืบหน้า…",
-    gradeLocked: () => `✓ ความคืบหน้าของคุณ: 100%`,
-    progressPct: (pct) => `ความคืบหน้าของคุณ: <span id="liveScorePct">${pct}%</span>`,
+    doItAgain: "ทำอีกครั้ง",
+    gradeLocked: () => `✓ 100% สำเร็จ`,
+    progressPct: (pct) => `<span id="liveScorePct">${pct}%</span> สำเร็จ`,
     stages: {
       evocation: "1. ยินดีต้อนรับ",
       intake: "2. เรียนรู้",
@@ -172,8 +174,9 @@ const STUDENT_SHELL_UI = {
     next: "下一步 →",
     restart: "重新开始 ↺",
     submitting: "正在保存进度…",
-    gradeLocked: () => `✓ 您的进度：100% 已完成`,
-    progressPct: (pct) => `您的进度：<span id="liveScorePct">${pct}%</span> 已完成`,
+    doItAgain: "再做一次",
+    gradeLocked: () => `✓ 100% 已完成`,
+    progressPct: (pct) => `<span id="liveScorePct">${pct}%</span> 已完成`,
     stages: {
       evocation: "1. 欢迎导入",
       intake: "2. 探索规律",
@@ -219,8 +222,9 @@ const STUDENT_SHELL_UI = {
     next: "التالي →",
     restart: "إعادة ↺",
     submitting: "جارٍ حفظ التقدم…",
-    gradeLocked: () => `✓ تقدمك: مكتمل 100%`,
-    progressPct: (pct) => `تقدمك: مكتمل <span id="liveScorePct">${pct}%</span>`,
+    doItAgain: "أعد المحاولة",
+    gradeLocked: () => `✓ مكتمل 100%`,
+    progressPct: (pct) => `مكتمل <span id="liveScorePct">${pct}%</span>`,
     stages: {
       evocation: "1. مرحباً",
       intake: "2. اكتشف",
@@ -285,11 +289,13 @@ const ALL_TAB_DEFS = [
 
 // Clean student-facing sections (SLS terminology reserved exclusively for Teacher Lesson Generation)
 const STAGE_META = [
-  { id: "evocation", title: "1. Welcome", sub: "Introduction", colorCls: "text-sky-300" },
+  { id: "evocation", title: "1. Welcome", sub: "Introduction", colorCls: "stage-title-evocation" },
   { id: "intake", title: "2. Discover", sub: "Form & Meaning", colorCls: "text-teal-300" },
   { id: "consolidation", title: "3. Practice & Games", sub: "Activities", colorCls: "text-orange-300" },
   { id: "expansion", title: "4. Speak & Create", sub: "Discussion & Voice", colorCls: "text-yellow-300" }
 ];
+
+const DISCOVER_REQUIRED_TABS = new Set(["a_form", "b_meaning", "transform"]);
 
 const SCORABLE_TABS = new Set([
   "c_prac_form",
@@ -333,6 +339,9 @@ const state = {
   currentStage: null,
   maxUnlockedIdx: 0,
   visited: new Set(),
+  discoverCompleted: new Set(),
+  tabRenderToken: 0,
+  postCompleteTimer: null,
   cleanupFn: null,
   studentUser: null,
   roomCode: null,
@@ -363,6 +372,7 @@ function saveProgressToSessionStorage() {
     sessionStorage.setItem(key, JSON.stringify({
       activeTabId: state.activeTabId,
       visited: [...state.visited],
+      discoverCompleted: [...state.discoverCompleted],
       sequentialMoves: state.sequentialMoves,
       outOfOrderMoves: state.outOfOrderMoves,
       sequentialConformityPct: state.sequentialConformityPct,
@@ -384,6 +394,7 @@ function restoreProgressFromSessionStorage(lessonId) {
     const saved = JSON.parse(raw);
     if (!saved || typeof saved !== "object") return null;
     if (Array.isArray(saved.visited)) state.visited = new Set(saved.visited);
+    if (Array.isArray(saved.discoverCompleted)) state.discoverCompleted = new Set(saved.discoverCompleted);
     if (Number.isFinite(saved.sequentialMoves)) state.sequentialMoves = saved.sequentialMoves;
     if (Number.isFinite(saved.outOfOrderMoves)) state.outOfOrderMoves = saved.outOfOrderMoves;
     if (Number.isFinite(saved.sequentialConformityPct)) state.sequentialConformityPct = saved.sequentialConformityPct;
@@ -426,9 +437,21 @@ function parseLessonId() {
   return { lessonId: null, v: null, ct, roster };
 }
 
+function hasInlineClipChecks() {
+  return Boolean(
+    Array.isArray(state.payload?.videoClips) &&
+    state.payload.videoClips.length > 0 &&
+    Array.isArray(state.payload?.comprehensionItems) &&
+    state.payload.comprehensionItems.length > 0
+  );
+}
+
 function computeCompletionStats() {
-  const scorableEnabled = state.activeTabs.filter((t) => SCORABLE_TABS.has(t.id));
-  const totalCount = scorableEnabled.length;
+  const inlineClipsActive = hasInlineClipChecks();
+  const requiredEnabled = state.activeTabs.filter(
+    (t) => SCORABLE_TABS.has(t.id) || DISCOVER_REQUIRED_TABS.has(t.id) || (inlineClipsActive && t.id === "e_reading")
+  );
+  const totalCount = requiredEnabled.length;
   if (totalCount === 0) {
     return { doneCount: 0, totalCount: 0, completedPct: 100 };
   }
@@ -436,29 +459,36 @@ function computeCompletionStats() {
   const solvedCountByTab = new Map();
   for (const [key, entry] of state.itemAttempts.entries()) {
     const tabId = String(key).split(":")[0];
-    if (!SCORABLE_TABS.has(tabId)) continue;
+    if (!SCORABLE_TABS.has(tabId) && !(inlineClipsActive && tabId === "e_reading")) continue;
     if (entry?.solved) solvedCountByTab.set(tabId, (solvedCountByTab.get(tabId) || 0) + 1);
   }
   for (const key of state.scores.keys()) {
     const tabId = String(key).split(":")[0];
-    if (!SCORABLE_TABS.has(tabId)) continue;
-    // Wait until all words in Splash Cipher are completed before auto-submitting the lesson
-    if (tabId === "r_cipher") {
-      const expected = state.tabExpectedTotals.get("r_cipher") || 1;
-      if ((solvedCountByTab.get("r_cipher") || 0) >= expected) scoredTabs.add(tabId);
+    if (!SCORABLE_TABS.has(tabId) && !(inlineClipsActive && tabId === "e_reading")) continue;
+    // Wait until all words in Splash Cipher or all inline Clip Checks are completed
+    if (tabId === "r_cipher" || tabId === "e_reading") {
+      const expected = state.tabExpectedTotals.get(tabId) || 1;
+      if ((solvedCountByTab.get(tabId) || 0) >= expected) scoredTabs.add(tabId);
     } else {
       scoredTabs.add(tabId);
     }
   }
   let doneCount = 0;
   let partialUnits = 0;
-  for (const t of scorableEnabled) {
+  for (const t of requiredEnabled) {
+    if (DISCOVER_REQUIRED_TABS.has(t.id)) {
+      if (state.discoverCompleted.has(t.id)) {
+        doneCount++;
+        partialUnits += 1;
+      }
+      continue;
+    }
     if (scoredTabs.has(t.id)) {
       doneCount++;
       partialUnits += 1;
-    } else if (t.id === "r_cipher") {
-      const expected = state.tabExpectedTotals.get("r_cipher") || 1;
-      const solved = solvedCountByTab.get("r_cipher") || 0;
+    } else if (t.id === "r_cipher" || t.id === "e_reading") {
+      const expected = state.tabExpectedTotals.get(t.id) || 1;
+      const solved = solvedCountByTab.get(t.id) || 0;
       if (solved > 0 && expected > 1) {
         partialUnits += Math.min(0.95, solved / expected);
       }
@@ -468,6 +498,57 @@ function computeCompletionStats() {
     ? 100
     : Math.min(99, Math.round((partialUnits / totalCount) * 100));
   return { doneCount, totalCount, completedPct };
+}
+
+function markDiscoverCompleted(tabId) {
+  if (!DISCOVER_REQUIRED_TABS.has(tabId)) return;
+  if (state.discoverCompleted.has(tabId)) return;
+  state.discoverCompleted.add(tabId);
+  saveProgressToSessionStorage();
+  updateSubmitButtonUi();
+  sendCheckpoint();
+  const { completedPct } = computeCompletionStats();
+  if (completedPct >= 100 && !state.officialScoreLocked && !state.submittingGrade && state.studentUser && state.isRosterLesson) {
+    submitScoreToClassroom({ autoSubmitted: true });
+  }
+}
+
+function finishExerciseWithReplay(onReplay = null) {
+  const token = state.tabRenderToken;
+  const replayTabId = state.activeTabId;
+  if (state.postCompleteTimer) {
+    clearTimeout(state.postCompleteTimer);
+    state.postCompleteTimer = null;
+  }
+  celebrateActivityComplete();
+  state.postCompleteTimer = setTimeout(() => {
+    state.postCompleteTimer = null;
+    if (state.tabRenderToken !== token) return;
+    const stageEl = document.getElementById("tabStage");
+    if (!stageEl) return;
+    if (state.cleanupFn) { try { state.cleanupFn(); } catch (_) {} state.cleanupFn = null; }
+    const ui = getShellUi();
+    const label = ui.doItAgain || "Do it again";
+    stageEl.innerHTML = `
+      <div class="glide-in w-full min-h-[52vh] flex items-center justify-center p-8">
+        <button id="exerciseReplayBtn" type="button" class="luminous-btn px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold tracking-wide shadow-2xl cursor-pointer">
+          ↺ ${esc(label)}
+        </button>
+      </div>
+    `;
+    const btn = document.getElementById("exerciseReplayBtn");
+    if (btn) {
+      btn.onclick = () => {
+        soundEngine.ensureContext();
+        soundEngine.playTap();
+        if (typeof onReplay === "function") {
+          onReplay();
+        } else if (replayTabId && allRenderers[replayTabId]) {
+          allRenderers[replayTabId]();
+        }
+      };
+    }
+  }, 2450);
 }
 
 function computeLiveScorePct() {
@@ -480,7 +561,7 @@ function computeLiveScorePct() {
 function computeSkillBreakdown() {
   const buckets = {
     grammar: { tabs: new Set(["c_prac_form", "d_prac_meaning", "j_unscramble", "h_quiz"]), vals: [] },
-    reading: { tabs: new Set(["g_comp", "k_gap_text", "l_true_false"]), vals: [] },
+    reading: { tabs: new Set(["e_reading", "g_comp", "k_gap_text", "l_true_false"]), vals: [] },
     vocabulary: { tabs: new Set(["i_gap_sent", "o_img_match", "p_wordsearch", "q_crossword", "r_cipher"]), vals: [] },
     speaking: { tabs: new Set(["acoustic_quiz", "ai_chat"]), vals: [] }
   };
@@ -834,10 +915,11 @@ function renderWordClearingInspector(v, depth = 1) {
     `).join("");
   }
 
-  // Step 3: Speak & Write 3 Sentences Practice Box (Strict Keyword + Grammar Gate)
+  // Step 3: Speak & Write 3 Sentences Practice Box (Keyword + Grammar Gate with 3-Attempt Safety Unlock)
   clearPopAvatarSuggestTimer();
   const wordKey = String(v.word || "").trim().toLowerCase();
   popSentencesPassed = completedWordClearings.has(wordKey);
+  let popFailedAttempts = 0;
   const sentInputs = [...document.querySelectorAll("[data-wc-sent]")];
   const errSlots = [...document.querySelectorAll("[data-wc-err]")];
   const fbEl = document.getElementById("popSentenceFeedback");
@@ -900,7 +982,7 @@ function renderWordClearingInspector(v, depth = 1) {
   if (fbEl) {
     fbEl.innerHTML = popSentencesPassed
       ? `<span class="text-emerald-300 font-semibold">✓ You already mastered &ldquo;${esc(v.word)}&rdquo; — write more or close anytime.</span>`
-      : `<span class="text-slate-400">Write 3 correct sentences using &ldquo;${esc(v.word)}&rdquo; (capital letter, grammar &amp; punctuation) to complete this word.</span>`;
+      : `<span class="text-slate-400">Optional: Would you like to practice &ldquo;${esc(v.word)}&rdquo; by writing 3 sentences below? Or simply close this window anytime.</span>`;
   }
 
   const aiWordClearingOn = Boolean(
@@ -921,6 +1003,14 @@ function renderWordClearingInspector(v, depth = 1) {
 
     if (!report.allValid) {
       popSentencesPassed = false;
+      popFailedAttempts += 1;
+
+      // Safety Escape Hatch: after 3 failed attempts, NEVER trap or freeze the student on this modal!
+      if (fromCloseAttempt && popFailedAttempts >= 3) {
+        showSessionToast(`Panel closed — you can come back and practice "${v.word}" anytime.`);
+        return true;
+      }
+
       soundEngine.playGentleMiss();
       const firstFail = report.failing[0];
       const card = document.getElementById("wordPopoverCard");
@@ -932,15 +1022,18 @@ function renderWordClearingInspector(v, depth = 1) {
       const firstEmptyOrBadInp = sentInputs[(firstFail?.index || 1) - 1];
       if (firstEmptyOrBadInp) firstEmptyOrBadInp.focus();
 
+      const unlockHint = popFailedAttempts >= 3
+        ? " (You can now close this panel anytime and come back later.)"
+        : "";
       const summary = fromCloseAttempt
-        ? `Before closing, finish all 3 sentences using "${v.word}"! Sentence ${firstFail.index}: ${firstFail.issues[0]}`
-        : `Sentence ${firstFail.index}: ${firstFail.issues[0]}`;
+        ? `Sentence ${firstFail.index}: ${firstFail.issues[0]}${unlockHint}`
+        : `Sentence ${firstFail.index}: ${firstFail.issues[0]}${unlockHint}`;
 
       if (fbEl) {
         fbEl.innerHTML = `<span class="text-rose-300 font-semibold">⚠ ${esc(summary)}</span>`;
       }
       // Strictly DO NOT speak the student's sentences when any keyword or grammar check fails!
-      soundEngine.speak(summary);
+      soundEngine.speak(`Sentence ${firstFail.index}: ${firstFail.issues[0]}`);
       window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", {
         detail: { text: summary, target: "stu_wc_sentences", alreadySpoken: true }
       }));
@@ -961,7 +1054,8 @@ function renderWordClearingInspector(v, depth = 1) {
   };
 
   window.__validateWordPopoverBeforeClose = () => {
-    if (popSentencesPassed) return true;
+    const anyTyped = sentInputs.some((i) => i.value.trim().length > 0);
+    if (!anyTyped || popSentencesPassed || popFailedAttempts >= 3) return true;
     return runFullThreeSentenceCheck({ speakOnPass: false, fromCloseAttempt: true });
   };
 
@@ -1073,7 +1167,7 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
     if (wordPopover.classList.contains("hidden")) return;
     const anyTyped = [...document.querySelectorAll("[data-wc-sent]")].some((el) => el.value.trim().length > 0);
     if (anyTyped) return;
-    const suggestMsg = `Now make "${targetWord}" yours! Try writing 3 sentences using "${targetWord}" in the practice box below.`;
+    const suggestMsg = `Would you like to practice "${targetWord}" by writing 3 sentences below? Or simply close this window whenever you're ready.`;
     soundEngine.ensureContext();
     soundEngine.speak(suggestMsg);
     window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", {
@@ -1307,7 +1401,8 @@ function updateAuthButtonVisibility() {
 function updateSubmitButtonUi() {
   updateAuthButtonVisibility();
   if (!submitBtn) return;
-  if (!state.classroomToken || !state.studentUser) {
+  // Always display the clean % Complete pill across both Classroom assignments and standalone/preview lessons
+  if (!state.activeTabs.length) {
     submitBtn.classList.add("hidden");
     return;
   }
@@ -1984,6 +2079,8 @@ function openTab(tabId, { fromBoot = false } = {}) {
     return;
   }
   if (state.cleanupFn) { try { state.cleanupFn(); } catch (_) {} state.cleanupFn = null; }
+  state.tabRenderToken += 1;
+  if (state.postCompleteTimer) { clearTimeout(state.postCompleteTimer); state.postCompleteTimer = null; }
   const oldFx = document.getElementById("aiSeqCompleteOverlay");
   if (oldFx) oldFx.remove();
   state.navInterceptor = null;
@@ -2153,6 +2250,8 @@ async function boot() {
       registerNavInterceptor: (interceptor) => { state.navInterceptor = interceptor || null; renderNavigation(); },
       refreshNav: () => renderNavigation(),
       celebrateActivityComplete,
+      markDiscoverCompleted,
+      finishExerciseWithReplay,
       getRoomSeed: (salt) => (state.roomCode ? `${state.lessonId}_${state.roomCode}_${salt}` : null),
       getStudentUser: () => state.studentUser,
       onRoomScore: (score) => { if (state.roomCode) roomSync.updateSelf(score); }

@@ -99,6 +99,8 @@ function mergeStudentRoster(existingRoster, incomingEntries) {
     email: String(item?.email || "").trim().toLowerCase(),
     name: String(item?.name || "").trim(),
     studentUid: item?.studentUid ? String(item.studentUid).trim() : null,
+    status: item?.status ? String(item.status).trim() : "active",
+    cefrGroup: item?.cefrGroup ? String(item.cefrGroup).trim() : null,
     lastSeenAt: item?.lastSeenAt || null
   }));
 
@@ -107,6 +109,8 @@ function mergeStudentRoster(existingRoster, incomingEntries) {
     const googleUserId = raw?.googleUserId ? String(raw.googleUserId).trim() : null;
     const studentUid = raw?.studentUid ? String(raw.studentUid).trim() : null;
     const name = String(raw?.name || "").trim();
+    const status = raw?.status ? String(raw.status).trim() : null;
+    const cefrGroup = raw?.cefrGroup ? String(raw.cefrGroup).trim() : null;
     const lastSeenAt = raw?.lastSeenAt || null;
 
     if (!email && !googleUserId && !studentUid) continue;
@@ -125,6 +129,8 @@ function mergeStudentRoster(existingRoster, incomingEntries) {
         email: email || cur.email || "",
         name: name || cur.name || email || "Student",
         studentUid: studentUid || cur.studentUid || null,
+        status: status || cur.status || "active",
+        cefrGroup: cefrGroup || cur.cefrGroup || null,
         lastSeenAt: lastSeenAt || cur.lastSeenAt || null
       };
     } else {
@@ -133,6 +139,8 @@ function mergeStudentRoster(existingRoster, incomingEntries) {
         email,
         name: name || email || "Student",
         studentUid,
+        status: status || "active",
+        cefrGroup,
         lastSeenAt
       });
     }
@@ -140,6 +148,218 @@ function mergeStudentRoster(existingRoster, incomingEntries) {
 
   merged.sort((a, b) => (a.name || a.email || "").localeCompare(b.name || b.email || ""));
   return merged;
+}
+
+/**
+ * Diffs our Firestore studentRoster against Google Classroom's authoritative active list:
+ * - Active Classroom students stay in active studentRoster (preserving studentUid, cefrGroup, lastSeenAt).
+ * - Pre-enrolled students not yet in Classroom (status === "pre_enrolled" && !googleUserId) stay in studentRoster.
+ * - Previously active Classroom students dropped from Google Classroom move to removedStudents (with removedAt),
+ *   strictly preserving their users/{uid} web-app account and historical COURSE/{id}/submissions/*.
+ */
+export function reconcileAuthoritativeRoster(existingRoster, classroomStudents, existingRemoved = []) {
+  const activeExisting = Array.isArray(existingRoster) ? existingRoster : [];
+  const removedPool = Array.isArray(existingRemoved) ? [...existingRemoved] : [];
+  const remoteList = Array.isArray(classroomStudents) ? classroomStudents : [];
+  const nowIso = new Date().toISOString();
+
+  const remoteByEmail = new Map();
+  const remoteByGid = new Map();
+  for (const s of remoteList) {
+    const email = String(s?.email || "").trim().toLowerCase();
+    const gid = s?.googleUserId ? String(s.googleUserId).trim() : null;
+    if (email) remoteByEmail.set(email, s);
+    if (gid) remoteByGid.set(gid, s);
+  }
+
+  const nextActive = [];
+  const seenEmails = new Set();
+  const seenGids = new Set();
+  const newlyRemoved = [];
+
+  // 1. Keep pre-enrolled students; archive active Classroom students no longer in remoteList
+  for (const item of activeExisting) {
+    const email = String(item?.email || "").trim().toLowerCase();
+    const gid = item?.googleUserId ? String(item.googleUserId).trim() : null;
+    const remoteMatch = (gid && remoteByGid.get(gid)) || (email && remoteByEmail.get(email)) || null;
+
+    if (remoteMatch) {
+      const mergedItem = {
+        googleUserId: remoteMatch.googleUserId || gid || null,
+        email: String(remoteMatch.email || email).trim().toLowerCase(),
+        name: String(remoteMatch.name || item.name || email || "Student").trim(),
+        studentUid: item.studentUid || null,
+        status: "active",
+        cefrGroup: item.cefrGroup || null,
+        lastSeenAt: item.lastSeenAt || null
+      };
+      nextActive.push(mergedItem);
+      if (mergedItem.email) seenEmails.add(mergedItem.email);
+      if (mergedItem.googleUserId) seenGids.add(mergedItem.googleUserId);
+    } else if (item.status === "pre_enrolled" && !gid) {
+      nextActive.push({
+        googleUserId: null,
+        email,
+        name: String(item.name || email || "Student").trim(),
+        studentUid: item.studentUid || null,
+        status: "pre_enrolled",
+        cefrGroup: item.cefrGroup || null,
+        lastSeenAt: item.lastSeenAt || null
+      });
+      if (email) seenEmails.add(email);
+    } else {
+      const archived = {
+        googleUserId: gid,
+        email,
+        name: String(item.name || email || "Student").trim(),
+        studentUid: item.studentUid || null,
+        cefrGroup: item.cefrGroup || null,
+        lastSeenAt: item.lastSeenAt || null,
+        removedAt: nowIso
+      };
+      newlyRemoved.push(archived);
+    }
+  }
+
+  // 2. Add brand-new (or re-joined) remote Classroom students, restoring metadata if they were previously archived
+  const remainingRemoved = removedPool.filter((rem) => {
+    const remEmail = String(rem?.email || "").trim().toLowerCase();
+    const remGid = rem?.googleUserId ? String(rem.googleUserId).trim() : null;
+    const rejoined = (remGid && remoteByGid.has(remGid)) || (remEmail && remoteByEmail.has(remEmail));
+    return !rejoined;
+  });
+
+  for (const s of remoteList) {
+    const email = String(s?.email || "").trim().toLowerCase();
+    const gid = s?.googleUserId ? String(s.googleUserId).trim() : null;
+    if ((gid && seenGids.has(gid)) || (email && seenEmails.has(email))) continue;
+    const prevRemoved = removedPool.find(
+      (r) =>
+        (gid && r?.googleUserId && String(r.googleUserId).trim() === gid) ||
+        (email && r?.email && String(r.email).trim().toLowerCase() === email)
+    );
+    nextActive.push({
+      googleUserId: gid,
+      email,
+      name: String(s?.name || prevRemoved?.name || email || "Student").trim(),
+      studentUid: prevRemoved?.studentUid || null,
+      status: "active",
+      cefrGroup: prevRemoved?.cefrGroup || null,
+      lastSeenAt: prevRemoved?.lastSeenAt || null
+    });
+    if (email) seenEmails.add(email);
+    if (gid) seenGids.add(gid);
+  }
+
+  // Merge newlyRemoved into remainingRemoved without duplicates
+  const nextRemoved = [...remainingRemoved];
+  for (const nr of newlyRemoved) {
+    const dupIdx = nextRemoved.findIndex(
+      (r) =>
+        (nr.googleUserId && r.googleUserId === nr.googleUserId) ||
+        (nr.email && r.email === nr.email)
+    );
+    if (dupIdx >= 0) nextRemoved[dupIdx] = nr;
+    else nextRemoved.push(nr);
+  }
+
+  nextActive.sort((a, b) => (a.name || a.email || "").localeCompare(b.name || b.email || ""));
+  return { studentRoster: nextActive, removedStudents: nextRemoved, newlyRemovedCount: newlyRemoved.length };
+}
+
+/**
+ * Ensures every student email on a teacher's roster becomes a full AI Learning web-app member
+ * (Firebase Auth user + Firestore users/{uid} document) without duplicating existing accounts
+ * or overwriting existing teacher/admin roles.
+ */
+export async function provisionRosterStudentsAsMembers(
+  rosterEntries,
+  { firestoreCourseId = null, teacherUid = null, authOverride = null, dbOverride = null } = {}
+) {
+  const list = Array.isArray(rosterEntries) ? rosterEntries.map((r) => ({ ...r })) : [];
+  if (!list.length) return { roster: list, provisionedCount: 0, linkedExistingCount: 0 };
+
+  const authApi = authOverride || getAuth();
+  const firestoreDb = dbOverride || db;
+  let provisionedCount = 0;
+  let linkedExistingCount = 0;
+
+  for (const entry of list) {
+    const email = String(entry?.email || "").trim().toLowerCase();
+    if (!email || !email.includes("@")) continue;
+
+    try {
+      let uid = entry.studentUid ? String(entry.studentUid).trim() : null;
+      let isNewUser = false;
+
+      if (!uid) {
+        try {
+          const existingAuth = await authApi.getUserByEmail(email);
+          uid = existingAuth.uid;
+          linkedExistingCount++;
+        } catch (lookupErr) {
+          const code = String(lookupErr?.code || "");
+          if (code === "auth/user-not-found" || /user-not-found|no user record/i.test(String(lookupErr?.message || ""))) {
+            const created = await authApi.createUser({
+              email,
+              displayName: String(entry.name || email.split("@")[0]).trim(),
+              emailVerified: false
+            });
+            uid = created.uid;
+            isNewUser = true;
+            provisionedCount++;
+          } else {
+            throw lookupErr;
+          }
+        }
+      }
+
+      if (!uid) continue;
+      entry.studentUid = uid;
+
+      const userRef = firestoreDb.collection("users").doc(uid);
+      if (isNewUser) {
+        const emailHash = crypto.createHash("sha256").update(email).digest("hex");
+        await userRef.set(
+          {
+            email,
+            emailHash,
+            isDisposableEmail: false,
+            displayName: String(entry.name || email.split("@")[0]).trim(),
+            authProvider: "pre_provisioned",
+            role: "student",
+            accountStatus: "pre_provisioned",
+            enrolledCourseIds: firestoreCourseId ? [firestoreCourseId] : [],
+            invitedByTeacherUid: teacherUid || null,
+            currency: "USD",
+            displayCurrency: "USD",
+            currentBalance: 0,
+            lessonsCreatedCount: 0,
+            uiLanguage: "en",
+            nativeLanguage: null,
+            preferredTheme: "dark",
+            soundEnabled: true,
+            marketingConsent: false,
+            createdAt: FieldValue.serverTimestamp(),
+            updatedAt: FieldValue.serverTimestamp()
+          },
+          { merge: true }
+        );
+      } else if (firestoreCourseId) {
+        await userRef.set(
+          {
+            enrolledCourseIds: FieldValue.arrayUnion(firestoreCourseId),
+            updatedAt: FieldValue.serverTimestamp()
+          },
+          { merge: true }
+        );
+      }
+    } catch (err) {
+      functions.logger.warn(`provisionRosterStudentsAsMembers skipped for ${email}:`, err.message);
+    }
+  }
+
+  return { roster: list, provisionedCount, linkedExistingCount };
 }
 
 async function fetchClassroomStudents(classroom, classroomCourseId) {
@@ -529,11 +749,18 @@ export const publishLessonToClassroom = regionalFunctions.https.onCall(async (da
       publishedAt: new Date().toISOString()
     };
 
-    // Non-blocking roster pull & merge (preserving any existing studentUid / lastSeenAt)
+    // Non-blocking roster pull, authoritative diff & student web-app membership pre-provisioning
     let mergedRoster = Array.isArray(courseData.studentRoster) ? courseData.studentRoster : [];
+    let removedStudents = Array.isArray(courseData.removedStudents) ? courseData.removedStudents : [];
     try {
       const classroomStudents = await fetchClassroomStudents(classroom, classroomCourseId);
-      mergedRoster = mergeStudentRoster(mergedRoster, classroomStudents);
+      const reconciled = reconcileAuthoritativeRoster(mergedRoster, classroomStudents, removedStudents);
+      const prov = await provisionRosterStudentsAsMembers(reconciled.studentRoster, {
+        firestoreCourseId,
+        teacherUid: uid
+      });
+      mergedRoster = prov.roster;
+      removedStudents = reconciled.removedStudents;
     } catch (rosterErr) {
       functions.logger.warn("publishLessonToClassroom roster sync skipped:", rosterErr.message);
     }
@@ -546,6 +773,7 @@ export const publishLessonToClassroom = regionalFunctions.https.onCall(async (da
       classroomAlternateLink,
       [`classroomAssignments.${lessonId}`]: assignmentEntry,
       studentRoster: mergedRoster,
+      removedStudents,
       updatedAt: FieldValue.serverTimestamp()
     });
 
@@ -775,7 +1003,7 @@ export const syncCourseClassroomRoster = regionalFunctions.https.onCall(async (d
       fetchClassroomStudents(classroom, classroomCourseId).catch((stErr) => {
         if (isClassroomAuthError(stErr)) throw stErr;
         functions.logger.warn("fetchClassroomStudents skipped during reconcile:", stErr.message);
-        return [];
+        return null;
       }),
       fetchActiveCourseWorkIds(classroom, classroomCourseId).catch((cwErr) => {
         if (isClassroomAuthError(cwErr)) throw cwErr;
@@ -810,13 +1038,24 @@ export const syncCourseClassroomRoster = regionalFunctions.https.onCall(async (d
       }
     }
 
-    const studentRoster = mergeStudentRoster(courseData.studentRoster, classroomStudents);
+    let studentRoster = Array.isArray(courseData.studentRoster) ? courseData.studentRoster : [];
+    let removedStudents = Array.isArray(courseData.removedStudents) ? courseData.removedStudents : [];
+    if (Array.isArray(classroomStudents)) {
+      const reconciled = reconcileAuthoritativeRoster(studentRoster, classroomStudents, removedStudents);
+      const prov = await provisionRosterStudentsAsMembers(reconciled.studentRoster, {
+        firestoreCourseId,
+        teacherUid: courseData.ownerUid || uid
+      });
+      studentRoster = prov.roster;
+      removedStudents = reconciled.removedStudents;
+    }
     const rosterCount = studentRoster.length;
 
     const patch = {
       classroomCourseName: remoteClassName || courseData.classroomCourseName || localTitle,
       classroomAlternateLink: courseRes.data?.alternateLink || courseData.classroomAlternateLink || null,
       studentRoster,
+      removedStudents,
       rosterSyncedAt: new Date().toISOString(),
       updatedAt: FieldValue.serverTimestamp()
     };

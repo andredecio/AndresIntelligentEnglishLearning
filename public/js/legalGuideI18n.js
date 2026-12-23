@@ -42,7 +42,7 @@
           "Zero Upfront Fees & 4-Layer Anti-Exploitation: Participation is 100% free and tied solely to real paid lesson usage. Self-referrals, duplicate accounts, alias/+tag tricks, disposable emails, and promo farming are blocked."
         ],
         sec6dItems: [
-          "Active Accounts: Lesson URLs and compiled CDN JSON remain live indefinitely while your Material Creator account is active — zero unexpected mid-semester link expiry.",
+          "Active Accounts: Lesson URLs and published lesson files remain live indefinitely while your Material Creator account is active — zero unexpected mid-semester link expiry.",
           "24-Month Cold Archive: Any lesson untouched for 24 consecutive months on an inactive $0-balance account may move to ultra-low-cost cold storage with a 30-day advance email notice prior to permanent purge.",
           "Account Closure — Day 0: Immediately revokes Google Classroom OAuth tokens, disables login, stops non-statutory emails, and begins a 30-day accidental-closure grace window.",
           "Account Closure — Day 30 (UK GDPR Erasure): Permanently deletes users/{uid} PII (name, email, student rosters) and deactivates private Courses and Lessons (clean \"This lesson is no longer available\" notice).",
@@ -66,7 +66,7 @@
           "ไม่มีค่าสมัครและระบบป้องกันการทุจริต 4 ชั้น: เข้าร่วมฟรี 100% รายได้มาจากการใช้งานจริงเท่านั้น ระบบบล็อกการชวนตัวเอง บัญชีซ้ำ อีเมลชั่วคราว และการใช้เครดิตฟรีเพื่อสร้างยอด"
         ],
         sec6dItems: [
-          "บัญชีที่ใช้งานอยู่: ลิงก์บทเรียนและข้อมูล CDN จะออนไลน์ตลอดไปตราบเท่าที่บัญชียังใช้งานอยู่",
+          "บัญชีที่ใช้งานอยู่: ลิงก์บทเรียนและข้อมูลบทเรียนจะออนไลน์ตลอดไปตราบเท่าที่บัญชียังใช้งานอยู่",
           "การย้ายเข้าคลังเก็บเย็น (Cold Archive) 24 เดือน: บทเรียนที่ไม่มีการใช้งานติดต่อกัน 24 เดือนบนบัญชีที่ไม่เคลื่อนไหว (ยอดเงิน $0) จะได้รับอีเมลแจ้งเตือนล่วงหน้า 30 วันก่อนย้ายหรือลบ",
           "การปิดบัญชี — วันที่ 0: เพิกถอนโทเค็น Google Classroom ทันที ปิดการเข้าสู่ระบบ หยุดอีเมลที่ไม่ใช่ข้อบังคับ และเริ่มช่วงผ่อนผัน 30 วัน",
           "การปิดบัญชี — วันที่ 30 (UK GDPR): ลบข้อมูลส่วนบุคคล (ชื่อ อีเมล รายชื่อนักเรียน) และปิดใช้งานคอร์ส/บทเรียนส่วนตัวทั้งหมดอย่างถาวร",
@@ -90,7 +90,7 @@
           "零入门费与 4 层防滥用风控：完全免费参与，收益严格来自真实付费课程消耗；系统自动拦截自我推荐、小号/邮箱别名套利、一次性邮箱及赠金刷单行为。"
         ],
         sec6dItems: [
-          "活跃账号：只要创作者账号保持活跃，已生成的课程链接与 CDN 数据将长期保持在线，绝不在学期中途失效。",
+          "活跃账号：只要创作者账号保持活跃，已生成的课程链接与课程数据将长期保持在线，绝不在学期中途失效。",
           "24 个月冷归档保护：对于余额为 $0 且连续 24 个月未使用的闲置课程，系统将在永久清理前 30 天发送邮件提前通知。",
           "账号注销 — 第 0 天：立即吊销 Google Classroom OAuth 授权令牌，停用登录与非必要邮件，并开启 30 天误删宽限期。",
           "账号注销 — 第 30 天（UK GDPR 删除权）：永久删除 users/{uid} 个人身份信息（姓名、邮箱、学生花名册）并停用所有私密课程。",
@@ -114,7 +114,7 @@
           "بدون رسوم اشتراك ومع حماية ضد الاستغلال من 4 طبقات: المشاركة مجانية 100% ومرتبطة فقط بالاستخدام المدفوع الفعلي، مع حظر الإحالة الذاتية والحسابات المكررة."
         ],
         sec6dItems: [
-          "الحسابات النشطة: تبقى روابط الدروس وبيانات CDN متاحة بشكل دائم طوال نشاط حساب منشئ المحتوى.",
+          "الحسابات النشطة: تبقى روابط الدروس وملفات الدروس متاحة بشكل دائم طوال نشاط حساب منشئ المحتوى.",
           "الأرشفة الباردة بعد 24 شهراً: أي درس غير مستخدم لمدة 24 شهراً متتالية في حساب غير نشط برصيد $0 يُرسل بشأنه إشعار بريدي مسبق قبل 30 يوماً.",
           "إغلاق الحساب — اليوم 0: إلغاء فوري لرموز Google Classroom، وتعطيل الدخول، وبدء فترة سماح مدتها 30 يوماً.",
           "إغلاق الحساب — اليوم 30 (UK GDPR): مسح نهائي للبيانات الشخصية وقوائم الطلاب وتعطيل الدروس الخاصة.",
@@ -198,7 +198,7 @@
         meta: "คู่มือเข้าใจง่ายสำหรับผู้สร้างบทเรียน ครูผู้สอน และนักเรียน — รองรับภาษาไทยและสลับภาษาได้ทันที",
         tabTeacher: "คู่มือครูและผู้สร้างบทเรียน",
         tabStudent: "คู่มือนักเรียน",
-        banner: "สรุปคู่มือภาษาไทย: สร้างบทเรียนระดับ A0–C2 ด้วย AI Lesson Studio (คลิก ? Help Me เพื่อฟังเสียงภาษาไทยจาก Clara/Oliver) นักเรียนสามารถคลิกคำศัพท์เพื่อเปิดระบบ Word-Clearing เจาะลึกรากศัพท์ พยางค์ และหน่วยเสียงได้สูงสุด 4 ระดับฟรีบน CDN พร้อมระบบให้คะแนนอัตโนมัติ 80/20"
+        banner: "สรุปคู่มือภาษาไทย: สร้างบทเรียนระดับ A0–C2 ด้วย AI Lesson Studio (คลิก ? Help Me เพื่อฟังเสียงภาษาไทยจาก Clara/Oliver) นักเรียนสามารถคลิกคำศัพท์เพื่อเปิดระบบ Word-Clearing เจาะลึกรากศัพท์ พยางค์ และหน่วยเสียงได้สูงสุด 4 ระดับฟรี พร้อมระบบให้คะแนนอัตโนมัติ 80/20"
       },
       zh: {
         title: "AI Learning 用户指南",

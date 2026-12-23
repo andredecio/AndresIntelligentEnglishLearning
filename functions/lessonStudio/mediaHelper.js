@@ -166,15 +166,80 @@ export function extractYouTubeVideoId(urlStr) {
 
 function decodeXmlEntities(str) {
   return String(str || "")
+    .replace(/<[^>]+>/g, "")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&apos;/g, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/**
+ * Parses YouTube timedtext XML across all formats:
+ * - Format 3 (<p t="ms" d="ms">...</p>, including ASR <s>word</s> spans)
+ * - Legacy Format 1 (<text start="sec" dur="sec">...</text>)
+ */
+export function parseYouTubeCaptionXml(xml) {
+  const raw = String(xml || "");
+  if (!raw) return [];
+
+  const segments = [];
+  // Format 3 (Innertube ANDROID / IOS / modern timedtext): timestamps in milliseconds
+  const pRegex = /<p\b[^>]*\bt="(\d+)"(?:[^>]*\bd="(\d+)")?[^>]*>([\s\S]*?)<\/p>/g;
+  let m;
+  while ((m = pRegex.exec(raw)) !== null) {
+    const startSec = Number(m[1] || 0) / 1000;
+    const durSec = Math.max(0.4, Number(m[2] || 2500) / 1000);
+    const text = decodeXmlEntities(m[3]);
+    // Skip empty newline cues and pure non-speech tags like [Music] or [Applause]
+    if (!text || /^\[[^\]]+\]$/.test(text)) continue;
+    segments.push({
+      startSec: Number(startSec.toFixed(2)),
+      endSec: Number((startSec + durSec).toFixed(2)),
+      text
+    });
+  }
+
+  // Legacy Format 1 fallback: <text start="sec" dur="sec">...</text>
+  if (!segments.length) {
+    const tRegex = /<text\s+start="([\d.]+)"(?:\s+dur="([\d.]+)")?[^>]*>([\s\S]*?)<\/text>/g;
+    while ((m = tRegex.exec(raw)) !== null) {
+      const startSec = Number(m[1] || 0);
+      const dur = Math.max(0.4, Number(m[2] || 3));
+      const text = decodeXmlEntities(m[3]);
+      if (!text || /^\[[^\]]+\]$/.test(text)) continue;
+      segments.push({
+        startSec: Number(startSec.toFixed(2)),
+        endSec: Number((startSec + dur).toFixed(2)),
+        text
+      });
+    }
+  }
+
+  // Clamp overlapping endSec cleanly against the next cue's startSec so live highlighting never flickers
+  segments.sort((a, b) => a.startSec - b.startSec);
+  for (let i = 0; i < segments.length - 1; i++) {
+    if (segments[i].endSec > segments[i + 1].startSec) {
+      segments[i].endSec = Number(Math.max(segments[i].startSec + 0.25, segments[i + 1].startSec).toFixed(2));
+    }
+  }
+  return segments;
+}
+
+function pickPreferredEnglishCaptionTrack(tracks) {
+  if (!Array.isArray(tracks) || !tracks.length) return null;
+  return (
+    tracks.find((t) => /^en(-GB|-US)?$/i.test(t.languageCode) && !t.kind) ||
+    tracks.find((t) => /^en/i.test(t.languageCode) && !t.kind) ||
+    tracks.find((t) => /^en(-GB|-US)?$/i.test(t.languageCode)) ||
+    tracks.find((t) => /^en/i.test(t.languageCode)) ||
+    tracks[0]
+  );
 }
 
 export function formatSecLabel(seconds) {
@@ -204,16 +269,32 @@ export async function fetchYouTubeMeta(videoId) {
   }
 }
 
+async function fetchCaptionTrackSegments(tracks, userAgent = null) {
+  const preferred = pickPreferredEnglishCaptionTrack(tracks);
+  if (!preferred?.baseUrl) return { segments: [], rateLimited: false };
+  try {
+    const headers = userAgent ? { "User-Agent": userAgent, "Accept-Language": "en-GB,en;q=0.9" } : {};
+    const capRes = await fetch(preferred.baseUrl, { headers, timeout: 10000 });
+    if (capRes.status === 429) return { segments: [], rateLimited: true };
+    if (!capRes.ok) return { segments: [], rateLimited: false };
+    const xml = await capRes.text();
+    return { segments: parseYouTubeCaptionXml(xml), rateLimited: false };
+  } catch (_) {
+    return { segments: [], rateLimited: false };
+  }
+}
+
 /**
- * Fetches English timed captions directly from a public YouTube watch page.
- * Returns { title, segments: [{ startSec, endSec, text }] } or null if captions are unavailable.
+ * Fetches English timed captions from a public YouTube video using Innertube ANDROID/IOS
+ * (immune to YouTube's web PO-token empty-body restriction) with watch-page fallback.
+ * Returns { title, durationSec, segments: [{ startSec, endSec, text }], captionSource } or null.
  */
 export async function fetchYouTubeTranscript(videoId) {
   try {
     const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&hl=en`;
     const res = await fetch(watchUrl, {
       headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
         "Accept-Language": "en-GB,en;q=0.9"
       },
       timeout: 12000
@@ -222,44 +303,67 @@ export async function fetchYouTubeTranscript(videoId) {
 
     const html = await res.text();
     const titleMatch = html.match(/<title>(.*?)<\/title>/i);
-    const title = titleMatch ? decodeXmlEntities(titleMatch[1].replace(/\s*-\s*YouTube\s*$/i, "")) : `YouTube Video (${videoId})`;
+    let title = titleMatch ? decodeXmlEntities(titleMatch[1].replace(/\s*-\s*YouTube\s*$/i, "")) : `YouTube Video (${videoId})`;
 
-    const playerMatch = html.match(/ytInitialPlayerResponse\s*=\s*(\{[\s\S]*?\});/);
-    if (!playerMatch) return { title, segments: [] };
+    const rawLenMatch = html.match(/"lengthSeconds":"(\d+)"/);
+    let durationSec = rawLenMatch ? Number(rawLenMatch[1] || 0) : 0;
 
-    let playerData = null;
-    try {
-      playerData = JSON.parse(playerMatch[1]);
-    } catch (_) {
-      return { title, segments: [] };
-    }
+    // 1. Primary & Secondary: Innertube ANDROID / IOS player endpoints (deliver full timedtext without web PO token)
+    const keyMatch = html.match(/"INNERTUBE_API_KEY":"([^"]+)"/);
+    if (keyMatch && keyMatch[1]) {
+      const innertubeClients = [
+        {
+          source: "innertube_android",
+          ua: "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip",
+          client: { clientName: "ANDROID", clientVersion: "20.10.38", androidSdkVersion: 34, hl: "en", gl: "US" }
+        },
+        {
+          source: "innertube_ios",
+          ua: "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_2 like Mac OS X)",
+          client: { clientName: "IOS", clientVersion: "20.10.4", deviceModel: "iPhone16,2", hl: "en", gl: "US" }
+        }
+      ];
+      for (const cfg of innertubeClients) {
+        try {
+          const itRes = await fetch(`https://www.youtube.com/youtubei/v1/player?key=${encodeURIComponent(keyMatch[1])}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "User-Agent": cfg.ua },
+            body: JSON.stringify({ context: { client: cfg.client }, videoId }),
+            timeout: 10000
+          });
+          if (!itRes.ok) continue;
+          const itJson = await itRes.json();
+          const itDur = Number(itJson?.videoDetails?.lengthSeconds || 0);
+          if (itDur > 0) durationSec = itDur;
+          if (itJson?.videoDetails?.title) title = String(itJson.videoDetails.title).trim();
 
-    const tracks = playerData?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
-    if (!tracks.length) return { title, segments: [] };
-
-    const preferred =
-      tracks.find((t) => /^en(-GB|-US)?$/i.test(t.languageCode) && !t.kind) ||
-      tracks.find((t) => /^en/i.test(t.languageCode)) ||
-      tracks[0];
-
-    if (!preferred?.baseUrl) return { title, segments: [] };
-
-    const capRes = await fetch(preferred.baseUrl, { timeout: 10000 });
-    if (!capRes.ok) return { title, segments: [] };
-    const xml = await capRes.text();
-
-    const segments = [];
-    const regex = /<text\s+start="([\d.]+)"(?:\s+dur="([\d.]+)")?[^>]*>([\s\S]*?)<\/text>/g;
-    let m;
-    while ((m = regex.exec(xml)) !== null) {
-      const startSec = Number(m[1] || 0);
-      const dur = Number(m[2] || 3);
-      const text = decodeXmlEntities(m[3]);
-      if (text) {
-        segments.push({ startSec, endSec: startSec + dur, text });
+          const itTracks = itJson?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
+          if (!itTracks.length) break; // Video genuinely has no caption tracks at all
+          const capOut = await fetchCaptionTrackSegments(itTracks, cfg.ua);
+          if (capOut.segments.length) {
+            return { title, durationSec, segments: capOut.segments, captionSource: cfg.source };
+          }
+          if (capOut.rateLimited) break; // Respect YouTube 429 cleanly rather than hammering
+        } catch (_) {}
       }
     }
-    return { title, segments };
+
+    // 2. Tertiary fallback: Watch-page ytInitialPlayerResponse
+    const playerMatch = html.match(/ytInitialPlayerResponse\s*=\s*(\{[\s\S]*?\});/);
+    if (playerMatch) {
+      try {
+        const playerData = JSON.parse(playerMatch[1]);
+        const detailDur = Number(playerData?.videoDetails?.lengthSeconds || 0);
+        if (detailDur > 0) durationSec = detailDur;
+        const watchTracks = playerData?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
+        const capOut = await fetchCaptionTrackSegments(watchTracks);
+        if (capOut.segments.length) {
+          return { title, durationSec, segments: capOut.segments, captionSource: "watch" };
+        }
+      } catch (_) {}
+    }
+
+    return { title, durationSec, segments: [], captionSource: "none" };
   } catch (_) {
     return null;
   }

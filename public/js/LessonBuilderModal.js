@@ -33,7 +33,7 @@ const STUDIO_SPOTLIGHTS = [
   },
   {
     badge: "✦ Unlimited Student Visits",
-    title: "CDN Caching Keeps Student Visits Free",
+    title: "Smart Caching Keeps Student Visits Free",
     body: "Once your lesson is published, 1 student or 1,000 students can open, replay audio, and play Lantern Lexicon, Wordsearch, Crossword & Splash Cipher at $0.00 per visit."
   },
   {
@@ -60,7 +60,7 @@ const TECHNO_BABBLE_LINES = [
   "Calibrating CEFR syntax magnets for instant snapping…",
   "Tuning Concert-Hall harp harmonics & reverb tails…",
   "Weaving syllable-by-syllable IPA treasure maps…",
-  "Sealing high-speed global CDN lesson capsules…"
+  "Sealing high-speed global lesson capsules…"
 ];
 
 function getBusyStagesForContext(step, busyText, isFreeClone) {
@@ -74,7 +74,7 @@ function getBusyStagesForContext(step, busyText, isFreeClone) {
         { short: "British Audio & IPA", detail: "Synthesizing British Neural2 audio & 3-tier syllable/phoneme trees…" },
         { short: "Vocabulary Art", detail: "Painting bespoke high-resolution vocabulary illustrations…" },
         { short: "Interactive Games", detail: "Assembling Lantern Lexicon, Wordsearch, Crossword & Splash Cipher…" },
-        { short: "Global CDN Publish", detail: "Packaging and publishing your ultra-fast student lesson to CDN…" }
+        { short: "Instant Publish", detail: "Packaging and publishing your ultra-fast student lesson…" }
       ],
       technoBabble: TECHNO_BABBLE_LINES
     };
@@ -400,6 +400,7 @@ export class LessonBuilderModal {
       lessonVideoUrl: cloneSource?.lessonVideoUrl || null,
       lessonImageUrl: cloneSource?.lessonImageUrl || null,
       videoClips: cloneSource?.videoClips || [],
+      transcriptSegments: cloneSource?.transcriptSegments || [],
       selectedFile: null,
       selectedFileKind: "",
       selectedFileLabel: "",
@@ -1155,6 +1156,7 @@ export class LessonBuilderModal {
     s.mainText = data.mainText || "";
     s.paragraphs = data.paragraphs || [];
     s.videoClips = data.videoClips || [];
+    s.transcriptSegments = data.transcriptSegments || [];
     s.youtubeVideoId = data.youtubeVideoId || null;
     s.lessonImageUrl = data.lessonImageUrl || null;
     s.lessonVideoUrl = data.lessonVideoUrl || null;
@@ -1346,6 +1348,7 @@ export class LessonBuilderModal {
         s.sourceUrl = res.data.sourceUrl || s.sourceUrl || "";
         s.title = res.data.titleSuggestion || `${s.theme} — ${s.learningPointName}`;
         s.videoClips = [];
+        s.transcriptSegments = [];
         s.youtubeVideoId = null;
         s.lessonImageUrl = null;
         s.lessonVideoUrl = null;
@@ -1878,7 +1881,7 @@ export class LessonBuilderModal {
           <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem;" title="Optional interactive AI suite: unlocks live Acoustic Voice Pronunciation Quiz, AI Conversation Partner, and AI sentence feedback inside Recursive Word-Clearing—strictly bounded by your Hard Lesson Spend Cap.">
             <input type="checkbox" id="lbmAdvAiToggle" ${s.advancedAiEnabled ? "checked" : ""} style="width:17px; height:17px; accent-color:#facc15;" />
             <span><strong>Experience Full AI Interactive Add-On — Extra Paid Service</strong></span>
-            <span title="Optional: adds Acoustic Voice Quiz, AI Chatbot, and live AI Word-Clearing sentence evaluation, capped by your Hard Lesson Spend Cap. Leave unchecked for standard CDN lessons." style="display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:999px; background:rgba(250,204,21,0.20); border:1px solid rgba(250,204,21,0.55); color:#fef08a; font-size:0.72rem; font-weight:700;">?</span>
+            <span title="Optional: adds Acoustic Voice Quiz, AI Chatbot, and live AI Word-Clearing sentence evaluation, capped by your Hard Lesson Spend Cap. Leave unchecked for standard $0.00 student-visit lessons." style="display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:999px; background:rgba(250,204,21,0.20); border:1px solid rgba(250,204,21,0.55); color:#fef08a; font-size:0.72rem; font-weight:700;">?</span>
           </label>
           ${s.advancedAiEnabled ? `
             <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:0.8rem;">
@@ -1974,6 +1977,7 @@ export class LessonBuilderModal {
           lessonImageUrl: s.lessonImageUrl,
           teacherBlueprint: s.teacherBlueprint,
           videoClips: s.videoClips,
+          transcriptSegments: s.transcriptSegments || [],
           paragraphs: s.paragraphs,
           mainText: s.mainText,
           vocabularyWords: s.inspectedVocab.length ? s.inspectedVocab.map((v) => v.word) : s.customVocabInput.split(/[\s,;]+/).filter(Boolean).slice(0, 15),

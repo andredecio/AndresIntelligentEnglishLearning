@@ -26,7 +26,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
-import { LessonBuilderModal } from "./LessonBuilderModal.js?v=wallet21";
+import { LessonBuilderModal } from "./LessonBuilderModal.js?v=wallet27";
 import { soundEngine } from "./soundEngine.js?v=perf7";
 import { ensureFxRatesLoaded, formatMoneyFromUsd, setDisplayCurrencyLocal } from "./currencyHelper.js?v=wallet1";
 import { WalletModal } from "./WalletModal.js?v=wallet4";
@@ -50,7 +50,8 @@ const state = {
   activeLessonId: null,
   activeLessonHasSubmissions: false,
   cachedClassroomToken: null,
-  cachedClassroomTokenAt: 0
+  cachedClassroomTokenAt: 0,
+  classroomTokenExpired: false
 };
 
 const el = (id) => document.getElementById(id);
@@ -445,7 +446,14 @@ function updateCourseClassroomIcon() {
   if (isSynced) {
     const unposted = getUnpostedLessonIds(activeCourse, state.activeCourseLessonIds);
     const rosterCount = getRosterCount(activeCourse);
+    if (state.classroomTokenExpired) {
+      gcBtn.classList.add("mc-gc-icon-presync");
+      gcBtn.setAttribute("aria-label", "Reconnect Google Classroom");
+      gcBtn.title = "Google Classroom session expired — click to reconnect & sync";
+      return;
+    }
     gcBtn.classList.add("mc-gc-icon-synced");
+    gcBtn.setAttribute("aria-label", "Google Classroom");
     if (unposted.length > 0) {
       gcBtn.title = `Sync ${unposted.length} unposted lesson${unposted.length === 1 ? "" : "s"} to Google Classroom`;
     } else {
@@ -455,6 +463,7 @@ function updateCourseClassroomIcon() {
     }
   } else {
     gcBtn.classList.add("mc-gc-icon-presync");
+    gcBtn.setAttribute("aria-label", "Google Classroom");
     gcBtn.title = "Sync this course & its lessons to Google Classroom";
   }
 }
@@ -1015,7 +1024,7 @@ async function openLessonDrawer(lessonId) {
   const adv = l.advancedAi || {};
   el("drawerAdvAiStatus").textContent = adv.enabled
     ? `Advanced AI ON (Lite) · Spent $${Number(adv.spendUsd || 0).toFixed(4)} / $${Number(adv.maxBudgetUsd || 0.5).toFixed(2)} cap`
-    : "Advanced AI OFF ($0.00 CDN student visits)";
+    : "Advanced AI OFF ($0.00 student visits)";
 
   renderDrawerClassroomGate(lessonId);
 
@@ -1430,7 +1439,22 @@ async function reconcileActiveCourseClassroom({ force = false } = {}) {
     const current = state.courses.find((c) => c.id === cid);
     if (!current) return;
 
+    if (d.status === "token_expired") {
+      clearCachedClassroomToken();
+      state.classroomTokenExpired = true;
+      if (getActiveSavedCourse()?.id === cid) {
+        updateCourseClassroomIcon();
+      }
+      showToast(
+        "Google Classroom session expired — click the Classroom icon to reconnect & sync.",
+        false,
+        6500
+      );
+      return;
+    }
+
     if (d.status === "course_deleted") {
+      state.classroomTokenExpired = false;
       current.classroomCourseId = null;
       current.classroomCourseName = null;
       current.classroomAlternateLink = null;
@@ -1449,6 +1473,7 @@ async function reconcileActiveCourseClassroom({ force = false } = {}) {
     }
 
     if (d.status === "synced") {
+      state.classroomTokenExpired = false;
       if (Array.isArray(d.studentRoster)) current.studentRoster = d.studentRoster;
       if (d.remoteClassName) current.classroomCourseName = d.remoteClassName;
 
@@ -1470,6 +1495,8 @@ async function reconcileActiveCourseClassroom({ force = false } = {}) {
           false,
           6500
         );
+      } else if (getActiveSavedCourse()?.id === cid) {
+        updateCourseClassroomIcon();
       }
     }
   } catch (_) {
@@ -1504,6 +1531,58 @@ el("courseClassroomBtn").onclick = async () => {
   const unpostedBefore = isSyncedBefore
     ? getUnpostedLessonIds(activeBefore, state.activeCourseLessonIds)
     : [...state.activeCourseLessonIds];
+
+  // Expired Classroom session on an already-synced Course → reconnect & refresh token/roster right here
+  if (isSyncedBefore && state.classroomTokenExpired && unpostedBefore.length === 0) {
+    const btn = el("courseClassroomBtn");
+    btn.disabled = true;
+    try {
+      const accessToken = await getClassroomAccessToken({ forceRefresh: true });
+      const syncFn = httpsCallable(functions, "syncCourseClassroomRoster", { timeout: 60000 });
+      const res = await syncFn({
+        firestoreCourseId: activeBefore.id,
+        accessToken
+      });
+      const d = res.data || {};
+      if (d.status === "synced") {
+        state.classroomTokenExpired = false;
+        lastClassroomReconcileAt.set(activeBefore.id, Date.now());
+        if (Array.isArray(d.studentRoster)) activeBefore.studentRoster = d.studentRoster;
+        if (d.remoteClassName) activeBefore.classroomCourseName = d.remoteClassName;
+        if (Array.isArray(d.removedLessonIds) && d.removedLessonIds.length > 0) {
+          activeBefore.lessonIds = Array.isArray(d.lessonIds) ? [...d.lessonIds] : [];
+          activeBefore.classroomAssignments = d.classroomAssignments || {};
+          state.activeCourseLessonIds = [...activeBefore.lessonIds];
+          renderCourseEditor();
+          renderLessonsList();
+        } else {
+          updateCourseClassroomIcon();
+        }
+        const count = getRosterCount(activeBefore);
+        showToast(
+          `Reconnected to Google Classroom · ${count} enrolled student${count === 1 ? "" : "s"} synced.`,
+          false,
+          5500
+        );
+      } else if (d.status === "course_deleted") {
+        state.classroomTokenExpired = false;
+        activeBefore.classroomCourseId = null;
+        activeBefore.classroomCourseName = null;
+        activeBefore.classroomAlternateLink = null;
+        activeBefore.classroomAssignments = {};
+        renderCourseEditor();
+        renderLessonsList();
+        showToast("Google Classroom class was deleted — Course returned to unsynced (Amber).", false, 6500);
+      } else {
+        showToast("Google Classroom reconnect did not complete — please try clicking again.", true, 5500);
+      }
+    } catch (err) {
+      showToast(err?.message || "Could not reconnect Google Classroom.", true, 6500);
+    } finally {
+      btn.disabled = false;
+    }
+    return;
+  }
 
   // Already synced & nothing pending → open Google Classroom immediately!
   if (isSyncedBefore && unpostedBefore.length === 0 && activeBefore?.classroomAlternateLink) {

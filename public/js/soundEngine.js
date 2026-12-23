@@ -975,10 +975,13 @@ class StudioSoundEngine {
     }
   }
 
-  speak(text, { slow = false, rate = null, onEnd = null } = {}) {
+  speak(text, { slow = false, rate = null, onEnd = null, stopExternal = true } = {}) {
     if (!("speechSynthesis" in window) || !text) {
       if (onEnd) onEnd();
       return;
+    }
+    if (stopExternal && typeof window !== "undefined") {
+      try { window.dispatchEvent(new CustomEvent("aiLearning:stopGuideVoice")); } catch (_) {}
     }
     try {
       const wasActive = window.speechSynthesis.speaking || window.speechSynthesis.pending;
@@ -1025,9 +1028,38 @@ class StudioSoundEngine {
     }
   }
 
-  stopSpeech() {
+  isSpeechActive() {
+    if (this.activeBufferSource || this.activeAudioEl || this._activeUtterance) return true;
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) return true;
+      } catch (_) {}
+    }
+    return false;
+  }
+
+  waitUntilSpeechIdle(maxWaitMs = 4500) {
+    if (!this.isSpeechActive()) return Promise.resolve();
+    const start = Date.now();
+    return new Promise((resolve) => {
+      const check = () => {
+        if (!this.isSpeechActive() || Date.now() - start >= maxWaitMs) {
+          setTimeout(resolve, 220);
+          return;
+        }
+        setTimeout(check, 90);
+      };
+      setTimeout(check, 90);
+    });
+  }
+
+  stopSpeech({ notifyExternal = true } = {}) {
     this._playSeq++;
+    this._activeUtterance = null;
     this._duckAmbient(false);
+    if (notifyExternal && typeof window !== "undefined") {
+      try { window.dispatchEvent(new CustomEvent("aiLearning:stopGuideVoice")); } catch (_) {}
+    }
     if (this.activeBufferSource) {
       try {
         this.activeBufferSource.onended = null;

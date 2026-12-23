@@ -516,6 +516,7 @@ export const compileLessonPayload = regionalFunctions
         lessonVideoUrl: parent.lessonVideoUrl || null,
         lessonImageUrl: parent.lessonImageUrl || null,
         videoClips: parent.videoClips || [],
+        transcriptSegments: parent.transcriptSegments || [],
         Main_Text: parent.Main_Text || "",
         vocabularyWords: parent.vocabularyWords || [],
         enabledTabs: effectiveCloneTabs,
@@ -584,6 +585,9 @@ export const compileLessonPayload = regionalFunctions
         ? data.teacherBlueprint
         : null;
     const videoClips = Array.isArray(data?.videoClips) ? data.videoClips : (parentData?.videoClips || []);
+    const transcriptSegments = Array.isArray(data?.transcriptSegments)
+      ? data.transcriptSegments
+      : (Array.isArray(parentData?.transcriptSegments) ? parentData.transcriptSegments : []);
     const paragraphs = Array.isArray(data?.paragraphs) && data.paragraphs.length
       ? data.paragraphs.map((p) => String(p).trim()).filter(Boolean)
       : String(data?.mainText || parentData?.Main_Text || "")
@@ -712,7 +716,7 @@ CRITICAL RULES:
 3. Align (a) Form, (b) Meaning, (c) Practice Form, (d) Practice Meaning, and Transform specifically to "${learningPointName}" (Profile: "${learningPointProfile}").
 4. For unscrambleItems, NEVER put standalone "." periods in the "target" token array (strip trailing "." from the final word too).
 ${a0CalibrationBlock}${profileGuidance}
-${videoClips.length ? `4. Because this is a video 6-clip lesson, link each Comprehension question to a valid clip id (1..${videoClips.length}).` : ""}
+${videoClips.length ? `4. Because this is a video ${videoClips.length}-clip lesson, generate EXACTLY ${videoClips.length} comprehensionItems — strictly 1 question for EACH clip id (1..${videoClips.length}) so no clip is left without a question.` : ""}
 ${blueprintPromptBlock}
 THEME: "${theme}"
 LEARNING POINT: "${learningPointName}"
@@ -738,7 +742,7 @@ Return STRICT JSON with these exact keys:
   "practiceFormItems": [4 items: { "before": string, "answer": string, "after": string, "choices": [string, string, string], "why": string }],
   "practiceMeaningCards": [4 items: { "sentence": string, "zoneA": string, "zoneB": string, "answer": "A" | "B", "why": string }],
   "transforms": [3 items: { "cue": string, "before": [string], "after": [string], "changed": [number] }],
-  "comprehensionItems": [4 items: { "clip": number, "question": string, "options": [string, string, string, string], "correct": 0 | 1 | 2 | 3 }],
+  "comprehensionItems": [${videoClips.length ? videoClips.length : 4} items: { "clip": number, "question": string, "options": [string, string, string, string], "correct": 0 | 1 | 2 | 3 }],
   "quizItems": [4 items alternating "mcq" ({ "kind":"mcq", "prompt":string, "options":[string,string,string], "correct":0|1|2 }) and "dropdown" ({ "kind":"dropdown", "before":string, "options":[string,string,string], "answer":string, "after":string })],
   "bridgeSteps": [4 items: { "before": string, "answer": string, "after": string, "choices": [string, string, string] }],
   "unscrambleItems": [3 items: { "target": [string], "hint": string }],
@@ -838,6 +842,7 @@ Return STRICT JSON with these exact keys:
             lessonVideoUrl,
             lessonImageUrl,
             videoClips,
+            transcriptSegments,
             Main_Text: paragraphs,
             vocabulary: enrichedVocab,
             enabledTabs: effectiveEnabledTabs,
@@ -892,6 +897,7 @@ Return STRICT JSON with these exact keys:
         lessonVideoUrl,
         lessonImageUrl,
         videoClips,
+        transcriptSegments,
         Main_Text: mainText,
         vocabularyWords: words,
         enabledTabs: effectiveEnabledTabs,

@@ -10,7 +10,7 @@
 
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { functions, signInWithGoogle } from "../../firebase-services.js";
-import { soundEngine } from "../soundEngine.js?v=perf10";
+import { soundEngine } from "../soundEngine.js?v=perf11";
 import {
   STUDENT_TAB_PACKS,
   STUDENT_FAQ_PACKS,
@@ -77,7 +77,7 @@ const STUDENT_FAQ = {
     target: "stu_submit",
     fallbackTarget: "stu_auth",
     q: "How is my work saved?",
-    a: "Tap Sign in with Google at the top right using your Classroom email. As you complete each activity, Your Progress counts up to 100 percent and saves automatically to Google Classroom in the background."
+    a: "Tap Sign in with Google at the top right using your Classroom email. As you interact with Discover screens and complete each activity, the completion percentage counts up to 100 percent and saves automatically to Google Classroom in the background."
   }
 };
 
@@ -250,8 +250,8 @@ function injectStudentGuideStyles() {
   style.textContent = `
     #aiStudentGuideRoot {
       position: fixed;
-      left: 16px;
-      top: 66px;
+      right: 16px;
+      bottom: 16px;
       z-index: 10040;
       display: flex;
       flex-direction: column;
@@ -755,6 +755,10 @@ class StudentGuideMedallion {
     window.addEventListener("aiLearning:avatarNudge", (ev) => {
       this.showNudge(ev?.detail, this.lastContext);
     });
+    // Global Single-Voice Audio Arbiter: whenever lesson/word audio starts, immediately yield Guide voice
+    window.addEventListener("aiLearning:stopGuideVoice", () => {
+      this._stopAudio({ clearQueue: false });
+    });
   }
 
   showNudge(detail, ctx) {
@@ -768,17 +772,35 @@ class StudentGuideMedallion {
     if (targetKey && this._canPointTo(targetKey)) {
       requestAnimationFrame(() => this._pointToTarget(targetKey));
     }
-    if (this.voiceEnabled) {
-      this._setVisualState("speaking");
-      if (!detail?.alreadySpoken && typeof soundEngine?.speak === "function") {
-        try { soundEngine.speak(text); } catch (_) {}
-      }
-      clearTimeout(this._nudgeIdleTimer);
-      this._nudgeIdleTimer = setTimeout(() => {
-        if (this.isOpen && !this.isAudioPlaying && !this.busy && !this.listening) {
-          this._setVisualState("idle");
+    if (this.voiceOn) {
+      const nudgeSeq = ++this.audioPlaySeq;
+      const runSpeak = () => {
+        if (nudgeSeq !== this.audioPlaySeq || !this.isOpen || !this.voiceOn) return;
+        this._setVisualState("speaking");
+        if (!detail?.alreadySpoken && typeof soundEngine?.speak === "function") {
+          try {
+            soundEngine.speak(text, {
+              stopExternal: false,
+              onEnd: () => {
+                if (this.isOpen && !this.isAudioPlaying && !this.busy && !this.listening) {
+                  this._setVisualState("idle");
+                }
+              }
+            });
+          } catch (_) {}
         }
-      }, Math.min(6500, Math.max(2600, text.length * 65)));
+        clearTimeout(this._nudgeIdleTimer);
+        this._nudgeIdleTimer = setTimeout(() => {
+          if (this.isOpen && !this.isAudioPlaying && !this.busy && !this.listening) {
+            this._setVisualState("idle");
+          }
+        }, Math.min(6500, Math.max(2600, text.length * 65)));
+      };
+      if (!detail?.alreadySpoken && typeof soundEngine?.waitUntilSpeechIdle === "function" && soundEngine.isSpeechActive?.()) {
+        soundEngine.waitUntilSpeechIdle(4000).then(runSpeak);
+      } else {
+        runSpeak();
+      }
     }
   }
 
@@ -1233,6 +1255,15 @@ class StudentGuideMedallion {
     if (!this.voiceOn || !this.isOpen || !src) return;
     this._stopAudio();
     const seq = ++this.audioPlaySeq;
+    // Global Single-Voice Audio Arbiter:
+    // - Auto step_clip waits politely if word/lesson speech is currently speaking
+    // - Explicit user-clicked FAQ / AI Tutor reply yields lesson speech cleanly
+    if (kind === "step_clip" && typeof soundEngine?.waitUntilSpeechIdle === "function" && soundEngine.isSpeechActive?.()) {
+      await soundEngine.waitUntilSpeechIdle(4500);
+      if (seq !== this.audioPlaySeq || !this.isOpen || !this.voiceOn) return;
+    } else if (typeof soundEngine?.stopSpeech === "function") {
+      soundEngine.stopSpeech({ notifyExternal: false });
+    }
     this.playingKind = kind;
     this.isAudioPlaying = true;
 
@@ -2234,6 +2265,71 @@ class StudentGuideMedallion {
     if (persist) this._savePos(clampedLeft, clampedTop);
   }
 
+  _findUnobstructedPos(w, h) {
+    const margin = 12;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const maxL = Math.max(margin, vw - w - margin);
+    const maxT = Math.max(margin, vh - h - margin);
+
+    // Collect currently visible focal / input rects that the Avatar should never cover
+    const obstacles = [];
+    const wordPop = document.getElementById("wordPopover");
+    const modalOpen = Boolean(wordPop && !wordPop.classList.contains("hidden"));
+    const selectors = modalOpen
+      ? ["#wordPopoverCard"]
+      : [
+          "header.session-top-header",
+          "#stageBar",
+          "#subtabBar",
+          ".session-footer-bar",
+          "#ytClipPlayer",
+          "#liveTranscriptWrap",
+          "#inlineClipCheckWrap",
+          "#tabStage input",
+          "#tabStage textarea",
+          "#tabStage .glass-card"
+        ];
+    for (const sel of selectors) {
+      document.querySelectorAll(sel).forEach((node) => {
+        const r = node.getBoundingClientRect();
+        if (r.width > 12 && r.height > 12 && r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw) {
+          obstacles.push(r);
+        }
+      });
+    }
+
+    const candidates = [
+      { left: maxL, top: maxT },                                // Bottom-Right (default open gutter)
+      { left: maxL, top: Math.min(maxT, 124) },                 // Top-Right below header/stages
+      { left: maxL, top: Math.max(margin, Math.round((vh - h) / 2)) }, // Middle-Right
+      { left: margin, top: Math.max(margin, vh - h - 72) },     // Bottom-Left above Prev/Next bar
+      { left: margin, top: Math.max(margin, Math.round((vh - h) / 2)) }, // Middle-Left
+      { left: margin, top: Math.min(maxT, 124) }                // Top-Left below header/stages
+    ];
+
+    const overlapArea = (c) => {
+      let area = 0;
+      for (const o of obstacles) {
+        const ox = Math.max(0, Math.min(c.left + w, o.right) - Math.max(c.left, o.left));
+        const oy = Math.max(0, Math.min(c.top + h, o.bottom) - Math.max(c.top, o.top));
+        area += ox * oy;
+      }
+      return area;
+    };
+
+    let best = candidates[0];
+    let bestScore = overlapArea(best);
+    for (let i = 1; i < candidates.length; i++) {
+      const score = overlapArea(candidates[i]);
+      if (score < bestScore) {
+        bestScore = score;
+        best = candidates[i];
+      }
+    }
+    return best;
+  }
+
   _clampPosition() {
     if (!this.el) return;
     const saved = this._readSavedPos();
@@ -2241,7 +2337,12 @@ class StudentGuideMedallion {
       this._applyClampedPos(saved.left, saved.top, { persist: false });
     } else {
       const rect = this.el.getBoundingClientRect();
-      this._applyClampedPos(rect.left, rect.top, { persist: false });
+      const w = rect.width || 252;
+      const h = Math.min(rect.height || 240, Math.max(180, window.innerHeight - 16));
+      const best = this._findUnobstructedPos(w, h);
+      this.el.style.right = "auto";
+      this.el.style.bottom = "auto";
+      this._applyClampedPos(best.left, best.top, { persist: false });
     }
   }
 

@@ -86,7 +86,7 @@ LANGUAGE RULE: Always reply in the exact same language the teacher used in their
 - Step 5 (Vocabulary): Choose "Number of Vocabulary Words:" (3–15 words, default 6) or type/edit up to 15 lowercase target words directly. AI automatically enriches British English (RP) IPA, syllables, phonemes, definitions, origin language, components, all meanings, audio, and illustrations — reusing shared global vocabulary assets at $0 extra cost whenever already cached.
 - Step 6 (Confirm & Compile):
   * Edit Lesson Title and choose Activity Tabs Preset (up to 20 interactive activities across Evocation, Intake, Consolidation, and Expansion, with Comprehension -> Gap-fill Text -> True/False order; Form and Practice Meaning are omitted at A0).
-  * "Experience Full AI Interactive Add-On — Extra Paid Service" is OFF by default so student visits cost $0.00 via CDN caching; if enabled, adds Acoustic Voice Quiz + AI Chatbot + AI Word-Clearing Tutor with a teacher-chosen hard USD spend cap.
+  * "Experience Full AI Interactive Add-On — Extra Paid Service" is OFF by default so student visits cost $0.00; if enabled, adds Acoustic Voice Quiz + AI Chatbot + AI Word-Clearing Tutor with a teacher-chosen hard USD spend cap.
   * Clones that only change enabled tabs ("Tab-Only Clone") cost $0.00.
 
 3. COURSES & LESSONS WORKSPACE (ModuleContent.html)
@@ -114,7 +114,7 @@ LANGUAGE RULE: Always reply in the exact same language the teacher used in their
   * Clicking any lesson opens the Lesson Detail Drawer: "Open Student Lesson", "Clone & Customize AI", "Copy Link", "PDF Pack / PowerPoint / Google Slides" exports, Google Classroom assignment link, Course-scoped Student Submissions (1st-attempt locked scores), and "Delete Lesson".
 
 4. STUDENT LESSON APP (/session/<lessonId>) & GOOGLE CLASSROOM GRADING
-- Students visit via the assignment link posted in Google Classroom (contains an encrypted ?ct= token) or a shared link. Student visits cost $0.00 via CDN caching (unless optional Advanced AI is turned on).
+- Students visit via the assignment link posted in Google Classroom (contains an encrypted ?ct= token) or a shared link. Student visits cost $0.00 (unless optional Advanced AI is turned on).
 - Features British English Chirp 3 HD narration, interactive Word Inspector (syllables, phonemes, slow 0.58x audio), Solo or Room Code group mode, and up to 20 games/activities.
 - Classroom Grading: Student clicks "Sign in (Google)" at top-right with their Classroom Gmail (no signup form needed). Submit unlocks at >=75% of scorable activities, auto-submits at 100%, locks their official 1st-attempt grade (replays become Practice Replay), and syncs their score straight into the Google Classroom Gradebook!
 
