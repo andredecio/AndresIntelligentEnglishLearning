@@ -544,22 +544,50 @@ transition: all 0.2s ease;
         <button id="cefrDiffCloseBtn" type="button" aria-label="Close" class="px-2.5 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs text-slate-300">✕</button>
       </div>
 
-      <div class="space-y-2">
-        <div class="text-xs font-semibold text-slate-200">Select target CEFR groups to generate:</div>
-        <div id="cefrDiffBandGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
-        <div id="cefrDiffCourseHint" class="text-[11px] text-teal-200/90"></div>
+      <div id="cefrDiffSetupPane" class="space-y-4">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-slate-200">Select target <abbr title="Common European Framework of Reference for Languages (A0–C2)" class="underline decoration-dotted underline-offset-2 cursor-help">CEFR</abbr> groups to generate:</div>
+          <div id="cefrDiffBandGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
+          <div id="cefrDiffCourseHint" class="text-[11px] text-teal-200/90"></div>
+        </div>
+
+        <label id="cefrDiffAttachRow" class="hidden flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none">
+          <input id="cefrDiffAttachChk" type="checkbox" checked class="h-4 w-4 rounded border-white/25 bg-slate-900 text-teal-400" />
+          <span id="cefrDiffAttachLabel">Auto-attach generated versions to active Intake Course</span>
+        </label>
+
+        <div id="cefrDiffProgress" class="hidden rounded-2xl border border-rose-400/40 bg-rose-950/45 px-3.5 py-2.5 text-xs text-rose-100"></div>
+
+        <div id="cefrDiffFooter" class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+          <button id="cefrDiffCancelBtn" type="button" class="frosted-pill px-4 py-2 rounded-full text-xs font-medium">Cancel</button>
+          <button id="cefrDiffRunBtn" type="button" class="luminous-btn px-5 py-2 rounded-full text-xs font-semibold">Generate Selected Levels</button>
+        </div>
       </div>
 
-      <label id="cefrDiffAttachRow" class="hidden flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none">
-        <input id="cefrDiffAttachChk" type="checkbox" checked class="h-4 w-4 rounded border-white/25 bg-slate-900 text-teal-400" />
-        <span id="cefrDiffAttachLabel">Auto-attach generated versions to active Intake Course</span>
-      </label>
+      <!-- Prestige Rotating Eye Astrolabe Theater (shown while generating CEFR versions) -->
+      <div id="cefrDiffTheater" class="hidden py-2">
+        <div class="lbm-theater">
+          <div class="lbm-disc-stage" aria-hidden="true">
+            <div class="lbm-disc-aura"></div>
+            <div class="lbm-disc-ring-outer"></div>
+            <div class="lbm-disc-ring-mid"></div>
+            <div id="cefrDiffMedallion" class="lbm-disc-medallion">
+              <img src="/assets/brand/eye-waiting-poster.webp" alt="" class="lbm-disc-eye" />
+            </div>
+          </div>
 
-      <div id="cefrDiffProgress" class="hidden rounded-2xl border border-sky-400/35 bg-sky-950/50 px-3.5 py-2.5 text-xs text-sky-100"></div>
+          <div class="lbm-busy-commentary">
+            <p id="cefrDiffTheaterTitle" class="text-base font-medium text-white tracking-wide" style="margin:0 0 4px;">Recalibrating Lesson…</p>
+            <p id="cefrDiffTheaterSub" class="text-xs text-sky-200/90" style="margin:0;">Adapting reading gradient, vocabulary &amp; exercises while reusing backdrops &amp; art at $0.00…</p>
+          </div>
 
-      <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
-        <button id="cefrDiffCancelBtn" type="button" class="frosted-pill px-4 py-2 rounded-full text-xs font-medium">Cancel</button>
-        <button id="cefrDiffRunBtn" type="button" class="luminous-btn px-5 py-2 rounded-full text-xs font-semibold">Generate Selected Levels</button>
+          <div class="w-full max-w-sm">
+            <div class="lbm-upload-bar" style="width:100%; margin:0;"><div id="cefrDiffBarFill" class="lbm-upload-fill" style="width:8%;"></div></div>
+          </div>
+
+          <div id="cefrDiffStagePills" class="lbm-stage-list"></div>
+          <p class="text-[11px] text-slate-400 text-center" style="margin:0;">Please keep this window open — each calibrated level takes ~30–40 seconds.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -584,7 +612,7 @@ transition: all 0.2s ease;
       btnC.addEventListener("click", () => setTab("course"));
     })();
   </script>
-  <script type="module" src="js/ModuleContent_Studio.js?v=rework43"></script>
+  <script type="module" src="js/ModuleContent_Studio.js?v=rework44"></script>
   <script type="module">
     import { initAiLearningOpsBridge } from "./js/telemetryBridge.js";
     initAiLearningOpsBridge();

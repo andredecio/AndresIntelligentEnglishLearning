@@ -2077,17 +2077,95 @@ el("copyIntakeLinkBtn")?.addEventListener("click", () => {
 
 let diffModalSourceLesson = null;
 const diffSelectedBands = new Set();
+let diffIsGenerating = false;
+
+function teardownCefrDiffEyeVideo() {
+  const med = el("cefrDiffMedallion");
+  if (!med) return;
+  const vid = med.querySelector("video");
+  if (vid) {
+    try {
+      vid.pause();
+      vid.removeAttribute("src");
+      vid.load();
+    } catch (_) {}
+  }
+  med.innerHTML = `<img src="/assets/brand/eye-waiting-poster.webp" alt="" class="lbm-disc-eye" />`;
+}
+
+function mountCefrDiffEyeVideo() {
+  const med = el("cefrDiffMedallion");
+  if (!med) return;
+  const reduceMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (reduceMotion) {
+    med.innerHTML = `<img src="/assets/brand/eye-waiting-poster.webp" alt="" class="lbm-disc-eye" />`;
+    return;
+  }
+  med.innerHTML = `<video src="/assets/brand/eye-waiting-living.mp4" poster="/assets/brand/eye-waiting-poster.webp" autoplay loop muted playsinline class="lbm-disc-eye"></video>`;
+}
+
+function setCefrDiffTheaterMode(active) {
+  diffIsGenerating = Boolean(active);
+  el("cefrDiffSetupPane")?.classList.toggle("hidden", diffIsGenerating);
+  el("cefrDiffTheater")?.classList.toggle("hidden", !diffIsGenerating);
+  const closeBtn = el("cefrDiffCloseBtn");
+  if (closeBtn) closeBtn.classList.toggle("hidden", diffIsGenerating);
+  if (diffIsGenerating) mountCefrDiffEyeVideo();
+  else teardownCefrDiffEyeVideo();
+}
+
+function renderCefrDiffTheaterProgress(targets, activeIndex) {
+  const band = targets[activeIndex] || targets[targets.length - 1] || "";
+  const titleEl = el("cefrDiffTheaterTitle");
+  const subEl = el("cefrDiffTheaterSub");
+  const fillEl = el("cefrDiffBarFill");
+  const pillsEl = el("cefrDiffStagePills");
+
+  if (titleEl) {
+    titleEl.textContent = `Recalibrating ${band} (${activeIndex + 1} of ${targets.length})`;
+  }
+  if (subEl) {
+    subEl.textContent = `Adapting reading gradient, vocabulary & exercises for ${band} — reusing backdrops & cached art at $0.00…`;
+  }
+  if (fillEl) {
+    const pct = Math.max(8, Math.min(96, Math.round(((activeIndex + 0.35) / Math.max(1, targets.length)) * 100)));
+    fillEl.style.width = `${pct}%`;
+  }
+  if (pillsEl) {
+    pillsEl.innerHTML = targets
+      .map((b, idx) => {
+        const cls = idx < activeIndex ? "done" : idx === activeIndex ? "active" : "";
+        const icon = idx < activeIndex ? "✓" : idx === activeIndex ? "✦" : "○";
+        return `<span class="lbm-stage-pill ${cls}"><span>${icon}</span><span>${esc(b)}</span></span>`;
+      })
+      .join("");
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!diffIsGenerating) return;
+  const vid = el("cefrDiffMedallion")?.querySelector("video");
+  if (!vid) return;
+  if (document.hidden) vid.pause();
+  else vid.play().catch(() => {});
+});
 
 function closeCefrDiffModal() {
+  if (diffIsGenerating) return;
+  teardownCefrDiffEyeVideo();
+  el("cefrDiffTheater")?.classList.add("hidden");
+  el("cefrDiffSetupPane")?.classList.remove("hidden");
+  el("cefrDiffCloseBtn")?.classList.remove("hidden");
   el("cefrDiffModal")?.classList.add("hidden");
   diffModalSourceLesson = null;
   diffSelectedBands.clear();
 }
 
 function openCefrDiffModal(lesson) {
-  if (!lesson) return;
+  if (!lesson || diffIsGenerating) return;
   diffModalSourceLesson = lesson;
   diffSelectedBands.clear();
+  setCefrDiffTheaterMode(false);
 
   const srcBand = String(lesson.CEFR_LEVEL || "B1").trim().toUpperCase();
   const activeCourse = getActiveSavedCourse();
@@ -2179,7 +2257,7 @@ el("drawerDiffCefrBtn")?.addEventListener("click", () => {
 });
 
 el("cefrDiffRunBtn")?.addEventListener("click", async () => {
-  if (!diffModalSourceLesson || !diffSelectedBands.size) return;
+  if (!diffModalSourceLesson || !diffSelectedBands.size || diffIsGenerating) return;
   const targets = CEFR_BANDS.filter((b) => diffSelectedBands.has(b));
   const activeCourse = getActiveSavedCourse();
   const shouldAttach = Boolean(
@@ -2191,19 +2269,23 @@ el("cefrDiffRunBtn")?.addEventListener("click", async () => {
   const prog = el("cefrDiffProgress");
   runBtn.disabled = true;
   if (cancelBtn) cancelBtn.disabled = true;
-  if (prog) prog.classList.remove("hidden");
+  if (prog) {
+    prog.classList.add("hidden");
+    prog.textContent = "";
+  }
+
+  soundEngine.playTap();
+  setCefrDiffTheaterMode(true);
+  renderCefrDiffTheaterProgress(targets, 0);
 
   const compileFn = httpsCallable(functions, "compileLessonPayload", { timeout: 540000 });
   let createdCount = 0;
   let totalCharged = 0;
-  let lastCreatedId = null;
 
   try {
     for (let i = 0; i < targets.length; i++) {
       const band = targets[i];
-      if (prog) {
-        prog.textContent = `Recalibrating ${band} (${i + 1} of ${targets.length}) — adapting reading gradient, vocabulary & exercises…`;
-      }
+      renderCefrDiffTheaterProgress(targets, i);
       const res = await compileFn({
         mode: "clone_cefr",
         sourceLessonId: diffModalSourceLesson.id,
@@ -2211,30 +2293,48 @@ el("cefrDiffRunBtn")?.addEventListener("click", async () => {
         attachToCourseId: shouldAttach ? activeCourse.id : null
       });
       createdCount++;
-      lastCreatedId = res.data?.lessonId || lastCreatedId;
       totalCharged += Number(res.data?.billing?.customerChargeUsd || 0);
     }
 
+    const fillEl = el("cefrDiffBarFill");
+    if (fillEl) fillEl.style.width = "100%";
+    const pillsEl = el("cefrDiffStagePills");
+    if (pillsEl) {
+      pillsEl.innerHTML = targets
+        .map((b) => `<span class="lbm-stage-pill done"><span>✓</span><span>${esc(b)}</span></span>`)
+        .join("");
+    }
+
     soundEngine.playCorrect(1);
+    setCefrDiffTheaterMode(false);
     closeCefrDiffModal();
+
+    // Return directly to the course's full lesson list by default so all leveled versions are immediately visible
+    el("lessonDrawer")?.classList.add("hidden");
+    state.activeLessonId = null;
+
     showToast(
       `Created ${createdCount} differentiated CEFR lesson${createdCount === 1 ? "" : "s"} (${targets.join(", ")}) · ${formatMoneyFromUsd(totalCharged)} charged.`,
       false,
       7000
     );
     await loadAllData({ selectCourseId: activeCourse?.id || null });
-    if (lastCreatedId && targets.length === 1) {
-      openLessonDrawer(lastCreatedId);
-    }
+    el("mcTabLessons")?.click();
+    const listWrap = el("lessonsList");
+    if (listWrap) listWrap.scrollTop = 0;
   } catch (err) {
+    setCefrDiffTheaterMode(false);
     if (prog) {
+      prog.classList.remove("hidden");
       prog.textContent = `Stopped after ${createdCount} of ${targets.length}: ${err.message}`;
     }
+    soundEngine.playGentleMiss();
     showToast(`CEFR differentiation error: ${err.message}`, true, 7000);
     if (createdCount > 0) {
       await loadAllData({ selectCourseId: activeCourse?.id || null });
     }
   } finally {
+    setCefrDiffTheaterMode(false);
     runBtn.disabled = false;
     if (cancelBtn) cancelBtn.disabled = false;
   }
