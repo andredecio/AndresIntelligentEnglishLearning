@@ -1,16 +1,17 @@
 {
-  "version": "1.0.0",
-  "title": "What's My Level? (A0–C2 Diagnostic)",
+  "version": "2.0.0",
+  "mode": "adaptive_cat",
+  "title": "What's My Level? (Adaptive A0–C2 Diagnostic)",
   "cefrScale": ["A0", "A1", "A2", "B1", "B2", "C1", "C2"],
   "questions": [
     {
       "id": "q_a0_1",
       "level": "A0",
       "skill": "vocab",
-      "prompt": "Look at the sentence: 'I drink ___ every morning.' Which word means water or a warm drink?",
+      "prompt": "Look at the sentence: 'I drink ___ every morning.' Which word means a warm drink?",
       "options": ["tea", "table", "chair", "shoe"],
       "answerIndex": 0,
-      "feedback": "A0 Everyday noun: tea is a warm drink."
+      "feedback": "A0 everyday noun: tea is a warm drink."
     },
     {
       "id": "q_a0_2",
@@ -30,6 +31,34 @@
       "options": ["One", "Two", "Three", "Red"],
       "answerIndex": 1,
       "feedback": "The short sentence says 'two blue pens'."
+    },
+    {
+      "id": "q_a0_4",
+      "level": "A0",
+      "skill": "vocab",
+      "prompt": "Which word is an animal?",
+      "options": ["dog", "book", "door", "cup"],
+      "answerIndex": 0,
+      "feedback": "A dog is an animal."
+    },
+    {
+      "id": "q_a0_5",
+      "level": "A0",
+      "skill": "grammar",
+      "prompt": "Choose the right word: 'I ___ a student.'",
+      "options": ["is", "am", "are", "be"],
+      "answerIndex": 1,
+      "feedback": "Use 'am' with 'I'."
+    },
+    {
+      "id": "q_a0_6",
+      "level": "A0",
+      "skill": "readingListening",
+      "passage": "Tom likes apples. He eats an apple at school.",
+      "prompt": "What fruit does Tom eat?",
+      "options": ["An apple", "A shoe", "A bus", "A desk"],
+      "answerIndex": 0,
+      "feedback": "Tom eats an apple at school."
     },
     {
       "id": "q_a1_1",
@@ -60,6 +89,34 @@
       "feedback": "Lina buys bread every Sunday before visiting her grandmother."
     },
     {
+      "id": "q_a1_4",
+      "level": "A1",
+      "skill": "vocab",
+      "prompt": "Choose the right word: 'It is raining outside, so take your ___.'",
+      "options": ["umbrella", "pillow", "spoon", "carpet"],
+      "answerIndex": 0,
+      "feedback": "An umbrella keeps you dry in the rain."
+    },
+    {
+      "id": "q_a1_5",
+      "level": "A1",
+      "skill": "grammar",
+      "prompt": "Complete the question: '___ you like coffee or tea?'",
+      "options": ["Do", "Does", "Is", "Are"],
+      "answerIndex": 0,
+      "feedback": "Use 'Do' with 'you' in present simple questions."
+    },
+    {
+      "id": "q_a1_6",
+      "level": "A1",
+      "skill": "readingListening",
+      "passage": "Leo works in a small bookshop near the station. He walks to work in ten minutes.",
+      "prompt": "How does Leo go to work?",
+      "options": ["He walks", "He flies", "He drives a truck", "He takes a boat"],
+      "answerIndex": 0,
+      "feedback": "The passage says he walks to work in ten minutes."
+    },
+    {
       "id": "q_a2_1",
       "level": "A2",
       "skill": "vocab",
@@ -86,6 +143,34 @@
       "options": ["Visit the sculpture garden for free", "Buy tickets for the main gallery", "Help repair the roof", "Wait until next month"],
       "answerIndex": 0,
       "feedback": "The sculpture garden remains open and free while the main gallery is repaired."
+    },
+    {
+      "id": "q_a2_4",
+      "level": "A2",
+      "skill": "vocab",
+      "prompt": "Choose the best word: 'I forgot my wallet at home, so could I ___ ten pounds until tomorrow?'",
+      "options": ["borrow", "lend", "spend", "charge"],
+      "answerIndex": 0,
+      "feedback": "'Borrow' means to take something temporarily and return it later."
+    },
+    {
+      "id": "q_a2_5",
+      "level": "A2",
+      "skill": "grammar",
+      "prompt": "Choose the right verb form: 'We have lived in this town ___ 2019.'",
+      "options": ["since", "for", "during", "from"],
+      "answerIndex": 0,
+      "feedback": "Use 'since' with a specific starting year in the present perfect."
+    },
+    {
+      "id": "q_a2_6",
+      "level": "A2",
+      "skill": "readingListening",
+      "passage": "Nadia usually cycles to class, but today she took the bus because her rear tyre was flat.",
+      "prompt": "Why did Nadia take the bus today?",
+      "options": ["Her bicycle had a flat tyre", "She sold her bicycle", "The bus was free on Mondays", "Her friend borrowed her helmet"],
+      "answerIndex": 0,
+      "feedback": "She took the bus because her rear tyre was flat."
     },
     {
       "id": "q_b1_1",
@@ -116,6 +201,34 @@
       "feedback": "Blurred boundaries between home and office lead to longer evening hours."
     },
     {
+      "id": "q_b1_4",
+      "level": "B1",
+      "skill": "vocab",
+      "prompt": "Select the best word: 'Despite the heavy storm, the ferry arrived on ___.'",
+      "options": ["schedule", "purpose", "average", "demand"],
+      "answerIndex": 0,
+      "feedback": "'On schedule' means arriving at the planned time."
+    },
+    {
+      "id": "q_b1_5",
+      "level": "B1",
+      "skill": "grammar",
+      "prompt": "Complete the passive sentence: 'The new bridge ___ opened by the mayor next spring.'",
+      "options": ["will be", "is being", "has", "was"],
+      "answerIndex": 0,
+      "feedback": "Future simple passive uses 'will be + past participle'."
+    },
+    {
+      "id": "q_b1_6",
+      "level": "B1",
+      "skill": "readingListening",
+      "passage": "Although electric scooters ease short urban journeys, city planners stress that safe dedicated lanes are essential before commuter numbers double.",
+      "prompt": "What do city planners believe is needed?",
+      "options": ["Dedicated lanes for rider safety", "Faster scooters on pavements", "Higher parking fees for buses", "Banning all short journeys"],
+      "answerIndex": 0,
+      "feedback": "Planners stress that safe dedicated lanes are essential."
+    },
+    {
       "id": "q_b2_1",
       "level": "B2",
       "skill": "vocab",
@@ -142,6 +255,34 @@
       "options": ["They favour provocative content over balanced discussion", "They delete all news articles", "They charge users per click", "They remove video captions"],
       "answerIndex": 0,
       "feedback": "Optimising for outrage rewards polarising voices and sidelines measured debate."
+    },
+    {
+      "id": "q_b2_4",
+      "level": "B2",
+      "skill": "vocab",
+      "prompt": "Choose the closest word: 'Because the witness gave two ___ accounts, the panel paused the inquiry.'",
+      "options": ["contradictory", "complimentary", "mandatory", "hospitable"],
+      "answerIndex": 0,
+      "feedback": "'Contradictory' means mutually opposed or inconsistent."
+    },
+    {
+      "id": "q_b2_5",
+      "level": "B2",
+      "skill": "grammar",
+      "prompt": "Complete the past regret: 'I wish I ___ the train schedule before leaving for the coast.'",
+      "options": ["had checked", "checked", "would check", "have checked"],
+      "answerIndex": 0,
+      "feedback": "'Wish + past perfect' expresses regret about a past action."
+    },
+    {
+      "id": "q_b2_6",
+      "level": "B2",
+      "skill": "readingListening",
+      "passage": "While urban tree canopies measurably lower summer street temperatures, their cooling impact diminishes sharply unless native species suited to local rainfall are chosen.",
+      "prompt": "What limits the cooling benefit of urban trees?",
+      "options": ["Planting species unsuited to local rainfall conditions", "Excessive rainfall during winter", "Building wider footpaths near parks", "Pruning branches in autumn"],
+      "answerIndex": 0,
+      "feedback": "The cooling effect diminishes unless locally suited native species are chosen."
     },
     {
       "id": "q_c1_1",
@@ -172,6 +313,34 @@
       "feedback": "Despite modest appearance, it embodies centuries of empirical climate adaptation."
     },
     {
+      "id": "q_c1_4",
+      "level": "C1",
+      "skill": "vocab",
+      "prompt": "Choose the most accurate adjective: 'The regulator dismissed the firm's projections as overly ___ given recent supply bottlenecks.'",
+      "options": ["sanguine", "arduous", "tangible", "clandestine"],
+      "answerIndex": 0,
+      "feedback": "'Sanguine' means optimistically confident, especially in a difficult situation."
+    },
+    {
+      "id": "q_c1_5",
+      "level": "C1",
+      "skill": "grammar",
+      "prompt": "Select the formal cleft structure: 'Little ___ that the preliminary draft would trigger an international policy shift.'",
+      "options": ["did the researchers anticipate", "the researchers anticipated", "anticipated the researchers", "had anticipated the researchers"],
+      "answerIndex": 0,
+      "feedback": "Negative adverbial 'Little' at clause start triggers auxiliary inversion ('did the researchers anticipate')."
+    },
+    {
+      "id": "q_c1_6",
+      "level": "C1",
+      "skill": "readingListening",
+      "passage": "Longitudinal studies suggest that bilingualism confers modest executive-control advantages, yet researchers caution against conflating correlation with a single causal mechanism.",
+      "prompt": "What warning do the researchers offer?",
+      "options": ["Observed links should not be reduced to one simple cause", "Bilingualism has zero cognitive effects", "Longitudinal studies are no longer valid", "Executive control cannot be measured"],
+      "answerIndex": 0,
+      "feedback": "They caution against conflating correlation with a single causal mechanism."
+    },
+    {
       "id": "q_c2_1",
       "level": "C2",
       "skill": "vocab",
@@ -198,6 +367,34 @@
       "options": ["Overwhelming detail can obscure what was historically significant or omitted", "The archive lost most of its pages", "Readers dislike footnotes altogether", "Historians prefer fictional summaries"],
       "answerIndex": 0,
       "feedback": "Exhaustive records can paradoxically obscure which omissions mattered most."
+    },
+    {
+      "id": "q_c2_4",
+      "level": "C2",
+      "skill": "vocab",
+      "prompt": "Select the most precise noun: 'What began as a minor procedural oversight hardened into institutional ___, stalling reform for a decade.'",
+      "options": ["ossification", "ebullience", "alacrity", "perspicacity"],
+      "answerIndex": 0,
+      "feedback": "'Ossification' denotes becoming rigid, fixed, and resistant to change."
+    },
+    {
+      "id": "q_c2_5",
+      "level": "C2",
+      "skill": "grammar",
+      "prompt": "Complete the formal inversion: 'Were the tribunal ___ its earlier precedent, decades of maritime jurisprudence would unravel.'",
+      "options": ["to repudiate", "repudiating", "repudiated", "would repudiate"],
+      "answerIndex": 0,
+      "feedback": "'Were + subject + to-infinitive' forms a formal counterfactual conditional."
+    },
+    {
+      "id": "q_c2_6",
+      "level": "C2",
+      "skill": "readingListening",
+      "passage": "In translating classical satire, literal fidelity often betrays the original's subversive cadence; only a translator willing to risk creative licence preserves its sting.",
+      "prompt": "What is the author's central claim about translating satire?",
+      "options": ["Strict word-for-word rendering can dull the satirical force that creative adaptation retains", "Classical satire should never be translated", "Translators must avoid creative licence at all costs", "Modern readers cannot recognise irony"],
+      "answerIndex": 0,
+      "feedback": "Literal fidelity can betray subversive cadence, whereas judicious creative licence preserves the sting."
     }
   ]
 }
