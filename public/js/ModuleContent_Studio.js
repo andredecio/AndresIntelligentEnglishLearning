@@ -627,7 +627,8 @@ function renderIntakeGroupsPanel() {
 
   const summary = summarizeCourseCefrGroups(activeCourse);
   const hasPlaced = CEFR_BANDS.some((b) => summary.groups[b].length > 0);
-  const isMixedIntake = !String(activeCourse.CEFR_LEVEL || "").trim();
+  const cefrNorm = String(activeCourse.CEFR_LEVEL || "").trim().toUpperCase();
+  const isMixedIntake = !cefrNorm || cefrNorm === "ALL";
   const hasPlacement = Boolean(activeCourse.intakePlacement?.sessionLink);
 
   if (!isMixedIntake && !hasPlacement && !hasPlaced) {
@@ -642,7 +643,7 @@ function renderIntakeGroupsPanel() {
       assignBtn.textContent = "✓ Level Check Live";
       assignBtn.disabled = true;
     } else if (hasPlacement) {
-      assignBtn.textContent = "✦ Post Check to GC";
+      assignBtn.textContent = "✦ Post Level Check";
       assignBtn.disabled = false;
     } else {
       assignBtn.textContent = "✦ Assign Level Check";
@@ -653,9 +654,7 @@ function renderIntakeGroupsPanel() {
     copyLinkBtn.classList.toggle("hidden", !hasPlacement);
   }
   if (gcLink) {
-    const alt = activeCourse.intakePlacement?.alternateLink;
-    gcLink.classList.toggle("hidden", !alt);
-    if (alt) gcLink.href = alt;
+    gcLink.classList.add("hidden");
   }
 
   const activeBands = CEFR_BANDS.filter((b) => summary.groups[b].length > 0);
@@ -1450,6 +1449,7 @@ function persistActiveCourseNow() {
         updateCoursePanelTint();
         updateCourseFieldLocks();
         updateStretchLayout();
+        renderIntakeGroupsPanel();
         if (state.activeLessonId && !el("lessonDrawer").classList.contains("hidden")) {
           renderDrawerClassroomGate(state.activeLessonId);
         }
@@ -1484,6 +1484,7 @@ function persistActiveCourseNow() {
 
       updateCoursePanelTint();
       updateStretchLayout();
+      renderIntakeGroupsPanel();
       flashCourseSavedIndicator();
       return activeCourse;
     })

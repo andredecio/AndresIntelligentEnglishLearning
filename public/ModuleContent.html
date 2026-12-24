@@ -356,8 +356,7 @@ transition: all 0.2s ease;
               <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-200">CEFR Intake Groups</div>
               <div class="flex items-center gap-1.5">
                 <button id="assignIntakeLevelCheckBtn" type="button" class="px-2.5 py-1 rounded-full bg-teal-500/20 hover:bg-teal-500/35 border border-teal-400/45 text-[11px] font-semibold text-teal-100 transition disabled:opacity-45">✦ Assign Level Check</button>
-                <button id="copyIntakeLinkBtn" type="button" title="Copy tracked Intake Level Check link" class="hidden px-2 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-[11px] font-medium text-sky-200 transition">🔗 Link</button>
-                <a id="openIntakeClassroomLink" href="#" target="_blank" rel="noopener" data-classroom-open-link="1" title="Open Level Check assignment in Google Classroom" class="hidden px-2 py-1 rounded-full bg-emerald-500/18 hover:bg-emerald-500/30 border border-emerald-400/40 text-[11px] font-semibold text-emerald-200 no-underline transition">↗ GC</a>
+                <button id="copyIntakeLinkBtn" type="button" title="Copy tracked Intake Level Check link to share directly with students" class="hidden px-2 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-[11px] font-medium text-sky-200 transition">🔗 Link</button>
               </div>
             </div>
             <div id="courseCefrGroupChips" class="flex flex-wrap gap-1.5 text-[11px]"></div>
@@ -585,7 +584,7 @@ transition: all 0.2s ease;
       btnC.addEventListener("click", () => setTab("course"));
     })();
   </script>
-  <script type="module" src="js/ModuleContent_Studio.js?v=rework42"></script>
+  <script type="module" src="js/ModuleContent_Studio.js?v=rework43"></script>
   <script type="module">
     import { initAiLearningOpsBridge } from "./js/telemetryBridge.js";
     initAiLearningOpsBridge();
