@@ -443,10 +443,15 @@ async function renderResult() {
           </p>
           <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-3">
             <span class="text-xs text-slate-300">Want to create your own custom AI English lessons?</span>
-            <button type="button" id="ltResultTopUpBtn"
-              class="luminous-btn rounded-full px-5 py-2 text-xs font-semibold">
-              + Top Up Wallet ($10 Min)
-            </button>
+            <span id="ltResultTopUpWrap" class="wallet-topup-wrap">
+              <span class="lt-topup-boom-halo" aria-hidden="true"></span>
+              <span class="lt-topup-boom-ring" aria-hidden="true"></span>
+              <button type="button" id="ltResultTopUpBtn" title="Open Wallet, Top Up &amp; Currency Settings"
+                class="wallet-topup-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap">
+                <span>Wallet ($10 Min)</span>
+                <span class="wallet-topup-badge ml-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold">+ Top Up</span>
+              </button>
+            </span>
           </div>
         `}
       </div>
@@ -470,10 +475,15 @@ async function renderResult() {
               class="luminous-btn rounded-full px-5 py-2.5 text-xs font-semibold">
               Play My ${esc(profile.overall)} Lesson →
             </a>
-            <button type="button" id="ltResultTopUpBtn"
-              class="rounded-full border border-emerald-300/50 bg-emerald-500/20 hover:bg-emerald-500/30 px-5 py-2.5 text-xs font-semibold text-emerald-100 transition-colors">
-              + Top Up Wallet
-            </button>
+            <span id="ltResultTopUpWrap" class="wallet-topup-wrap">
+              <span class="lt-topup-boom-halo" aria-hidden="true"></span>
+              <span class="lt-topup-boom-ring" aria-hidden="true"></span>
+              <button type="button" id="ltResultTopUpBtn" title="Open Wallet, Top Up &amp; Currency Settings"
+                class="wallet-topup-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap">
+                <span>Wallet</span>
+                <span class="wallet-topup-badge ml-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold">+ Top Up</span>
+              </button>
+            </span>
           </div>
         </div>
         ${!state.currentUser ? `
@@ -523,6 +533,16 @@ async function renderResult() {
   `;
 
   window.initBrandEyeBlink?.();
+
+  // One-shot 4-colour AI Learning boom nudge on the Wallet + Top Up pill ~550ms after reveal
+  const topUpWrap = document.getElementById("ltResultTopUpWrap");
+  if (topUpWrap) {
+    setTimeout(() => {
+      topUpWrap.classList.remove("boom-active");
+      void topUpWrap.offsetWidth;
+      topUpWrap.classList.add("boom-active");
+    }, 550);
+  }
 
   document.getElementById("ltRetryIntakeSyncBtn")?.addEventListener("click", () => {
     renderResult();
