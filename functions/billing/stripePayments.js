@@ -230,10 +230,13 @@ async function creditSettledStripeTopUp({
     const trialCtrl = trialSnap.exists ? trialSnap.data() || {} : {};
 
     // Option A Welcome Bonus eligibility check (first settled top-up >= $10 USD)
+    // Mutually exclusive with Give-3/Get-3 referral promo (never stack both on the same top-up)
+    const hasPendingReferralPromo = Boolean(u.referredBy && !u.give3Get3Granted);
     let bonusUsd = 0;
     const fp = cardFingerprint || u.cardFingerprint || null;
     const emailHash = u.emailHash || null;
     const canCheckBonus =
+      !hasPendingReferralPromo &&
       trialCtrl.freeTrialEnabled !== false &&
       Number(trialCtrl.welcomeBonusPct ?? 25) > 0 &&
       !u.welcomeBonusGranted &&

@@ -441,6 +441,13 @@ async function renderResult() {
             ${intakeSyncStatus?.classroomSynced ? "Your completion has been synced to Google Classroom. " : ""}
             ${intakeSyncStatus?.latecomerAssignmentsAdded ? `${intakeSyncStatus.latecomerAssignmentsAdded} tailored ${esc(profile.overall)} assignment${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "" : "s"} ${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "has" : "have"} already been unlocked in your Classroom feed.` : "Watch your Google Classroom feed for lessons tailored to your exact level."}
           </p>
+          <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <span class="text-xs text-slate-300">Want to create your own custom AI English lessons?</span>
+            <button type="button" id="ltResultTopUpBtn"
+              class="luminous-btn rounded-full px-5 py-2 text-xs font-semibold">
+              + Top Up Wallet ($10 Min)
+            </button>
+          </div>
         `}
       </div>
     `
@@ -448,12 +455,14 @@ async function renderResult() {
       <div class="glass-panel rounded-3xl border border-emerald-400/35 p-6 shadow-2xl">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Welcome Bonus Ready</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">${state.referrerId ? "Referral Bonus on First $10+ Top-Up" : "Ready to Start Learning"}</div>
             <h3 class="text-lg font-semibold text-white mt-0.5">
-              ${state.referrerId ? "Claim Your $3 Referral Welcome Credit" : "Start Your Recommended Lesson Free"}
+              ${state.referrerId ? "Get +$3 Free Credit With Your First $10 Top-Up" : "Start Your Recommended Lesson Free"}
             </h3>
             <p class="text-xs text-slate-300 mt-1">
-              Jump straight into your calibrated <strong>${CEFR_ABBR} ${esc(profile.overall)}</strong> lesson or explore all 7 levels in the Starter Library.
+              ${state.referrerId
+                ? `Play your calibrated <strong>${CEFR_ABBR} ${esc(profile.overall)}</strong> lesson free, or top up $10+ now to unlock your <strong>+$3 referral welcome credit</strong> and build your own AI lessons.`
+                : `Jump straight into your calibrated <strong>${CEFR_ABBR} ${esc(profile.overall)}</strong> lesson, or top up your wallet ($10 min) to create your own custom AI lessons.`}
             </p>
           </div>
           <div class="flex flex-wrap gap-2.5 shrink-0">
@@ -461,15 +470,15 @@ async function renderResult() {
               class="luminous-btn rounded-full px-5 py-2.5 text-xs font-semibold">
               Play My ${esc(profile.overall)} Lesson →
             </a>
-            <a href="/starter-library"
-              class="frosted-pill rounded-full px-4 py-2.5 text-xs font-semibold">
-              Browse All 7 Levels
-            </a>
+            <button type="button" id="ltResultTopUpBtn"
+              class="rounded-full border border-emerald-300/50 bg-emerald-500/20 hover:bg-emerald-500/30 px-5 py-2.5 text-xs font-semibold text-emerald-100 transition-colors">
+              + Top Up Wallet
+            </button>
           </div>
         </div>
         ${!state.currentUser ? `
           <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs text-slate-300">Save your ${esc(profile.overall)} profile &amp; claim free credits by creating or opening your account:</span>
+            <span class="text-xs text-slate-300">Save your ${esc(profile.overall)} profile &amp; manage your wallet in your account:</span>
             <a href="/AdminSystem.html${state.referrerId ? `?ref=${encodeURIComponent(state.referrerId)}` : ""}"
               class="rounded-full border border-amber-300/45 bg-amber-400/15 px-4 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-400/25">
               Save Profile &amp; Sign In →
@@ -517,6 +526,28 @@ async function renderResult() {
 
   document.getElementById("ltRetryIntakeSyncBtn")?.addEventListener("click", () => {
     renderResult();
+  });
+
+  document.getElementById("ltResultTopUpBtn")?.addEventListener("click", async () => {
+    const btn = document.getElementById("ltResultTopUpBtn");
+    if (btn) btn.disabled = true;
+    try {
+      soundEngine.playTap();
+      if (!state.currentUser || state.currentUser.isAnonymous) {
+        const user = await signInWithGoogle();
+        state.currentUser = user;
+        state.email = user?.email || state.email;
+      }
+      const { WalletModal } = await import("./WalletModal.js");
+      if (!window.__sharedWalletModal) {
+        window.__sharedWalletModal = new WalletModal();
+      }
+      window.__sharedWalletModal.open("topup");
+    } catch (err) {
+      console.warn("[levelTest] Top-up launch cancelled/failed:", err?.message || err);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   });
 }
 

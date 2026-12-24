@@ -314,6 +314,7 @@ export async function grantGive3Get3OnFirstTopUp(inviteeUid, settledTopUpUsd) {
       currentBalance: invNewBal,
       promoCreditBalanceUsd: invPromo,
       give3Get3Granted: true,
+      welcomeBonusGranted: true,
       qualifiedReferral: true,
       updatedAt: FieldValue.serverTimestamp()
     });
