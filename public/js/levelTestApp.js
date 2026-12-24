@@ -441,18 +441,9 @@ async function renderResult() {
             ${intakeSyncStatus?.classroomSynced ? "Your completion has been synced to Google Classroom. " : ""}
             ${intakeSyncStatus?.latecomerAssignmentsAdded ? `${intakeSyncStatus.latecomerAssignmentsAdded} tailored ${esc(profile.overall)} assignment${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "" : "s"} ${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "has" : "have"} already been unlocked in your Classroom feed.` : "Watch your Google Classroom feed for lessons tailored to your exact level."}
           </p>
-          <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <span class="text-xs text-slate-300">Want to create your own custom AI English lessons?</span>
-            <span id="ltResultTopUpWrap" class="wallet-topup-wrap">
-              <span class="lt-topup-boom-halo" aria-hidden="true"></span>
-              <span class="lt-topup-boom-ring" aria-hidden="true"></span>
-              <button type="button" id="ltResultTopUpBtn" title="Open Wallet, Top Up &amp; Currency Settings"
-                class="wallet-topup-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap">
-                <span>Wallet ($10 Min)</span>
-                <span class="wallet-topup-badge ml-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold">+ Top Up</span>
-              </button>
-            </span>
-          </div>
+          <p class="pt-2 border-t border-white/10 text-[11px] text-sky-200/90">
+            Want to build your own custom AI English lessons? Tap <strong>Wallet + Top Up</strong> in the top bar anytime ($10 min).
+          </p>
         `}
       </div>
     `
@@ -466,8 +457,8 @@ async function renderResult() {
             </h3>
             <p class="text-xs text-slate-300 mt-1">
               ${state.referrerId
-                ? `Play your calibrated <strong>${CEFR_ABBR} ${esc(profile.overall)}</strong> lesson free, or top up $10+ now to unlock your <strong>+$3 referral welcome credit</strong> and build your own AI lessons.`
-                : `Jump straight into your calibrated <strong>${CEFR_ABBR} ${esc(profile.overall)}</strong> lesson, or top up your wallet ($10 min) to create your own custom AI lessons.`}
+                ? `Play your calibrated <strong>${CEFR_ABBR} ${esc(profile.overall)}</strong> lesson free, or tap <strong>Wallet + Top Up</strong> in the top bar ($10 min) to unlock your <strong>+$3 referral welcome credit</strong>.`
+                : `Jump straight into your calibrated <strong>${CEFR_ABBR} ${esc(profile.overall)}</strong> lesson, or tap <strong>Wallet + Top Up</strong> in the top bar ($10 min) to create your own AI lessons.`}
             </p>
           </div>
           <div class="flex flex-wrap gap-2.5 shrink-0">
@@ -475,15 +466,6 @@ async function renderResult() {
               class="luminous-btn rounded-full px-5 py-2.5 text-xs font-semibold">
               Play My ${esc(profile.overall)} Lesson →
             </a>
-            <span id="ltResultTopUpWrap" class="wallet-topup-wrap">
-              <span class="lt-topup-boom-halo" aria-hidden="true"></span>
-              <span class="lt-topup-boom-ring" aria-hidden="true"></span>
-              <button type="button" id="ltResultTopUpBtn" title="Open Wallet, Top Up &amp; Currency Settings"
-                class="wallet-topup-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap">
-                <span>Wallet</span>
-                <span class="wallet-topup-badge ml-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold">+ Top Up</span>
-              </button>
-            </span>
           </div>
         </div>
         ${!state.currentUser ? `
@@ -534,23 +516,28 @@ async function renderResult() {
 
   window.initBrandEyeBlink?.();
 
-  // One-shot 4-colour AI Learning boom nudge on the Wallet + Top Up pill ~550ms after reveal
-  const topUpWrap = document.getElementById("ltResultTopUpWrap");
-  if (topUpWrap) {
-    setTimeout(() => {
-      topUpWrap.classList.remove("boom-active");
-      void topUpWrap.offsetWidth;
-      topUpWrap.classList.add("boom-active");
-    }, 550);
-  }
+  // One-shot 4-colour AI Learning boom on the top-bar Wallet + Top Up pill + synced double Eye blink!
+  const headerWrap = document.getElementById("ltHeaderTopUpWrap");
+  setTimeout(() => {
+    if (headerWrap) {
+      headerWrap.classList.remove("boom-active");
+      void headerWrap.offsetWidth;
+      headerWrap.classList.add("boom-active");
+    }
+    window.triggerBrandEyeBlink?.({ count: 2 });
+  }, 550);
 
   document.getElementById("ltRetryIntakeSyncBtn")?.addEventListener("click", () => {
     renderResult();
   });
+}
 
-  document.getElementById("ltResultTopUpBtn")?.addEventListener("click", async () => {
-    const btn = document.getElementById("ltResultTopUpBtn");
-    if (btn) btn.disabled = true;
+function wireHeaderTopUpButton() {
+  const btn = document.getElementById("ltHeaderTopUpBtn");
+  if (!btn || btn.dataset.wired === "1") return;
+  btn.dataset.wired = "1";
+  btn.addEventListener("click", async () => {
+    btn.disabled = true;
     try {
       soundEngine.playTap();
       if (!state.currentUser || state.currentUser.isAnonymous) {
@@ -566,13 +553,14 @@ async function renderResult() {
     } catch (err) {
       console.warn("[levelTest] Top-up launch cancelled/failed:", err?.message || err);
     } finally {
-      if (btn) btn.disabled = false;
+      btn.disabled = false;
     }
   });
 }
 
 async function boot() {
   window.initBrandEyeBlink?.();
+  wireHeaderTopUpButton();
   hydrateParams();
   observeAuthState((user) => {
     state.currentUser = user || null;

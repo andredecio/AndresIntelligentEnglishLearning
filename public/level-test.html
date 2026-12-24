@@ -6,7 +6,7 @@
   <title>What's My Level? (A0–C2) — AI Learning</title>
   <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye5" />
   <link rel="stylesheet" href="/css/tailwind.compiled.css?v=v100" />
-  <script defer src="/js/brandEyeBlink.js?v=eye5"></script>
+  <script defer src="/js/brandEyeBlink.js?v=eye6"></script>
   <style>
     html, body {
       margin: 0;
@@ -182,7 +182,15 @@
           </div>
         </a>
         <div class="flex items-center gap-2.5">
-          <a href="/starter-library" class="frosted-pill rounded-full px-3.5 py-1.5 text-xs font-medium">Starter Library</a>
+          <span id="ltHeaderTopUpWrap" class="wallet-topup-wrap">
+            <span class="lt-topup-boom-halo" aria-hidden="true"></span>
+            <span class="lt-topup-boom-ring" aria-hidden="true"></span>
+            <button type="button" id="ltHeaderTopUpBtn" title="Open Wallet, Top Up &amp; Currency Settings"
+              class="wallet-topup-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap">
+              <span>Wallet</span>
+              <span class="wallet-topup-badge ml-1 px-2 py-0.5 rounded-full text-[11px] font-bold">+ Top Up</span>
+            </button>
+          </span>
           <a href="/guide.html" class="frosted-pill rounded-full px-3.5 py-1.5 text-xs font-medium">Guide</a>
         </div>
       </div>
@@ -199,6 +207,6 @@
     </footer>
   </div>
 
-  <script type="module" src="/js/levelTestApp.js?v=cat3"></script>
+  <script type="module" src="/js/levelTestApp.js?v=cat4"></script>
 </body>
 </html>
