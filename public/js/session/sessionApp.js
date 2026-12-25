@@ -6,11 +6,11 @@
 import { auth, functions, signInWithGoogle, signOutCurrentUser } from "../../firebase-services.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
-import { soundEngine } from "../soundEngine.js?v=perf13";
+import { soundEngine } from "../soundEngine.js?v=perf14";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
-import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab40";
-import { createGameRenderers } from "./tabsGames.js?v=vocab39";
+import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab41";
+import { createGameRenderers } from "./tabsGames.js?v=vocab40";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide19";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc5";

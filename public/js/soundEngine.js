@@ -23,6 +23,7 @@ class StudioSoundEngine {
     this.activeAudioEl = null;
     this.activeBufferSource = null;
     this._playSeq = 0;
+    this._lastAudioPlayAt = 0;
     this._rawCache = new Map();
     this._bufferCache = new Map();
     this._blobUrlCache = new Map();
@@ -837,11 +838,12 @@ class StudioSoundEngine {
   preloadUrls(urls = [], { decodeNow = false, concurrency = 6 } = {}) {
     const unique = [...new Set((urls || []).map((u) => this._normalizeUrl(u)).filter(Boolean))];
     if (!unique.length) return;
+    if (decodeNow) this.ensureContext();
     let idx = 0;
     const worker = async () => {
       while (idx < unique.length) {
         const u = unique[idx++];
-        if (decodeNow && this.ctx && this.ctx.state === "running") {
+        if (decodeNow && this.ctx) {
           await this._getDecodedBuffer(u);
         } else if (!this._rawCache.has(u)) {
           await this._fetchArrayBuffer(u);
@@ -943,10 +945,34 @@ class StudioSoundEngine {
       const src = ctx.createBufferSource();
       src.buffer = buffer;
       const gain = ctx.createGain();
-      // Tiny 25ms lead-in + 4ms de-click ramp eliminates hardware wake-up "thud" & front clipping
-      const startAt = ctx.currentTime + 0.025;
-      gain.gain.setValueAtTime(0.001, startAt);
-      gain.gain.linearRampToValueAtTime(1.0, startAt + 0.004);
+      // Smart DAC wake-up: if hardware output has been idle > 3s, play a silent 180ms wake-up lead-in
+      // so Bluetooth/laptop DACs never clip or blip the start of short phoneme clips.
+      // When already warm (< 3s since last sound), start in 12ms for instantaneous tap response!
+      const nowWall = Date.now();
+      const dacCold = nowWall - (this._lastAudioPlayAt || 0) > 3000;
+      const leadInSec = dacCold ? 0.18 : 0.012;
+      if (dacCold) {
+        try {
+          const wake = ctx.createOscillator();
+          const wakeGain = ctx.createGain();
+          wakeGain.gain.setValueAtTime(0.00005, ctx.currentTime);
+          wake.connect(wakeGain);
+          wakeGain.connect(ctx.destination);
+          wake.start(ctx.currentTime);
+          wake.stop(ctx.currentTime + leadInSec);
+        } catch (_) {}
+      }
+      this._lastAudioPlayAt = nowWall + Math.ceil((buffer.duration + leadInSec) * 1000);
+
+      const startAt = ctx.currentTime + leadInSec;
+      const dur = Math.max(0.02, buffer.duration || 0.25);
+      // 6ms de-click fade-in & 6ms fade-out eliminates onset/offset clicks on short phonemes
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.linearRampToValueAtTime(1.0, startAt + Math.min(0.006, dur * 0.2));
+      if (dur > 0.03) {
+        gain.gain.setValueAtTime(1.0, startAt + dur - 0.006);
+        gain.gain.linearRampToValueAtTime(0.0001, startAt + dur);
+      }
       src.connect(gain);
       const analyser = this.getSpeechAnalyser();
       gain.connect(analyser || ctx.destination);
@@ -954,6 +980,7 @@ class StudioSoundEngine {
       this.activeBufferSource = src;
       this._duckAmbient(true);
       src.onended = () => {
+        this._lastAudioPlayAt = Date.now();
         if (this.activeBufferSource === src) {
           this.activeBufferSource = null;
           this._duckAmbient(false);
