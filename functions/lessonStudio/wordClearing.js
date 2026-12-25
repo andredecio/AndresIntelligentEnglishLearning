@@ -687,6 +687,12 @@ Return STRICT JSON:
       allMeanings,
       updatedAt: FieldValue.serverTimestamp()
     };
+    const mergedAi = { ...existing, ...patch };
+    const sylTree = await resolveCachedSyllableTree(mergedAi, word);
+    const sylIds = sylTree.map((s) => s.id).filter(Boolean);
+    if (sylIds.length) {
+      patch.MODULEID_ARRAY = sylIds;
+    }
     if (!vocabSnap.exists) {
       patch.createdAt = FieldValue.serverTimestamp();
       patch.translations = {};
@@ -702,7 +708,7 @@ Return STRICT JSON:
     );
 
     return {
-      ...formatStoredWordClearing(word, { ...existing, ...patch }, "ai_enriched_cached"),
+      ...formatStoredWordClearing(word, { ...existing, ...patch }, "ai_enriched_cached", sylTree),
       depth,
       aiUsed: true
     };
@@ -710,8 +716,9 @@ Return STRICT JSON:
     await refundLessonAiSpend(lessonId, hold.teacherUid, hold.holdId, err.message);
     functions.logger.warn(`lookupWordClearing fallback for "${word}":`, err.message);
     const existing = vocabSnap.exists ? vocabSnap.data() || {} : {};
+    const fallbackSylTree = await resolveCachedSyllableTree(existing, word);
     return {
-      ...formatStoredWordClearing(word, existing, "fallback_after_error"),
+      ...formatStoredWordClearing(word, existing, "fallback_after_error", fallbackSylTree),
       depth,
       aiUsed: false
     };
