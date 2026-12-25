@@ -290,7 +290,7 @@
     }
     .pop-marble-wrap {
       width: 100%;
-      max-width: 340px;
+      max-width: 385px;
       margin: 0 auto;
       padding: 14px;
       border-radius: 1.5rem;
@@ -299,6 +299,10 @@
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 1rem;
+    }
+    #popOriginBlock {
+      width: fit-content;
+      max-width: min(100%, 340px);
     }
     /* One-shot composite-only 4-colour AI Learning Colour Boom nudge for Next pill (e.g. after Page 1 welcome) */
     .next-boom-wrap {
@@ -540,22 +544,22 @@
           </div>
 
           <!-- Step 3: Speak & Write 3 Sentences Practice Box (Prominent on Left Beneath Image) -->
-          <div id="popSentencePractice" class="w-full rounded-2xl p-3 bg-slate-950/75 border border-emerald-400/25 space-y-2 text-start">
+          <div id="popSentencePractice" class="w-full rounded-2xl p-3.5 bg-slate-950/75 border border-emerald-400/25 space-y-2.5 text-start">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">Practice · Make It Yours (3 Sentences)</span>
               <span id="popPracticeModeBadge" class="text-[10px] text-slate-400"></span>
             </div>
-            <div class="grid grid-cols-1 gap-1.5" dir="ltr">
+            <div class="grid grid-cols-1 gap-2" dir="ltr">
               <div>
-                <input type="text" data-wc-sent="0" placeholder="Sentence 1 using this word (capital letter + punctuation)…" class="w-full px-3 py-1.5 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
+                <input type="text" data-wc-sent="0" placeholder="Sentence 1 using this word (capital letter + punctuation)…" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
                 <div data-wc-err="0" class="hidden mt-0.5 text-[11px] leading-snug px-1"></div>
               </div>
               <div>
-                <input type="text" data-wc-sent="1" placeholder="Sentence 2 using this word…" class="w-full px-3 py-1.5 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
+                <input type="text" data-wc-sent="1" placeholder="Sentence 2 using this word…" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
                 <div data-wc-err="1" class="hidden mt-0.5 text-[11px] leading-snug px-1"></div>
               </div>
               <div>
-                <input type="text" data-wc-sent="2" placeholder="Sentence 3 using this word…" class="w-full px-3 py-1.5 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
+                <input type="text" data-wc-sent="2" placeholder="Sentence 3 using this word…" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white outline-none focus:border-teal-400" />
                 <div data-wc-err="2" class="hidden mt-0.5 text-[11px] leading-snug px-1"></div>
               </div>
             </div>
@@ -614,10 +618,10 @@
             <div id="popAllMeaningsList" class="space-y-1.5"></div>
           </div>
 
-          <!-- Word Components (Prefix / Root / Infix / Suffix) & Origin Etymology -->
-          <div id="popOriginBlock" class="hidden w-full rounded-2xl p-2.5 bg-slate-950/75 border border-amber-300/25 space-y-1.5 text-start">
+          <!-- Word Components & Origin Etymology (Compact Narrow Card) -->
+          <div id="popOriginBlock" class="hidden rounded-2xl p-2.5 bg-slate-950/75 border border-amber-300/25 space-y-1.5 text-start">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Components &amp; Origin</span>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Origin</span>
               <span id="popOriginLangBadge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/15 border border-amber-300/40 text-amber-100"></span>
             </div>
             <div id="popComponentsRow" class="flex flex-wrap gap-1.5" dir="ltr"></div>
