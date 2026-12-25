@@ -27,6 +27,10 @@ export function toGoogleEnGbIpa(rawIpa) {
         .replace(/m̩/g, 'əm')
         .replace(/oʊ/g, 'əʊ')
         .replace(/əː/g, 'ɜː')
+        .replace(/ɐ/g, 'ʌ')
+        .replace(/ɘ/g, 'ə')
+        .replace(/ɝ/g, 'ɜː')
+        .replace(/ɚ/g, 'ə')
         .replace(/r/g, 'ɹ')
         .replace(/x/g, 'k');
 

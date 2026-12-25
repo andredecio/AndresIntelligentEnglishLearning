@@ -649,13 +649,12 @@ function renderPopSyllables(v) {
 
   sec.classList.remove("hidden");
 
-  // Vocal consistency rule: only use cached WaveNet syllable MP3s when ALL syllables in this word have them;
-  // otherwise use the single locked Word Panel voice with pronounceable English phonetic respelling so voices
-  // NEVER change mid-word between two syllables and IPA symbols like "trɒn" are spoken as "tron" (never "T-R-N")!
-  const allSylsHaveMp3 = tree.every((s) => Boolean(s?.audioUrl));
+  // Always prefer the true British RP IPA SSML WaveNet MP3 (`en-GB-Wavenet-A`) cached per syllable
+  // so every syllable and phoneme shares one studio-grade British voice with exact IPA accuracy;
+  // fall back to phonetic respelling only if an MP3 is temporarily unavailable offline.
   const playSyllableConsistently = (syl) => {
     const speakText = syl.spokenText || ipaToSpeakableEnglish(syl.ipa || syl.syllable || "");
-    soundEngine.playAudioOrSpeak(allSylsHaveMp3 ? (syl.audioUrl || null) : null, speakText);
+    soundEngine.playAudioOrSpeak(syl.audioUrl || null, speakText);
   };
 
   const renderPhonemesForSyllable = (syl) => {

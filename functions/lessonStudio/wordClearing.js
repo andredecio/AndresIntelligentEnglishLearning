@@ -12,6 +12,7 @@ import { regionalFunctions } from "../config.js";
 import { GEMINI_MODELS, generateStructuredJson } from "../helpers/gemini.js";
 import { sanitizeIpaNoSlashes, splitCleanIpaToSyllableIds } from "./phonologyHelper.js";
 import { getPhonemeIDsFromSyllableIPA } from "../helpers/ipaUtils.js";
+import { generateAudioAndUpload } from "../helpers/generateAudioAndUpload.js";
 import {
   getPricing,
   estimateOperationCost,
@@ -94,6 +95,7 @@ function normalizeExternalRpIpa(rawIpa) {
     .replace(/ɝ/g, "ɜː")
     .replace(/ɚ/g, "ə")
     .replace(/oʊ/g, "əʊ")
+    .replace(/ɑ(?!ː)/g, "ɒ")
     .replace(/ɛ/g, "e")
     .replace(/a(?!ɪ|ʊ|ː)/g, "æ")
     .replace(/g/g, "ɡ")
@@ -231,19 +233,55 @@ async function resolveCachedSyllableTree(d = {}, word = "") {
     const sylMap = new Map();
     if (uniqueSylIds.length) {
       const sylSnaps = await db.getAll(...uniqueSylIds.map((id) => db.collection("syllables").doc(id)));
+      const missingForSynth = [];
       sylSnaps.forEach((snap, idx) => {
         const sid = uniqueSylIds[idx];
         const sd = snap.exists ? snap.data() || {} : {};
-        const phIds = Array.isArray(sd.MODULEID_ARRAY) && sd.MODULEID_ARRAY.length
-          ? sd.MODULEID_ARRAY
-          : getPhonemeIDsFromSyllableIPA(sid);
+        const parsedPh = getPhonemeIDsFromSyllableIPA(sid);
+        const storedPh = Array.isArray(sd.MODULEID_ARRAY) ? sd.MODULEID_ARRAY.filter(Boolean) : [];
+        const phIds = parsedPh.length >= storedPh.length ? parsedPh : storedPh;
+        const audioUrl = sd.audioUrl || sd.AUDIOURL || null;
         sylMap.set(sid, {
           id: sid,
           ipa: sid,
-          audioUrl: sd.audioUrl || sd.AUDIOURL || null,
+          audioUrl,
           phonemeIds: phIds
         });
+        if (!audioUrl && sid.length <= 16 && missingForSynth.length < 8) {
+          missingForSynth.push({ sid, phIds, existed: snap.exists, existingDesc: sd.DESCRIPTION || "" });
+        }
       });
+
+      // JIT-synthesize any missing syllable ONCE via true British RP IPA SSML (en-GB-Wavenet-A)
+      // and cache permanently in Firestore `syllables/{sid}` (~$0.00006 once forever, identical voice to phonemes!).
+      if (missingForSynth.length) {
+        await Promise.all(
+          missingForSynth.map(async ({ sid, phIds, existed, existingDesc }) => {
+            try {
+              const safeHex = Buffer.from(sid, "utf8").toString("hex").slice(0, 24);
+              const newUrl = await generateAudioAndUpload(sid, sid, "", `syl_wv_${safeHex}`, "syllable_audio/");
+              if (!newUrl) return;
+              const entry = sylMap.get(sid);
+              if (entry) entry.audioUrl = newUrl;
+              const docPayload = {
+                MODULEID: sid,
+                MODULETYPE: "SYLLABLE",
+                TITLE: sid,
+                IPA: sid,
+                DESCRIPTION: existingDesc || `Audio and details for the English syllable "${sid}".`,
+                normalizedTitle: sid.toLowerCase(),
+                audioUrl: newUrl,
+                MODULEID_ARRAY: phIds,
+                updatedAt: FieldValue.serverTimestamp()
+              };
+              if (!existed) docPayload.createdAt = FieldValue.serverTimestamp();
+              await db.collection("syllables").doc(sid).set(docPayload, { merge: true }).catch(() => {});
+            } catch (err) {
+              functions.logger.warn(`JIT syllable IPA TTS failed for "${sid}":`, err?.message || err);
+            }
+          })
+        );
+      }
     }
 
     const allPhIds = [...new Set(uniqueSylIds.flatMap((id) => sylMap.get(id)?.phonemeIds || []))];
