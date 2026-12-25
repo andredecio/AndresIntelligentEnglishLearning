@@ -6,11 +6,11 @@
 import { auth, functions, signInWithGoogle, signOutCurrentUser } from "../../firebase-services.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
-import { soundEngine } from "../soundEngine.js?v=perf14";
+import { soundEngine } from "../soundEngine.js?v=perf15";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
-import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab41";
-import { createGameRenderers } from "./tabsGames.js?v=vocab40";
+import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab42";
+import { createGameRenderers } from "./tabsGames.js?v=vocab41";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide19";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
 import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc5";
@@ -558,6 +558,40 @@ function clearSylSeq() {
   popActiveSylIdx = -1;
 }
 
+function ipaToSpeakableEnglish(rawIpa) {
+  const s = String(rawIpa || "").replace(/[/[\]ˈˌ.]/g, "").trim();
+  if (!s) return "";
+  // Ordered British RP IPA -> natural English phonetic spelling so Web Speech pronounces
+  // syllables like "trɒn" as "tron" (never spelling out "T-R-N")!
+  const map = [
+    ["aɪə", "ire"], ["aʊə", "our"], ["eɪə", "ayer"],
+    ["tʃ", "ch"], ["dʒ", "j"],
+    ["ɪə", "eer"], ["eə", "air"], ["ʊə", "oor"],
+    ["eɪ", "ay"], ["aɪ", "eye"], ["ɔɪ", "oy"], ["əʊ", "oh"], ["aʊ", "ow"],
+    ["iː", "ee"], ["ɑː", "ah"], ["ɔː", "aw"], ["uː", "oo"], ["ɜː", "er"],
+    ["ʃ", "sh"], ["ʒ", "zh"], ["θ", "th"], ["ð", "th"], ["ŋ", "ng"], ["ɡ", "g"],
+    ["ɒ", "o"], ["æ", "a"], ["ʌ", "u"], ["ʊ", "oo"], ["ɪ", "i"], ["e", "e"], ["ə", "uh"], ["i", "ee"], ["j", "y"]
+  ];
+  let out = "";
+  let i = 0;
+  while (i < s.length) {
+    let hit = false;
+    for (const [ipaTok, eng] of map) {
+      if (s.startsWith(ipaTok, i)) {
+        out += eng;
+        i += ipaTok.length;
+        hit = true;
+        break;
+      }
+    }
+    if (!hit) {
+      out += s[i];
+      i += 1;
+    }
+  }
+  return out.trim() || s;
+}
+
 function renderPopSyllables(v) {
   clearSylSeq();
   const sec = document.getElementById("popSyllablesSection");
@@ -582,6 +616,15 @@ function renderPopSyllables(v) {
   }
 
   sec.classList.remove("hidden");
+
+  // Vocal consistency rule: only use cached WaveNet syllable MP3s when ALL syllables in this word have them;
+  // otherwise use the single locked Word Panel voice with pronounceable English phonetic respelling so voices
+  // NEVER change mid-word between two syllables and IPA symbols like "trɒn" are spoken as "tron" (never "T-R-N")!
+  const allSylsHaveMp3 = tree.every((s) => Boolean(s?.audioUrl));
+  const playSyllableConsistently = (syl) => {
+    const speakText = syl.spokenText || ipaToSpeakableEnglish(syl.ipa || syl.syllable || "");
+    soundEngine.playAudioOrSpeak(allSylsHaveMp3 ? (syl.audioUrl || null) : null, speakText);
+  };
 
   const renderPhonemesForSyllable = (syl) => {
     const phonemes = Array.isArray(syl?.phonemes) ? syl.phonemes : [];
@@ -635,7 +678,7 @@ function renderPopSyllables(v) {
     if (replaySylBtn) {
       replaySylBtn.onclick = () => {
         soundEngine.ensureContext();
-        soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
+        playSyllableConsistently(syl);
       };
     }
   };
@@ -656,7 +699,7 @@ function renderPopSyllables(v) {
         popActiveSylIdx = sIdx;
         renderChips();
         soundEngine.ensureContext();
-        soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
+        playSyllableConsistently(syl);
         renderPhonemesForSyllable(syl);
       };
     });
@@ -680,7 +723,7 @@ function renderPopSyllables(v) {
         renderChips();
         const syl = tree[idx];
         renderPhonemesForSyllable(syl);
-        soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
+        playSyllableConsistently(syl);
         idx++;
         popSylSeqTimer = setTimeout(step, 700);
       };
@@ -716,7 +759,7 @@ function clearPopAvatarSuggestTimer() {
   }
 }
 
-function renderWordClearingInspector(v, depth = 1) {
+function renderWordClearingInspector(v, depth = 1, { speakNow = true } = {}) {
   popVocab = v;
   const allowDrill = depth < MAX_WORD_CLEARING_DEPTH;
 
@@ -1003,7 +1046,9 @@ function renderWordClearingInspector(v, depth = 1) {
   wordPopover.classList.add("flex");
   soundEngine.ensureContext();
   soundEngine.preloadWordTree(v);
-  soundEngine.playAudioOrSpeak(v.audioUrl || null, v.word);
+  if (speakNow) {
+    soundEngine.playAudioOrSpeak(v.audioUrl || null, v.word);
+  }
 }
 
 async function openWordInspector(wordStr, { contextSentence = "", pushTrail = false, isProperName = false } = {}) {
@@ -1013,12 +1058,16 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
     showSessionToast(`Maximum word-clearing depth (${MAX_WORD_CLEARING_DEPTH}) reached. Tap Back in the breadcrumb bar to return.`);
     return;
   }
+  // Lock ONE consistent British voice for the entire Word Panel session (zero mid-word voice switching!)
+  if (!pushTrail) {
+    soundEngine.lockSpeechVoice();
+  }
 
   const fromLesson = (state.payload?.vocabulary || []).find((x) => String(x.word || "").toLowerCase() === clean);
   let resolved = fromLesson || wordClearingCache.get(clean) || null;
 
   if (!resolved) {
-    // Immediate zero-latency placeholder while checking global Firestore cache / Word-Clearing callable
+    // Immediate zero-latency placeholder + instant pronunciation (0ms wait — NEVER wait 3-4s for backend lookup!)
     resolved = {
       word: clean,
       ipa: "",
@@ -1033,7 +1082,7 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
     };
     if (!pushTrail) popTrail = [{ word: clean, data: resolved, contextSentence }];
     else popTrail.push({ word: clean, data: resolved, contextSentence });
-    renderWordClearingInspector(resolved, popTrail.length);
+    renderWordClearingInspector(resolved, popTrail.length, { speakNow: true });
 
     try {
       const res = await lookupWordClearingFn({
@@ -1047,12 +1096,16 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
       if (res?.data?.word) {
         resolved = res.data;
         wordClearingCache.set(clean, resolved);
-        popTrail[popTrail.length - 1].data = resolved;
-        renderWordClearingInspector(resolved, popTrail.length);
+        const top = popTrail[popTrail.length - 1];
+        if (top && top.word === clean && !wordPopover.classList.contains("hidden")) {
+          top.data = resolved;
+          // Hydrate UI & preload MP3 buffers silently without re-speaking 3 seconds later!
+          renderWordClearingInspector(resolved, popTrail.length, { speakNow: false });
+        }
       }
     } catch (_) {
       resolved.definition = `Tap Audio to hear "${clean}", break it into parts below, and write a sentence with it.`;
-      renderWordClearingInspector(resolved, popTrail.length);
+      renderWordClearingInspector(resolved, popTrail.length, { speakNow: false });
     }
     return;
   }
@@ -1062,7 +1115,7 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
   } else {
     popTrail.push({ word: clean, data: resolved, contextSentence });
   }
-  renderWordClearingInspector(resolved, popTrail.length);
+  renderWordClearingInspector(resolved, popTrail.length, { speakNow: true });
 
   // If a cached/lesson vocab entry has no syllableTree yet, hydrate syllables & phonemes in the background at $0.00!
   if (!Array.isArray(resolved.syllableTree) || resolved.syllableTree.length === 0) {
@@ -1089,7 +1142,7 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
         const top = popTrail[popTrail.length - 1];
         if (top && top.word === clean && !wordPopover.classList.contains("hidden")) {
           top.data = merged;
-          renderWordClearingInspector(merged, popTrail.length);
+          renderWordClearingInspector(merged, popTrail.length, { speakNow: false });
         }
       })
       .catch(() => {});
@@ -1136,6 +1189,7 @@ const closePop = () => {
   }
   clearSylSeq();
   clearPopAvatarSuggestTimer();
+  soundEngine.unlockSpeechVoice();
   popTrail = [];
   wordPopover.classList.add("hidden");
   wordPopover.classList.remove("flex");

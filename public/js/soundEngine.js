@@ -38,6 +38,7 @@ class StudioSoundEngine {
     this.accentMode = this._loadAccentMode();
     this.autoRotateFemale = true;
     this.lastRotatedUri = null;
+    this._lockedVoice = null;
     this.selectedVoice = null;
     this.onVoicesReadyCallbacks = [];
     this._initSpeech();
@@ -750,7 +751,24 @@ class StudioSoundEngine {
     }
   }
 
+  lockSpeechVoice() {
+    if (this._lockedVoice) return this._lockedVoice;
+    const pool = this._getActiveAutoPool();
+    const preferred =
+      pool.find((v) => /google uk english female|libby|sonia/i.test(v.name || "")) ||
+      pool[0] ||
+      this.selectedVoice ||
+      null;
+    this._lockedVoice = preferred;
+    return preferred;
+  }
+
+  unlockSpeechVoice() {
+    this._lockedVoice = null;
+  }
+
   _pickSpeechVoice() {
+    if (this._lockedVoice) return this._lockedVoice;
     const pool = this._getActiveAutoPool();
     if (this.autoRotateFemale && pool.length) {
       const candidates = pool.length > 1
@@ -775,7 +793,9 @@ class StudioSoundEngine {
     if (this._inflightFetch.has(url)) return this._inflightFetch.get(url);
 
     const fetchUrl = url.includes("storage.googleapis.com") && !url.includes("?") ? `${url}?cb=1` : url;
-    const p = fetch(fetchUrl, { mode: "cors", credentials: "omit" })
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId = ctrl ? setTimeout(() => ctrl.abort(), 1400) : null;
+    const p = fetch(fetchUrl, { mode: "cors", credentials: "omit", ...(ctrl ? { signal: ctrl.signal } : {}) })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.arrayBuffer();
@@ -791,6 +811,7 @@ class StudioSoundEngine {
       })
       .catch(() => null)
       .finally(() => {
+        if (timeoutId) clearTimeout(timeoutId);
         this._inflightFetch.delete(url);
       });
 
