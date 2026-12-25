@@ -10,7 +10,8 @@ import { getFirestore, FieldValue } from "firebase-admin/firestore";
 import * as functions from "firebase-functions/v1";
 import { regionalFunctions } from "../config.js";
 import { GEMINI_MODELS, generateStructuredJson } from "../helpers/gemini.js";
-import { sanitizeIpaNoSlashes, splitIpaIntoSyllables, parseIpaIntoPhonemeIds } from "./phonologyHelper.js";
+import { sanitizeIpaNoSlashes, splitCleanIpaToSyllableIds } from "./phonologyHelper.js";
+import { getPhonemeIDsFromSyllableIPA } from "../helpers/ipaUtils.js";
 import {
   getPricing,
   estimateOperationCost,
@@ -73,7 +74,7 @@ async function resolveCachedSyllableTree(d = {}, word = "") {
     let sylIds = Array.isArray(d.MODULEID_ARRAY) && d.MODULEID_ARRAY.length
       ? d.MODULEID_ARRAY.map((x) => sanitizeIpaNoSlashes(x)).filter(Boolean)
       : rawIpa
-        ? splitIpaIntoSyllables(rawIpa)
+        ? splitCleanIpaToSyllableIds(rawIpa)
         : [];
     if (!sylIds.length && d.syllables) {
       sylIds = String(d.syllables).split(/[·.\-\s]+/).map((x) => x.trim()).filter(Boolean);
@@ -89,7 +90,7 @@ async function resolveCachedSyllableTree(d = {}, word = "") {
         const sd = snap.exists ? snap.data() || {} : {};
         const phIds = Array.isArray(sd.MODULEID_ARRAY) && sd.MODULEID_ARRAY.length
           ? sd.MODULEID_ARRAY
-          : parseIpaIntoPhonemeIds(sid);
+          : getPhonemeIDsFromSyllableIPA(sid);
         sylMap.set(sid, {
           id: sid,
           ipa: sid,
