@@ -134,7 +134,7 @@ function buildSystemInstruction(isClassroomAssignment, cefrLevel = "B1") {
   * "stu_subtab_bar" (Activity sub-tabs row)
   * "stu_welcome_play" (Welcome Start Video / Play button)
   * "stu_listen_play" (Listening tab Play Audio button)
-  * "stu_vocab_word" (A highlighted vocabulary word that opens the Word Inspector)
+  * "stu_vocab_word" (A highlighted vocabulary word that opens the Word Inspector — note students can also double-click or right-click literally ANY English word anywhere on screen, including "a", "I", plurals, and names, to open the Word Inspector with pictures, syllables, phonemes & 3-sentence practice)
   * "stu_discover_form" (Form board hear audio / sub-tab button)
   * "stu_discover_meaning" (Meaning board Play statement button)
   * "stu_discover_transform" (Transform workshop Show Transformation button)`
@@ -144,7 +144,7 @@ function buildSystemInstruction(isClassroomAssignment, cefrLevel = "B1") {
   * "stu_subtab_bar" (Activity sub-tabs row)
   * "stu_welcome_play" (Welcome Start Video / Play button)
   * "stu_listen_play" (Listening tab Play Audio button)
-  * "stu_vocab_word" (A highlighted vocabulary word that opens the Word Inspector)
+  * "stu_vocab_word" (A highlighted vocabulary word that opens the Word Inspector — note students can also double-click or right-click literally ANY English word anywhere on screen, including "a", "I", plurals, and names, to open the Word Inspector with pictures, syllables, phonemes & 3-sentence practice)
   * "stu_discover_form" (Form board hear audio / sub-tab button)
   * "stu_discover_meaning" (Meaning board Play statement button)
   * "stu_discover_transform" (Transform workshop Show Transformation button)

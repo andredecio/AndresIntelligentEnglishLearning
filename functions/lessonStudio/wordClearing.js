@@ -10,7 +10,7 @@ import { getFirestore, FieldValue } from "firebase-admin/firestore";
 import * as functions from "firebase-functions/v1";
 import { regionalFunctions } from "../config.js";
 import { GEMINI_MODELS, generateStructuredJson } from "../helpers/gemini.js";
-import { sanitizeIpaNoSlashes } from "./phonologyHelper.js";
+import { sanitizeIpaNoSlashes, splitIpaIntoSyllables, parseIpaIntoPhonemeIds } from "./phonologyHelper.js";
 import {
   getPricing,
   estimateOperationCost,
@@ -67,7 +67,73 @@ export function deriveHeuristicComponents(word) {
   return { prefix, root: rem || clean, infix: null, suffix };
 }
 
-function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache") {
+async function resolveCachedSyllableTree(d = {}, word = "") {
+  try {
+    const rawIpa = sanitizeIpaNoSlashes(d.ipa || d.IPA || d.phonetic || "");
+    let sylIds = Array.isArray(d.MODULEID_ARRAY) && d.MODULEID_ARRAY.length
+      ? d.MODULEID_ARRAY.map((x) => sanitizeIpaNoSlashes(x)).filter(Boolean)
+      : rawIpa
+        ? splitIpaIntoSyllables(rawIpa)
+        : [];
+    if (!sylIds.length && d.syllables) {
+      sylIds = String(d.syllables).split(/[·.\-\s]+/).map((x) => x.trim()).filter(Boolean);
+    }
+    if (!sylIds.length && word) sylIds = [word];
+    const uniqueSylIds = [...new Set(sylIds)];
+
+    const sylMap = new Map();
+    if (uniqueSylIds.length) {
+      const sylSnaps = await db.getAll(...uniqueSylIds.map((id) => db.collection("syllables").doc(id)));
+      sylSnaps.forEach((snap, idx) => {
+        const sid = uniqueSylIds[idx];
+        const sd = snap.exists ? snap.data() || {} : {};
+        const phIds = Array.isArray(sd.MODULEID_ARRAY) && sd.MODULEID_ARRAY.length
+          ? sd.MODULEID_ARRAY
+          : parseIpaIntoPhonemeIds(sid);
+        sylMap.set(sid, {
+          id: sid,
+          ipa: sid,
+          audioUrl: sd.audioUrl || sd.AUDIOURL || null,
+          phonemeIds: phIds
+        });
+      });
+    }
+
+    const allPhIds = [...new Set(uniqueSylIds.flatMap((id) => sylMap.get(id)?.phonemeIds || []))];
+    const phMap = new Map();
+    if (allPhIds.length) {
+      const phSnaps = await db.getAll(...allPhIds.map((id) => db.collection("phonemes").doc(id)));
+      phSnaps.forEach((snap, idx) => {
+        const pid = allPhIds[idx];
+        const pd = snap.exists ? snap.data() || {} : {};
+        phMap.set(pid, {
+          id: pid,
+          symbol: pd.IPA_SYMBOL || pid,
+          title: pd.TITLE || pid,
+          category: pd.THEME || "",
+          description: pd.DESCRIPTION || "",
+          audioUrl: pd.audioUrl || null
+        });
+      });
+    }
+
+    return sylIds.map((sid) => {
+      const s = sylMap.get(sid) || { id: sid, ipa: sid, audioUrl: null, phonemeIds: [] };
+      const phIds = s.phonemeIds || [];
+      return {
+        id: sid,
+        ipa: sid,
+        audioUrl: s.audioUrl || null,
+        phonemeIds: phIds,
+        phonemes: phIds.map((pid) => phMap.get(pid) || { id: pid, symbol: pid, title: pid, category: "", description: "", audioUrl: null })
+      };
+    });
+  } catch (_) {
+    return [];
+  }
+}
+
+function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache", syllableTree = []) {
   const def = d.definition || d.DEFINITION || `Meaning of "${word}"`;
   const sentence = d.exampleSentence || d.sentence || `Look closely at how "${word}" is used here.`;
   const allMeanings = Array.isArray(d.allMeanings) && d.allMeanings.length
@@ -79,6 +145,7 @@ function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache") {
     ipa: sanitizeIpaNoSlashes(d.ipa || d.IPA || d.phonetic || word),
     pos: d.pos || d.WORD_TYPE || allMeanings[0]?.pos || "word",
     syllables: d.syllables || word,
+    syllableTree: Array.isArray(syllableTree) ? syllableTree : [],
     definition: def,
     sentence,
     tip: d.tip || "",
@@ -94,20 +161,75 @@ function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache") {
   };
 }
 
+const BUILTIN_TINY_WORDS = {
+  a: {
+    ipa: "ə",
+    pos: "article",
+    syllables: "a",
+    definition: "Used before a singular noun to mean 'one' (for example: a book, a student).",
+    exampleSentence: "I am _____ student.",
+    originLanguage: "Old English",
+    etymologyNote: "Shortened form of Old English 'ān' (meaning 'one').",
+    allMeanings: [
+      { pos: "article", definition: "One single thing or person (used before consonant sounds).", example: "She is a teacher.", isPrimary: true },
+      { pos: "article", definition: "Each or every (in rates like 'twice a day').", example: "We meet once a week.", isPrimary: false }
+    ]
+  },
+  i: {
+    ipa: "aɪ",
+    pos: "pronoun",
+    syllables: "I",
+    definition: "The word you use to talk about yourself as the subject of a sentence.",
+    exampleSentence: "_____ am happy to meet you.",
+    originLanguage: "Old English",
+    etymologyNote: "From Old English 'ic', always written with a capital letter 'I'.",
+    allMeanings: [
+      { pos: "pronoun", definition: "Used by a speaker or writer to refer to themselves.", example: "I live in London.", isPrimary: true }
+    ]
+  }
+};
+
+function candidateStemLookups(word) {
+  const cands = [word];
+  if (word.length > 3 && word.endsWith("ies")) cands.push(`${word.slice(0, -3)}y`);
+  if (word.length > 3 && word.endsWith("es")) cands.push(word.slice(0, -2));
+  if (word.length > 2 && word.endsWith("s") && !word.endsWith("ss")) cands.push(word.slice(0, -1));
+  if (word.length > 4 && word.endsWith("ing")) {
+    cands.push(word.slice(0, -3));
+    cands.push(`${word.slice(0, -3)}e`);
+  }
+  if (word.length > 3 && word.endsWith("ed")) {
+    cands.push(word.slice(0, -2));
+    cands.push(word.slice(0, -1));
+  }
+  return [...new Set(cands)];
+}
+
 export const lookupWordClearing = regionalFunctions.https.onCall(async (data, context) => {
-  const word = normalizeWordClearingToken(data?.word);
+  const rawToken = String(data?.word || "").trim();
+  const word = normalizeWordClearingToken(rawToken);
   const depth = clampClearingDepth(data?.depth);
   const lessonId = String(data?.lessonId || "").trim();
   const cefrLevel = String(data?.cefrLevel || "B1").toUpperCase();
   const contextSentence = String(data?.contextSentence || "").trim().slice(0, 260);
+  const looksProperName = Boolean(data?.isProperName);
 
   if (!word || word.length < 1) {
     throw new functions.https.HttpsError("invalid-argument", "A valid English word is required.");
   }
 
-  // 1. Always check global `vocabulary` collection first ($0.00 AI cost!)
-  const vocabRef = db.collection("vocabulary").doc(word);
-  const vocabSnap = await vocabRef.get();
+  // 1. Always check global `vocabulary` collection first ($0.00 AI cost!), including plural/inflection stems
+  let vocabRef = db.collection("vocabulary").doc(word);
+  let vocabSnap = await vocabRef.get();
+  if (!vocabSnap.exists) {
+    for (const stem of candidateStemLookups(word).slice(1)) {
+      const stemSnap = await db.collection("vocabulary").doc(stem).get();
+      if (stemSnap.exists) {
+        vocabSnap = stemSnap;
+        break;
+      }
+    }
+  }
   if (vocabSnap.exists) {
     const existing = vocabSnap.data() || {};
     const hasRich = Boolean(
@@ -118,12 +240,43 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
       existing.components
     );
     if (hasRich) {
+      const sylTree = await resolveCachedSyllableTree(existing, word);
       return {
-        ...formatStoredWordClearing(word, existing, "global_vocabulary_cache"),
+        ...formatStoredWordClearing(word, existing, "global_vocabulary_cache", sylTree),
         depth,
         aiUsed: false
       };
     }
+  }
+
+  // 1b. Built-in $0.00 definitions for essential 1-letter words ('a', 'I') and proper names (e.g. 'Anna')
+  if (!vocabSnap.exists && BUILTIN_TINY_WORDS[word]) {
+    const bw = BUILTIN_TINY_WORDS[word];
+    const sylTree = await resolveCachedSyllableTree(bw, word);
+    return {
+      ...formatStoredWordClearing(word === "i" ? "I" : word, bw, "builtin_foundation", sylTree),
+      depth,
+      aiUsed: false
+    };
+  }
+  if (!vocabSnap.exists && looksProperName) {
+    const titled = rawToken.replace(/[^a-zA-Z-]/g, "") || word;
+    return {
+      ...formatStoredWordClearing(
+        titled,
+        {
+          pos: "proper noun",
+          definition: `"${titled}" is a proper name (a specific person, place, or brand) rather than a general dictionary word.`,
+          exampleSentence: `Hello, my name is ${titled}.`,
+          originLanguage: "Proper Name",
+          etymologyNote: "Proper nouns always begin with a capital letter in English."
+        },
+        "proper_noun_fastpath",
+        []
+      ),
+      depth,
+      aiUsed: false
+    };
   }
 
   // 2. Check whether Opt-In Paid AI Word-Clearing is active for this lesson & signed-in user
@@ -148,8 +301,9 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
 
   if (!canUsePaidAi) {
     const existing = vocabSnap.exists ? vocabSnap.data() || {} : {};
+    const sylTree = vocabSnap.exists ? await resolveCachedSyllableTree(existing, word) : [];
     return {
-      ...formatStoredWordClearing(word, existing, vocabSnap.exists ? "global_vocabulary_partial" : "free_cdn_fallback"),
+      ...formatStoredWordClearing(word, existing, vocabSnap.exists ? "global_vocabulary_partial" : "free_cdn_fallback", sylTree),
       depth,
       aiUsed: false
     };

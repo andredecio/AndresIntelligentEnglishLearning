@@ -72,8 +72,8 @@ const STUDENT_FAQ = {
   faq_word_inspector: {
     clipId: "faq_word_inspector",
     target: "stu_vocab_word",
-    q: "How do I hear words & sounds?",
-    a: "Tap any highlighted vocabulary word anywhere in the lesson to open the Word Inspector. You can hear the full word at normal or slow speed, tap each syllable, and even hear individual sounds."
+    q: "How do I hear & clear any word?",
+    a: "Tap any highlighted vocabulary word — or double-click (or right-click) literally any English word anywhere on the screen — to open the Word Inspector with plain meanings, British audio, syllables, sounds, and optional 3-sentence practice."
   },
   faq_classroom_submit: {
     clipId: "faq_classroom_submit",
@@ -780,17 +780,22 @@ class StudentGuideMedallion {
       const runSpeak = () => {
         if (nudgeSeq !== this.audioPlaySeq || !this.isOpen || !this.voiceOn) return;
         this._setVisualState("speaking");
-        if (!detail?.alreadySpoken && typeof soundEngine?.speak === "function") {
-          try {
-            soundEngine.speak(text, {
-              stopExternal: false,
-              onEnd: () => {
-                if (this.isOpen && !this.isAudioPlaying && !this.busy && !this.listening) {
-                  this._setVisualState("idle");
+        if (!detail?.alreadySpoken) {
+          const lang = this._langMode();
+          if (lang && lang !== "en") {
+            this._speakNativeFallback(text, "nudge");
+          } else if (typeof soundEngine?.speak === "function") {
+            try {
+              soundEngine.speak(text, {
+                stopExternal: false,
+                onEnd: () => {
+                  if (this.isOpen && !this.isAudioPlaying && !this.busy && !this.listening) {
+                    this._setVisualState("idle");
+                  }
                 }
-              }
-            });
-          } catch (_) {}
+              });
+            } catch (_) {}
+          }
         }
         clearTimeout(this._nudgeIdleTimer);
         this._nudgeIdleTimer = setTimeout(() => {

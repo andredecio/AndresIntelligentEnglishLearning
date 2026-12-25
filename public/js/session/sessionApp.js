@@ -11,9 +11,9 @@ import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
 import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab39";
 import { createGameRenderers } from "./tabsGames.js?v=vocab39";
-import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide18";
+import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide19";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
-import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc4";
+import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc5";
 import { normalizeLangCode, guideLocaleForLang, localeForLang, detectAutoLang, populateLangSelect, loadLangPack } from "../langRegistry.js?v=lang12";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
 
@@ -402,7 +402,16 @@ function finishExerciseWithReplay(onReplay = null) {
     clearTimeout(state.postCompleteTimer);
     state.postCompleteTimer = null;
   }
-  celebrateActivityComplete();
+  if (state.boomDelayTimer) {
+    clearTimeout(state.boomDelayTimer);
+    state.boomDelayTimer = null;
+  }
+  // Let the student clearly see the completed final answer for ~1.35s BEFORE firing the Colour Boom!
+  state.boomDelayTimer = setTimeout(() => {
+    state.boomDelayTimer = null;
+    if (state.tabRenderToken !== token) return;
+    celebrateActivityComplete();
+  }, 1350);
   state.postCompleteTimer = setTimeout(() => {
     state.postCompleteTimer = null;
     if (state.tabRenderToken !== token) return;
@@ -430,7 +439,7 @@ function finishExerciseWithReplay(onReplay = null) {
         }
       };
     }
-  }, 2450);
+  }, 3850);
 }
 
 function computeLiveScorePct() {
@@ -990,7 +999,7 @@ function renderWordClearingInspector(v, depth = 1) {
   soundEngine.playAudioOrSpeak(v.audioUrl || null, v.word);
 }
 
-async function openWordInspector(wordStr, { contextSentence = "", pushTrail = false } = {}) {
+async function openWordInspector(wordStr, { contextSentence = "", pushTrail = false, isProperName = false } = {}) {
   const clean = normalizeClearWord(wordStr);
   if (!clean) return;
   if (pushTrail && popTrail.length >= MAX_WORD_CLEARING_DEPTH) {
@@ -1025,7 +1034,8 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
         depth: popTrail.length,
         lessonId: state.lessonId && !String(state.lessonId).startsWith("starter_") ? state.lessonId : null,
         cefrLevel: state.payload?.CEFR_LEVEL || "B1",
-        contextSentence
+        contextSentence,
+        isProperName: Boolean(isProperName)
       });
       if (res?.data?.word) {
         resolved = res.data;
@@ -1053,11 +1063,31 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
     if (wordPopover.classList.contains("hidden")) return;
     const anyTyped = [...document.querySelectorAll("[data-wc-sent]")].some((el) => el.value.trim().length > 0);
     if (anyTyped) return;
-    const suggestMsg = `Would you like to practice "${targetWord}" by writing 3 sentences below? Or simply close this window whenever you're ready.`;
+    const activeLang = (() => {
+      try {
+        return (localStorage.getItem("aiLearning_studentLang") || localStorage.getItem("aiLearning_uiLang") || "en").toLowerCase().split("-")[0];
+      } catch (_) {
+        return "en";
+      }
+    })();
+    const localizedSuggest = {
+      en: `Would you like to practice "${targetWord}" by writing 3 sentences below? Or simply close this window whenever you're ready.`,
+      th: `อยากลองฝึกใช้คำว่า "${targetWord}" โดยเขียน 3 ประโยคด้านล่างไหมคะ? หรือจะปิดหน้าต่างนี้เมื่อพร้อมก็ได้เลยค่ะ`,
+      zh: `想在下面用“${targetWord}”写3个句子练习一下吗？或者准备好后随时关闭此窗口。`,
+      ar: `هل تود التدرب على كلمة "${targetWord}" بكتابة 3 جمل أدناه؟ أو يمكنك إغلاق هذه النافذة متى شئت.`,
+      es: `¿Quieres practicar "${targetWord}" escribiendo 3 frases abajo? O cierra esta ventana cuando estés listo.`,
+      pt: `Gostaria de praticar "${targetWord}" escrevendo 3 frases abaixo? Ou feche esta janela quando estiver pronto.`,
+      uk: `Хочете потренувати слово "${targetWord}", написавши 3 речення нижче? Або просто закрийте це вікно, коли будете готові.`,
+      ru: `Хотите потренировать слово "${targetWord}", написав 3 предложения ниже? Или просто закройте это окно, когда будете готовы.`,
+      id: `Ingin berlatih kata "${targetWord}" dengan menulis 3 kalimat di bawah ini? Atau tutup jendela ini kapan saja.`,
+      vi: `Bạn có muốn luyện từ "${targetWord}" bằng cách viết 3 câu bên dưới không? Hoặc đóng cửa sổ này bất cứ khi nào bạn sẵn sàng.`,
+      ja: `下の欄に「${targetWord}」を使って3つ文を書いて練習してみませんか？準備ができたらこのウィンドウを閉じてください。`,
+      ko: `아래에 "${targetWord}" 단어로 3문장을 써서 연습해 볼까요? 준비되면 언제든 이 창을 닫으세요.`
+    };
+    const suggestMsg = localizedSuggest[activeLang] || localizedSuggest.en;
     soundEngine.ensureContext();
-    soundEngine.speak(suggestMsg);
     window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", {
-      detail: { text: suggestMsg, target: "stu_wc_sentences", alreadySpoken: true }
+      detail: { text: suggestMsg, target: "stu_wc_sentences", alreadySpoken: false }
     }));
   }, 1150);
 }
@@ -1100,8 +1130,11 @@ document.addEventListener("click", (e) => {
 const stageContainerEl = document.getElementById("tabStage");
 if (stageContainerEl) {
   const extractWordFromPoint = (ev) => {
+    const isAllowed = (w) => w && (w.length >= 2 || /^[aAiI]$/.test(w));
     const sel = window.getSelection?.()?.toString?.().trim();
-    if (sel && /^[a-zA-Z-]{2,36}$/.test(sel)) return sel;
+    if (sel && /^[a-zA-Z-]{1,36}$/.test(sel) && isAllowed(sel)) {
+      return { token: sel, isProperName: /^[A-Z][a-z]+$/.test(sel) };
+    }
     if (document.caretRangeFromPoint) {
       const range = document.caretRangeFromPoint(ev.clientX, ev.clientY);
       const node = range?.startContainer;
@@ -1112,22 +1145,36 @@ if (stageContainerEl) {
         while (start > 0 && /[a-zA-Z-]/.test(txt[start - 1])) start--;
         while (end < txt.length && /[a-zA-Z-]/.test(txt[end])) end++;
         const tok = txt.slice(start, end).trim();
-        if (tok.length >= 2) return tok;
+        if (isAllowed(tok)) {
+          const before = txt.slice(0, start).trimEnd();
+          const midSentenceCap = /^[A-Z][a-z]+$/.test(tok) && before.length > 0 && !/[.!?:"'(]$/.test(before);
+          return { token: tok, isProperName: midSentenceCap };
+        }
       }
     }
-    return "";
+    return null;
   };
   stageContainerEl.addEventListener("dblclick", (e) => {
     if (e.target.closest("button, input, textarea, select, a, [data-vocab]")) return;
-    const tok = extractWordFromPoint(e);
-    if (tok) openWordInspector(tok, { contextSentence: e.target.textContent?.slice(0, 220) || "", pushTrail: false });
+    const hit = extractWordFromPoint(e);
+    if (hit?.token) {
+      openWordInspector(hit.token, {
+        contextSentence: e.target.textContent?.slice(0, 220) || "",
+        pushTrail: false,
+        isProperName: hit.isProperName
+      });
+    }
   });
   stageContainerEl.addEventListener("contextmenu", (e) => {
     if (e.target.closest("button, input, textarea, select, a, [data-vocab]")) return;
-    const tok = extractWordFromPoint(e);
-    if (tok) {
+    const hit = extractWordFromPoint(e);
+    if (hit?.token) {
       e.preventDefault();
-      openWordInspector(tok, { contextSentence: e.target.textContent?.slice(0, 220) || "", pushTrail: false });
+      openWordInspector(hit.token, {
+        contextSentence: e.target.textContent?.slice(0, 220) || "",
+        pushTrail: false,
+        isProperName: hit.isProperName
+      });
     }
   });
 }
