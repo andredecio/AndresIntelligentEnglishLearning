@@ -9,7 +9,7 @@ import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebas
 import { soundEngine } from "../soundEngine.js?v=perf13";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
-import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab39";
+import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab40";
 import { createGameRenderers } from "./tabsGames.js?v=vocab39";
 import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide19";
 import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
@@ -1056,6 +1056,37 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
     popTrail.push({ word: clean, data: resolved, contextSentence });
   }
   renderWordClearingInspector(resolved, popTrail.length);
+
+  // If a cached/lesson vocab entry has no syllableTree yet, hydrate syllables & phonemes in the background at $0.00!
+  if (!Array.isArray(resolved.syllableTree) || resolved.syllableTree.length === 0) {
+    lookupWordClearingFn({
+      word: clean,
+      depth: popTrail.length,
+      lessonId: state.lessonId && !String(state.lessonId).startsWith("starter_") ? state.lessonId : null,
+      cefrLevel: state.payload?.CEFR_LEVEL || "B1",
+      contextSentence,
+      isProperName: Boolean(isProperName)
+    })
+      .then((res) => {
+        const d = res?.data;
+        if (!d || !Array.isArray(d.syllableTree) || !d.syllableTree.length) return;
+        const merged = {
+          ...resolved,
+          ipa: resolved.ipa || d.ipa,
+          syllables: resolved.syllables || d.syllables,
+          syllableTree: d.syllableTree,
+          imageUrl: resolved.imageUrl || d.imageUrl || null,
+          audioUrl: resolved.audioUrl || d.audioUrl || null
+        };
+        wordClearingCache.set(clean, merged);
+        const top = popTrail[popTrail.length - 1];
+        if (top && top.word === clean && !wordPopover.classList.contains("hidden")) {
+          top.data = merged;
+          renderWordClearingInspector(merged, popTrail.length);
+        }
+      })
+      .catch(() => {});
+  }
   // Summon Living Avatar (invoked or not!) right after the word's pronunciation finishes to suggest the 3-sentence task
   clearPopAvatarSuggestTimer();
   const targetWord = resolved.word;

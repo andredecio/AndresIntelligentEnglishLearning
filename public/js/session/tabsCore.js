@@ -354,6 +354,21 @@ export function createCoreRenderers(ctx) {
         if (evocVid) { try { evocVid.pause(); } catch (_) {} }
       };
 
+      let nextBoomTimer = null;
+      const triggerNextPillColourBoom = () => {
+        const wrap = document.getElementById("nextTabBtnWrap");
+        if (!wrap || disposed) return;
+        wrap.classList.remove("boom-active");
+        void wrap.offsetWidth; // Force reflow so re-triggers always fire cleanly
+        wrap.classList.add("boom-active");
+        try { window.triggerBrandEyeBlink?.({ count: 1 }); } catch (_) {}
+        if (nextBoomTimer) clearTimeout(nextBoomTimer);
+        nextBoomTimer = setTimeout(() => {
+          wrap.classList.remove("boom-active");
+          nextBoomTimer = null;
+        }, 2650);
+      };
+
       const togglePlay = () => {
         soundEngine.ensureContext();
         const ov = document.getElementById("evocPlayBtn");
@@ -389,6 +404,7 @@ export function createCoreRenderers(ctx) {
             if (f) f.style.width = "100%";
             if (ov) { ov.style.opacity = "1"; ov.style.pointerEvents = "auto"; }
             if (tb) tb.textContent = "↺ Replay";
+            triggerNextPillColourBoom();
           }
         });
       };
@@ -406,6 +422,11 @@ export function createCoreRenderers(ctx) {
           try { evocVid.load(); } catch (_) {}
         }
         Object.values(blobUrls).forEach((u) => { try { URL.revokeObjectURL(u); } catch (_) {} });
+        if (nextBoomTimer) {
+          clearTimeout(nextBoomTimer);
+          nextBoomTimer = null;
+        }
+        document.getElementById("nextTabBtnWrap")?.classList.remove("boom-active");
         if (rafId) cancelAnimationFrame(rafId);
         window.removeEventListener("resize", syncBokehSize);
       });

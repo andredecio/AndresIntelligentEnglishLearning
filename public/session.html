@@ -282,6 +282,76 @@
       text-align: center;
       white-space: nowrap;
     }
+    /* One-shot composite-only 4-colour AI Learning Colour Boom nudge for Next pill (e.g. after Page 1 welcome) */
+    .next-boom-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .next-boom-wrap #nextTabBtn {
+      position: relative;
+      z-index: 2;
+    }
+    .next-boom-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      background: conic-gradient(from 0deg, #38bdf8, #2dd4bf, #fb923c, #facc15, #38bdf8);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      padding: 3px;
+      will-change: transform, opacity;
+    }
+    .next-boom-halo {
+      position: absolute;
+      inset: -14px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.62) 0%, rgba(45, 212, 191, 0.44) 38%, rgba(251, 146, 60, 0.28) 68%, rgba(250, 204, 21, 0) 100%);
+      will-change: transform, opacity;
+    }
+    .next-boom-wrap.boom-active .next-boom-ring {
+      animation: nextPillRingBoom 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .next-boom-wrap.boom-active .next-boom-halo {
+      animation: nextPillHaloBoom 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .next-boom-wrap.boom-active #nextTabBtn {
+      animation: nextPillPop 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes nextPillRingBoom {
+      0% { opacity: 0; transform: scale(0.86); }
+      18% { opacity: 1; transform: scale(1.08); }
+      65% { opacity: 0.78; transform: scale(1.28); }
+      100% { opacity: 0; transform: scale(1.48); }
+    }
+    @keyframes nextPillHaloBoom {
+      0% { opacity: 0; transform: scale(0.78); }
+      22% { opacity: 0.96; transform: scale(1.18); }
+      100% { opacity: 0; transform: scale(1.62); }
+    }
+    @keyframes nextPillPop {
+      0% { transform: scale(1); }
+      28% { transform: scale(1.10); }
+      60% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .next-boom-wrap.boom-active .next-boom-ring,
+      .next-boom-wrap.boom-active .next-boom-halo,
+      .next-boom-wrap.boom-active #nextTabBtn {
+        animation: none !important;
+      }
+    }
     /* Mobile & Short-Landscape Responsive Ergonomics (Phones 390x844 & 844x390) */
     @media (max-width: 1023px), (max-height: 540px) {
       .session-footer-bar {
@@ -401,7 +471,11 @@
         <div id="footerTabTitle" class="text-[11px] font-semibold text-slate-100 truncate"></div>
         <div id="footerTabSpec" class="hidden"></div>
       </div>
-      <button id="nextTabBtn" type="button" class="luminous-btn px-2.5 py-1 rounded-full text-xs">Next →</button>
+      <span id="nextTabBtnWrap" class="next-boom-wrap">
+        <span class="next-boom-halo" aria-hidden="true"></span>
+        <span class="next-boom-ring" aria-hidden="true"></span>
+        <button id="nextTabBtn" type="button" class="luminous-btn px-2.5 py-1 rounded-full text-xs">Next →</button>
+      </span>
     </footer>
   </div>
 
@@ -534,6 +608,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/session/sessionApp.js?v=vocab77"></script>
+  <script type="module" src="/js/session/sessionApp.js?v=vocab78"></script>
 </body>
 </html>

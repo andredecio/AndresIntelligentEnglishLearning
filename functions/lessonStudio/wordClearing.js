@@ -68,18 +68,68 @@ export function deriveHeuristicComponents(word) {
   return { prefix, root: rem || clean, infix: null, suffix };
 }
 
+function estimateFallbackRpIpa(word) {
+  const w = String(word || "").toLowerCase().replace(/[^a-z]/g, "");
+  if (!w) return "";
+  // Deterministic $0.00 British RP grapheme-to-IPA approximation so even uncached English words
+  // always resolve interactive Syllables & real Firestore Phoneme cards with British RP audio.
+  const digraphs = [
+    ["tion", "ʃən"], ["sion", "ʒən"], ["igh", "aɪ"], ["eigh", "eɪ"], ["ough", "ɔː"],
+    ["tch", "tʃ"], ["dge", "dʒ"], ["ch", "tʃ"], ["sh", "ʃ"], ["th", "θ"], ["ph", "f"],
+    ["wh", "w"], ["ng", "ŋ"], ["ck", "k"], ["qu", "kw"], ["kn", "n"], ["wr", "r"],
+    ["ee", "iː"], ["ea", "iː"], ["oo", "uː"], ["ai", "eɪ"], ["ay", "eɪ"], ["oi", "ɔɪ"],
+    ["oy", "ɔɪ"], ["ou", "aʊ"], ["ow", "aʊ"], ["au", "ɔː"], ["aw", "ɔː"], ["ar", "ɑː"],
+    ["er", "ə"], ["ir", "ɜː"], ["ur", "ɜː"], ["or", "ɔː"], ["oa", "əʊ"], ["ie", "iː"]
+  ];
+  const singles = {
+    a: "æ", b: "b", c: "k", d: "d", e: "e", f: "f", g: "ɡ", h: "h", i: "ɪ", j: "dʒ",
+    k: "k", l: "l", m: "m", n: "n", o: "ɒ", p: "p", q: "k", r: "r", s: "s", t: "t",
+    u: "ʌ", v: "v", w: "w", x: "ks", y: "j", z: "z"
+  };
+  let out = "";
+  let i = 0;
+  const trimmed = w.length > 3 && w.endsWith("e") && !/[aeiou]e$/.test(w) ? w.slice(0, -1) : w;
+  while (i < trimmed.length) {
+    let matched = false;
+    for (const [pat, ipa] of digraphs) {
+      if (trimmed.startsWith(pat, i)) {
+        out += ipa;
+        i += pat.length;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) {
+      const ch = trimmed[i];
+      if (i > 0 && ch === trimmed[i - 1]) {
+        i += 1;
+        continue;
+      }
+      out += singles[ch] || "";
+      i += 1;
+    }
+  }
+  return out;
+}
+
 async function resolveCachedSyllableTree(d = {}, word = "") {
   try {
-    const rawIpa = sanitizeIpaNoSlashes(d.ipa || d.IPA || d.phonetic || "");
+    let rawIpa = sanitizeIpaNoSlashes(d.ipa || d.IPA || d.phonetic || "");
+    if (!rawIpa && word) {
+      rawIpa = estimateFallbackRpIpa(word);
+    }
     let sylIds = Array.isArray(d.MODULEID_ARRAY) && d.MODULEID_ARRAY.length
       ? d.MODULEID_ARRAY.map((x) => sanitizeIpaNoSlashes(x)).filter(Boolean)
       : rawIpa
         ? splitCleanIpaToSyllableIds(rawIpa)
         : [];
     if (!sylIds.length && d.syllables) {
-      sylIds = String(d.syllables).split(/[·.\-\s]+/).map((x) => x.trim()).filter(Boolean);
+      sylIds = String(d.syllables).split(/[·.\-\s]+/).map((x) => sanitizeIpaNoSlashes(x)).filter(Boolean);
     }
-    if (!sylIds.length && word) sylIds = [word];
+    if (!sylIds.length && word) {
+      const fallbackIpa = estimateFallbackRpIpa(word);
+      sylIds = fallbackIpa ? [fallbackIpa] : [word];
+    }
     const uniqueSylIds = [...new Set(sylIds)];
 
     const sylMap = new Map();
@@ -162,32 +212,91 @@ function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache", syl
   };
 }
 
-const BUILTIN_TINY_WORDS = {
-  a: {
-    ipa: "ə",
-    pos: "article",
-    syllables: "a",
-    definition: "Used before a singular noun to mean 'one' (for example: a book, a student).",
-    exampleSentence: "I am _____ student.",
-    originLanguage: "Old English",
-    etymologyNote: "Shortened form of Old English 'ān' (meaning 'one').",
-    allMeanings: [
-      { pos: "article", definition: "One single thing or person (used before consonant sounds).", example: "She is a teacher.", isPrimary: true },
-      { pos: "article", definition: "Each or every (in rates like 'twice a day').", example: "We meet once a week.", isPrimary: false }
-    ]
-  },
-  i: {
-    ipa: "aɪ",
-    pos: "pronoun",
-    syllables: "I",
-    definition: "The word you use to talk about yourself as the subject of a sentence.",
-    exampleSentence: "_____ am happy to meet you.",
-    originLanguage: "Old English",
-    etymologyNote: "From Old English 'ic', always written with a capital letter 'I'.",
-    allMeanings: [
-      { pos: "pronoun", definition: "Used by a speaker or writer to refer to themselves.", example: "I live in London.", isPrimary: true }
-    ]
-  }
+const BUILTIN_FOUNDATION_WORDS = {
+  a: { ipa: "ə", pos: "article", syllables: "a", definition: "Used before a singular noun to mean 'one' (for example: a book, a student).", exampleSentence: "I am _____ student.", originLanguage: "Old English", etymologyNote: "Shortened form of Old English 'ān' (meaning 'one')." },
+  i: { ipa: "aɪ", pos: "pronoun", syllables: "I", definition: "The word you use to talk about yourself as the subject of a sentence.", exampleSentence: "_____ am happy to meet you.", originLanguage: "Old English", etymologyNote: "From Old English 'ic', always written with a capital letter 'I'." },
+  the: { ipa: "ðə", pos: "article", syllables: "the", definition: "Used before a noun to point to a specific person or thing.", exampleSentence: "_____ teacher is in the classroom.", originLanguage: "Old English" },
+  am: { ipa: "æm", pos: "verb", syllables: "am", definition: "Present tense of 'be' used with 'I'.", exampleSentence: "I _____ a student.", originLanguage: "Old English" },
+  is: { ipa: "ɪz", pos: "verb", syllables: "is", definition: "Present tense of 'be' used with 'he', 'she', 'it', or a singular noun.", exampleSentence: "He _____ my brother.", originLanguage: "Old English" },
+  are: { ipa: "ɑː", pos: "verb", syllables: "are", definition: "Present tense of 'be' used with 'you', 'we', 'they', or plural nouns.", exampleSentence: "They _____ my friends.", originLanguage: "Old English" },
+  was: { ipa: "wɒz", pos: "verb", syllables: "was", definition: "Past tense of 'be' used with 'I', 'he', 'she', or 'it'.", exampleSentence: "She _____ at home yesterday.", originLanguage: "Old English" },
+  were: { ipa: "wɜː", pos: "verb", syllables: "were", definition: "Past tense of 'be' used with 'you', 'we', or 'they'.", exampleSentence: "We _____ happy to help.", originLanguage: "Old English" },
+  be: { ipa: "biː", pos: "verb", syllables: "be", definition: "To exist, happen, or have a certain state or identity.", exampleSentence: "I want to _____ a teacher.", originLanguage: "Old English" },
+  my: { ipa: "maɪ", pos: "determiner", syllables: "my", definition: "Belonging to me.", exampleSentence: "This is _____ book.", originLanguage: "Old English" },
+  your: { ipa: "jɔː", pos: "determiner", syllables: "your", definition: "Belonging to you.", exampleSentence: "What is _____ name?", originLanguage: "Old English" },
+  his: { ipa: "hɪz", pos: "determiner", syllables: "his", definition: "Belonging to a man or boy.", exampleSentence: "That is _____ sister.", originLanguage: "Old English" },
+  her: { ipa: "hɜː", pos: "determiner", syllables: "her", definition: "Belonging to a woman or girl.", exampleSentence: "_____ bag is blue.", originLanguage: "Old English" },
+  its: { ipa: "ɪts", pos: "determiner", syllables: "its", definition: "Belonging to an animal or thing.", exampleSentence: "The dog wagged _____ tail.", originLanguage: "English" },
+  our: { ipa: "aʊə", pos: "determiner", syllables: "our", definition: "Belonging to us.", exampleSentence: "_____ class starts at nine.", originLanguage: "Old English" },
+  their: { ipa: "ðeə", pos: "determiner", syllables: "their", definition: "Belonging to them.", exampleSentence: "_____ house is near the park.", originLanguage: "Old Norse" },
+  this: { ipa: "ðɪs", pos: "determiner", syllables: "this", definition: "Used to point to one person or thing close to you.", exampleSentence: "_____ is my friend Anna.", originLanguage: "Old English" },
+  that: { ipa: "ðæt", pos: "determiner", syllables: "that", definition: "Used to point to one person or thing further away.", exampleSentence: "_____ building is our school.", originLanguage: "Old English" },
+  these: { ipa: "ðiːz", pos: "determiner", syllables: "these", definition: "Plural of 'this' — things or people close to you.", exampleSentence: "_____ books are very useful.", originLanguage: "Old English" },
+  those: { ipa: "ðəʊz", pos: "determiner", syllables: "those", definition: "Plural of 'that' — things or people further away.", exampleSentence: "_____ students are in Class B.", originLanguage: "Old English" },
+  brother: { ipa: "ˈbrʌð.ə", pos: "noun", syllables: "broth·er", definition: "A boy or man who has the same parents as you.", exampleSentence: "He is my _____.", originLanguage: "Old English", etymologyNote: "From Old English 'brōþor', related to Latin 'frāter'." },
+  sister: { ipa: "ˈsɪs.tə", pos: "noun", syllables: "sis·ter", definition: "A girl or woman who has the same parents as you.", exampleSentence: "My _____ lives in London.", originLanguage: "Old English" },
+  mother: { ipa: "ˈmʌð.ə", pos: "noun", syllables: "moth·er", definition: "A female parent.", exampleSentence: "My _____ is a kind teacher.", originLanguage: "Old English" },
+  father: { ipa: "ˈfɑː.ðə", pos: "noun", syllables: "fa·ther", definition: "A male parent.", exampleSentence: "My _____ works in an office.", originLanguage: "Old English" },
+  family: { ipa: "ˈfæm.əl.i", pos: "noun", syllables: "fam·i·ly", definition: "Parents, children, and close relatives.", exampleSentence: "I love spending time with my _____.", originLanguage: "Latin" },
+  from: { ipa: "frɒm", pos: "preposition", syllables: "from", definition: "Shows the place where someone or something starts or comes.", exampleSentence: "She is _____ Thailand.", originLanguage: "Old English" },
+  live: { ipa: "lɪv", pos: "verb", syllables: "live", definition: "To have your home in a particular place.", exampleSentence: "We _____ in a quiet town.", originLanguage: "Old English" },
+  like: { ipa: "laɪk", pos: "verb", syllables: "like", definition: "To enjoy or think something or someone is pleasant.", exampleSentence: "I _____ learning English.", originLanguage: "Old English" },
+  love: { ipa: "lʌv", pos: "verb", syllables: "love", definition: "To care deeply for someone or enjoy something very much.", exampleSentence: "They _____ reading stories.", originLanguage: "Old English" },
+  meet: { ipa: "miːt", pos: "verb", syllables: "meet", definition: "To see and speak with someone for the first time or by arrangement.", exampleSentence: "Nice to _____ you!", originLanguage: "Old English" },
+  nice: { ipa: "naɪs", pos: "adjective", syllables: "nice", definition: "Pleasant, kind, or enjoyable.", exampleSentence: "It is very _____ to see you.", originLanguage: "Old French" },
+  good: { ipa: "ɡʊd", pos: "adjective", syllables: "good", definition: "Of high quality, pleasant, or helpful.", exampleSentence: "_____ morning, everyone!", originLanguage: "Old English" },
+  yes: { ipa: "jes", pos: "adverb", syllables: "yes", definition: "Used to agree or say that something is true.", exampleSentence: "_____, I understand.", originLanguage: "Old English" },
+  no: { ipa: "nəʊ", pos: "adverb", syllables: "no", definition: "Used to say that something is not true or to refuse politely.", exampleSentence: "_____, thank you.", originLanguage: "Old English" },
+  not: { ipa: "nɒt", pos: "adverb", syllables: "not", definition: "Used to make a verb or statement negative.", exampleSentence: "It is _____ raining today.", originLanguage: "Old English" },
+  and: { ipa: "ænd", pos: "conjunction", syllables: "and", definition: "Used to join two words, ideas, or sentences together.", exampleSentence: "Anna _____ Tom are students.", originLanguage: "Old English" },
+  or: { ipa: "ɔː", pos: "conjunction", syllables: "or", definition: "Used to show a choice between two or more things.", exampleSentence: "Would you like tea _____ coffee?", originLanguage: "Old English" },
+  but: { ipa: "bʌt", pos: "conjunction", syllables: "but", definition: "Used to introduce a contrast or a different idea.", exampleSentence: "The lesson is short _____ helpful.", originLanguage: "Old English" },
+  in: { ipa: "ɪn", pos: "preposition", syllables: "in", definition: "Inside a place, area, or period of time.", exampleSentence: "The students are _____ the room.", originLanguage: "Old English" },
+  on: { ipa: "ɒn", pos: "preposition", syllables: "on", definition: "Resting on top of a surface, or used with days.", exampleSentence: "The notebook is _____ the desk.", originLanguage: "Old English" },
+  at: { ipa: "æt", pos: "preposition", syllables: "at", definition: "Shows an exact place or exact clock time.", exampleSentence: "Class starts _____ nine o'clock.", originLanguage: "Old English" },
+  to: { ipa: "tuː", pos: "preposition", syllables: "to", definition: "Shows movement toward a place or introduces an infinitive verb.", exampleSentence: "I walk _____ school every day.", originLanguage: "Old English" },
+  for: { ipa: "fɔː", pos: "preposition", syllables: "for", definition: "Intended to be given to or used by someone, or for a purpose.", exampleSentence: "This gift is _____ you.", originLanguage: "Old English" },
+  of: { ipa: "ɒv", pos: "preposition", syllables: "of", definition: "Shows belonging, connection, or what something is made of.", exampleSentence: "A cup _____ warm tea.", originLanguage: "Old English" },
+  with: { ipa: "wɪð", pos: "preposition", syllables: "with", definition: "Together alongside someone or using something.", exampleSentence: "I study _____ my friend.", originLanguage: "Old English" },
+  have: { ipa: "hæv", pos: "verb", syllables: "have", definition: "To own, hold, or experience something.", exampleSentence: "I _____ two sisters.", originLanguage: "Old English" },
+  has: { ipa: "hæz", pos: "verb", syllables: "has", definition: "Form of 'have' used with 'he', 'she', 'it', or a singular noun.", exampleSentence: "She _____ a new notebook.", originLanguage: "Old English" },
+  do: { ipa: "duː", pos: "verb", syllables: "do", definition: "To perform an action or task; also used to make questions.", exampleSentence: "_____ you speak English?", originLanguage: "Old English" },
+  does: { ipa: "dʌz", pos: "verb", syllables: "does", definition: "Form of 'do' used with 'he', 'she', or 'it'.", exampleSentence: "Where _____ he live?", originLanguage: "Old English" },
+  can: { ipa: "kæn", pos: "modal verb", syllables: "can", definition: "To be able to do something or have permission.", exampleSentence: "I _____ read this sentence.", originLanguage: "Old English" },
+  will: { ipa: "wɪl", pos: "modal verb", syllables: "will", definition: "Used to talk about the future.", exampleSentence: "We _____ practise again tomorrow.", originLanguage: "Old English" },
+  here: { ipa: "hɪə", pos: "adverb", syllables: "here", definition: "In or at this place.", exampleSentence: "Please sit _____.", originLanguage: "Old English" },
+  there: { ipa: "ðeə", pos: "adverb", syllables: "there", definition: "In or at that place.", exampleSentence: "The library is over _____.", originLanguage: "Old English" },
+  what: { ipa: "wɒt", pos: "pronoun", syllables: "what", definition: "Used to ask for information about something.", exampleSentence: "_____ is your favourite colour?", originLanguage: "Old English" },
+  who: { ipa: "huː", pos: "pronoun", syllables: "who", definition: "Used to ask about a person.", exampleSentence: "_____ is your teacher?", originLanguage: "Old English" },
+  where: { ipa: "weə", pos: "adverb", syllables: "where", definition: "Used to ask about a place.", exampleSentence: "_____ are you from?", originLanguage: "Old English" },
+  when: { ipa: "wen", pos: "adverb", syllables: "when", definition: "Used to ask about a time.", exampleSentence: "_____ does the class begin?", originLanguage: "Old English" },
+  why: { ipa: "waɪ", pos: "adverb", syllables: "why", definition: "Used to ask for a reason.", exampleSentence: "_____ are you smiling?", originLanguage: "Old English" },
+  how: { ipa: "haʊ", pos: "adverb", syllables: "how", definition: "Used to ask about the way something happens or someone's state.", exampleSentence: "_____ are you today?", originLanguage: "Old English" },
+  very: { ipa: "ˈver.i", pos: "adverb", syllables: "ver·y", definition: "To a high degree; extremely.", exampleSentence: "Thank you _____ much.", originLanguage: "Old French" },
+  much: { ipa: "mʌtʃ", pos: "determiner", syllables: "much", definition: "A large amount of something.", exampleSentence: "I like this lesson very _____.", originLanguage: "Old English" },
+  also: { ipa: "ˈɔːl.səʊ", pos: "adverb", syllables: "al·so", definition: "In addition; too.", exampleSentence: "She _____ plays the piano.", originLanguage: "Old English" },
+  too: { ipa: "tuː", pos: "adverb", syllables: "too", definition: "As well, or more than is needed.", exampleSentence: "Nice to meet you _____!", originLanguage: "Old English" },
+  thank: { ipa: "θæŋk", pos: "verb", syllables: "thank", definition: "To express gratitude to someone.", exampleSentence: "_____ you for your help.", originLanguage: "Old English" },
+  please: { ipa: "pliːz", pos: "adverb", syllables: "please", definition: "A polite word used when asking for something.", exampleSentence: "Can you repeat that, _____?", originLanguage: "Old French" },
+  sorry: { ipa: "ˈsɒr.i", pos: "adjective", syllables: "sor·ry", definition: "Feeling regret or used politely to apologise.", exampleSentence: "I am _____ I am late.", originLanguage: "Old English" },
+  welcome: { ipa: "ˈwel.kəm", pos: "exclamation", syllables: "wel·come", definition: "A friendly greeting when someone arrives.", exampleSentence: "_____ to our English lesson!", originLanguage: "Old English" },
+  morning: { ipa: "ˈmɔː.nɪŋ", pos: "noun", syllables: "morn·ing", definition: "The early part of the day from sunrise until noon.", exampleSentence: "Good _____, class!", originLanguage: "Old English" },
+  book: { ipa: "bʊk", pos: "noun", syllables: "book", definition: "Printed or written pages bound together for reading.", exampleSentence: "Open your _____ to page one.", originLanguage: "Old English" },
+  class: { ipa: "klɑːs", pos: "noun", syllables: "class", definition: "A group of students who learn together.", exampleSentence: "Our _____ is friendly and helpful.", originLanguage: "Latin" },
+  word: { ipa: "wɜːd", pos: "noun", syllables: "word", definition: "A single unit of language with a meaning.", exampleSentence: "Tap any _____ to hear how it sounds.", originLanguage: "Old English" },
+  sentence: { ipa: "ˈsen.təns", pos: "noun", syllables: "sen·tence", definition: "A group of words that expresses a complete thought.", exampleSentence: "Write a short _____ using this word.", originLanguage: "Latin" },
+  english: { ipa: "ˈɪŋ.ɡlɪʃ", pos: "noun", syllables: "Eng·lish", definition: "The international language spoken in the UK and around the world.", exampleSentence: "We practise _____ every day.", originLanguage: "Old English" },
+  work: { ipa: "wɜːk", pos: "verb", syllables: "work", definition: "To do a job or put effort into a task.", exampleSentence: "They _____ together on the project.", originLanguage: "Old English" },
+  home: { ipa: "həʊm", pos: "noun", syllables: "home", definition: "The place where you live.", exampleSentence: "I go _____ after school.", originLanguage: "Old English" },
+  day: { ipa: "deɪ", pos: "noun", syllables: "day", definition: "A period of twenty-four hours.", exampleSentence: "Have a wonderful _____!", originLanguage: "Old English" },
+  today: { ipa: "təˈdeɪ", pos: "adverb", syllables: "to·day", definition: "On this present day.", exampleSentence: "_____ we are learning pronouns.", originLanguage: "Old English" },
+  man: { ipa: "mæn", pos: "noun", syllables: "man", definition: "An adult male person.", exampleSentence: "The _____ is reading a newspaper.", originLanguage: "Old English" },
+  woman: { ipa: "ˈwʊm.ən", pos: "noun", syllables: "wom·an", definition: "An adult female person.", exampleSentence: "The _____ is our new teacher.", originLanguage: "Old English" },
+  boy: { ipa: "bɔɪ", pos: "noun", syllables: "boy", definition: "A male child.", exampleSentence: "The _____ is playing football.", originLanguage: "Middle English" },
+  girl: { ipa: "ɡɜːl", pos: "noun", syllables: "girl", definition: "A female child.", exampleSentence: "The _____ likes painting.", originLanguage: "Middle English" },
+  people: { ipa: "ˈpiː.pəl", pos: "noun", syllables: "peo·ple", definition: "Men, women, and children as a group.", exampleSentence: "Many _____ enjoy travelling.", originLanguage: "Latin" },
+  person: { ipa: "ˈpɜː.sən", pos: "noun", syllables: "per·son", definition: "An individual human being.", exampleSentence: "She is a very kind _____.", originLanguage: "Latin" },
+  time: { ipa: "taɪm", pos: "noun", syllables: "time", definition: "Minutes, hours, days, and years passing.", exampleSentence: "What _____ is it now?", originLanguage: "Old English" }
 };
 
 function candidateStemLookups(word) {
@@ -250,22 +359,35 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
     }
   }
 
-  // 1b. Built-in $0.00 definitions for essential 1-letter words ('a', 'I') and proper names (e.g. 'Anna')
-  if (!vocabSnap.exists && BUILTIN_TINY_WORDS[word]) {
-    const bw = BUILTIN_TINY_WORDS[word];
-    const sylTree = await resolveCachedSyllableTree(bw, word);
-    return {
-      ...formatStoredWordClearing(word === "i" ? "I" : word, bw, "builtin_foundation", sylTree),
-      depth,
-      aiUsed: false
-    };
+  // 1b. Built-in $0.00 foundation words (exact or stem match, e.g. 'brother', 'is', 'my', 'a', 'I', 'likes') + proper names
+  if (!vocabSnap.exists) {
+    let builtinKey = BUILTIN_FOUNDATION_WORDS[word] ? word : null;
+    if (!builtinKey) {
+      for (const stem of candidateStemLookups(word).slice(1)) {
+        if (BUILTIN_FOUNDATION_WORDS[stem]) {
+          builtinKey = stem;
+          break;
+        }
+      }
+    }
+    if (builtinKey) {
+      const bw = BUILTIN_FOUNDATION_WORDS[builtinKey];
+      const sylTree = await resolveCachedSyllableTree(bw, word);
+      return {
+        ...formatStoredWordClearing(word === "i" ? "I" : word, bw, "builtin_foundation", sylTree),
+        depth,
+        aiUsed: false
+      };
+    }
   }
   if (!vocabSnap.exists && looksProperName) {
     const titled = rawToken.replace(/[^a-zA-Z-]/g, "") || word;
+    const sylTree = await resolveCachedSyllableTree({}, word);
     return {
       ...formatStoredWordClearing(
         titled,
         {
+          ipa: estimateFallbackRpIpa(word),
           pos: "proper noun",
           definition: `"${titled}" is a proper name (a specific person, place, or brand) rather than a general dictionary word.`,
           exampleSentence: `Hello, my name is ${titled}.`,
@@ -273,7 +395,7 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
           etymologyNote: "Proper nouns always begin with a capital letter in English."
         },
         "proper_noun_fastpath",
-        []
+        sylTree
       ),
       depth,
       aiUsed: false
@@ -301,8 +423,8 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
   }
 
   if (!canUsePaidAi) {
-    const existing = vocabSnap.exists ? vocabSnap.data() || {} : {};
-    const sylTree = vocabSnap.exists ? await resolveCachedSyllableTree(existing, word) : [];
+    const existing = vocabSnap.exists ? vocabSnap.data() || {} : { ipa: estimateFallbackRpIpa(word) };
+    const sylTree = await resolveCachedSyllableTree(existing, word);
     return {
       ...formatStoredWordClearing(word, existing, vocabSnap.exists ? "global_vocabulary_partial" : "free_cdn_fallback", sylTree),
       depth,
