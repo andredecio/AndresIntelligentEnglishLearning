@@ -559,24 +559,39 @@ function clearSylSeq() {
 }
 
 function ipaToSpeakableEnglish(rawIpa) {
-  const s = String(rawIpa || "").replace(/[/[\]ˈˌ.]/g, "").trim();
+  let s = String(rawIpa || "")
+    .replace(/[/[\]ˈˌ.()_'"\\]/g, "")
+    .replace(/ɹ/g, "r")
+    .replace(/ɡ/g, "g")
+    .replace(/:/g, "ː")
+    .trim();
   if (!s) return "";
-  // Ordered British RP IPA -> natural English phonetic spelling so Web Speech pronounces
-  // syllables like "trɒn" as "tron" (never spelling out "T-R-N")!
-  const map = [
+
+  // Step 1: Convert IPA consonants + non-diphthong vowels FIRST (before inserting ASCII magic-e "i"/"a"/"o")
+  const preMap = [
     ["aɪə", "ire"], ["aʊə", "our"], ["eɪə", "ayer"],
+    ["stjuː", "stew"], ["juː", "you"],
     ["tʃ", "ch"], ["dʒ", "j"],
+    ["ʃ", "sh"], ["ʒ", "zh"], ["θ", "th"], ["ð", "th"], ["ŋ", "ng"],
     ["ɪə", "eer"], ["eə", "air"], ["ʊə", "oor"],
-    ["eɪ", "ay"], ["aɪ", "eye"], ["ɔɪ", "oy"], ["əʊ", "oh"], ["aʊ", "ow"],
+    ["ɔɪ", "oy"], ["aʊ", "ow"],
     ["iː", "ee"], ["ɑː", "ah"], ["ɔː", "aw"], ["uː", "oo"], ["ɜː", "er"],
-    ["ʃ", "sh"], ["ʒ", "zh"], ["θ", "th"], ["ð", "th"], ["ŋ", "ng"], ["ɡ", "g"],
-    ["ɒ", "o"], ["æ", "a"], ["ʌ", "u"], ["ʊ", "oo"], ["ɪ", "i"], ["e", "e"], ["ə", "uh"], ["i", "ee"], ["j", "y"]
+    ["ɒ", "o"], ["ɑ", "o"], ["ɔ", "aw"], ["æ", "a"], ["ʌ", "u"], ["ɐ", "u"],
+    ["ʊ", "oo"], ["ɛ", "e"], ["ɜ", "er"], ["ɝ", "er"], ["ɚ", "er"],
+    ["ɘ", "uh"], ["u", "oo"], ["j", "y"]
   ];
+
+  // Protect diphthongs aɪ / eɪ / əʊ / oʊ with placeholders so single-char IPA vowels ("ɪ", "i", "ə") never corrupt them
+  s = s
+    .replace(/aɪ/g, "\uE001")
+    .replace(/eɪ/g, "\uE002")
+    .replace(/əʊ|oʊ/g, "\uE003");
+
   let out = "";
   let i = 0;
   while (i < s.length) {
     let hit = false;
-    for (const [ipaTok, eng] of map) {
+    for (const [ipaTok, eng] of preMap) {
       if (s.startsWith(ipaTok, i)) {
         out += eng;
         i += ipaTok.length;
@@ -585,11 +600,28 @@ function ipaToSpeakableEnglish(rawIpa) {
       }
     }
     if (!hit) {
-      out += s[i];
+      const ch = s[i];
+      if (ch === "ɪ") out += "i";
+      else if (ch === "i") out += "ee";
+      else if (ch === "ə") out += "uh";
+      else out += ch;
       i += 1;
     }
   }
-  return out.trim() || s;
+
+  // Step 2: Expand protected diphthongs using context-aware English spelling (e.g. b\uE001nz -> bines, tr\uE003l -> trole, fl\uE001 -> fly)
+  out = out
+    .replace(/\uE001([bcdfghjklmnpqrstvwxz]+?)(s|z)?$/g, (_, c, pl) => `i${c}e${pl || ""}`)
+    .replace(/\uE002([bcdfghjklmnpqrstvwxz]+?)(s|z)?$/g, (_, c, pl) => `a${c}e${pl || ""}`)
+    .replace(/\uE003([bcdfghjklmnpqrstvwxz]+?)(s|z)?$/g, (_, c, pl) => `o${c}e${pl || ""}`)
+    .replace(/\uE001$/g, "y")
+    .replace(/\uE001/g, "igh")
+    .replace(/\uE002/g, "ay")
+    .replace(/\uE003/g, "oh");
+
+  out = out.replace(/[^a-zA-Z\s'-]/g, "").trim();
+  if (/^[bcdfghjklmnpqrstvwxz]+i$/.test(out)) out += "h";
+  return out || rawIpa;
 }
 
 function renderPopSyllables(v) {
