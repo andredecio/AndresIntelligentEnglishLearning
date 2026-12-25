@@ -68,68 +68,164 @@ export function deriveHeuristicComponents(word) {
   return { prefix, root: rem || clean, infix: null, suffix };
 }
 
-function estimateFallbackRpIpa(word) {
-  const w = String(word || "").toLowerCase().replace(/[^a-z]/g, "");
-  if (!w) return "";
-  // Deterministic $0.00 British RP grapheme-to-IPA approximation so even uncached English words
-  // always resolve interactive Syllables & real Firestore Phoneme cards with British RP audio.
-  const digraphs = [
-    ["tion", "ʃən"], ["sion", "ʒən"], ["igh", "aɪ"], ["eigh", "eɪ"], ["ough", "ɔː"],
-    ["tch", "tʃ"], ["dge", "dʒ"], ["ch", "tʃ"], ["sh", "ʃ"], ["th", "θ"], ["ph", "f"],
-    ["wh", "w"], ["ng", "ŋ"], ["ck", "k"], ["qu", "kw"], ["kn", "n"], ["wr", "r"],
-    ["ee", "iː"], ["ea", "iː"], ["oo", "uː"], ["ai", "eɪ"], ["ay", "eɪ"], ["oi", "ɔɪ"],
-    ["oy", "ɔɪ"], ["ou", "aʊ"], ["ow", "aʊ"], ["au", "ɔː"], ["aw", "ɔː"], ["ar", "ɑː"],
-    ["er", "ə"], ["ir", "ɜː"], ["ur", "ɜː"], ["or", "ɔː"], ["oa", "əʊ"], ["ie", "iː"]
-  ];
-  const singles = {
-    a: "æ", b: "b", c: "k", d: "d", e: "e", f: "f", g: "ɡ", h: "h", i: "ɪ", j: "dʒ",
-    k: "k", l: "l", m: "m", n: "n", o: "ɒ", p: "p", q: "k", r: "r", s: "s", t: "t",
-    u: "ʌ", v: "v", w: "w", x: "ks", y: "j", z: "z"
-  };
-  let out = "";
-  let i = 0;
-  const trimmed = w.length > 3 && w.endsWith("e") && !/[aeiou]e$/.test(w) ? w.slice(0, -1) : w;
-  while (i < trimmed.length) {
-    let matched = false;
-    for (const [pat, ipa] of digraphs) {
-      if (trimmed.startsWith(pat, i)) {
-        out += ipa;
-        i += pat.length;
-        matched = true;
-        break;
+const RP_VOWEL_TOKENS = [
+  "aɪə", "aʊə", "eɪə", "ɔɪə", "əʊə",
+  "ɪə", "eə", "ʊə", "eɪ", "aɪ", "ɔɪ", "əʊ", "aʊ",
+  "iː", "ɑː", "ɔː", "uː", "ɜː",
+  "ɪ", "e", "æ", "ʌ", "ɒ", "ʊ", "ə", "i", "u"
+];
+
+const RP_VALID_ONSETS = new Set([
+  "p", "b", "t", "d", "k", "ɡ", "f", "v", "θ", "ð", "s", "z", "ʃ", "ʒ", "h", "m", "n", "l", "r", "j", "w", "tʃ", "dʒ",
+  "pl", "pr", "pj", "bl", "br", "bj", "tr", "tw", "tj", "dr", "dw", "dj", "kl", "kr", "kw", "kj", "ɡl", "ɡr", "ɡw", "ɡj",
+  "fl", "fr", "fj", "vj", "θr", "θw", "θj", "sp", "st", "sk", "sm", "sn", "sl", "sw", "sj", "sf", "ʃr", "hj", "mj", "nj", "lj",
+  "spl", "spr", "spj", "str", "stj", "skl", "skr", "skw", "skj"
+]);
+
+function normalizeExternalRpIpa(rawIpa) {
+  let s = String(rawIpa || "").trim();
+  if (!s) return "";
+  s = s
+    .replace(/^[/[\s]+|[/\]\s]+$/g, "")
+    .replace(/\(ɹ\)|\(r\)/g, "")
+    .replace(/ɹ/g, "r")
+    .replace(/ɐ/g, "ʌ")
+    .replace(/ɘ/g, "ə")
+    .replace(/ɝ/g, "ɜː")
+    .replace(/ɚ/g, "ə")
+    .replace(/oʊ/g, "əʊ")
+    .replace(/ɛ/g, "e")
+    .replace(/a(?!ɪ|ʊ|ː)/g, "æ")
+    .replace(/g/g, "ɡ")
+    .replace(/:/g, "ː")
+    .replace(/[()_'"\\]/g, "")
+    .trim();
+  return s;
+}
+
+/**
+ * Splits a British RP IPA string into accurate phonological syllables:
+ * 1. Respects explicit stress/dot boundaries (ˈ, ˌ, .)
+ * 2. Within any multi-vowel chunk that lacks explicit dots (e.g. "stɪəri" in "mɪˈstɪəɹi.əs"),
+ *    splits cleanly between vowel nuclei using English Maximal Onset Principle!
+ * Example: "/mɪˈstɪəɹi.əs/" -> ["mɪ", "stɪə", "ri", "əs"]
+ */
+export function splitIpaIntoTrueSyllables(rawIpa) {
+  const norm = normalizeExternalRpIpa(rawIpa);
+  if (!norm) return [];
+  const roughChunks = splitCleanIpaToSyllableIds(norm);
+  const finalSyls = [];
+
+  for (const chunk of roughChunks) {
+    const tokens = getPhonemeIDsFromSyllableIPA(chunk);
+    if (!tokens.length) {
+      if (chunk) finalSyls.push(chunk);
+      continue;
+    }
+    const vowelIndices = [];
+    tokens.forEach((tok, idx) => {
+      if (RP_VOWEL_TOKENS.includes(tok)) vowelIndices.push(idx);
+    });
+    if (vowelIndices.length <= 1) {
+      finalSyls.push(tokens.join(""));
+      continue;
+    }
+    // Split between consecutive vowel nuclei using Maximal Onset Principle
+    const cuts = [0];
+    for (let k = 0; k < vowelIndices.length - 1; k++) {
+      const v1 = vowelIndices[k];
+      const v2 = vowelIndices[k + 1];
+      const cluster = tokens.slice(v1 + 1, v2);
+      if (cluster.length === 0) {
+        cuts.push(v2);
+      } else {
+        // Find longest valid English onset at the right edge of the consonant cluster
+        let onsetStart = v2;
+        for (let sIdx = 0; sIdx < cluster.length; sIdx++) {
+          const cand = cluster.slice(sIdx).join("");
+          if (RP_VALID_ONSETS.has(cand)) {
+            onsetStart = v1 + 1 + sIdx;
+            break;
+          }
+        }
+        cuts.push(onsetStart);
       }
     }
-    if (!matched) {
-      const ch = trimmed[i];
-      if (i > 0 && ch === trimmed[i - 1]) {
-        i += 1;
-        continue;
-      }
-      out += singles[ch] || "";
-      i += 1;
+    cuts.push(tokens.length);
+    for (let c = 0; c < cuts.length - 1; c++) {
+      const part = tokens.slice(cuts[c], cuts[c + 1]).join("");
+      if (part) finalSyls.push(part);
     }
   }
-  return out;
+  return finalSyls;
+}
+
+async function fetchFreeDictionaryEntry(word) {
+  const clean = normalizeWordClearingToken(word);
+  if (!clean) return null;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3500);
+  try {
+    const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`, {
+      signal: ctrl.signal
+    });
+    if (!res.ok) return null;
+    const arr = await res.json();
+    if (!Array.isArray(arr) || !arr.length) return null;
+    const entry = arr[0] || {};
+    const phonetics = Array.isArray(entry.phonetics) ? entry.phonetics : [];
+    const ukPh =
+      phonetics.find((p) => p?.text && String(p.audio || "").includes("-uk")) ||
+      phonetics.find((p) => p?.text && !String(p.audio || "").includes("-us")) ||
+      phonetics.find((p) => p?.text) ||
+      {};
+    const ukAudio =
+      phonetics.find((p) => String(p.audio || "").includes("-uk"))?.audio ||
+      phonetics.find((p) => p?.audio)?.audio ||
+      null;
+    const rawIpa = normalizeExternalRpIpa(ukPh.text || entry.phonetic || "");
+    const allMeanings = [];
+    for (const m of entry.meanings || []) {
+      const pos = String(m.partOfSpeech || "word").trim();
+      for (const defObj of (m.definitions || []).slice(0, 2)) {
+        const defText = String(defObj?.definition || "").trim();
+        if (!defText) continue;
+        allMeanings.push({
+          pos,
+          definition: defText,
+          example: String(defObj?.example || "").trim(),
+          isPrimary: allMeanings.length === 0
+        });
+        if (allMeanings.length >= 4) break;
+      }
+      if (allMeanings.length >= 4) break;
+    }
+    if (!rawIpa && !allMeanings.length) return null;
+    return {
+      ipa: rawIpa,
+      pos: allMeanings[0]?.pos || "word",
+      definition: allMeanings[0]?.definition || "",
+      exampleSentence: allMeanings[0]?.example || "",
+      allMeanings,
+      audioUrl: ukAudio || null,
+      etymologyNote: String(entry.origin || "").trim()
+    };
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function resolveCachedSyllableTree(d = {}, word = "") {
   try {
-    let rawIpa = sanitizeIpaNoSlashes(d.ipa || d.IPA || d.phonetic || "");
-    if (!rawIpa && word) {
-      rawIpa = estimateFallbackRpIpa(word);
-    }
+    const rawIpa = normalizeExternalRpIpa(d.ipa || d.IPA || d.phonetic || "");
     let sylIds = Array.isArray(d.MODULEID_ARRAY) && d.MODULEID_ARRAY.length
-      ? d.MODULEID_ARRAY.map((x) => sanitizeIpaNoSlashes(x)).filter(Boolean)
+      ? d.MODULEID_ARRAY.flatMap((x) => splitIpaIntoTrueSyllables(x)).filter(Boolean)
       : rawIpa
-        ? splitCleanIpaToSyllableIds(rawIpa)
+        ? splitIpaIntoTrueSyllables(rawIpa)
         : [];
-    if (!sylIds.length && d.syllables) {
-      sylIds = String(d.syllables).split(/[·.\-\s]+/).map((x) => sanitizeIpaNoSlashes(x)).filter(Boolean);
-    }
-    if (!sylIds.length && word) {
-      const fallbackIpa = estimateFallbackRpIpa(word);
-      sylIds = fallbackIpa ? [fallbackIpa] : [word];
-    }
+    if (!sylIds.length) return [];
     const uniqueSylIds = [...new Set(sylIds)];
 
     const sylMap = new Map();
@@ -185,17 +281,22 @@ async function resolveCachedSyllableTree(d = {}, word = "") {
 }
 
 function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache", syllableTree = []) {
-  const def = d.definition || d.DEFINITION || `Meaning of "${word}"`;
-  const sentence = d.exampleSentence || d.sentence || `Look closely at how "${word}" is used here.`;
+  const def = d.definition || d.DEFINITION || d.DESCRIPTION || `Tap Audio to hear "${word}" and see its pronunciation below.`;
+  const sentence = d.exampleSentence || d.sentence || "";
   const allMeanings = Array.isArray(d.allMeanings) && d.allMeanings.length
     ? d.allMeanings
     : [{ pos: d.pos || d.WORD_TYPE || "word", definition: def, example: sentence.replace("_____", word), isPrimary: true }];
 
+  const cleanIpa = normalizeExternalRpIpa(d.ipa || d.IPA || d.phonetic || "");
+  const cleanSylDisplay = syllableTree.length
+    ? syllableTree.map((s) => s.ipa).join(" · ")
+    : (d.syllables || "");
+
   return {
     word,
-    ipa: sanitizeIpaNoSlashes(d.ipa || d.IPA || d.phonetic || word),
+    ipa: cleanIpa,
     pos: d.pos || d.WORD_TYPE || allMeanings[0]?.pos || "word",
-    syllables: d.syllables || word,
+    syllables: cleanSylDisplay,
     syllableTree: Array.isArray(syllableTree) ? syllableTree : [],
     definition: def,
     sentence,
@@ -382,12 +483,11 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
   }
   if (!vocabSnap.exists && looksProperName) {
     const titled = rawToken.replace(/[^a-zA-Z-]/g, "") || word;
-    const sylTree = await resolveCachedSyllableTree({}, word);
     return {
       ...formatStoredWordClearing(
         titled,
         {
-          ipa: estimateFallbackRpIpa(word),
+          ipa: "",
           pos: "proper noun",
           definition: `"${titled}" is a proper name (a specific person, place, or brand) rather than a general dictionary word.`,
           exampleSentence: `Hello, my name is ${titled}.`,
@@ -395,11 +495,21 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
           etymologyNote: "Proper nouns always begin with a capital letter in English."
         },
         "proper_noun_fastpath",
-        sylTree
+        []
       ),
       depth,
       aiUsed: false
     };
+  }
+
+  // 1c. Check the 16,646 seeded `vocabulary/{word}-{pos}` entries by TITLE + hydrate real British RP IPA
+  //     from $0.00 Free Dictionary API when missing, caching back into `vocabulary/{word}` for 20ms global reuse!
+  let seededDocs = [];
+  if (!vocabSnap.exists) {
+    try {
+      const qSnap = await db.collection("vocabulary").where("TITLE", "==", word).limit(4).get();
+      if (!qSnap.empty) seededDocs = qSnap.docs.map((doc) => doc.data() || {});
+    } catch (_) {}
   }
 
   // 2. Check whether Opt-In Paid AI Word-Clearing is active for this lesson & signed-in user
@@ -423,10 +533,86 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
   }
 
   if (!canUsePaidAi) {
-    const existing = vocabSnap.exists ? vocabSnap.data() || {} : { ipa: estimateFallbackRpIpa(word) };
-    const sylTree = await resolveCachedSyllableTree(existing, word);
+    const existing = vocabSnap.exists ? vocabSnap.data() || {} : {};
+    const seededPrimary = seededDocs[0] || {};
+    const seededMeanings = seededDocs
+      .filter((s) => s.DESCRIPTION || s.DEFINITION)
+      .map((s, idx) => ({
+        pos: s.WORD_TYPE || "word",
+        definition: s.DESCRIPTION || s.DEFINITION,
+        example: "",
+        isPrimary: idx === 0
+      }));
+
+    let merged = {
+      ...seededPrimary,
+      ...existing,
+      definition: existing.definition || existing.DEFINITION || seededPrimary.DESCRIPTION || "",
+      pos: existing.pos || existing.WORD_TYPE || seededPrimary.WORD_TYPE || "word",
+      ipa: existing.ipa || existing.IPA || seededPrimary.IPA || "",
+      allMeanings: Array.isArray(existing.allMeanings) && existing.allMeanings.length
+        ? existing.allMeanings
+        : seededMeanings
+    };
+
+    // Hydrate real British RP IPA & full dictionary meanings at $0.00 if missing, then cache in Firestore forever!
+    let dictHit = null;
+    if (!merged.ipa || !merged.definition) {
+      dictHit = await fetchFreeDictionaryEntry(word);
+      if (!dictHit) {
+        for (const stem of candidateStemLookups(word).slice(1)) {
+          dictHit = await fetchFreeDictionaryEntry(stem);
+          if (dictHit) break;
+        }
+      }
+      if (dictHit) {
+        merged = {
+          ...merged,
+          ipa: merged.ipa || dictHit.ipa || "",
+          pos: merged.pos && merged.pos !== "word" ? merged.pos : (dictHit.pos || "word"),
+          definition: merged.definition || dictHit.definition || "",
+          exampleSentence: merged.exampleSentence || dictHit.exampleSentence || "",
+          audioUrl: merged.audioUrl || merged.AUDIOURL || dictHit.audioUrl || null,
+          etymologyNote: merged.etymologyNote || dictHit.etymologyNote || "",
+          allMeanings: (merged.allMeanings && merged.allMeanings.length) ? merged.allMeanings : (dictHit.allMeanings || [])
+        };
+      }
+    }
+
+    const sylTree = await resolveCachedSyllableTree(merged, word);
+
+    // Persist newly hydrated dictionary IPA/meanings to `vocabulary/{word}` once for $0.00 instant future lookups
+    if (dictHit && !vocabSnap.exists && (merged.ipa || merged.definition)) {
+      const sylIds = sylTree.map((s) => s.id).filter(Boolean);
+      await vocabRef.set(
+        {
+          word,
+          ipa: merged.ipa || "",
+          IPA: merged.ipa || "",
+          pos: merged.pos || "word",
+          definition: merged.definition || "",
+          exampleSentence: merged.exampleSentence || "",
+          allMeanings: merged.allMeanings || [],
+          etymologyNote: merged.etymologyNote || "",
+          audioUrl: merged.audioUrl || "",
+          ...(sylIds.length ? { MODULEID_ARRAY: sylIds } : {}),
+          dictionaryCachedAt: FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp()
+        },
+        { merge: true }
+      ).catch(() => {});
+    }
+
+    const src = vocabSnap.exists
+      ? "global_vocabulary_partial"
+      : seededDocs.length
+        ? "firestore_16k_dictionary"
+        : dictHit
+          ? "free_dictionary_cached"
+          : "free_cdn_fallback";
+
     return {
-      ...formatStoredWordClearing(word, existing, vocabSnap.exists ? "global_vocabulary_partial" : "free_cdn_fallback", sylTree),
+      ...formatStoredWordClearing(word, merged, src, sylTree),
       depth,
       aiUsed: false
     };

@@ -598,8 +598,8 @@ function renderPopSyllables(v) {
       pHead.innerHTML = `<span class="uppercase">Phonemes in</span> <span class="ipa-font normal-case text-sm text-amber-100 font-bold tracking-normal">&ldquo;${esc(syl.ipa || syl.spokenText || "")}&rdquo;</span> <span class="uppercase">&middot; Tap Each Sound</span>`;
     }
     pRow.innerHTML = phonemes.map((ph, pi) => {
-      const sym = ph.symbol || ph.ipa || ph.id || ph.grapheme || "?";
-      return `<button type="button" data-ph-idx="${pi}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold border border-amber-300/45 bg-amber-500/18 hover:bg-amber-500/35 text-amber-100 transition cursor-pointer"><span class="text-xs opacity-80">🔊</span><span>/${esc(sym)}/</span></button>`;
+      const sym = String(ph.symbol || ph.ipa || ph.id || ph.grapheme || "?").replace(/^\/+|\/+$/g, "");
+      return `<button type="button" data-ph-idx="${pi}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold border border-amber-300/45 bg-amber-500/18 hover:bg-amber-500/35 text-amber-100 transition cursor-pointer"><span class="text-xs opacity-80">🔊</span><span>${esc(sym)}</span></button>`;
     }).join("");
     pRow.querySelectorAll("[data-ph-idx]").forEach((pb) => {
       pb.onclick = () => {
@@ -620,9 +620,10 @@ function renderPopSyllables(v) {
           const desc = ph.description || ph.tip || "";
           const catBadge = ph.category ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-amber-400/20 border border-amber-300/40 text-amber-100">${esc(ph.category)}</span>` : "";
           pDetail.classList.remove("hidden");
+          const cleanSym = String(ph.symbol || ph.id || "").replace(/^\/+|\/+$/g, "");
           pDetail.innerHTML = `
             <div class="flex items-center gap-2 flex-wrap">
-              <strong class="ipa-font text-amber-200">/${esc(ph.symbol || ph.id || "")}/</strong>
+              <strong class="ipa-font text-amber-200">${esc(cleanSym)}</strong>
               ${catBadge}
               <span class="text-white font-semibold">${esc(cleanTitle)}</span>
             </div>
@@ -689,13 +690,19 @@ function renderPopSyllables(v) {
 }
 
 function linkifyClearableTokens(text, currentWord, allowDrill) {
-  const escaped = esc(text);
-  if (!allowDrill) return escaped;
-  return escaped.replace(/\b([a-zA-Z]{3,})\b/g, (m) => {
-    const low = m.toLowerCase();
-    if (low === String(currentWord || "").toLowerCase()) return m;
-    return `<button type="button" data-clear-word="${esc(low)}" class="underline decoration-sky-400/45 decoration-dotted underline-offset-2 hover:text-sky-200 hover:bg-sky-500/20 rounded px-0.5 transition cursor-pointer">${m}</button>`;
-  });
+  const raw = String(text || "");
+  if (!allowDrill) return esc(raw);
+  const curLow = String(currentWord || "").toLowerCase();
+  // Tokenize raw text BEFORE HTML-escaping so entities like &quot; / &amp; are NEVER matched or broken!
+  return raw
+    .split(/([a-zA-Z]{3,})/)
+    .map((part, idx) => {
+      if (idx % 2 === 0) return esc(part);
+      const low = part.toLowerCase();
+      if (low === curLow) return esc(part);
+      return `<button type="button" data-clear-word="${esc(low)}" class="underline decoration-sky-400/45 decoration-dotted underline-offset-2 hover:text-sky-200 hover:bg-sky-500/20 rounded px-0.5 transition cursor-pointer">${esc(part)}</button>`;
+    })
+    .join("");
 }
 
 let popAvatarSuggestTimer = null;
