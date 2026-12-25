@@ -958,8 +958,8 @@ function renderWordClearingInspector(v, depth = 1, { speakNow = true } = {}) {
 
   if (fbEl) {
     fbEl.innerHTML = popSentencesPassed
-      ? `<span class="text-emerald-300 font-semibold">✓ You already mastered &ldquo;${esc(v.word)}&rdquo; — write more or close anytime.</span>`
-      : `<span class="text-slate-400">Optional: Would you like to practice &ldquo;${esc(v.word)}&rdquo; by writing 3 sentences below? Or simply close this window anytime.</span>`;
+      ? `<span class="text-emerald-300 font-semibold">✓ Mastered &ldquo;${esc(v.word)}&rdquo;</span>`
+      : "";
   }
 
   const aiWordClearingOn = Boolean(
