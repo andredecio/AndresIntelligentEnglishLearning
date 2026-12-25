@@ -282,6 +282,24 @@
       text-align: center;
       white-space: nowrap;
     }
+    /* Explicit single-screen Word Inspector sizing & lush Black & Gold Marble surround (independent of compiled Tailwind arbitrary utilities) */
+    #wordPopoverCard {
+      width: min(96vw, 1260px);
+      max-width: 1260px;
+      max-height: 95dvh;
+    }
+    .pop-marble-wrap {
+      width: 100%;
+      max-width: 248px;
+      margin: 0 auto;
+      padding: 14px;
+      border-radius: 1.5rem;
+    }
+    #popArt {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 1rem;
+    }
     /* One-shot composite-only 4-colour AI Learning Colour Boom nudge for Next pill (e.g. after Page 1 welcome) */
     .next-boom-wrap {
       position: relative;
@@ -515,9 +533,9 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-start">
-        <!-- LEFT COLUMN: Prestige Hero Illustration + 3-Sentence Mastery Practice + Components/Origin -->
+        <!-- LEFT COLUMN: Prestige Hero Illustration (Lush Black & Gold Marble Surround) + 3-Sentence Practice + Components/Origin -->
         <div class="md:col-span-5 flex flex-col gap-3">
-          <div class="pop-marble-wrap w-44 sm:w-52 md:w-56 mx-auto rounded-3xl p-2 sm:p-2.5 border border-amber-300/35 shadow-2xl" style="background-image:url('/assets/marble-black-gold-prestige.webp'); background-size:cover; background-position:center;">
+          <div class="pop-marble-wrap border border-amber-300/35 shadow-2xl" style="background-image:url('/assets/marble-black-gold-prestige.webp'); background-size:cover; background-position:center;">
             <div id="popArt" class="w-full aspect-square rounded-2xl bg-slate-950 border border-amber-200/35 overflow-hidden flex items-center justify-center shadow-inner"></div>
           </div>
 
