@@ -1,0 +1,630 @@
+{
+  "lessonId": "lib_global_music_brain_b2",
+  "isPublicLibrary": true,
+  "storySlug": "global_music_brain",
+  "region": "Global",
+  "countryTag": "Global · Community & Science",
+  "heroImageUrl": "/assets/cdn/library/covers/global_music_brain.webp",
+  "TITLE": "How Community Choirs & Music Rewire the Brain",
+  "CEFR_LEVEL": "B2",
+  "THEME": "Music, Memory & Human Connection",
+  "learningPointName": "Cause & Effect Connectors (therefore / consequently)",
+  "learningPointProfile": "grammar_clause",
+  "sourceMode": "library",
+  "sourceTitle": "Neuroplasticity & Community Music Wellbeing Review",
+  "citations": [
+    {
+      "title": "Neuroplasticity & Community Music Wellbeing Review",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Engaging in group singing activates multiple regions of the brain at once. Neuroscience studies show that learning an instrument or joining a local community choir lights up memory, language, and movement networks across both sides of the brain simultaneously. Participants often report feeling more alert; therefore, cognitive health improves significantly across all adult age groups.",
+    "People who begin participating in musical activities during their fifties and sixties frequently notice remarkable personal changes. They experience sharper focus, calmer breathing, and stronger neighbourhood friendships. These shared artistic hobbies foster deep social bonds among participants, creating supportive networks that enhance overall wellbeing.",
+    "Community music programmes provide an accessible gateway to lifelong learning and mental resilience. Consequently, older adults who sing regularly enjoy enriched social lives and reduced stress levels. This wonderful connection between rhythm, melody, and human bonding proves that it is never too late to learn something new and invigorate your mind."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's interactive session on music, memory, and cause-and-effect connectors! Let us explore how group singing transforms the brain.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/global_music_brain.webp"
+  },
+  "formSection": {
+    "profile": "grammar_clause",
+    "headline": "Cause & Effect Connectors (therefore / consequently)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Result Clause Pattern",
+        "formula": "Clause 1 (Cause); therefore / consequently, Clause 2 (Effect).",
+        "chips": [
+          {
+            "text": "Cause action",
+            "role": "subj"
+          },
+          {
+            "text": "therefore",
+            "role": "verb"
+          },
+          {
+            "text": "Effect result",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Cognitive health improves; therefore, participants feel more alert.",
+          "Older adults sing regularly; consequently, they enjoy enriched social lives."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Formal vs Informal Use",
+        "formula": "Connectors are preceded by a semicolon or full stop in formal writing.",
+        "chips": [
+          {
+            "text": "Semicolon",
+            "role": "subj"
+          },
+          {
+            "text": "consequently",
+            "role": "aux"
+          },
+          {
+            "text": "comma",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "She practised daily; consequently, her piano skills improved rapidly."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_clause",
+    "stops": [
+      {
+        "label": "Expressing direct logical consequence",
+        "tense": "Present Simple",
+        "sentence": "Brain networks light up; therefore, cognitive health improves.",
+        "note": "We use therefore to show a direct logical result from the previous statement."
+      },
+      {
+        "label": "Showing a formal downstream effect",
+        "tense": "Present Simple",
+        "sentence": "Adults join local choirs; consequently, they build strong friendships.",
+        "note": "Consequently emphasises that the second event happens as a natural result of the first."
+      },
+      {
+        "label": "Linking sentences correctly",
+        "tense": "Past Simple",
+        "sentence": "The rehearsal ran late; therefore, everyone missed the last bus.",
+        "note": "Always place a semicolon or full stop before these connectors."
+      }
+    ],
+    "registerVariants": [
+      "The choir members practised diligently; therefore, their performance was a triumph.",
+      "Funding was reduced; consequently, the community project had to close early.",
+      "Regular singing lowers stress; therefore, overall wellbeing improves."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The participants practised every Tuesday; ",
+      "answer": "therefore",
+      "after": ", their vocal harmony improved greatly.",
+      "choices": [
+        "therefore",
+        "however",
+        "meanwhile"
+      ],
+      "why": "Therefore introduces the logical positive result of regular rehearsal."
+    },
+    {
+      "before": "Older adults sang in harmony together; ",
+      "answer": "consequently",
+      "after": ", they formed lifelong friendships in the neighbourhood.",
+      "choices": [
+        "consequently",
+        "whereas",
+        "although"
+      ],
+      "why": "Consequently connects the action of singing together with the resulting friendships."
+    },
+    {
+      "before": "The choir mastered complex rhythm patterns; ",
+      "answer": "therefore",
+      "after": ", their confidence soared during concerts.",
+      "choices": [
+        "therefore",
+        "instead",
+        "unless"
+      ],
+      "why": "Therefore correctly shows that increased confidence is a direct result of mastering rhythms."
+    },
+    {
+      "before": "Regular singing regulates breathing and lowers cortisol; ",
+      "answer": "consequently",
+      "after": ", participants experienced calmer moods.",
+      "choices": [
+        "consequently",
+        "otherwise",
+        "despite"
+      ],
+      "why": "Consequently accurately links physiological changes to the resulting calmer mood."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Brain activity increased; therefore, focus became sharper.",
+      "zoneA": "Cause",
+      "zoneB": "Effect",
+      "answer": "A",
+      "why": "Increased brain activity is the cause leading to sharper focus."
+    },
+    {
+      "sentence": "Consequently, neighbourhood friendships grew stronger through shared songs.",
+      "zoneA": "Cause",
+      "zoneB": "Effect",
+      "answer": "B",
+      "why": "Stronger friendships represent the effect of shared singing."
+    },
+    {
+      "sentence": "Adults learned new melodies in fifties; therefore, cognitive health flourished.",
+      "zoneA": "Cause",
+      "zoneB": "Effect",
+      "answer": "A",
+      "why": "Learning melodies is the underlying cause for flourishing cognitive health."
+    },
+    {
+      "sentence": "Consequently, stress levels decreased across all community choir members.",
+      "zoneA": "Cause",
+      "zoneB": "Effect",
+      "answer": "B",
+      "why": "Decreased stress levels form the direct effect of choir participation."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Use therefore",
+      "before": [
+        "The",
+        "choir",
+        "practised",
+        "hard",
+        "so",
+        "their",
+        "singing",
+        "improved"
+      ],
+      "after": [
+        "The",
+        "choir",
+        "practised",
+        "hard;",
+        "therefore,",
+        "their",
+        "singing",
+        "improved"
+      ],
+      "changed": [
+        3,
+        4
+      ]
+    },
+    {
+      "cue": "Use consequently",
+      "before": [
+        "Members",
+        "attended",
+        "every",
+        "week,",
+        "resulting",
+        "in",
+        "stronger",
+        "bonds"
+      ],
+      "after": [
+        "Members",
+        "attended",
+        "every",
+        "week;",
+        "consequently,",
+        "bonds",
+        "grew",
+        "stronger"
+      ],
+      "changed": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "cue": "Rewrite with therefore",
+      "before": [
+        "Focus",
+        "became",
+        "sharper",
+        "because",
+        "they",
+        "sang",
+        "regularly"
+      ],
+      "after": [
+        "They",
+        "sang",
+        "regularly;",
+        "therefore,",
+        "their",
+        "focus",
+        "sharpened"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Which brain networks are activated by learning an instrument or singing in a choir?",
+      "options": [
+        "Memory, language, and movement networks",
+        "Vision and digestion networks only",
+        "Mathematical and spatial reasoning only",
+        "Sleep and reflex networks"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What positive personal changes do adults in their fifties and sixties experience?",
+      "options": [
+        "Increased stress and fatigue",
+        "Sharper focus, calmer breathing, and stronger friendships",
+        "Loss of balance and memory decline",
+        "Reduced social interaction"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 3,
+      "question": "How do community music programmes affect older adults according to the text?",
+      "options": [
+        "They cause isolation",
+        "They provide an accessible gateway to lifelong learning and reduced stress",
+        "They require professional musical degrees",
+        "They replace regular medical checkups"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 1,
+      "question": "According to neuroscience studies, how do different parts of the brain react during group singing?",
+      "options": [
+        "Only one side of the brain works",
+        "Both sides of the brain light up simultaneously",
+        "The brain shuts down temporarily",
+        "Only the language center activates"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct connector to show cause and effect: 'The choir members arrived early; _____, they secured the best seats.'",
+      "options": [
+        "therefore",
+        "however",
+        "whereas"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "She practised her vocal warm-ups daily; ",
+      "options": [
+        "consequently",
+        "although",
+        "unless"
+      ],
+      "answer": "consequently",
+      "after": ", her range expanded."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Identify the punctuation rule for 'therefore' and 'consequently' when linking independent clauses:",
+      "options": [
+        "Always follow with a lowercase letter and no punctuation.",
+        "Precede with a semicolon or full stop, and follow with a comma.",
+        "Place a comma before and after without any pause."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The neighbourhood community hall was warm and welcoming; ",
+      "options": [
+        "therefore",
+        "despite",
+        "because"
+      ],
+      "answer": "therefore",
+      "after": ", many residents joined the choir."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The singers rehearsed with passion; ",
+      "answer": "therefore",
+      "after": ", their performance was breathtaking.",
+      "choices": [
+        "therefore",
+        "whereas",
+        "despite"
+      ]
+    },
+    {
+      "before": "Older adults engaged in group melodies; ",
+      "answer": "consequently",
+      "after": ", their mental resilience improved.",
+      "choices": [
+        "consequently",
+        "although",
+        "instead"
+      ]
+    },
+    {
+      "before": "Memory networks lit up during practice; ",
+      "answer": "therefore",
+      "after": ", recall became much easier.",
+      "choices": [
+        "therefore",
+        "meanwhile",
+        "unless"
+      ]
+    },
+    {
+      "before": "Neighbourhood friendships grew stronger; ",
+      "answer": "consequently",
+      "after": ", social isolation declined.",
+      "choices": [
+        "consequently",
+        "however",
+        "otherwise"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Music",
+        "rewires",
+        "brain",
+        "networks"
+      ],
+      "hint": "Put the words in order to show what music does to neural pathways."
+    },
+    {
+      "target": [
+        "Cognitive",
+        "health",
+        "improves",
+        "significantly"
+      ],
+      "hint": "Arrange the words to describe the effect on mental wellbeing."
+    },
+    {
+      "target": [
+        "Neighbourhood",
+        "friendships",
+        "grow",
+        "stronger"
+      ],
+      "hint": "Unscramble the words about community connections."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Group singing lights up memory and language networks across both sides of the brain simultaneously.",
+      "answer": true,
+      "explain": "Neuroscience studies confirm that music activates multiple brain regions across both hemispheres at once."
+    },
+    {
+      "statement": "Only teenagers benefit from joining local community music programmes.",
+      "answer": false,
+      "explain": "Adults starting in their fifties and sixties experience significant cognitive and social benefits."
+    },
+    {
+      "statement": "Connectors like 'therefore' and 'consequently' are typically preceded by a semicolon or full stop.",
+      "answer": true,
+      "explain": "In formal English grammar, these result connectors link independent clauses separated by a semicolon or period."
+    },
+    {
+      "statement": "Participating in community choirs generally increases stress and isolation.",
+      "answer": false,
+      "explain": "The text states that choir participation reduces stress levels and fosters strong neighbourhood friendships."
+    }
+  ],
+  "discussionQuestions": [
+    "How does learning an instrument or joining a choir change your daily mood and focus?",
+    "Why do you think music has such a powerful effect on human connection across different generations?",
+    "In what ways can community arts programmes improve public health in your local area?",
+    "Have you ever experienced a moment where music instantly brought back a vivid memory? Share your story."
+  ],
+  "starterPhrases": [
+    "I believe that music helps us …",
+    "Group singing creates a sense of …",
+    "Consequently, older adults who engage in …"
+  ],
+  "vocabulary": [
+    {
+      "word": "neuroscience",
+      "pos": "noun",
+      "ipa": "njʊərəʊˈsaɪəns",
+      "definition": "The scientific study of the nervous system and brain.",
+      "exampleSentence": "Advanced _____ research proves that singing activates multiple brain areas. _____",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from Greek neuron (nerve) combined with Latin scientia (knowledge).",
+      "components": {
+        "prefix": null,
+        "root": "neuro",
+        "infix": null,
+        "suffix": "science"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The study of the brain and nervous system.",
+          "example": "Neuroscience reveals how music heals.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "simultaneously",
+      "pos": "adverb",
+      "ipa": "sɪməlˈteɪniəsli",
+      "definition": "At the same exact time.",
+      "exampleSentence": "Both sides of the brain light up _____ during choir practice. _____",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin simul meaning at the same time.",
+      "components": {
+        "prefix": null,
+        "root": "simultane",
+        "infix": null,
+        "suffix": "ly"
+      },
+      "allMeanings": [
+        {
+          "pos": "adverb",
+          "definition": "Happening at the same time.",
+          "example": "The lights flashed simultaneously.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "cognitive",
+      "pos": "adjective",
+      "ipa": "ˈkɒɡnətɪv",
+      "definition": "Connected with mental processes of learning, memory, and understanding.",
+      "exampleSentence": "Regular musical practice enhances _____ health in older adults. _____",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin cognoscere meaning to get to know.",
+      "components": {
+        "prefix": null,
+        "root": "cognit",
+        "infix": null,
+        "suffix": "ive"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Relating to thinking and mental awareness.",
+          "example": "Cognitive skills improve with practice.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resilience",
+      "pos": "noun",
+      "ipa": "rɪˈzɪliəns",
+      "definition": "The capacity to recover quickly from difficulties or stress.",
+      "exampleSentence": "Community choirs build emotional _____ through shared melodies. _____",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin resilire meaning to rebound or leap back.",
+      "components": {
+        "prefix": "re",
+        "root": "sil",
+        "infix": null,
+        "suffix": "ence"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Ability to bounce back from adversity.",
+          "example": "Mental resilience is vital for wellbeing.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "consequently",
+      "pos": "adverb",
+      "ipa": "ˈkɒnsɪkwəntli",
+      "definition": "As a result of a preceding action or event.",
+      "exampleSentence": "She sang every week; _____, her breathing became calmer. _____",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin consequens meaning following closely after.",
+      "components": {
+        "prefix": null,
+        "root": "consequent",
+        "infix": null,
+        "suffix": "ly"
+      },
+      "allMeanings": [
+        {
+          "pos": "adverb",
+          "definition": "As a direct result.",
+          "example": "It rained; consequently, the match was delayed.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "therefore",
+      "pos": "adverb",
+      "ipa": "ˈðeəfɔː",
+      "definition": "For that reason; as a consequence.",
+      "exampleSentence": "The choir practised diligently; _____, their harmony was flawless. _____",
+      "originLanguage": "Old English",
+      "etymologyNote": "Combination of Old English þǣr (there) and for (for that reason).",
+      "components": {
+        "prefix": null,
+        "root": "therefor",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "adverb",
+          "definition": "For this reason.",
+          "example": "He studied hard; therefore, he passed.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

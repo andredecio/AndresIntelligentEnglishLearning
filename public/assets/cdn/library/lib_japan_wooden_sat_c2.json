@@ -1,0 +1,639 @@
+{
+  "lessonId": "lib_japan_wooden_sat_c2",
+  "isPublicLibrary": true,
+  "storySlug": "japan_wooden_sat",
+  "region": "Japan & East Asia",
+  "countryTag": "Japan · Space Innovation",
+  "heroImageUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp",
+  "TITLE": "Celestial Timber: Japan's Wooden Satellite",
+  "CEFR_LEVEL": "C2",
+  "THEME": "Sustainable Space Technology",
+  "learningPointName": "Concise Fronting & Concession",
+  "learningPointProfile": "grammar_style",
+  "sourceMode": "library",
+  "sourceTitle": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+  "citations": [
+    {
+      "title": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Amidst an orbital domain traditionally dominated by gleaming aluminum and titanium, a paradigm shift in aerospace engineering has quietly taken root. Ingenious researchers at Kyoto University and Sumitomo Forestry have successfully manifested LignoSat, the world pioneering wooden satellite crafted exclusively from durable honoki magnolia timber. Eschewing modern industrial fastening, the structure relies entirely on meticulous traditional interlocking joinery, rendering screws and glues utterly obsolete.",
+    "Remarkably resilient despite the punishing vacuum of outer space, this botanical marvel exemplifies how ecological consciousness can merge seamlessly with advanced orbital mechanics. When conventional metallic spacecraft conclude their operational lifespans, they typically disintegrate upon re-entry, releasing persistent toxic microparticles that linger in the stratosphere. LignoSat, conversely, incinerates cleanly into harmless ash, epitomising sustainable stewardship without compromising structural integrity or mission capability.",
+    "Undeniably revolutionary though this timber craft may appear, its triumphant deployment heralds a broader renaissance in eco-friendly orbital design. Thoroughly tested aboard the International Space Station, the robust magnolia hull demonstrated negligible susceptibility to cosmic radiation or extreme thermal fluctuations. Such triumphs underscore a profound industry truth: ingenious natural materials frequently outperform synthetic composites when subjected to the rigorous demands of interstellar exploration."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's advanced C2 masterclass exploring Japan's groundbreaking wooden satellite. Let us examine sophisticated fronting and concession while mastering pristine vocabulary.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp"
+  },
+  "formSection": {
+    "profile": "grammar_style",
+    "headline": "Concise Fronting & Concession",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Fronted Adjective Construction",
+        "formula": "Adjective + though/as + subject + verb, main clause",
+        "chips": [
+          {
+            "text": "Remarkable",
+            "role": "adj"
+          },
+          {
+            "text": "though",
+            "role": "conj"
+          },
+          {
+            "text": "it",
+            "role": "subj"
+          },
+          {
+            "text": "is",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Remarkable though it is, the wood survived rigorous tests.",
+          "Challenging though the environment proved, the satellite thrived."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Inverted Concession",
+        "formula": "Adverbial Fronting + Auxiliary + Subject + Verb",
+        "chips": [
+          {
+            "text": "Scarcely",
+            "role": "adv"
+          },
+          {
+            "text": "had",
+            "role": "aux"
+          },
+          "it",
+          "launched"
+        ],
+        "examples": [
+          "Scarcely had the timber entered orbit when data began flowing back.",
+          "Hardly could engineers anticipate such astonishing resilience."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_style",
+    "stops": [
+      {
+        "label": "Adjective Fronting",
+        "tense": "Present",
+        "sentence": "Remarkable though the timber is, rigorous testing was mandatory.",
+        "note": "Puts the descriptive word first to highlight a surprising quality right away."
+      },
+      {
+        "label": "Adverbial Concession",
+        "tense": "Past",
+        "sentence": "Difficult though the orbital conditions proved, the satellite endured.",
+        "note": "Emphasises a contrast by placing the tough condition at the front."
+      },
+      {
+        "label": "Participle Fronting",
+        "tense": "Present",
+        "sentence": "Crafted meticulously from honoki wood, the vessel excelled.",
+        "note": "Starts with the finished action to make the sentence sound very polished."
+      }
+    ],
+    "registerVariants": [
+      "Remarkable though the material is, scientists tested every joint.",
+      "Although the material is remarkable, scientists tested every joint.",
+      "Remarkable as the material is, scientists tested every joint."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Remarkable _____ it is, the wooden satellite exceeded all performance expectations.",
+      "answer": "though",
+      "after": "the wooden satellite exceeded all performance expectations.",
+      "choices": [
+        "though",
+        "if",
+        "because"
+      ],
+      "why": "Adjective fronting requires 'though' or 'as' to introduce the concessive clause."
+    },
+    {
+      "before": "Challenging _____ the thermal shifts were, the magnolia hull remained entirely intact.",
+      "answer": "as",
+      "after": "the thermal shifts were, the magnolia hull remained entirely intact.",
+      "choices": [
+        "as",
+        "that",
+        "since"
+      ],
+      "why": "Fronted adjective clauses use 'as' or 'though' to express concession at C2 level."
+    },
+    {
+      "before": "Innovative _____ this aerospace breakthrough is, further atmospheric testing is planned.",
+      "answer": "though",
+      "after": "this aerospace breakthrough is, further atmospheric testing is planned.",
+      "choices": [
+        "though",
+        "while",
+        "whereas"
+      ],
+      "why": "Fronting an adjective with 'though' highlights the contrast before stating the main clause."
+    },
+    {
+      "before": "Durable _____ honoki magnolia proves to be, engineers still subjected it to extreme radiation.",
+      "answer": "as",
+      "after": "honoki magnolia proves to be, engineers still subjected it to extreme radiation.",
+      "choices": [
+        "as",
+        "despite",
+        "although"
+      ],
+      "why": "Fronted 'as' acts as a formal concessive conjunction preceding the subject and verb."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Remarkable though the satellite is, stringent trials were essential.",
+      "zoneA": "Emphasises a surprising quality upfront",
+      "zoneB": "Denies the existence of the satellite",
+      "answer": "A",
+      "why": "The fronted structure highlights the remarkable nature of the craft."
+    },
+    {
+      "sentence": "Challenging as the vacuum was, the joinery held firm.",
+      "zoneA": "Concedes the difficulty while asserting success",
+      "zoneB": "Suggests the vacuum caused total failure",
+      "answer": "A",
+      "why": "Concession validates the obstacle before confirming the positive outcome."
+    },
+    {
+      "sentence": "Innovative though the design appears, it relies on ancient joinery.",
+      "zoneA": "Rejects modern engineering entirely",
+      "zoneB": "Contrasts the novel application with traditional methods",
+      "answer": "B",
+      "why": "The contrast pairs modern innovation with ancient woodworking techniques."
+    },
+    {
+      "sentence": "Durable as the wood is, continuous telemetry is required.",
+      "zoneA": "Claims the wood is completely fragile",
+      "zoneB": "Acknowledges high durability while noting ongoing needs",
+      "answer": "B",
+      "why": "It accepts the strength of the material yet maintains standard monitoring."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Although the satellite is remarkable, it was thoroughly tested.",
+      "before": [
+        "Although",
+        "the",
+        "satellite",
+        "is",
+        "remarkable,",
+        "it",
+        "was",
+        "tested."
+      ],
+      "after": [
+        "Remarkable",
+        "though",
+        "the",
+        "satellite",
+        "is,",
+        "it",
+        "was",
+        "tested."
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    },
+    {
+      "cue": "Even though the conditions were challenging, the hull survived.",
+      "before": [
+        "Even",
+        "though",
+        "the",
+        "conditions",
+        "were",
+        "challenging,",
+        "it",
+        "survived."
+      ],
+      "after": [
+        "Challenging",
+        "though",
+        "the",
+        "conditions",
+        "were,",
+        "it",
+        "survived."
+      ],
+      "changed": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "cue": "While the material is innovative, traditional methods were used.",
+      "before": [
+        "While",
+        "the",
+        "material",
+        "is",
+        "innovative,",
+        "traditional",
+        "methods",
+        "were",
+        "used."
+      ],
+      "after": [
+        "Innovative",
+        "though",
+        "the",
+        "material",
+        "is,",
+        "traditional",
+        "methods",
+        "were",
+        "used."
+      ],
+      "changed": [
+        0,
+        1,
+        4
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What primary material was utilised to construct the body of LignoSat?",
+      "options": [
+        "Honoki magnolia timber",
+        "Anodised aerospace aluminium",
+        "Carbon fibre composite",
+        "Reinforced titanium alloy"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "How are the structural components of the satellite held together?",
+      "options": [
+        "Traditional interlocking joinery without screws or glue",
+        "High-grade industrial epoxy resin and titanium bolts",
+        "Advanced laser-welding techniques",
+        "Biodegradable plant-based adhesives"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What environmental advantage does a wooden satellite offer during atmospheric re-entry?",
+      "options": [
+        "It burns cleanly into harmless ash instead of leaving metallic dust",
+        "It lands safely intact via automated parachutes",
+        "It neutralises space debris on contact",
+        "It dissolves instantly into harmless liquid water"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 3,
+      "question": "Where was the durability of the magnolia timber initially tested?",
+      "options": [
+        "Aboard the International Space Station",
+        "In a deep-sea submarine trench",
+        "Within an active volcanic crater",
+        "Across the Sahara desert dunes"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which advanced grammatical structure correctly fronts an adjective to express concession?",
+      "options": [
+        "Remarkable though it is, the satellite endures.",
+        "Although remarkable it is, the satellite endures.",
+        "That it is remarkable, the satellite endures."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Durable _____ the magnolia timber proved, engineers monitored it closely.",
+      "options": [
+        "as",
+        "that",
+        "which"
+      ],
+      "answer": "as",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "What is the primary structural benefit of using traditional joinery over metal fasteners in LignoSat?",
+      "options": [
+        "Zero requirement for screws or glues",
+        "Massive reduction in total payload weight",
+        "Increased magnetic shielding capacity"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Challenging _____ the space environment was, the wooden hull remained intact.",
+      "options": [
+        "though",
+        "if",
+        "because"
+      ],
+      "answer": "though",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Although the satellite is innovative,",
+      "answer": "Remarkable",
+      "after": "though it is, the mission succeeded.",
+      "choices": [
+        "Remarkable",
+        "Because",
+        "Unless"
+      ]
+    },
+    {
+      "before": "Even though conditions were harsh,",
+      "answer": "Challenging",
+      "after": "as the vacuum was, the hull survived.",
+      "choices": [
+        "Challenging",
+        "Although",
+        "Despite"
+      ]
+    },
+    {
+      "before": "While the material is unconventional,",
+      "answer": "Unconventional",
+      "after": "though the material is, it excelled.",
+      "choices": [
+        "Unconventional",
+        "Since",
+        "Provided"
+      ]
+    },
+    {
+      "before": "Although the design is simple,",
+      "answer": "Ingenious",
+      "after": "though the design is, it proved highly effective.",
+      "choices": [
+        "Ingenious",
+        "Because",
+        "Unless"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Remarkable",
+        "though",
+        "it",
+        "is,",
+        "the",
+        "satellite",
+        "thrives"
+      ],
+      "hint": "Front the adjective to show concession."
+    },
+    {
+      "target": [
+        "Challenging",
+        "as",
+        "space",
+        "was,",
+        "the",
+        "timber",
+        "survived"
+      ],
+      "hint": "Use 'as' to front the descriptive adjective."
+    },
+    {
+      "target": [
+        "Innovative",
+        "though",
+        "it",
+        "appears,",
+        "joinery",
+        "is",
+        "ancient"
+      ],
+      "hint": "Begin with the fronted adjective of novelty."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "LignoSat was constructed using standard metallic screws and synthetic glues.",
+      "answer": false,
+      "explain": "LignoSat relies entirely on traditional interlocking joinery with zero screws or glue."
+    },
+    {
+      "statement": "Wooden satellites burn cleanly into ash upon atmospheric re-entry.",
+      "answer": true,
+      "explain": "Unlike metal satellites, wooden craft burn cleanly without leaving polluting metallic dust."
+    },
+    {
+      "statement": "The satellite's hull is crafted from durable honoki magnolia wood.",
+      "answer": true,
+      "explain": "Engineers specifically selected honoki magnolia timber for its resilience and stability."
+    },
+    {
+      "statement": "Fronted adjective clauses at C2 level require 'because' to show concession.",
+      "answer": false,
+      "explain": "Concession in fronted structures is signalled by 'though' or 'as', not 'because'."
+    }
+  ],
+  "discussionQuestions": [
+    "In what ways might biodegradable materials transform the future of commercial space exploration?",
+    "How does the revival of ancient craftsmanship in modern high-tech engineering challenge our perceptions of progress?",
+    "What environmental responsibilities should space agencies bear regarding orbital debris and atmospheric pollution?",
+    "Can you think of other industries where returning to natural materials would yield ecological benefits?"
+  ],
+  "starterPhrases": [
+    "Innovative though the concept is …",
+    "Challenging as orbital conditions prove …",
+    "Remarkable though the magnolia timber appears …"
+  ],
+  "vocabulary": [
+    {
+      "word": "paradigm",
+      "pos": "noun",
+      "ipa": "ˈpærədaɪm",
+      "definition": "A typical example or pattern of something; a worldview underlying the theories of a scientific subject.",
+      "exampleSentence": "A true _____ shift occurred in aerospace engineering with the launch of LignoSat.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek paradeigma meaning pattern or model.",
+      "components": {
+        "prefix": "para",
+        "root": "deiknunai",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A model or pattern embodying a conceptual framework.",
+          "example": "The discovery created a new paradigm in physics.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "eschew",
+      "pos": "verb",
+      "ipa": "ɪsˈtʃuː",
+      "definition": "Deliberately avoid using; abstain from.",
+      "exampleSentence": "The builders chose to _____ modern glues and metal screws.",
+      "originLanguage": "Old French",
+      "etymologyNote": "From Old French eschiver, of Germanic origin.",
+      "components": {
+        "prefix": "es",
+        "root": "schieu",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To abstain from habitually.",
+          "example": "He decided to eschew luxury.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "meticulous",
+      "pos": "adjective",
+      "ipa": "məˈtɪkjʊləs",
+      "definition": "Showing great attention to detail; very careful and precise.",
+      "exampleSentence": "The craft relied on _____ traditional interlocking joinery.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin meticulosus meaning fearful or timorous, later shifting to mean extremely careful.",
+      "components": {
+        "prefix": null,
+        "root": "metus",
+        "infix": null,
+        "suffix": "ulous"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Extremely careful and precise about details.",
+          "example": "Her meticulous research paid off.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "epitomise",
+      "pos": "verb",
+      "ipa": "ɪˈpɪtəmaɪz",
+      "definition": "Be a perfect example of.",
+      "exampleSentence": "LignoSat continues to _____ sustainable technological innovation.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek epitomizein meaning to abbreviate or summarise.",
+      "components": {
+        "prefix": "epi",
+        "root": "temnein",
+        "infix": null,
+        "suffix": "ize"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To serve as a typical ideal representation of.",
+          "example": "His work epitomises the romantic era.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resilient",
+      "pos": "adjective",
+      "ipa": "rɪˈzɪliənt",
+      "definition": "Able to withstand or recover quickly from difficult conditions.",
+      "exampleSentence": "The magnolia timber proved remarkably _____ in the vacuum of space.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin resilire meaning to recoil or rebound.",
+      "components": {
+        "prefix": "re",
+        "root": "salire",
+        "infix": null,
+        "suffix": "ent"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Quick to recover from shock or illness.",
+          "example": "Children are often far more resilient than adults.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "underscore",
+      "pos": "verb",
+      "ipa": "ˌʌndəˈskɔː",
+      "definition": "Notably emphasize or give extra weight to a point or finding.",
+      "exampleSentence": "Such triumphs _____ a profound truth about natural materials.",
+      "originLanguage": "English",
+      "etymologyNote": "Compound of under and score, originally referring to drawing a line beneath text.",
+      "components": {
+        "prefix": "under",
+        "root": "score",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To emphasize or underline.",
+          "example": "The report underscores the need for reform.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

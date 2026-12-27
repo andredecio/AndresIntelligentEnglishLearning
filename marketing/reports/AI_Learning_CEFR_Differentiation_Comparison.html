@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Live A0 to C2 Lesson Differentiation Comparison</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #060b18 url("/assets/marble-clean.webp") center/cover fixed;
+      color: #f1f5f9;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 56px; }
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 14px 20px; border-radius: 20px;
+      background: rgba(8, 14, 30, 0.92); border: 1px solid rgba(148, 197, 255, 0.24);
+      margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(186,230,253,0.45); object-fit: cover; }
+    .nav-btn {
+      text-decoration: none; color: #e0f2fe; font-size: 12.5px; font-weight: 600;
+      padding: 8px 15px; border-radius: 999px;
+      background: rgba(30, 58, 138, 0.42); border: 1px solid rgba(125, 211, 252, 0.45);
+    }
+    .card {
+      background: rgba(11, 18, 36, 0.92); border: 1px solid rgba(148, 197, 255, 0.22);
+      border-radius: 24px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: 0 20px 48px rgba(0,0,0,0.48);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 600; color: #ffffff; }
+    h2 { margin: 0 0 12px; font-size: 17px; font-weight: 600; color: #7dd3fc; }
+    .sub { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .table-scroll { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.6px; min-width: 860px; }
+    th, td { padding: 10px 11px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+    th {
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #93c5fd; background: rgba(15, 23, 42, 0.92);
+    }
+    .band {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-weight: 800; font-size: 12px; color: #060b18;
+      background: linear-gradient(135deg, #38bdf8, #2dd4bf);
+    }
+    .band.mid { background: linear-gradient(135deg, #2dd4bf, #fb923c); }
+    .band.hi { background: linear-gradient(135deg, #fb923c, #facc15); }
+    code {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148,163,184,0.22);
+      padding: 1px 5px; border-radius: 6px; font-size: 12px; color: #fde68a;
+    }
+    .note {
+      margin-top: 14px; padding: 13px 16px; border-radius: 14px;
+      background: rgba(66, 46, 12, 0.44); border: 1px solid rgba(250, 204, 21, 0.36);
+      font-size: 12.8px; color: #fef9c3;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand">
+        <img src="/assets/brand/eye-open.webp" alt="AI Learning" />
+        <div>
+          <div style="font-size:15px; font-weight:700; color:#fff;">AI Learning — Live A0 → C2 Differentiation Audit</div>
+          <div style="font-size:11.5px; color:#94a3b8;">Source Lesson: <em>Greetings: Identify and use basic personal pronouns</em> (7 live Firestore versions)</div>
+        </div>
+      </div>
+      <a class="nav-btn" href="/AI_Learning_Investor_Report.html">← Back to Investor Report v2.0</a>
+    </div>
+
+    <div class="card">
+      <h2>1. Reading Passage Scaling &amp; Vocabulary Calibration</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:72px;">CEFR</th>
+              <th style="width:82px;">Words</th>
+              <th>Opening of Adapted Reading Text</th>
+              <th style="width:260px;">Target Vocabulary (6 Cards)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="band">A0</span></td>
+              <td><strong>28</strong></td>
+              <td><em>"The Subject Pronouns: I, You, He, She, It, We, They. I am David. You are Paul. He is Mark. She is Sarah. We are students. They are cars."</em></td>
+              <td><code>you, he, she, it, we, they</code></td>
+            </tr>
+            <tr>
+              <td><span class="band">A1</span></td>
+              <td><strong>104</strong></td>
+              <td><em>"Hello! My name is Anna. I am a student. This is my friend, Tom. He is a student too. We are in class now. We like to learn English. Look! This is Maria. She is a teacher..."</em></td>
+              <td><code>hello, friend, teacher, kind, pronouns, sentences</code></td>
+            </tr>
+            <tr>
+              <td><span class="band">A2</span></td>
+              <td><strong>179</strong></td>
+              <td><em>"Hello everyone! My name is Alex, and I am a new student here. It's great to meet you all. I hope we can learn a lot together. This morning, I met Sarah. She is very friendly..."</em></td>
+              <td><code>you, he, she, it, we, they</code> <span style="color:#fbbf24; font-size:11px;">(kept source)</span></td>
+            </tr>
+            <tr>
+              <td><span class="band mid">B1</span></td>
+              <td><strong>255</strong></td>
+              <td><em>"Understanding personal pronouns is fundamental for clear and effective communication in English. These small but mighty words replace nouns, preventing repetition..."</em></td>
+              <td><code>you, he, she, it, we, they</code> <span style="color:#fbbf24; font-size:11px;">(kept source)</span></td>
+            </tr>
+            <tr>
+              <td><span class="band mid">B2</span></td>
+              <td><strong>218</strong></td>
+              <td><em>"Navigating social interactions effectively often hinges on our ability to correctly identify and refer to individuals or groups. Personal pronouns, while seemingly rudimentary..."</em></td>
+              <td><code>you, he, she, it, we, they</code> <span style="color:#fbbf24; font-size:11px;">(kept source)</span></td>
+            </tr>
+            <tr>
+              <td><span class="band hi">C1</span></td>
+              <td><strong>259</strong></td>
+              <td><em>"The nuanced application of personal pronouns extends far beyond mere grammatical substitution; it fundamentally underpins effective communication, particularly in professional..."</em></td>
+              <td><code>nuanced, underpins, unequivocally, judicious, deployment, efficacy</code></td>
+            </tr>
+            <tr>
+              <td><span class="band hi">C2</span></td>
+              <td><strong>267</strong></td>
+              <td><em>"The nuanced deployment of personal pronouns is pivotal in establishing precise referential clarity and conveying subtle interpersonal dynamics. While ostensibly straightforward..."</em></td>
+              <td><code>you, he, she, it, we, they</code> <span style="color:#fbbf24; font-size:11px;">(kept source)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Specific Exercise Questions Side-by-Side (Item #1 From Each Activity)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:68px;">CEFR</th>
+              <th>Comprehension Q1</th>
+              <th>Practice Form (Gap-Fill) Q1</th>
+              <th>Unscramble Q1</th>
+              <th>True / False Q1</th>
+              <th>Speak / Discussion Q1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="band">A0</span></td>
+              <td>"Who is David?"</td>
+              <td><code>___ am happy.</code><br/><small>(I / You / He)</small></td>
+              <td><code>I am David</code></td>
+              <td>"I am David means you are David."</td>
+              <td>"What is your name?"</td>
+            </tr>
+            <tr>
+              <td><span class="band">A1</span></td>
+              <td>"Who is Anna?"</td>
+              <td><code>This is Ben. ___ is my friend.</code><br/><small>(I / She / He)</small></td>
+              <td><code>She is a teacher</code></td>
+              <td>"'He' is used for a girl."</td>
+              <td>"Hello! What is your name?"</td>
+            </tr>
+            <tr>
+              <td><span class="band">A2</span></td>
+              <td>"Who helped Alex find his classroom?"</td>
+              <td><code>My friend and I are going to the cinema. ___ want to see a new film.</code><br/><small>(He / She / We)</small></td>
+              <td><code>She is a teacher</code></td>
+              <td>"'He' is used for a female person."</td>
+              <td>"Can you tell me about a new person you met recently? What is their name and what do they do?"</td>
+            </tr>
+            <tr>
+              <td><span class="band mid">B1</span></td>
+              <td>"Why are personal pronouns considered 'mighty words'?"</td>
+              <td><code>My sister is a teacher. ___ works at a primary school.</code><br/><small>(He / She / It)</small></td>
+              <td><code>She is a talented artist</code></td>
+              <td>"'He' can be used to refer to an inanimate object."</td>
+              <td>"Can you think of a situation where using the wrong personal pronoun might lead to a misunderstanding or even cause offense?"</td>
+            </tr>
+            <tr>
+              <td><span class="band mid">B2</span></td>
+              <td>"Why are personal pronouns considered pivotal in communication?"</td>
+              <td><code>The project manager confirmed that ___ would oversee the new initiative.</code><br/><small>(her / she / hers)</small></td>
+              <td><code>She is a highly competent professional</code></td>
+              <td>"'They' can refer to both people and things."</td>
+              <td>"How does the precise use of personal pronouns contribute to effective cross-cultural communication, especially in professional settings?"</td>
+            </tr>
+            <tr>
+              <td><span class="band hi">C1</span></td>
+              <td>"According to the text, what is a primary benefit of understanding personal pronoun application?"</td>
+              <td><code>The board decided to appoint a new CEO, and ___ announced the decision yesterday.</code><br/><small>(he / she / they)</small></td>
+              <td><code>nuanced application of pronouns underpins effective communication</code></td>
+              <td>"Using 'we' in a collaborative report primarily highlights individual contribution."</td>
+              <td>"In what specific professional scenarios might the choice between 'I' and 'we' significantly alter the perception of responsibility or credit?"</td>
+            </tr>
+            <tr>
+              <td><span class="band hi">C2</span></td>
+              <td>"What is the primary function of judicious pronoun application in formal discourse?"</td>
+              <td><code>The committee deliberated extensively, and ultimately, ___ reached a unanimous decision.</code><br/><small>(he / it / they)</small></td>
+              <td><code>They meticulously scrutinized the data</code></td>
+              <td>"The use of 'one' always implies a specific, identified individual."</td>
+              <td>"To what extent do you believe the judicious deployment of personal pronouns reflects a speaker's or writer's overall linguistic sophistication?"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <strong>Quality-Audit Finding:</strong> Every exercise type scaled sharply from A0 to C2 (from <em>"I am David"</em> to collective-noun agreement and impersonal <em>"one"</em>). Notice that <strong>C1</strong> automatically upgraded its 6 vocabulary cards to true C1 words (<code>nuanced, underpins, unequivocally, judicious, deployment, efficacy</code>), while A2/B1/B2/C2 kept the original A0 pronoun list — we can tighten one line in <code>compileLessonPayload.js</code> so <em>every</em> differentiated band refreshes its 6 vocabulary words to match its adapted text!
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,622 @@
+{
+  "lessonId": "lib_thailand_coral_a1",
+  "isPublicLibrary": true,
+  "storySlug": "thailand_coral",
+  "region": "Southeast Asia",
+  "countryTag": "Thailand · Southeast Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/thailand_coral.webp",
+  "TITLE": "Saving Koh Tao's Reefs",
+  "CEFR_LEVEL": "A1",
+  "THEME": "Ocean Restoration & Community Science",
+  "learningPointName": "Prepositions of Place (in / on / under)",
+  "learningPointProfile": "grammar_preposition",
+  "sourceMode": "library",
+  "sourceTitle": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+  "citations": [
+    {
+      "title": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Welcome to Koh Tao in Thailand! Local people and scientists work together to help the ocean. They plant baby corals on the seabed and put special coral samples in safe cold boxes. Fish swim happily under the water and explore the new coral homes.",
+    "More than one hundred thousand tiny corals grow safely on artificial structures now. Divers check the healthy plants every day. This wonderful community project protects marine life and brings bright colours back to the tropical sea."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Let us explore how brave divers and scientists protect beautiful coral reefs in Thailand today.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/thailand_coral.webp"
+  },
+  "formSection": {
+    "profile": "grammar_preposition",
+    "headline": "Prepositions of Place (in / on / under)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Basic Position",
+        "formula": "Subject + verb + preposition + place",
+        "chips": [
+          {
+            "text": "Fish",
+            "role": "subj"
+          },
+          {
+            "text": "swim",
+            "role": "verb"
+          },
+          {
+            "text": "under",
+            "role": "prep"
+          },
+          {
+            "text": "water",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "The coral is in the sea.",
+          "The plant is on the rock.",
+          "The fish swim under the water."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Question Form",
+        "formula": "Is/Are + subject + preposition + place?",
+        "chips": [
+          {
+            "text": "Is",
+            "role": "aux"
+          },
+          {
+            "text": "the fish",
+            "role": "subj"
+          },
+          {
+            "text": "under",
+            "role": "prep"
+          },
+          {
+            "text": "water",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Is the coral in the box?",
+          "Are the divers on the boat?"
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_preposition",
+    "stops": [
+      {
+        "label": "In (Inside an enclosed space)",
+        "tense": "Present",
+        "sentence": "The coral sample is in the cold box.",
+        "note": "Use 'in' when something is inside a container or area."
+      },
+      {
+        "label": "On (Touching a surface)",
+        "tense": "Present",
+        "sentence": "The tiny coral grows on the rock.",
+        "note": "Use 'on' when something touches a flat surface."
+      },
+      {
+        "label": "Under (Below something else)",
+        "tense": "Present",
+        "sentence": "The colorful fish swim under the reef.",
+        "note": "Use 'under' when something is lower than another thing."
+      }
+    ],
+    "registerVariants": [
+      "The coral is inside the water.",
+      "The coral sits upon the seabed.",
+      "The fish are beneath the waves."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The coral sample is ",
+      "answer": "in",
+      "after": " the cold box.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ],
+      "why": "We use 'in' for items placed inside a container or enclosed space."
+    },
+    {
+      "before": "The tiny coral grows ",
+      "answer": "on",
+      "after": " the rock surface.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ],
+      "why": "We use 'on' when an object rests on top of a surface."
+    },
+    {
+      "before": "The small fish swim ",
+      "answer": "under",
+      "after": " the big reef.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ],
+      "why": "We use 'under' to describe something positioned lower than another object."
+    },
+    {
+      "before": "The friendly divers are ",
+      "answer": "on",
+      "after": " the wooden boat.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ],
+      "why": "People stand on top of a boat deck, so we use 'on'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "The coral sample is in the box.",
+      "zoneA": "Inside",
+      "zoneB": "Below",
+      "answer": "A",
+      "why": "The word 'in' means it is inside the box."
+    },
+    {
+      "sentence": "The fish swim under the water.",
+      "zoneA": "Above",
+      "zoneB": "Below",
+      "answer": "B",
+      "why": "The word 'under' means lower than the surface."
+    },
+    {
+      "sentence": "The tiny plant sits on the rock.",
+      "zoneA": "Touching surface",
+      "zoneB": "Flying high",
+      "answer": "A",
+      "why": "The word 'on' means resting on a surface."
+    },
+    {
+      "sentence": "The scuba diver is in the sea.",
+      "zoneA": "In water",
+      "zoneB": "On land",
+      "answer": "A",
+      "why": "The word 'in' shows the diver is surrounded by water."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change preposition to in",
+      "before": [
+        "The",
+        "coral",
+        "is",
+        "on",
+        "the",
+        "box"
+      ],
+      "after": [
+        "The",
+        "coral",
+        "is",
+        "in",
+        "the",
+        "box"
+      ],
+      "changed": [
+        3
+      ]
+    },
+    {
+      "cue": "Change preposition to under",
+      "before": [
+        "The",
+        "fish",
+        "swim",
+        "in",
+        "the",
+        "reef"
+      ],
+      "after": [
+        "The",
+        "fish",
+        "swim",
+        "under",
+        "the",
+        "reef"
+      ],
+      "changed": [
+        3
+      ]
+    },
+    {
+      "cue": "Change preposition to on",
+      "before": [
+        "The",
+        "plant",
+        "is",
+        "under",
+        "the",
+        "rock"
+      ],
+      "after": [
+        "The",
+        "plant",
+        "is",
+        "on",
+        "the",
+        "rock"
+      ],
+      "changed": [
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where do local people and scientists plant baby corals?",
+      "options": [
+        "On the seabed",
+        "In a tall tree",
+        "On a sandy desert",
+        "In a dry cave"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What do teams put in safe cold boxes?",
+      "options": [
+        "Coral samples",
+        "Hot tea cups",
+        "Plastic toys",
+        "Green apples"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "How many tiny corals grow safely now?",
+      "options": [
+        "Ten thousand",
+        "One hundred thousand",
+        "One thousand",
+        "Fifty corals"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Who checks the healthy coral plants every day?",
+      "options": [
+        "Divers",
+        "Pilots",
+        "Farmers",
+        "Drivers"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct preposition: The cute fish swim _____ the water.",
+      "options": [
+        "under",
+        "on",
+        "in"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The coral sample is ",
+      "options": [
+        "in",
+        "on",
+        "under"
+      ],
+      "answer": "in",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct preposition: The small plant grows _____ the hard rock.",
+      "options": [
+        "in",
+        "on",
+        "under"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The boat floats ",
+      "options": [
+        "in",
+        "on",
+        "under"
+      ],
+      "answer": "on",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The fish is ",
+      "answer": "in",
+      "after": " the blue sea.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ]
+    },
+    {
+      "before": "The crab walks ",
+      "answer": "on",
+      "after": " the sand.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ]
+    },
+    {
+      "before": "The turtle rests ",
+      "answer": "under",
+      "after": " the big ledge.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ]
+    },
+    {
+      "before": "The shells are ",
+      "answer": "in",
+      "after": " the bucket.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "The",
+        "coral",
+        "is",
+        "in",
+        "the",
+        "sea"
+      ],
+      "hint": "Put the words in order to show where the coral is."
+    },
+    {
+      "target": [
+        "Fish",
+        "swim",
+        "under",
+        "the",
+        "water"
+      ],
+      "hint": "Describe where the fish swim."
+    },
+    {
+      "target": [
+        "Plants",
+        "grow",
+        "on",
+        "the",
+        "rock"
+      ],
+      "hint": "Describe where the plants grow."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The coral sample is kept in a warm box.",
+      "answer": false,
+      "explain": "The text states they put coral samples in safe cold boxes."
+    },
+    {
+      "statement": "More than one hundred thousand tiny corals grow safely now.",
+      "answer": true,
+      "explain": "The lesson confirms that over 100,000 tiny corals grow on structures."
+    },
+    {
+      "statement": "Divers check the healthy coral plants every day.",
+      "answer": true,
+      "explain": "Yes, divers check the growing plants daily."
+    },
+    {
+      "statement": "The project brings grey colours back to the sea.",
+      "answer": false,
+      "explain": "The project brings bright colours back to the tropical sea."
+    }
+  ],
+  "discussionQuestions": [
+    "What animals do you see in the ocean near your home?",
+    "Why are coral reefs important for sea life?",
+    "How can people help protect the natural environment?",
+    "Would you like to become a scuba diver? Why?"
+  ],
+  "starterPhrases": [
+    "I like to see …",
+    "Coral reefs are important because …",
+    "We can help the ocean by …"
+  ],
+  "vocabulary": [
+    {
+      "word": "coral",
+      "pos": "noun",
+      "ipa": "ˈkɒrəl",
+      "definition": "A hard colorful sea animal substance that builds reefs.",
+      "exampleSentence": "The tiny _____ grows on the seabed.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From ancient Greek korallion.",
+      "components": {
+        "prefix": null,
+        "root": "coral",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Marine invertebrates that form reefs.",
+          "example": "Colorful coral lives in warm seas.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "ocean",
+      "pos": "noun",
+      "ipa": "ˈəʊʃən",
+      "definition": "A very large area of salt water.",
+      "exampleSentence": "The blue _____ is full of fish.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek Okeanos, the great stream.",
+      "components": {
+        "prefix": null,
+        "root": "ocean",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The vast body of salt water covering Earth.",
+          "example": "Whales swim in the ocean.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "plant",
+      "pos": "verb",
+      "ipa": "plɑːnt",
+      "definition": "To put a living seed or young plant into the ground.",
+      "exampleSentence": "They _____ baby corals on the seabed.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin planta.",
+      "components": {
+        "prefix": null,
+        "root": "plant",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To place in soil or ground to grow.",
+          "example": "We plant flowers in the garden.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "diver",
+      "pos": "noun",
+      "ipa": "ˈdaɪvə",
+      "definition": "A person who swims underwater using special gear.",
+      "exampleSentence": "The friendly _____ checks the healthy reef.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from the verb dive.",
+      "components": {
+        "prefix": null,
+        "root": "dive",
+        "infix": null,
+        "suffix": "er"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Someone who explores underwater.",
+          "example": "The diver saw a sea turtle.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "cold",
+      "pos": "adjective",
+      "ipa": "kəʊld",
+      "definition": "Having a low temperature.",
+      "exampleSentence": "They keep samples in safe _____ boxes.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English cald.",
+      "components": {
+        "prefix": null,
+        "root": "cold",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Low in temperature.",
+          "example": "Ice cream is cold.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "fish",
+      "pos": "noun",
+      "ipa": "fɪʃ",
+      "definition": "An animal that lives in water and breathes with gills.",
+      "exampleSentence": "Colorful _____ swim under the water.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English fisc.",
+      "components": {
+        "prefix": null,
+        "root": "fish",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A cold-blooded water animal with fins.",
+          "example": "A small fish swims fast.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

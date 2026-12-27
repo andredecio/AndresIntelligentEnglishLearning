@@ -1,66 +1,148 @@
-# AI Learning (*Andre's Intelligent Learning*) — Project Status & Handoff
+# AI Learning (*AI Learning Education Ltd*) — Project Status & Handoff
 
-> **Last Updated:** 2026-12-24  
-> **Repo:** `C:\Users\ACER\AI TEACHING SYSTEM` (branch **`main`**, tagged **`v1.0.0`** on GitHub)  
+> **Last Updated:** 2026-12-26 (12:05 ICT)  
+> **Repo:** `C:\Users\ACER\AI TEACHING SYSTEM`  
+> **Branches:** Live Production **`main`** (`v1.0.0`, live at `https://ailearningeducation.com` HTTP 200 + HTTPS padlock) · Active Staging **`hotfix/v1.0.1-intake-panel-refresh`** (`dc6862c` + local Founder Vault, `emailNotifier.js` domain update, User ID pill & 8 `Source:` pills, & promo suite)  
+> **Firebase Projects (`.firebaserc`):** `default` = `enduring-victor-460703-a2` (Production) · `staging` = `ai-learning-staging-edu` (Isolated Cloud Staging, created 26 Dec 2026)  
 > **Engineering, Profitability & Living Documentation Rules:** Always read [`GEMINI.md`](./GEMINI.md) alongside this file.
 
 ---
 
-## 1. Live Production Environment (`v1.0.0`) & Accounts
+## 1. Environments, Preview & Local Cockpit
 
-- **Firebase Project:** `enduring-victor-460703-a2` (Blaze Plan · Region `asia-east2` · Active Media Bucket `enduring-victor-460703-a2.firebasestorage.app`, `996 MB`)
-- **Live Production Hosting (`v1.0.0`):**
-  - URL: **`https://enduring-victor-460703-a2.web.app`** (`/version.json` reports `"version": "v1.0.0"`, `"channel": "production"`)
-  - GitHub: **`main`** @ `7807cc5` tagged **`v1.0.0`** (`https://github.com/andredecio/AndresIntelligentEnglishLearning`; legacy feature branches `feature/3-layer-consolidation` and `feature/interactive-admin-builder` cleaned up)
-  - Master Program Release Board: synced in `C:\Users\ACER\.gemini\antigravity\scratch\Master Program\RELEASE_BOARD.md`
-  - Key Entry Points:
-    - Sign-In / Entry: `/index.html`
-    - Layer 1 Launch Hub: `/AdminSystem.html`
-    - Layer 2 Courses & Lessons Workspace: `/ModuleContent.html`
-    - Layer 3 Student Lesson Player: `/session/<lessonId>`
-    - Free Entry Tools: `/level-test` (`A0–C2`), `/starter-library`
-    - Official User Guide (Teacher + Student): `/guide.html`
-    - Legal & Profit-Share Terms: `/terms.html` (Section 2B: `10%+1%` 2-Tier Profit-Share, `50%` HMC, Give-$3/Get-$3), `/privacy.html`
-- **Database & Storage Hygiene (Verified Clean 24 Dec 2026):**
-  - Purged legacy Firestore collections `learningContent` (175 docs) and `paymentPlans` (9 docs); 15 active collections remain clean (`COURSE: 12`, `LESSON: 52`, `vocabulary: 16,646`, `syllables: 718`, `phonemes: 131`, `Themes: 96`, `learning_points: 152`, `users: 13`, `youtube_transcripts: 8`, `lessonAttempts: 4`, `stripeEvents: 4`, `Pricing: 3`, `trialClaims: 2`, `userClassroomTokens: 1`, `ops_config: 1`).
-  - Deleted 5 unused GCS buckets: `enduring-victor-460703-a2-backups` (17 files), `andredeciobucket1`, `experimenting_with_vertex_ai`, `gcf-sources-190391960875-asia-southeast1`, and `gcf-sources-190391960875-us-central1` (`>819 MB` freed). Active `enduring-victor-460703-a2.firebasestorage.app` and `asia-east2` buckets untouched.
-- **Test Accounts:**
-  - Teacher Test Account: `andredecio100@gmail.com` (`UID vaS3QK3RjHSOYKbq7mCfMNYYlLl1`)
-  - Master Admin Account: `andredecio@yahoo.com` (`UID WxGARaxfYcQCrR7YXBn6jcmf8Ix2`, `admin: true`)
-  - Student Test Accounts: `lunateq101@gmail.com`, `williamliam2561@gmail.com`
-- **Protected Local Secrets (Never Commit/Log/Delete):**
-  - `.local-secrets/key.json`, `.local-secrets/gemini.env`, `.local-secrets/raw_video_backups/`, `.local-secrets/raw-assets-backup/`, `functions/.env` (all gitignored).
-
----
-
-## 2. Completed & Live `v1.0.0` Systems
-
-- **Master Program & 4-Repo Suite (`v1.0.0` Frozen):**
-  - **AI Learning (`main` @ `v1.0.0`):** Static Release Gates `7/7` PASS (`GATE-1..7`), Media Diet Gate `7/7` PASS, pre-compiled static Tailwind CSS, zero frosted glass globally, 12-language UI + unambiguous 3-letter ISO mnemonics (`ENG/ZHO/ESP/POR/ARA/THA/UKR/RUS/IND/VIE/JPN/KOR`), gender-matched Clara/Oliver voices (`pickBestGuideVoice`), Word-Clearing 3-sentence `$0.00` grammar/keyword mastery gate, Global Single-Voice Audio Arbiter, Splash Cipher resilience, clean `XX% Complete` progress pill, live Classroom gradebook sync (`lunateq101@gmail.com` verified `97%` synced), Year-Intake CEFR auto-grouping & 1-click differentiation (`22/22` regression tests PASS), and Supadata YouTube caption sync + forever cache (`youtube_transcripts`).
-  - **Master Program (`C:\Users\ACER\.gemini\antigravity\scratch\Master Program`, `feat/v1-wave0`):** Border contracts (`events-v1`, `ops-v1`, `domain-email-v1`), synced `RELEASE_BOARD.md`, `PME_WAVE2_DRILLS_SIGNOFF.json`.
-  - **Marketing Engine (`C:\Users\ACER\.gemini\antigravity\scratch\Marketing Engine`, `feat/v1-launch`):** `15/15` unit/acceptance + `5/5` Gatekeeper PASS.
-  - **Problem Management Engine (`C:\Users\ACER\.gemini\antigravity\scratch\Problem Management Engine`, `feat/v1-launch`):** `18/18` core tests + `5/5` Wave 2 Resilience Drills PASS.
-- **Commercial Incorporation Direction Decided (24 Dec 2026):**
-  - **UK Ltd Name:** **`AI Learning Education Ltd`** *(zero Companies House matches; plain `AI Learning Ltd` is taken by Co. No. `16097838`)*.
-  - **Target Domain:** **`ailearningeducation.com`** *(+ optional `.co.uk`, `.uk`, `ailearning.education` — all showed no DNS; buy at-cost on Cloudflare ~$10/yr)*.
-  - **Shareable Friend Launch-Funding Brief:** `C:\Users\ACER\.gemini\antigravity\brain\afe70b81-65d6-470d-b13a-9ccfec9b1989\AI_Learning_Launch_Cost_Brief.md` (~£176–£247 lean-to-non-resident launch budget; ask £250–£300).
+- **Firebase Project:** `enduring-victor-460703-a2` (Blaze Plan · Region `asia-east2` · Active Media Bucket `enduring-victor-460703-a2.firebasestorage.app`)
+- **Live Production (`v1.0.0` — NEVER push unapproved code without explicit founder sign-off):**
+  - Custom Domain (LIVE 26 Dec 2026!): **`https://ailearningeducation.com`** (Cloudflare DNS + Firebase Hosting verified + Firebase Auth Authorized Domain added; currently in Stripe Test Mode until UK company + Wise Business complete)
+  - Default Firebase URL: **`https://enduring-victor-460703-a2.web.app`** (`main` @ `7807cc5`, tagged `v1.0.0`)
+- **Active Staging Preview (`v1-preview` — LIVE & VERIFIED 25 Dec 2026):**
+  - URL: **`https://enduring-victor-460703-a2--v1-preview-u2wu2zph.web.app`** (version `f5f3b443b9102b33`, expires `2027-01-08`)
+  - Deployed `asia-east2` Cloud Functions: `lookupWordClearing`, `evaluateWordClearingSentence`, `savePlacementProfile`, `askStudentGuide`
+- **Central Command Hub (Auto-Starts on Windows Boot via Startup `.vbs`):**
+  - URL: **`http://127.0.0.1:4177`** (`node tests/release_hub.mjs --port=4177`)
+  - **4 Unified Tabs (4-Colour AI Learning Spectrum):**
+    1. `AI Learning & Release Testing` (`/` — Quick Check Tier 0, Preview Test Drive Tier 1, Full Pre-Prod MOT Tier 2)
+    2. `Problem Management (PME)` (`/pme` — DamageScores, Circuit Breakers, Cost Watchdog, Backup SLA, Rollbacks)
+    3. `Marketing Engine` (`/marketing` — Human-gated Creative Queue, Twin Funnels, Attribution, 30-Creator CRM)
+    4. **`Founder Vault` (`/vault`, NEW 25 Dec 2026)** — Permanent single home for:
+       - **Human Pre-Prod MOT Checklist (`/vault/mot`, `marketing/FOUNDER_MANUAL_PREPROD_MOT.html`)** — 20-step plain-English printable/auto-saving manual walkthrough of Layers 1–3 + PME & Marketing Engine
+       - **Promotional Video Screening Room (`/vault/promo/index.html`)** — 6 broadcast MP4s (50% default volume)
+       - **Concepts & Cross-Cultural Humour Playbook (`/vault/promo/playbook.html`)** — Concepts #5–#10 + Spanish/Portuguese/Chinese/Arabic (MENA) native-language humour rules
+       - **Real-Situation Founder Runway & 3/6-Month P&L Model (`/vault/promo/financial_model.html`)** — 20,000 THB (~$588/mo) living + $250/mo Ultra + $150 UK Ltd + ramping ads + interactive J-curve
+       - **Investor Pitch Report v2 (`/vault/reports/AI_Learning_Investor_Report.html`)** & **CEFR A0–C2 Differentiation Matrix (`/vault/reports/AI_Learning_CEFR_Differentiation_Comparison.html`)**
+- **Test Accounts:** Teacher `andredecio100@gmail.com` (`vaS3QK3RjHSOYKbq7mCfMNYYlLl1`), Admin `andredecio@yahoo.com` (`WxGARaxfYcQCrR7YXBn6jcmf8Ix2`, `admin: true`), Students `lunateq101@gmail.com`, `williamliam2561@gmail.com`, `lunatech001` teacher test.
+- **Protected Local Secrets (Never Commit/Log/Delete):** `.local-secrets/key.json`, `.local-secrets/gemini.env`, `.local-secrets/raw_video_backups/`, `.local-secrets/raw-assets-backup/`, `functions/.env`.
 
 ---
 
-## 3. Immediate Next Actions (Pick Up Right Here!)
+## 2. Completed on `hotfix/v1.0.1-intake-panel-refresh` (24–25 Dec 2026)
 
-1. **Full Visual & Functional Walkthrough of Live `v1.0.0` System:** Walk through every screen of `https://enduring-victor-460703-a2.web.app` (Sign-in, Launch Hub, Courses/Lessons Workspace, Lesson Studio, Student Lesson Player, Level Test, Starter Library, Legal/Guide) to verify visual polish and capture any final tweaks.
-2. **Hands-On Guided Training — Problem Management Engine (`PME`) & Marketing Engine:** Walk Andre step-by-step through how to operate, monitor, triage incidents/circuit-breakers/rollbacks in **PME**, and how to run the Approval Queue, 3,202 ex-student reconnection kit, and creator CRM in the **Marketing Engine**.
-3. **Zero-Cost & Week 1 Critical-Path Human Launch Steps:**
-   - **£0 Immediate:** Complete free **GOV.UK One Login** Director Identity Verification (`https://www.gov.uk/guidance/verify-your-identity-for-companies-house`) to obtain the 11-character Personal Code (saves £65 by unlocking the £115 Privacy Package); create 2 empty Firebase projects (`W1-H3`); create official AI Learning Facebook Page & YouTube channel (`W2-H4`).
-   - **Once Launch Bridge Funds Ready (~£250–£300):** Buy `ailearningeducation.com` on Cloudflare (`W1-H2`) → incorporate **`AI Learning Education Ltd`** via Rapid Formations Privacy (£114.99) or Non-Residents (£179.99) (`W1-H1`) → open **Wise Business** (`W1-H4`) → configure Resend DNS (`W2-H1`), Live Stripe KYC (`W2-H2`), and submit **Google OAuth & Google Workspace Marketplace** review (`W2-H3`, 2–4 wk lead time).
-4. **Optional Technical Follow-Ups (Post-Walkthrough):**
-   - Backfill remaining 8 older captioned YouTube lessons (`$0.00` AI cost).
-   - Classroom Sync Phase 2 (Pub/Sub push receiver, eager class creation, External Class Migration).
+### A. Word-Clearing, Studio Phonology & Session UX (`v1-preview` + `asia-east2` Live)
+- **True British RP IPA WaveNet MP3 Restoration (`dc6862c`):** Restored JIT `en-GB-Wavenet-A` true IPA SSML (`<phoneme alphabet="ipa" ph="...">`) synthesis in `functions/lessonStudio/wordClearing.js` + `generateAudioAndUpload.js` (~`$0.00006` once forever, permanently cached in Firestore `syllables/{sid}`), removed the `allSylsHaveMp3` discard hack in `public/js/session/sessionApp.js`, and normalized bare US `ɑ` → RP `ɒ`. Verified live `10/10` `MP3_OK` across `mysterious`, `patrol`, `combines`, and `brother`.
+- **Universal Double-Click Word Clearing (`6713268`, `48829a1`, `efdd4a3`):** Click literally any word (including `a`, `I`, proper names, plurals resolved to singular stems) backed by the 16,646-entry Firestore `vocabulary` cache + ~85 A0/A1 foundation entries + `$0.00` Free Dictionary API hydration + Maximal-Onset RP syllable splitting. Fixed `&quot;` entity leak, stripped `/` from phoneme pills, fixed Paid AI branch missing `syllableTree`.
+- **Single-Screen Prestige Word Inspector & Audio Hygiene (`3aff102`, `6a929d2`, `32a445e`, `794967c`, `98729f5`):** `1260px` wide layout with explicit CSS (`session.html` uses pre-compiled `tailwind.compiled.css`), `385px` square Black & Gold Prestige Marble frame, 3-Sentence Mastery box on the left beneath the illustration, narrower `Origin` card on the right, 180ms DAC wake-up lead-in, zero-lag click speech, Page 1 `Next →` Colour Boom on narration end, and Level Check top-right Wallet pill + synchronized Colour Boom + double Eye blink.
+- **Lesson Visibility Audit:** Confirmed `firestore.rules` and `ModuleContent_Studio.js` strictly restrict standard teachers to `ownerUid == uid`, while `admin: true` holds universal access.
+
+### B. Promotional Video Suite (6 Broadcast-Ready MP4s — Saved in `marketing/promo-videos/`)
+1. `01_Clear_Every_Word_9x16.mp4` (`44.5s`, 9:16) — Double-click word clearing + games (TikTok/Reels/Shorts).
+2. `02_One_Class_Every_Level_16x9.mp4` (`45.1s`, 16:9) — Adaptive CEFR intake A0–C2 + Google Classroom gradebook sync (YouTube/LinkedIn/Facebook Teacher Groups).
+3. `03_Snap_Paste_Teach_Forever_9x16.mp4` (`43.3s`, 9:16) — Worksheet photo → live lesson + Latest on the Internet + permanent library (Reels/TikTok).
+4. `04_English_Comes_Alive_16x9.mp4` (`42.7s`, 16:9) — YouTube → Midnight Sapphire Broadcast Studio showcase (YouTube Trailer/Hero/Investors).
+5. `05_The_Slump_To_Wow_9x16.mp4` (`45.3s`, 9:16) — Character-locked mini-drama with authentic **Hispanic A2 learner dialogue** (*"How is it going?" → "Very good… today is… extraordinary." → "Wow!"*) & bespoke tense-to-radiant Lyria 4 orchestra.
+6. `06_Masters_Of_The_Past_16x9.mp4` (`20.5s`, 16:9) — Prestige brand sting: five historical literary masters stacking hands over the glowing **AI Learning Eye** crystal orb → unison lift → *"Built on all the masters of the past."*
+- **Cumulative Production Cost (All 6 Videos + A2 Remix):** `~$11.30` total (billed to Gemini Developer API / Cloud TTS).
+- **Parked Concepts (`$0.00` spent, in `PROMO_CAMPAIGN_PLAYBOOK.md`):** #6 *90% Buried in Phones → Arms Folded*, #7 *Drab Desk to Park — The Honoured Asian Teacher*, #8 *Mongolian Steppe to Yurt*, #10 *The Mixed-Level Classroom Trap* (plus adult work-break micro-learning idea).
+- **Parked Commercial Curriculum Idea (25 Dec 2026):** **IELTS-Aligned Exam Preparation Curriculum (Band 5.0 → 8.5)** — high-value Academic & General Training curriculum packs + potential British Council / IDP Authorised Registration / Prep Partner path (using standard trademark disclaimer, never implying unauthorised IELTS endorsement).
 
 ---
 
-## 4. Queued Post-`v1.0.0` Product Roadmap
+## 3. Commercial Launch Progress & UK Statutory Compliance Tracker (`AI LEARNING EDUCATION LTD`)
 
-- **Companion Repos:** `Master Program`, `Marketing Engine`, `Problem Management Engine`, `living-avatar-engine` (next-gen Perceptive Teacher-Avatar & Living Archive Sanctuary).
-- **`v2.0.0` / `v3.0.0` Horizons:** Multi-language Layer 3 content overlays & localized Welcome studio casts; Student Accounts & "Best Lesson in the World" voting; Live Zoom / Google Meet co-teaching companion mode; interactive 3D ("digital clay") vocabulary models.
+### Completed Live Launch Milestones (25–26 Dec 2026 · Total Spent: ~9,830 THB inside 10,000 THB budget)
+- **Domain Owned (`$11.17`):** `ailearningeducation.com` registered on Cloudflare Registrar (free WHOIS privacy).
+- **Branded Company Emails Live (`£0`):** Cloudflare Email Routing enabled (`admin@`, `support@`, `andre@ailearningeducation.com` → `andredecio100@gmail.com`).
+- **Outbound Email Verified (`£0`):** Resend verified `ailearningeducation.com` (Ireland `eu-west-1`), `RESEND_API_KEY` saved in gitignored `functions/.env`, and `functions/billing/emailNotifier.js` updated (`billing@ailearningeducation.com`, `Reply-To: support@ailearningeducation.com`).
+- **Custom Domain LIVE on Firebase (`HTTP 200 OK` + HTTPS padlock verified 26 Dec 2026!):** Both **`https://ailearningeducation.com`** AND **`https://www.ailearningeducation.com`** (CNAME → `enduring-victor-460703-a2.web.app`, DNS only) are verified and connected on Firebase Hosting (`enduring-victor-460703-a2`), added to Firebase Auth Authorized Domains, and Central Command Hub `AI Learning Sign-In (Live) ↗` points to `https://ailearningeducation.com/index.html`.
+- **Isolated Staging Firebase Project LIVE (`ai-learning-staging-edu`, Project #410485670511, 26 Dec 2026):**
+  - URL: **`https://ai-learning-staging-edu.web.app`** (`HTTP 200 OK`, Blaze Plan, Firestore Native in `asia-east2`, Authentication Email/Password + Google, Cloud Storage, `firestore.rules` + `firestore.indexes.json` + `storage.rules` + **all 47/47 Cloud Functions** deployed & verified!).
+  - **Auto-Switching Frontend (`public/firebase-services.js`):** Automatically connects to `ai-learning-staging-edu` and shows a subtle bottom-left **`STAGING · ISOLATED DB`** badge when opened on `ai-learning-staging-edu.web.app`, while `ailearningeducation.com` stays 100% locked to Live Production.
+  - **Selective Live → Staging Sanitized Sync (`scripts/sync_live_to_staging.mjs` + Central Command Hub UI):** Strictly one-way (Live read-only), lets Andre pick exact subsets (`Pricing`, `Themes & Learning Points`, `Courses`, `Lessons`, `Vocabulary`, `Syllables & Phonemes`, `Founder $100 Test Wallet`) with optional `Reset first` and zero customer PII copied. Initial sync verified: `927` docs synced in `11.0s`.
+- **Workspace UI Polish Started (`ModuleContent.html` & `ModuleContent_Studio.js`):** Added signed-in **User ID pill** left of Wallet pill + **8 approved `Source:` pills** (`YouTube`, `Uploaded File`, `Pasted Text`, `Latest on the Internet`, `Web Page`, `Google Doc`, `Google Slides`, `Studio`) right of the CEFR pill, plus removed stray `$0.00` text in the Differentiate modal.
+- **Meticulous Pre-Launch Polish Batch DEPLOYED & VERIFIED on Staging (`https://ai-learning-staging-edu.web.app`, 26 Dec 2026):** Applied every item from `pre_launch_polish_proposal.md` on `hotfix/v1.0.1-intake-panel-refresh`, verified `T0-STATIC` (`GATE-7` Living Docs parity) & `T0-BILLING` (`8/8 PASS`), and deployed Hosting + 13 updated Cloud Functions strictly to `ai-learning-staging-edu` (live `ailearningeducation.com` untouched):
+  - Backend origin allowlists (`stripePayments.js`, `classroomLessonSync.js`, `exportLessonFunctions.js`, `referralFunctions.js`) now support `ailearningeducation.com`, `www.ailearningeducation.com`, and `ai-learning-staging-edu.web.app` cleanly so Stripe & Classroom never bounce users across environments.
+  - `privacy.html` & `terms.html` updated to `AI Learning Education Ltd`, `128 City Road, London, EC1V 2NX`, `support@ailearningeducation.com`, Cloudflare + Resend sub-processors, and `<abbr>` tooltips.
+  - `WalletModal.js`, `AdminSystem_Auth.js`, `ModuleContent_Studio.js`: post-top-up opens directly on a clean Top-Up Confirmation banner at top (zero clipped banners or old micro-deductions), Activity History shows meaningful account events in plain English by default, and hides itemized usage deductions behind opt-in `"Show itemized usage breakdown"`.
+  - `LessonBuilderModal.js`: added visible `← Back` pill button on `Choose Starting Point` (returns straight to Create/Manage Hub), added `<abbr>` tooltips on `CEFR` and `PDF`, and stripped non-financial `$0.00` clutter across `index.html`, `level-test.html`, `starter-library.html`, `AdminSystem.html`, `ModuleContent_Studio.js`, `StudioGuide.js`, `guide.html`, `studioGuideAi.js`, and `studentGuideAi.js` (with `A0 (Pre-A1)` & International English aligned).
+  - **Layer 3 Vocab Highlighting & TTS Icon Sanitizer (`PED-5` & `PED-6` PASS, Live on Staging):** Fixed greedy `[a-z]*` prefix false-matches (`her`≠`Here`, `us`≠`uses`, `me`≠`meet`, `them`≠`theme`, `car`≠`cares`) in `tabsCore.js`, `tabsGames.js`, and `sentenceChecker.js`, and stripped Unicode emojis/pictographs/arrows (`👤`, `👨`, `👩`, `→`) before Cloud TTS & browser speech in `mediaHelper.js`, `generateAudioAndUpload.js`, and `soundEngine.js`.
+  - **A0/A1 Zero-Explanation Beginner Pedagogy & Word-Panel Avatar Polish (`PED-7` PASS, Live on Staging):** Converted `b_meaning()` at `A0` into a pure *"Listen & Repeat · Simple Examples"* board (hiding grammar notes, tense tags, and Tone/Register cards), enforced zero-jargon beginner prompts in `compileLessonPayload.js` & `prepareMainText.js` (plus optional Step 4 beginner paste-simplification checkbox in `LessonBuilderModal.js`), synced Word-Panel avatar language to the student's chosen locale, stopped avatar speech instantly on closing the Word Panel, and capped the spoken 3-sentence intro to 2 opens while keeping the avatar quietly present.
+  - **90/10 Weighted First-Attempt Grading & Pending Classroom Grade Push (`classroom_sync_e2e` 8/8 PASS, `wave1_challenger` 11/11 PASS, `T0-STATIC` 7/7 PASS — LIVE on Staging):** Trapped wrong attempts across all previously unpenalized games (`k_gap_text`, `j_unscramble`, `r_cipher`, `p_wordsearch` hints), tightened attempt decay (`l_true_false` binary wrong = `0%`; 3+ choices: 1st = `100%`, 1 wrong = `40%`, 2+ wrong = `0%`), updated client & server scoring to **90% Weighted Mastery (75% Core Assessments / 25% Games) + 10% Sequential Conformity**, updated the spoken/toast/avatar jump-ahead warning to `10%`, auto-pushed pending `classroomSynced === false` grades inside `syncCourseClassroomRoster`, and added a 1-click **"Push Pending Grades to Classroom"** button in the Lesson Detail Drawer (`ModuleContent_Studio.js`).
+  - **Multi-Tier Pay-As-You-Go Wallet (`$1/$3/$5/$10/$25`), FIFO Bucket, 5-Referral Master Creator, PowerPoint-Clean Exports & Wave 1 56-Lesson Global Free Library (LIVE on Staging `https://ai-learning-staging-edu.web.app`, `T0-MULTITIER` 7/7 + `T0-STATIC` 7/7 + `T0-UNIT` 10/10 = `24/24 PASS`, 27 Dec 2026):**
+    - Multi-tier top-up ladder (`functions/billing/topUpTiers.js`, `stripePayments.js`, `walletFunctions.js`, `WalletModal.js`): `$1` Clone Pass (4 library clones + all 4 free exports, vocab locked), `$3` Try-It Full Studio, `$5` Starter (`+5%`), `$10` Popular (one-off `+$3` Welcome / `+15%` repeat), `$25` Power Studio (`+25%`), nearest-lower floor bracket mapping (`$12→$10`), purchase-order FIFO `$1` bucket (`clonePassRemainingUsd`), and automatic **5-unique-paid-referral Master Content Creator (`50%` Tier-1 + `1%` Tier-2)** promotion with Stripe card-fingerprint deduplication.
+    - Magazine PDF + **Eco Print PDF** (`printerFriendly: true`), **PowerPoint-Clean `.pptx`** (`sanitizePptxBufferForPowerPoint` fixing phantom `slideMaster2..N` overrides, duplicate `cNvPr id="8"`, and Office-2018 `ahyp:` extensions), and **Dual QR Attribution** (neutral `/level-test` on platform Free Library vs. personal `?ref=<teacherUid>` on teacher-owned/cloned lessons).
+    - **Wave 1 Global Free Lesson Library (`56` new lessons across 8 verified positive-news stories × 7 CEFR levels `A0–C2` + `8` editorial WebP covers, generated for just `$0.53` raw!)**: Independent public gallery at `/library` & `/starter-library.html` with Country/Region, CEFR (`A0–C2`), Learning Point (`LP`), and Story filters + **Play Free →** & **Clone & Own** (`?cloneLibrary=`) integration — zero login wall, zero paywall, zero double-spend on Live promotion!
+    - **v1.0 Stages 1–5 Journey Explainer Video (`marketing/promo-videos/07_From_QR_To_Master_Creator_16x9.mp4`, `113.4s`, `7.73 MB`, `~$0.05`):** Dual protagonists **Tariq & Nadia** with British RP narration added to the Promo Screening Room (`http://127.0.0.1:4177/vault/promo/`).
+- **Contacts & Outreach DB Upgraded (`http://127.0.0.1:4177/marketing`, 26 Dec 2026):** Merged all 46 Dec 2026 ELS students (`ELS KL 104A`, `ELS ONLINE 105B`, `ELS UPM 106B` → `3,228` total contacts), added **`Agent / Regional Partner`** category + Class/Country/Sex/Agent columns & filters + live **1-by-1 Exported Contacts Triage Deck** (`237` parsed Yahoo/CSV & Facebook contacts staged in gitignored `triage-queue.local.json`).
+- **Automated Segmented Outreach & Reply-Tracking Proposal Ready (`automated_outreach_campaign_proposal.md`):** Awaiting Andre's **Proceed** approval before building human-gated Resend drip campaigns and Gmail reply-detection rules.
+- **Founding Circle & "Regional Academy-in-a-Box" Partner Strategy (26 Dec 2026):**
+  - **Founding Circle (Personal Contacts):** Extend the existing **High Master Creator** tier (**50% of settled net profit Tier-1 + 1% Tier-2**, strictly on referred cohort net profit via `/level-test?ref=<uid>`, zero equity dilution, $0 ad spend) by personal invite to Andre's trusted teaching contacts & ex-colleagues.
+  - **Regional Academy-in-a-Box / Country Partner Model (e.g. Libya, Malaysia & Emerging Markets):** Equip an enterprising local English teacher with a turnkey "Development Package" & business playbook — they build a permanent culturally tailored A0–C2 curriculum on AI Learning, teach private local students (collecting local tuition while enjoying unlimited standard student lesson visits), and earn High Master Creator / Regional Partner profit-share on every teacher or academy they onboard. *(Next: model exact unit-economics & profit-share math together!)*
+- **UK Limited Company Submitted (`£218.18`):** `AI LEARNING EDUCATION LTD` ordered via **Your Company Formations** (Order Ref **`6307779`**, Tx **`7863821`**, `1,000` Ordinary Shares @ `£0.01`, `SIC 85590` & `62012`, London Registered Office + Service + Business Address at `128 City Road, London, EC1V 2NX`, free Wise Business Outside-EU referral).
+- **Credas KYC/AML (`JF8-KMT`) & Compliance Questionnaire Submitted:** Valid UK passport, live selfie, and SCB proof of address completed; Business Purpose & Source of Funds reply sent to `compliance@yourcompanyformations.co.uk` (Ciara confirmed Compliance Team update by **Tuesday**, including ACSP Companies House Director/PSC Personal Code verification).
+- **Founder Portrait Restored & Embedded:** Studio-restored `public/assets/founder-andre.webp` (`640×640`, `33.8 KB`) live in `marketing/reports/AI_Learning_Investor_Report.html`.
+
+### Immediate Next Launch Actions (Tuesday Onward)
+1. **Receive UK Company Incorporation + ACSP Personal Code:** Watch inbox + Spam/Junk from `compliance@yourcompanyformations.co.uk` (Order `6307779`); save **Certificate of Incorporation**, **Company Number**, and **Authentication Code**.
+2. **Open Wise Business (GBP + USD accounts):** Using `AI LEARNING EDUCATION LTD`, Company Number, and `admin@ailearningeducation.com`.
+3. **Switch Google Cloud Billing from Thai THB → UK Business GBP/USD (Zero Downtime):** Create new UK Business Billing Account under `AI LEARNING EDUCATION LTD` (`128 City Road, London, EC1V 2NX`, Wise Business card) → switch project `enduring-victor-460703-a2` onto it (eliminates Thai FX fees & creates clean UK tax-deductible invoices). Also move Gemini API & Cloudflare billing to Wise Business card.
+4. **Activate Live Stripe UK + Webhook:** Complete Stripe UK KYC with Company Number + Wise Business payout account → swap `STRIPE_SECRET_KEY` & `STRIPE_WEBHOOK_SECRET` in `functions/.env` to Live Mode.
+5. **Pre-Prod MOT & Promote `v1.0.1` → Live Production (`main`):**
+   - Add `www.ailearningeducation.com` redirect in Firebase Hosting; insert Companies House Number into Terms/Privacy footer; add `marketing/promo-videos/*.mp4` to `.gitignore` before committing.
+   - Complete Andre's hands-on 20-step [Pre-Prod MOT](http://127.0.0.1:4177/vault/mot) + Full Pre-Prod MOT (Tier 2) → ONLY after explicit sign-off, deploy `v1.0.1` + updated `emailNotifier.js` to Live Production.
+6. **Google OAuth & Workspace Marketplace Verification:** Verify `ailearningeducation.com` Google Classroom OAuth scopes + apply for Google for Education Partner Program (tracked in Marketing Engine Tab 5 Contacts DB).
+7. **Post-Launch Safety Upgrade:** Spin up an isolated resettable **Staging Firebase Project** (`ai-learning-staging`) so automated/manual test runs never touch live paying users.
+
+### UK Limited Company Statutory Compliance Calendar (`AI LEARNING EDUCATION LTD` — Add Exact Dates to Google Calendar Once Incorporated!)
+- **From Day 1 (Monthly Habit):** Keep a simple folder (or Wise CSV export + cloud receipts) of every business invoice (Cloudflare, Your Company Formations, Google Cloud/Firebase, Gemini API, Stripe payouts, ad spend) — 100% tax-deductible UK company expenses.
+- **Within 3 Months of Starting to Trade — HMRC Corporation Tax Registration:** Watch for your 10-digit **UTR** letter mailed to `128 City Road` (scanned/forwarded by Your Company Formations) and activate Corporation Tax online.
+- **Within First Month of Handling Customer Data — ICO Data Protection Registration (~£40–£52/yr):** Register `AI LEARNING EDUCATION LTD` with the UK Information Commissioner's Office (`ico.org.uk`, 5 mins online — mandatory for UK SaaS handling user personal data under UK GDPR).
+- **Every 12 Months (~Late Dec / Early Jan) — Companies House Confirmation Statement (`CS01`, £34 online):** Due within 14 days of incorporation anniversary (confirms directors, shareholders, PSC, and registered office).
+- **Month 12 (~Dec 2027) — Renew London Registered Office & Service Address:** Via Your Company Formations portal.
+- **Month 21 (First Year, then 9 Months After Each Accounting Year-End) — Annual Statutory Accounts to Companies House:** Micro-entity accounts (straightforward with a UK online accountant once trading; late penalties start immediately at £150+).
+- **9 Months + 1 Day After Accounting Year-End — Pay UK Corporation Tax** (19% small-profits rate up to £50k profit); **12 Months After Year-End — File `CT600` Corporation Tax Return** with HMRC.
+- **Ongoing Watch — UK VAT Registration Threshold (£90,000 rolling 12-month UK taxable turnover):** No UK VAT registration or quarterly VAT returns required below £90k UK taxable turnover.
+
+### Teacher Onboarding, Tutorial & User Guide Setup Notes (Living Log)
+- **Google Classroom — Personal Gmail Accounts (No Admin Console Required):**
+  1. **Mark Calculation (Recommended):** In Google Classroom → Class Settings (gear icon) → **Mark calculation**, choose **Total points** so each AI Learning lesson (`100` points max) rolls up cleanly into an overall percentage.
+  2. **OAuth Permission Popup:** When linking/syncing a course inside AI Learning for the first time, simply tick all requested Classroom checkboxes and click **Allow** (so AI Learning can post assignments, sync the roster, and push grades back automatically).
+  3. **Student Sign-In Match:** Students must open the assignment link from Google Classroom and tap **Sign in (Google)** using the **exact same Gmail** they use in Google Classroom.
+  4. **Pending Grades Recovery:** If a grade ever shows `⏳ Pending Classroom push` inside AI Learning's Lesson Detail Drawer (e.g., if Google authorization expired before a student finished), click **"Push Pending Grades to Classroom"** once to refresh authorization and sync all waiting grades automatically.
+- **Google Classroom — School / Managed Google Workspace for Education Domains Only:**
+  - Regular personal Gmail teachers never see this, but if a teacher teaches inside a school-managed Google Workspace domain that blocks third-party Classroom apps by default, their school IT administrator may need to mark **AI Learning** as a *Trusted App* under `Google Admin Console → Security → API Controls → App Access Control`.
+- **Scoring & Navigation Rule to Highlight in Student/Teacher Tutorials:**
+  - Discover exploration boards (*Form*, *Meaning*, *Transform*) count toward completion progress and the **10% sequential order** score simply by exploring/interacting with them (zero wrong-answer penalty), while Practice, Comprehension, Quizzes, and Games feed the **90% weighted first-attempt mastery** (`75%` Core Assessments / `25%` Games). Students are warned audibly and visually if they skip ahead out of sequence (`up to 10%`).
+
+### Optional Product Backlog (Parked)
+- **v1.1 Live Cross-Device Classroom Multiplayer & Teacher Remote Control (Parked 27 Dec 2026 — NOT yet built; current `Solo`/`Room Code` is deterministic `$0` same-seed puzzles only):** Powered by Firebase Realtime Database across separate student phones:
+  - **Teacher-Locked Navigation:** During a live Room session, ONLY the teacher can switch exercises/tabs—student navigation tabs stay locked inside the active exercise until the teacher advances everyone together.
+  - **Cooperative Shared Boards (Wordsearch & Crossword):** Multiple students work on the same grid simultaneously with each player's found words/answers highlighted in their own colour without interfering with one another.
+  - **First-Come-First-Scored Competitive Races (Quiz, True/False, Gap-Fill, Unscramble, Lantern Lexicon):** Points go to the fastest correct response with a live cross-device room scoreboard.
+- **Google for Education Partner & GEG Entry Plan (Ready after UK Company No. arrives Tuesday):** Apply to Google Partner Advantage (Build Track) → Integrated Solutions Initiative (ISI, 4/3 integrations already met, zero ads/student purchases) + Google for Startups Cloud Program + engage GEGs (Malaysia/Thailand/APAC/MENA/UK) & invite Google Certified Trainers to 50% HMC tier.
+- **First-Time Visitor Landing Page, CEFR Email Hook & Ubiquitous QR Sharing (`ailearningeducation.com`, Parked 26–27 Dec 2026):** First-time visitors invited via visible QR codes (landing page, Level Check results, teacher referral cards, PDF/PPTX footers, finished lessons) enter their email to start the free 2-min Adaptive CEFR Level Check (`/level-test?ref=<uid>`), auto-creating their member profile, calibrating their exact CEFR band (`A0–C2`) so beginners never hit a wall, and offering either the **Image-Rich Free Lesson Library** OR instant Stripe top-up (`$10` min) to create custom lessons.
+- **Image-Rich Free Lesson Library + Daily Automated News → Multi-Level CEFR Pipeline (Parked 26–27 Dec 2026):** Visual gallery organized by **CEFR Level (`A0–C2`) & Learning Point (LP)** with lush editorial artwork (served statically at `$0` runtime AI cost for non-paying members, inspired by streaming galleries without copying ESLFlix). Powered optionally by a **human-approved daily scheduled automation** (`/schedule` / `/automation`) polling creditable news sources (BBC, Reuters, Science Daily, Positive News) → morning 3-story shortlist (`$0` until approved) → 1-click approval auto-generates calibrated `A1/A2/B1/B2` lessons reusing backdrops & global vocab cache (`~$0.30–$0.60/day`).
+- **"$1 Library Clone Pass" & Volume-Bonus Micro-Revenue Engine (Parked 27 Dec 2026):** Ultra-low-friction **`$1.00` Clone Pass** (`~$0.665` after Stripe, `<$0.05` total AI cost → **~62% net profit!**) lets budget-conscious teachers clone **5–7 lessons** from the Free Library into their own Studio & Google Classroom — customizing **CEFR level (`A0–C2`), Learning Point (`LP`), L1 support language, active tabs, title/course, and full Magazine PDF/PPTX/Slides exports** while strictly locking the **vocabulary list** to cached artwork (zero new image/TTS/search spend) and locking brand-new source creation / Lite AI add-ons until their first `$5+` or `$10 (+$3 FREE)` Studio top-up. Highlight cloning savings prominently across the Free Library UI.
+- **Ubiquitous Teacher Lesson QR Codes & Google Classroom Assignment QR Scanning (Parked 27 Dec 2026):**
+  - *Already live in Magazine Exports (Staging 27 Dec 2026):* Scannable live-lesson QR + teacher referral `/level-test?ref=<uid>` QR embedded automatically into every exported **PDF**, **PPTX**, and **Google Slides** deck.
+  - *Next UI add-on:* 1-click **"Show / Download QR Code"** modal inside Teacher's Lesson Detail Drawer (`ModuleContent.html`) AND attaching an assignment-specific **Scan QR on Phone** card/link inside Google Classroom `courseWork.materials` so students viewing an assignment on a laptop or classroom whiteboard can scan straight onto their phone with `?cw=...&cc=...` Classroom auto-grading preserved.
+- Admin-only **Public Lessons** visibility toggle (`ModuleContent_Studio.js` + `firestore.rules` via `firestore-rules-author`).
+- Dual `en-US` + `en-GB` WaveNet syllable MP3 track (`audioUrlUs`) for Mexico/LatAm localization.
+- Native Google Classroom **Student Groups API** sync (`courses.studentGroups`) for Education Plus schools + **4-skill CEFR Rubrics API** gradebook sync.
+- **3-Level Membership & Level 3 Turnkey Teacher Website Academy (`ailearningeducation.com/t/<slug>`, `v2.0` Roadmap — 27 Dec 2026):**
+  - **Level 1 (Standard Member — `v1.0`):** Sign up + top up via multi-tier ladder → **10% Tier-1 / 1% Tier-2** net profit share on invited members.
+  - **Level 2 (Master Content Creator — `v1.0`, built):** Automatically unlocks when **5+ unique referred users** complete any settled top-up (even `$1`, Stripe card-fingerprint deduplicated) → **50% Tier-1 / 1% Tier-2** net profit share.
+  - **Level 3 (Turnkey Personal Academy Website — `v2.0`):** Scan QR & consent → choose from 4 curated styles on 1 shared template engine (`ailearningeducation.com/t/<slug>`, `<1p/teacher/yr` CDN overhead), upload or auto-generate a custom school logo (automatically branded across both their website **and** every exported Magazine PDF, Eco Print PDF, PPTX & Google Slides deck!), receive pre-loaded starter lessons linked cleanly to their own **Google Classroom**, and clone more lessons from the Free Library straight onto their site — with **dual QR codes** on every output (Live Lesson QR + personal `?ref=<teacherUid>` Free CEFR Test QR).
+- **Official Printable CEFR Placement Certificate & UK/Global Accreditation Roadmap (Logged 27 Dec 2026):**
+  - **Printable CEFR Certificate (`$0.00` PDF on `/level-test` results):** Official-looking twilight/gold diploma PDF displaying learner Name, calibrated **CEFR Band (`A0–C2`)**, 3-skill breakdown (Grammar · Vocabulary · Reading), Date, serialized Certificate ID (`AIL-2026-XXXX`), unique **AI Learning Education Ltd (UK) embossed verification stamp/seal**, and scannable verification/referral QR (clearly titled *"CEFR-Aligned Diagnostic Placement Certificate"* for legal honesty).
+  - **Phased UK & Global Credibility Ladder (starts once UK Company No. arrives Tuesday):**
+    - *Phase 1 (Months 1–3 — Fast Credibility):* **Google for Education Partner (ISI)** (`$0`), **UK CPD Certification Service** (course/training hours seal), **BESA** (British Educational Suppliers Association), and **IATEFL** institutional membership.
+    - *Phase 2 (Months 6–12 — Elite ELT & Testing Standards):* **EAQUALS Online Language Provider Accreditation** (top international peer-reviewed online ELT gold standard), **ALTE Institutional Affiliate** (specifically validates CEFR testing rigor), and **ISO 29991** (international quality standard for language learning services).
+- **IELTS-Aligned Exam Preparation Curriculum (Band 5.0–8.5)** packs.

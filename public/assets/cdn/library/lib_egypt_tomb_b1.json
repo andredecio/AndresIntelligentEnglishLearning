@@ -1,0 +1,616 @@
+{
+  "lessonId": "lib_egypt_tomb_b1",
+  "isPublicLibrary": true,
+  "storySlug": "egypt_tomb",
+  "region": "Middle East & North Africa",
+  "countryTag": "Egypt · Ancient Origins",
+  "heroImageUrl": "/assets/cdn/library/covers/egypt_tomb.webp",
+  "TITLE": "The Lost Tomb of Pharaoh Thutmose II",
+  "CEFR_LEVEL": "B1",
+  "THEME": "Archaeology & Ancient History",
+  "learningPointName": "Past Perfect for Earlier Events",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Luxor Western Wadis Archaeological Discovery Report",
+  "citations": [
+    {
+      "title": "Luxor Western Wadis Archaeological Discovery Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Archaeologists working near Luxor have finally uncovered the long-lost royal tomb of Pharaoh Thutmose II. Before researchers entered the secret chamber, sand had completely blocked the ancient entrance for thousands of years. They realised that grave robbers had already visited the site centuries earlier, yet many treasures remained hidden inside.",
+    "Experts identified the chamber from its rare deep cobalt-blue ceiling painted with golden stars. By the time the team examined the sacred inscriptions, they had carefully catalogued every single artifact. This remarkable discovery revealed secrets that historians had previously missed, shedding new light on the glorious eighteenth dynasty."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello and welcome, brilliant learners! Let us explore a wonderful archaeological discovery in Egypt while mastering the past perfect tense.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/egypt_tomb.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Past Perfect for Earlier Events",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pattern",
+        "formula": "subject + had + past participle",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "had",
+            "role": "aux"
+          },
+          {
+            "text": "uncovered",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "They had found the tomb."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative / Variation",
+        "formula": "subject + had not + past participle",
+        "chips": [
+          {
+            "text": "Sand",
+            "role": "subj"
+          },
+          {
+            "text": "had not",
+            "role": "aux"
+          },
+          {
+            "text": "stopped",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Sand had not stopped the final discovery."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Earlier Action",
+        "tense": "Past Perfect",
+        "sentence": "The team had catalogued the relics.",
+        "note": "This action happened first."
+      },
+      {
+        "label": "Later Action",
+        "tense": "Past Simple",
+        "sentence": "The journalists arrived.",
+        "note": "This action happened afterwards."
+      },
+      {
+        "label": "Timeline View",
+        "tense": "Combined",
+        "sentence": "By the time reporters arrived, experts had catalogued the relics.",
+        "note": "Shows the clear order of two past events."
+      }
+    ],
+    "registerVariants": [
+      "Before archaeologists entered, sand had blocked the door.",
+      "The tomb had remained hidden for centuries.",
+      "Researchers confirmed what previous teams had suspected."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Before the team arrived, the thieves ",
+      "answer": "had stolen",
+      "after": " some gold.",
+      "choices": [
+        "had stolen",
+        "stole",
+        "have stolen"
+      ],
+      "why": "Use the past perfect (had stolen) for the action that happened earlier in the past."
+    },
+    {
+      "before": "By 2020, researchers ",
+      "answer": "had discovered",
+      "after": " several new tombs.",
+      "choices": [
+        "discovered",
+        "had discovered",
+        "discover"
+      ],
+      "why": "We use had discovered because it happened before a specific time in the past."
+    },
+    {
+      "before": "She knew the site well because she ",
+      "answer": "had worked",
+      "after": " there before.",
+      "choices": [
+        "worked",
+        "had worked",
+        "has worked"
+      ],
+      "why": "Working there happened before her knowing the site."
+    },
+    {
+      "before": "The pharaoh ",
+      "answer": "had died",
+      "after": " long before the tomb was decorated.",
+      "choices": [
+        "died",
+        "had died",
+        "has died"
+      ],
+      "why": "The death occurred prior to the decoration event."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "The team had finished digging before the rain started.",
+      "zoneA": "The digging finished first.",
+      "zoneB": "The rain started first.",
+      "answer": "A",
+      "why": "The past perfect action happened first."
+    },
+    {
+      "sentence": "When local guides arrived, explorers had already entered.",
+      "zoneA": "The guides arrived first.",
+      "zoneB": "The explorers entered first.",
+      "answer": "B",
+      "why": "The explorers entering is the earlier past action."
+    },
+    {
+      "sentence": "She recognised the artifact because she had seen it in books.",
+      "zoneA": "She saw it in books first.",
+      "zoneB": "She recognised it first.",
+      "answer": "A",
+      "why": "Seeing it in books happened before recognising it."
+    },
+    {
+      "sentence": "By sunset, the archaeologists had cleared the entrance.",
+      "zoneA": "Sunset happened first.",
+      "zoneB": "Clearing the entrance finished first.",
+      "answer": "B",
+      "why": "The past perfect action was completed before sunset."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Use past perfect for the first clause",
+      "before": [
+        "They",
+        "cleaned",
+        "the room",
+        "before",
+        "they",
+        "took",
+        "photos"
+      ],
+      "after": [
+        "They",
+        "had cleaned",
+        "the room",
+        "before",
+        "they",
+        "took",
+        "photos"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change verb to past perfect",
+      "before": [
+        "She",
+        "read",
+        "the scroll",
+        "before",
+        "she",
+        "left"
+      ],
+      "after": [
+        "She",
+        "had read",
+        "the scroll",
+        "before",
+        "she",
+        "left"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Make the earlier action past perfect",
+      "before": [
+        "He",
+        "found",
+        "the ring",
+        "after",
+        "he",
+        "searched",
+        "for hours"
+      ],
+      "after": [
+        "He",
+        "found",
+        "the ring",
+        "after",
+        "he",
+        "had searched",
+        "for hours"
+      ],
+      "changed": [
+        5
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where did archaeologists uncover the tomb?",
+      "options": [
+        "Near Luxor",
+        "In Cairo",
+        "Near Alexandria",
+        "In Giza"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What blocked the ancient entrance for thousands of years?",
+      "options": [
+        "Water",
+        "Sand",
+        "Stone blocks",
+        "Wood"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What colour was the rare ceiling?",
+      "options": [
+        "Deep cobalt-blue",
+        "Bright emerald-green",
+        "Royal ruby-red",
+        "Pure golden-yellow"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "Which dynasty does the pharaoh belong to?",
+      "options": [
+        "Twelfth",
+        "Eighteenth",
+        "Twentieth",
+        "Twenty-fifth"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct past perfect form: Before I arrived, they _____ left.",
+      "options": [
+        "has",
+        "had",
+        "have"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "She realised she ",
+      "options": [
+        "had forgotten",
+        "forgot",
+        "forget"
+      ],
+      "answer": "had forgotten",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which action happened first in this sentence: 'When the police arrived, the thief had escaped.'",
+      "options": [
+        "The police arrived",
+        "The thief escaped",
+        "Both happened together"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "By the time we got tickets, the show ",
+      "options": [
+        "started",
+        "had started",
+        "starting"
+      ],
+      "answer": "had started",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The guards ",
+      "answer": "had locked",
+      "after": " the gates before dawn.",
+      "choices": [
+        "had locked",
+        "locked",
+        "lock"
+      ]
+    },
+    {
+      "before": "She knew the story because her grandfather ",
+      "answer": "had told",
+      "after": " her.",
+      "choices": [
+        "told",
+        "had told",
+        "has told"
+      ]
+    },
+    {
+      "before": "They ",
+      "answer": "had finished",
+      "outside": "",
+      "after": " dinner when I called.",
+      "choices": [
+        "finished",
+        "had finished",
+        "finish"
+      ]
+    },
+    {
+      "before": "He ",
+      "answer": "had eaten",
+      "after": " all the snacks before the party started.",
+      "choices": [
+        "ate",
+        "had eaten",
+        "has eaten"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "She",
+        "had",
+        "read",
+        "the",
+        "book",
+        "before"
+      ],
+      "hint": "Put the past perfect sentence in order."
+    },
+    {
+      "target": [
+        "They",
+        "had",
+        "found",
+        "gold",
+        "earlier"
+      ],
+      "hint": "Arrange the words to form a correct sentence."
+    },
+    {
+      "target": [
+        "He",
+        "had",
+        "left",
+        "before",
+        "sunset"
+      ],
+      "hint": "Unscramble this past perfect example."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The past perfect tense is formed using 'had' plus a past participle.",
+      "answer": true,
+      "explain": "Yes, 'had' plus a past participle creates the past perfect tense."
+    },
+    {
+      "statement": "We use the past perfect for an action that happened after another past action.",
+      "answer": false,
+      "explain": "No, we use it for an action that happened BEFORE another past action."
+    },
+    {
+      "statement": "Thutmose II belonged to the 18th Dynasty.",
+      "answer": true,
+      "explain": "The text confirms he was an 18th-Dynasty Pharaoh."
+    },
+    {
+      "statement": "The ceiling of the tomb was painted bright neon green.",
+      "answer": false,
+      "explain": "The ceiling was painted deep cobalt-blue with golden stars."
+    }
+  ],
+  "discussionQuestions": [
+    "Why do you think ancient tombs were often hidden by sand or stone?",
+    "Would you like to be an archaeologist exploring ancient ruins? Why?",
+    "How do discoveries from ancient Egypt help us understand modern history?",
+    "What is the most interesting historical site you have ever visited?"
+  ],
+  "starterPhrases": [
+    "I believe ancient tombs were hidden because …",
+    "Being an archaeologist sounds exciting since …",
+    "Discoveries help us understand history by …"
+  ],
+  "vocabulary": [
+    {
+      "word": "archaeologist",
+      "pos": "noun",
+      "ipa": "ɑːkiˈɒlədʒɪst",
+      "definition": "A person who studies human history and prehistory through the excavation of sites and the analysis of artifacts.",
+      "exampleSentence": "The _____ carefully dusted the ancient pottery.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from Greek archaios (ancient) and logos (study).",
+      "components": {
+        "prefix": null,
+        "root": "archaeo",
+        "infix": null,
+        "suffix": "ist"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A person who studies ancient cultures through physical remains.",
+          "example": "An archaeologist found the royal tomb.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "chamber",
+      "pos": "noun",
+      "ipa": "ˈtʃeɪmbə",
+      "definition": "A private room, especially a bedroom or a room used for a specific purpose.",
+      "exampleSentence": "They entered the secret _____ behind the wall.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin camera, meaning vaulted roof or room.",
+      "components": {
+        "prefix": null,
+        "root": "chamber",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An enclosed space or room.",
+          "example": "The burial chamber contained many treasures.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "inscription",
+      "pos": "noun",
+      "ipa": "ɪnˈskrɪpʃən",
+      "definition": "Words inscribed on a monument, coin, or in a book.",
+      "exampleSentence": "Historians translated the sacred _____ on the stone.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin in- (upon) and scribere (to write).",
+      "components": {
+        "prefix": "in",
+        "root": "script",
+        "infix": null,
+        "suffix": "ion"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Carved or written words.",
+          "example": "The inscription revealed the king's name.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "artifact",
+      "pos": "noun",
+      "ipa": "ˈɑːtɪfækt",
+      "definition": "An object made by a human being, typically one of cultural or historical interest.",
+      "exampleSentence": "Every single _____ was carefully placed in a box.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin ars (art) and factum (made).",
+      "components": {
+        "prefix": null,
+        "root": "art",
+        "infix": null,
+        "suffix": "fact"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A historical object made by people.",
+          "example": "They displayed the ancient artifact in the museum.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "dynasty",
+      "pos": "noun",
+      "ipa": "ˈdɪnəsti",
+      "definition": "A line of hereditary rulers of a country.",
+      "exampleSentence": "The pharaoh ruled during a powerful eighteenth _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek dynasteia, meaning power or lordship.",
+      "components": {
+        "prefix": null,
+        "root": "dynas",
+        "infix": null,
+        "suffix": "ty"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A succession of rulers from the same family.",
+          "example": "That dynasty built many famous pyramids.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "researcher",
+      "pos": "noun",
+      "ipa": "rɪˈsɜːtʃə",
+      "definition": "A person who carries out academic or scientific research.",
+      "exampleSentence": "A leading _____ examined the cobalt-blue ceiling.",
+      "originLanguage": "French",
+      "etymologyNote": "From Old French recerchier (to search closely).",
+      "components": {
+        "prefix": "re",
+        "root": "search",
+        "infix": null,
+        "suffix": "er"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Someone who investigates facts and studies subjects.",
+          "example": "Researchers published their findings yesterday.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

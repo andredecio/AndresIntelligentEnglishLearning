@@ -248,7 +248,7 @@ Return STRICT JSON:
   "ttsRespelling": string (hyphen-separated phonetic respelling matching the exact syllable count, e.g. "en-dor-finz", "op-ti-mi-zum"),
   "pos": "noun" | "verb" | "adjective" | "adverb" | "phrase",
   "syllables": "dot-separated spelling syllables e.g. en·dor·phins",
-  "definition": string (clear learner-friendly definition calibrated to CEFR ${cefrLevel}, max 16 words),
+  "definition": string (${cefrLevel === "A0" || cefrLevel === "A1" ? `ultra-simple everyday meaning for CEFR ${cefrLevel} beginners, max 8 basic words, ZERO grammar jargon like "pronoun", "objective case", "transitive", or "third-person" — e.g. for "her": "a girl or woman"; for "us": "you and me together"` : `clear learner-friendly definition calibrated to CEFR ${cefrLevel}, max 16 words`}),
   "exampleSentence": string (one natural sentence with _____ replacing the target word),
   "tip": string (short collocation or pronunciation hint, max 18 words),
   "originLanguage": string (primary etymological source language, e.g. "Old English", "Latin", "Greek", "French"),
@@ -620,13 +620,21 @@ export const compileLessonPayload = regionalFunctions
     let parentData = null;
     if (sourceLessonId) {
       const pSnap = await db.collection("LESSON").doc(sourceLessonId).get();
-      if (pSnap.exists && (pSnap.data().ownerUid === uid || context.auth.token.admin === true)) {
+      if (
+        pSnap.exists &&
+        (pSnap.data().ownerUid === uid ||
+          pSnap.data().isPublicLibrary === true ||
+          context.auth.token.admin === true)
+      ) {
         parentData = pSnap.data();
       }
     }
 
     const isCloneCefr = mode === "clone_cefr";
-    if (isCloneCefr && !parentData) {
+    const isStaticPublicLibrarySlug =
+      typeof sourceLessonId === "string" &&
+      (/^(?:starter|lib)_[a-z0-9_]+_(?:a0|a1|a2|b1|b2|c1|c2)$/i.test(sourceLessonId));
+    if (isCloneCefr && !parentData && !isStaticPublicLibrarySlug) {
       throw new functions.https.HttpsError("not-found", "Source lesson not found for CEFR differentiation.");
     }
 
@@ -685,18 +693,69 @@ export const compileLessonPayload = regionalFunctions
       throw new functions.https.HttpsError("invalid-argument", "Main_Text is required to compile a lesson.");
     }
 
+    // Enforce $1 Library Clone Pass scope & separate-bucket FIFO terms:
+    // - If user ONLY bought $1 (fullStudioUnlocked !== true), restrict strictly to library cloning (vocab locked).
+    // - If user bought $1 and later bought $5+ (fullStudioUnlocked === true), any remaining $1 Clone Pass balance
+    //   (clonePassRemainingUsd) still burns off first on library clones under its original $1 terms ($0.25/clone,
+    //   vocab locked), while brand-new Full Studio lessons draw strictly from the $5+ Full Studio balance!
+    const userTierSnap = await db.collection("users").doc(uid).get();
+    const userTierData = userTierSnap.exists ? userTierSnap.data() || {} : {};
+    const clonePassRemainingUsd = Math.max(0, Number(userTierData.clonePassRemainingUsd || 0));
+    const isClonePassOnly = Boolean(
+      userTierData.clonePassActive === true &&
+      userTierData.fullStudioUnlocked !== true &&
+      context.auth.token.admin !== true
+    );
+    const isLibraryCloneMode = mode === "clone_partial" || mode === "clone_cefr";
+    const usesClonePassBucket =
+      isClonePassOnly ||
+      (isLibraryCloneMode && clonePassRemainingUsd >= 0.24 && context.auth.token.admin !== true);
+    if (isClonePassOnly && !isLibraryCloneMode) {
+      throw new functions.https.HttpsError(
+        "failed-precondition",
+        "Your $1 Library Clone Pass unlocks cloning & adapting existing library lessons (up to 4 lessons). Top up $3+ anytime to create brand-new lessons from articles, PDFs, or YouTube — your remaining credit carries straight over!"
+      );
+    }
+    if (!isLibraryCloneMode && clonePassRemainingUsd > 0.01 && context.auth.token.admin !== true) {
+      const fullStudioAvailableUsd = Math.max(0, Number(userTierData.currentBalance || 0) - clonePassRemainingUsd);
+      if (fullStudioAvailableUsd < 0.25) {
+        throw new functions.https.HttpsError(
+          "failed-precondition",
+          `Your remaining $${clonePassRemainingUsd.toFixed(2)} is reserved under your original $1 Clone Pass terms (valid for library clones). Top up $3+ to add Full Studio credit for brand-new lessons.`
+        );
+      }
+    }
+    if (usesClonePassBucket) {
+      // Strictly lock out paid AI add-ons when drawing from the $1 Clone Pass bucket
+      advancedAi.enabled = false;
+      advancedAi.acousticQuizEnabled = false;
+      advancedAi.chatbotEnabled = false;
+    }
+
     // Pre-check how many words & theme backdrop actually need JIT images so hold is tight and accurate
     const pricing = await getPricing();
-    const vocabRefs = words.map((w) => db.collection("vocabulary").doc(w));
+    const lockedParentWords = normalizeWords(parentData?.vocabularyWords || []);
+    const effectiveWords = usesClonePassBucket && lockedParentWords.length ? lockedParentWords : words;
+    const vocabRefs = effectiveWords.map((w) => db.collection("vocabulary").doc(w));
     const [vocabSnaps, themeSnap] = await Promise.all([
       vocabRefs.length ? db.getAll(...vocabRefs) : Promise.resolve([]),
       themeId ? db.collection("Themes").doc(themeId).get() : Promise.resolve(null)
     ]);
-    const missingVocabImages = vocabSnaps.filter((s) => !s.exists || !(s.data()?.IMAGEURL || s.data()?.imageUrl)).length;
-    const needsBackdrop = !(themeSnap && themeSnap.exists && themeSnap.data()?.studioBackdropUrl) && !parentData?.compiled_json_payload?.evocation?.studioBackdropUrl;
+    const missingVocabImages = usesClonePassBucket
+      ? 0
+      : vocabSnaps.filter((s) => !s.exists || !(s.data()?.IMAGEURL || s.data()?.imageUrl)).length;
+    const needsBackdrop = !usesClonePassBucket && !(themeSnap && themeSnap.exists && themeSnap.data()?.studioBackdropUrl) && !parentData?.compiled_json_payload?.evocation?.studioBackdropUrl;
 
-    const estSpec =
-      mode === "clone_partial"
+    const estSpec = usesClonePassBucket
+      ? {
+          flashInputTokens: 2000,
+          flashOutputTokens: 2400,
+          imageCount: 0,
+          ttsChars: 240,
+          applyLessonPlatformFee: false,
+          platformFeeUsd: 0.24
+        }
+      : mode === "clone_partial"
         ? {
             flashInputTokens: 1800,
             flashOutputTokens: 1600,
@@ -723,13 +782,15 @@ export const compileLessonPayload = regionalFunctions
     const est = estimateOperationCost(estSpec, pricing);
     const newLessonRef = db.collection("LESSON").doc();
     const hold = await reserveCredit(uid, est.maxHoldUsd, {
-      operation: `compile_lesson_${mode}`,
+      operation: isClonePassOnly ? "compile_lesson_clone_pass" : `compile_lesson_${mode}`,
       lessonId: newLessonRef.id,
       cefrLevel,
       theme
     });
 
-    const metrics = { aiCalls: [], ttsChars: 0, searchQueries: 0, applyLessonPlatformFee: true };
+    const metrics = isClonePassOnly
+      ? { aiCalls: [], ttsChars: 0, searchQueries: 0, applyLessonPlatformFee: false, platformFeeUsd: 0.24 }
+      : { aiCalls: [], ttsChars: 0, searchQueries: 0, applyLessonPlatformFee: true };
 
     try {
       // A & B. For clone_cefr we adapt paragraphs & pick CEFR-calibrated vocab first, then enrich only missing words;
@@ -748,13 +809,16 @@ export const compileLessonPayload = regionalFunctions
             : parentData.compiled_json_payload)
         : null;
 
-      const profileGuidance = {
-        grammar_tense: `For (a) Form, provide affirmative, negative, and question syntaxChips arrays ({text, role}) showing word-order changes. For (b) Meaning, provide 3 timelineStops ({label, tense, sentence, note}) spanning past/now/habit plus 3 registerVariants (casual/neutral/formal).`,
-        grammar_syntax: `For (a) Form, provide 3 structural blueprint views (e.g. Base / Inverted / Complex) with syntaxChips ({text, role}). For (b) Meaning, provide 3 contrastStops showing how syntax shifts emphasis plus 3 registerVariants.`,
-        pronunciation_phonology: `For (a) Form, provide 3 phonologyGroups ({label, rule, ipaSymbol, examples: [{word, ipa, cue}]}) — e.g. /t/, /d/, /ɪd/ sound groups! For (b) Meaning, provide 3 listeningContrastPairs ({label, tense: pattern, sentence, note}) explaining voicing/stress rules plus 3 registerVariants.`,
-        functional: `For (a) Form, provide 3 functional phrase patterns (Polite Request / Softening / Direct) with syntaxChips ({text, role}). For (b) Meaning, provide 3 socialContextStops plus 3 registerVariants (Casual / Neutral / Formal).`,
-        vocabulary: `For (a) Form, provide 3 lexical/collocation patterns (Verb+Noun / Adj+Noun / Word Family) with syntaxChips ({text, role}). For (b) Meaning, provide 3 nuanceStops plus 3 registerVariants.`
-      }[learningPointProfile];
+      const isA0 = cefrLevel === "A0";
+      const profileGuidance = isA0
+        ? `STRICT A0 BEGINNER MODE (ZERO EXPLANATIONS): Explanations do NOT work with absolute beginners. For (b) Meaning, provide 3 ultra-short, concrete 3-6 word everyday example sentences (label: "Example 1".."Example 3", tense: "", note: "" — leave tense and note EMPTY so zero grammar explanations appear!). Provide 3 short everyday registerVariants only as fallback (3-6 words each). For Transform, use ultra-simple 2-word visual cues (e.g. "Anna -> her" or "Use: him") with 2 concrete 3-5 word sentences.`
+        : {
+            grammar_tense: `For (a) Form, provide affirmative, negative, and question syntaxChips arrays ({text, role}) showing word-order changes. For (b) Meaning, provide 3 timelineStops ({label, tense, sentence, note}) spanning past/now/habit plus 3 registerVariants (casual/neutral/formal).`,
+            grammar_syntax: `For (a) Form, provide 3 structural blueprint views (e.g. Base / Inverted / Complex) with syntaxChips ({text, role}). For (b) Meaning, provide 3 contrastStops showing how syntax shifts emphasis plus 3 registerVariants.`,
+            pronunciation_phonology: `For (a) Form, provide 3 phonologyGroups ({label, rule, ipaSymbol, examples: [{word, ipa, cue}]}) — e.g. /t/, /d/, /ɪd/ sound groups! For (b) Meaning, provide 3 listeningContrastPairs ({label, tense: pattern, sentence, note}) explaining voicing/stress rules plus 3 registerVariants.`,
+            functional: `For (a) Form, provide 3 functional phrase patterns (Polite Request / Softening / Direct) with syntaxChips ({text, role}). For (b) Meaning, provide 3 socialContextStops plus 3 registerVariants (Casual / Neutral / Formal).`,
+            vocabulary: `For (a) Form, provide 3 lexical/collocation patterns (Verb+Noun / Adj+Noun / Word Family) with syntaxChips ({text, role}). For (b) Meaning, provide 3 nuanceStops plus 3 registerVariants.`
+          }[learningPointProfile];
 
       const blueprintPromptBlock = teacherBlueprint
         ? `\nAUTHORITATIVE TEACHER LESSON BLUEPRINT (from teacher's uploaded slides/deck — preserve and weave this pedagogy directly into the lesson!):
@@ -765,15 +829,19 @@ ${teacherBlueprint.quizQuestions?.length ? `- Teacher's Quiz Items & Notes (inco
 ${teacherBlueprint.discussionPrompts?.length ? `- Teacher's Speaking Scenarios & Prompts (incorporate into discussionQuestions & acousticQuizQuestions): ${teacherBlueprint.discussionPrompts.join(" | ")}` : ""}\n`
         : "";
 
-      const isA0 = cefrLevel === "A0";
       const a0CalibrationBlock = isA0
-        ? `\nSTRICT A0 ABSOLUTE BEGINNER CALIBRATION:
-- Use ONLY Top 300-500 concrete, high-frequency everyday words (zero out-of-reach words or idioms).
-- Every sentence, question, and option MUST be 4 to 7 words long.
+        ? `\nSTRICT A0 ABSOLUTE BEGINNER CALIBRATION (VOCABULARY + BASIC STRUCTURES + LOTS OF PRACTICE — ZERO EXPLANATIONS!):
+- NEVER write grammar explanations, rules, or linguistic jargon anywhere (FORBIDDEN words: pronoun, object, subject, verb, noun, adjective, adverb, clause, syntax, tense, emphasis, register, formal, casual, auxiliary, transitive, grammar, rule).
+- Use ONLY Top 300-500 concrete, high-frequency everyday words (zero abstract words or idioms).
+- Every sentence, question, and option MUST be 3 to 7 words long.
+- meaningSection.stops: set "tense": "" and "note": "" (ONLY pure concrete example sentences!).
+- practiceFormItems[].why and trueFalseItems[].explain: write ONLY a tiny 3-6 word positive model sentence (e.g. "Yes! I see her."), NEVER a grammar rule!
 - Quiz/comprehension items: 3 simple choices max (no complex distractors).
-- Transforms: 2 ultra-simple 2-5 word concrete transforms max.\n`
+- Transforms: 2 ultra-simple 2-5 word concrete transforms max with 2-word visual cues (e.g. "Use: her").
+- Discussion questions & starterPhrases: ultra-simple 4-6 word everyday questions (e.g. "Who helps you at home?").\n`
         : cefrLevel === "A1"
           ? `\nSTRICT A1 ELEMENTARY CALIBRATION:
+- Teach through concrete everyday examples and practice — keep any feedback notes to 1 tiny plain sentence with ZERO heavy grammar terminology.
 - Use short, clear high-frequency everyday sentences; avoid idioms and nested subordinate clauses.\n`
           : "";
       const cefrDiffPrompt = isCloneCefr
@@ -915,15 +983,21 @@ Return STRICT JSON with these exact keys:
           ? gen.adaptedParagraphs.map((p) => String(p || "").trim()).filter(Boolean)
           : paragraphs;
       const finalMainText = finalParagraphs.join("\n\n");
-      const finalWords = isCloneCefr
-        ? normalizeWords(Array.isArray(gen.adaptedVocabulary) && gen.adaptedVocabulary.length ? gen.adaptedVocabulary : words)
-        : words;
-      if (isCloneCefr) {
+      const finalWords = usesClonePassBucket
+        ? effectiveWords
+        : isCloneCefr
+          ? normalizeWords(Array.isArray(gen.adaptedVocabulary) && gen.adaptedVocabulary.length ? gen.adaptedVocabulary : words)
+          : words;
+      if (isCloneCefr && !usesClonePassBucket) {
         enrichedVocab = await ensureGlobalVocabularyEnriched(finalWords, cefrLevel, metrics);
+      } else if (usesClonePassBucket && Array.isArray(parentPayload?.vocabulary) && parentPayload.vocabulary.length) {
+        enrichedVocab = parentPayload.vocabulary;
       }
 
       // D. Synthesize cached British English MP3s in parallel (Evocation + Listening + optional Acoustic Qs)
-      const evocationScript = `Welcome! Today's theme is ${theme}, and our learning point is ${learningPointName}. Let's begin.`;
+      const evocationScript = isA0
+        ? `Hello! Welcome to your English lesson. Let's learn new words and practice together!`
+        : `Welcome! Today's theme is ${theme}, and our learning point is ${learningPointName}. Let's begin.`;
       const acousticQs = Array.isArray(gen.acousticQuizQuestions)
         ? gen.acousticQuizQuestions.slice(0, 3)
         : [
@@ -1106,8 +1180,22 @@ Return STRICT JSON with these exact keys:
       const billing = await reconcileUsage(uid, hold.holdId, metrics, {
         lessonId: newLessonRef.id,
         mode,
-        enrichedVocabCount: missingVocabImages
+        enrichedVocabCount: missingVocabImages,
+        usesClonePassBucket
       });
+
+      if (usesClonePassBucket && clonePassRemainingUsd > 0) {
+        const deductedFromBucket = Math.min(clonePassRemainingUsd, Number(billing?.customerChargeUsd || 0.25));
+        const nextBucket = Math.max(0, Number((clonePassRemainingUsd - deductedFromBucket).toFixed(4)));
+        await db.collection("users").doc(uid).set(
+          {
+            clonePassRemainingUsd: nextBucket,
+            clonePassActive: nextBucket > 0.01,
+            updatedAt: FieldValue.serverTimestamp()
+          },
+          { merge: true }
+        );
+      }
 
       return {
         success: true,

@@ -1,0 +1,616 @@
+{
+  "lessonId": "lib_egypt_tomb_a2",
+  "isPublicLibrary": true,
+  "storySlug": "egypt_tomb",
+  "region": "Middle East & North Africa",
+  "countryTag": "Egypt · Ancient Origins",
+  "heroImageUrl": "/assets/cdn/library/covers/egypt_tomb.webp",
+  "TITLE": "The Lost Royal Tomb of Luxor",
+  "CEFR_LEVEL": "A2",
+  "THEME": "Archaeology & Ancient History",
+  "learningPointName": "Past Simple Questions & Negatives",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Luxor Western Wadis Archaeological Discovery Report",
+  "citations": [
+    {
+      "title": "Luxor Western Wadis Archaeological Discovery Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Last year, smart archaeologists walked across the hot sand near Luxor because they wanted to find ancient history. Did they discover gold or silver? No, they did not find common treasures at first. They searched the Western Wadis carefully when suddenly they uncovered the long-lost royal tomb of Pharaoh Thutmose II. It was a very exciting day because it was the first royal tomb of that dynasty found since Tutankhamun.",
+    "Researchers did not know what was inside until they opened the heavy stone door. Did they see plain walls? No, they did not see simple rooms. The magnificent chamber had a rare deep cobalt-blue ceiling painted with bright golden stars and sacred inscriptions from the ancient Amduat. Everyone smiled because the amazing discovery finally revealed a wonderful secret of Egypt."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Welcome to our exciting journey exploring an amazing ancient discovery in Egypt.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/egypt_tomb.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Past Simple Questions & Negatives",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Question Pattern",
+        "formula": "Did + subject + base verb?",
+        "chips": [
+          {
+            "text": "Did",
+            "role": "aux"
+          },
+          {
+            "text": "they",
+            "role": "subj"
+          },
+          {
+            "text": "find",
+            "role": "verb"
+          },
+          {
+            "text": "gold?",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Did they discover the tomb?",
+          "Did researchers see the ceiling?"
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative Pattern",
+        "formula": "Subject + did not + base verb",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "did not",
+            "role": "aux"
+          },
+          {
+            "text": "find",
+            "role": "verb"
+          },
+          {
+            "text": "gold.",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "They did not find common treasures.",
+          "Researchers did not know what was inside."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Past Question",
+        "tense": "Past Simple",
+        "sentence": "Did they discover gold?",
+        "note": "Use did at the start to ask about finished actions in the past."
+      },
+      {
+        "label": "Past Negative",
+        "tense": "Past Simple",
+        "sentence": "They did not find common treasures.",
+        "note": "Use did not plus the base verb to talk about things that did not happen."
+      },
+      {
+        "label": "Affirmative Fact",
+        "tense": "Past Simple",
+        "sentence": "They uncovered the royal tomb.",
+        "note": "Use the past form of the verb for positive statements."
+      }
+    ],
+    "registerVariants": [
+      "Did you see the ancient tomb?",
+      "We did not expect to find such bright stars.",
+      "The archaeologists found the chamber yesterday."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "What ",
+      "answer": "did",
+      "after": " they find in the desert?",
+      "choices": [
+        "did",
+        "do",
+        "does"
+      ],
+      "why": "We use 'did' to form past simple questions."
+    },
+    {
+      "before": "They ",
+      "answer": "did not",
+      "after": " expect to find the hidden room.",
+      "choices": [
+        "did not",
+        "do not",
+        "does not"
+      ],
+      "why": "We use 'did not' for past simple negative sentences."
+    },
+    {
+      "before": "Where ",
+      "answer": "did",
+      "after": " the team search yesterday?",
+      "choices": [
+        "did",
+        "does",
+        "done"
+      ],
+      "why": "Past simple questions start with 'did' before the subject."
+    },
+    {
+      "before": "The researchers ",
+      "answer": "did not",
+      "after": " see any modern objects.",
+      "choices": [
+        "did not",
+        "was not",
+        "were not"
+      ],
+      "why": "Action verbs in the past take 'did not' for negation."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Did they discover gold or silver?",
+      "zoneA": "Asking a past question",
+      "zoneB": "Describing a present fact",
+      "answer": "A",
+      "why": "The sentence asks about a past event using did."
+    },
+    {
+      "sentence": "They did not find common treasures at first.",
+      "zoneA": "Stating what did not happen",
+      "zoneB": "Explaining future plans",
+      "answer": "A",
+      "why": "The negative form shows an action that did not occur."
+    },
+    {
+      "sentence": "Researchers uncovered the long-lost royal tomb.",
+      "zoneA": "Describing a completed past action",
+      "zoneB": "Talking about tomorrow",
+      "answer": "A",
+      "why": "Uncovered is a past simple verb showing a finished action."
+    },
+    {
+      "sentence": "The chamber had a rare deep cobalt-blue ceiling.",
+      "zoneA": "Describing a past feature",
+      "zoneB": "Asking a question",
+      "answer": "A",
+      "why": "This describes how the tomb looked in the past."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Make negative",
+      "before": [
+        "They",
+        "found",
+        "gold."
+      ],
+      "after": [
+        "They",
+        "did",
+        "not",
+        "find",
+        "gold."
+      ],
+      "changed": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Make question",
+      "before": [
+        "They",
+        "searched",
+        "the",
+        "desert."
+      ],
+      "after": [
+        "Did",
+        "they",
+        "search",
+        "the",
+        "desert?"
+      ],
+      "changed": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "Make negative",
+      "before": [
+        "Researchers",
+        "knew",
+        "the",
+        "truth."
+      ],
+      "after": [
+        "Researchers",
+        "did",
+        "not",
+        "know",
+        "the",
+        "truth."
+      ],
+      "changed": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where did the archaeologists work?",
+      "options": [
+        "In the Western Wadis near Luxor",
+        "In a modern city center",
+        "On a high mountain in Europe",
+        "Underneath a large ocean"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What did they find in the desert?",
+      "options": [
+        "A modern car",
+        "The royal tomb of Pharaoh Thutmose II",
+        "An empty cave",
+        "A golden bridge"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What colour was the ceiling?",
+      "options": [
+        "Bright neon green",
+        "Pure stark white",
+        "Deep cobalt-blue",
+        "Dark muddy brown"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 2,
+      "question": "Whose tomb was found since Tutankhamun of that dynasty?",
+      "options": [
+        "Thutmose II",
+        "Cleopatra",
+        "Ramses III",
+        "Khufu"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct past negative sentence:",
+      "options": [
+        "They do not found the tomb.",
+        "They did not find the tomb.",
+        "They didn't found the tomb."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Did the team ",
+      "options": [
+        "discover",
+        "discovering",
+        "discovered"
+      ],
+      "answer": "discover",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct past question:",
+      "options": [
+        "Where you found the gold?",
+        "Where did you find the gold?",
+        "Where did you found the gold?"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The researchers ",
+      "options": [
+        "did not know",
+        "did not knew",
+        "do not knew"
+      ],
+      "answer": "did not know",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "They ",
+      "answer": "did",
+      "after": " not open the door yesterday.",
+      "choices": [
+        "did",
+        "do",
+        "does"
+      ]
+    },
+    {
+      "before": "What ",
+      "answer": "did",
+      "after": " the archaeologists see inside?",
+      "choices": [
+        "did",
+        "do",
+        "was"
+      ]
+    },
+    {
+      "before": "She ",
+      "answer": "did",
+      "after": " not expect to find gold.",
+      "choices": [
+        "did",
+        "does",
+        "is"
+      ]
+    },
+    {
+      "before": "When ",
+      "answer": "did",
+      "after": " they uncover the chamber?",
+      "choices": [
+        "did",
+        "do",
+        "have"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Did",
+        "they",
+        "find",
+        "the",
+        "tomb?"
+      ],
+      "hint": "Ask about finding the tomb in the past."
+    },
+    {
+      "target": [
+        "They",
+        "did",
+        "not",
+        "see",
+        "gold"
+      ],
+      "hint": "State a negative fact about finding gold."
+    },
+    {
+      "target": [
+        "Where",
+        "did",
+        "they",
+        "search?"
+      ],
+      "hint": "Ask a question about their location."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The archaeologists did not find the tomb in the Western Wadis.",
+      "answer": false,
+      "explain": "The text states they uncovered the tomb in the Western Wadis near Luxor."
+    },
+    {
+      "statement": "The ceiling was painted deep cobalt-blue with golden stars.",
+      "answer": true,
+      "explain": "The text confirms the chamber had a rare deep cobalt-blue ceiling with golden stars."
+    },
+    {
+      "statement": "Did they see plain walls inside the chamber?",
+      "answer": false,
+      "explain": "The text states they did not see simple rooms; it had sacred inscriptions and painted stars."
+    },
+    {
+      "statement": "Thutmose II was an 18th-Dynasty Pharaoh.",
+      "answer": true,
+      "explain": "The verified facts and text state he was an 18th-Dynasty Pharaoh."
+    }
+  ],
+  "discussionQuestions": [
+    "Have you ever visited an ancient museum or historic site?",
+    "Why do you think archaeologists like exploring old tombs?",
+    "What would you feel if you discovered a secret room?",
+    "How can we protect ancient history for future generations?"
+  ],
+  "starterPhrases": [
+    "I think exploring old tombs is …",
+    "If I found a hidden room, I would …",
+    "Ancient history is important because …"
+  ],
+  "vocabulary": [
+    {
+      "word": "tomb",
+      "pos": "noun",
+      "ipa": "tu:m",
+      "definition": "A large stone room or grave built to bury an important person.",
+      "exampleSentence": "The archaeologists opened the ancient _____ near Luxor.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from Greek tymbos meaning burial mound.",
+      "components": {
+        "prefix": null,
+        "root": "tomb",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A vault for burying the dead.",
+          "example": "They found the royal tomb.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "pharaoh",
+      "pos": "noun",
+      "ipa": "feərəʊ",
+      "definition": "A king or ruler in ancient Egypt.",
+      "exampleSentence": "Pharaoh Thutmose II ruled Egypt long ago _____.",
+      "originLanguage": "Egyptian",
+      "etymologyNote": "From ancient Egyptian per-aa meaning great house.",
+      "components": {
+        "prefix": null,
+        "root": "pharaoh",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An ancient Egyptian monarch.",
+          "example": "The pharaoh built a grand monument.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "ceiling",
+      "pos": "noun",
+      "ipa": "si:lɪŋ",
+      "definition": "The top inside surface of a room.",
+      "exampleSentence": "The dark _____ was painted with bright golden stars.",
+      "originLanguage": "Old French",
+      "etymologyNote": "Related to the verb ceil meaning to cover or line.",
+      "components": {
+        "prefix": null,
+        "root": "ceil",
+        "infix": null,
+        "suffix": "ing"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The upper interior surface of a room.",
+          "example": "Look up at the painted ceiling.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "chamber",
+      "pos": "noun",
+      "ipa": "tʃeɪmbə",
+      "definition": "A private room or enclosed space.",
+      "exampleSentence": "The stone _____ was dark and quiet.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin camera meaning a vault or room.",
+      "components": {
+        "prefix": null,
+        "root": "chamber",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A hall or room used for a specific purpose.",
+          "example": "They entered the inner chamber.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "desert",
+      "pos": "noun",
+      "ipa": "dezət",
+      "definition": "A hot, dry area of land with very little water and plants.",
+      "exampleSentence": "The hot _____ sand stretched for miles.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin desertus meaning abandoned.",
+      "components": {
+        "prefix": null,
+        "root": "desert",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Dry, barren sandy land.",
+          "example": "Camels walked across the desert.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "treasure",
+      "pos": "noun",
+      "ipa": "treʒə",
+      "definition": "Valuable objects like gold, silver, or jewels.",
+      "exampleSentence": "Pirates and kings often hid their _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from Greek thesauros meaning storehouse.",
+      "components": {
+        "prefix": null,
+        "root": "treasure",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A collection of precious things.",
+          "example": "They searched for hidden treasure.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

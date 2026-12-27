@@ -1,0 +1,614 @@
+{
+  "lessonId": "lib_mexico_monarchs_b1",
+  "isPublicLibrary": true,
+  "storySlug": "mexico_monarchs",
+  "region": "Mexico & Latin America",
+  "countryTag": "Mexico · Latin America",
+  "heroImageUrl": "/assets/cdn/library/covers/mexico_monarchs.webp",
+  "TITLE": "Monarch Butterfly Comeback in Mexico",
+  "CEFR_LEVEL": "B1",
+  "THEME": "Wildlife & Migration Comeback",
+  "learningPointName": "Present Perfect vs. Past Simple",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+  "citations": [
+    {
+      "title": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Conservation teams in Mexico have celebrated a wonderful surge in monarch butterflies this winter. Local communities recently counted an amazing 64 percent rebound in the high pine forests. These delicate creatures travelled thousands of kilometres from Canada and the United States to reach their winter home.",
+    "Specialists from WWF Mexico discovered that the colonies expanded to cover nearly three hectares of land. This delightful recovery is the largest population increase recorded since 2018. Volunteers protected the trees carefully, and nature lovers everywhere feel truly inspired by this incredible wildlife success story."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello brilliant learners! Let us explore wonderful nature news from Mexico using the present perfect and past simple tenses.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mexico_monarchs.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Present Perfect vs. Past Simple",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Present Perfect (Life experience / Recent result)",
+        "formula": "Subject + have/has + past participle",
+        "chips": [
+          {
+            "text": "Scientists",
+            "role": "subj"
+          },
+          {
+            "text": "have discovered",
+            "role": "verb"
+          },
+          {
+            "text": "new colonies.",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Colonies have expanded across the forest.",
+          "Volunteers have protected the trees."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Past Simple (Completed action at a specific time)",
+        "formula": "Subject + past verb (ed/irregular)",
+        "chips": [
+          {
+            "text": "The team",
+            "role": "subj"
+          },
+          {
+            "text": "counted",
+            "role": "verb"
+          },
+          {
+            "text": "the butterflies last week.",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "They recorded the largest area in 2018.",
+          "Butterflies travelled thousands of kilometres."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Recent Action",
+        "tense": "Present Perfect",
+        "sentence": "Teams have celebrated a massive surge.",
+        "note": "Use this when a past action matters right now."
+      },
+      {
+        "label": "Finished Time",
+        "tense": "Past Simple",
+        "sentence": "Specialists recorded the growth in 2018.",
+        "note": "Use this when you mention a finished time in the past."
+      },
+      {
+        "label": "Life Experience",
+        "tense": "Present Perfect",
+        "sentence": "Butterflies have travelled across North America.",
+        "note": "Use this for actions completed up to the present moment."
+      }
+    ],
+    "registerVariants": [
+      "We have noticed a brilliant butterfly population increase.",
+      "Researchers counted the butterflies yesterday afternoon.",
+      "Local communities have protected the forest habitat for years."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Scientists ",
+      "answer": "have discovered",
+      "after": " a massive population surge this year.",
+      "choices": [
+        "have discovered",
+        "discovered",
+        "discover"
+      ],
+      "why": "We use the present perfect ('have discovered') with 'this year' because the timeframe is ongoing."
+    },
+    {
+      "before": "Volunteers ",
+      "answer": "counted",
+      "after": " the butterflies last winter.",
+      "choices": [
+        "have counted",
+        "counted",
+        "count"
+      ],
+      "why": "We use the past simple ('counted') because 'last winter' is a finished time in the past."
+    },
+    {
+      "before": "The colonies ",
+      "answer": "expanded",
+      "after": " to nearly three hectares in 2018.",
+      "choices": [
+        "have expanded",
+        "expanded",
+        "expand"
+      ],
+      "why": "The specific past year '2018' requires the past simple tense."
+    },
+    {
+      "before": "Nature lovers everywhere ",
+      "answer": "have felt",
+      "after": " inspired by this incredible comeback.",
+      "choices": [
+        "have felt",
+        "felt",
+        "feel"
+      ],
+      "why": "The present perfect ('have felt') connects a past feeling to the current moment."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Teams have celebrated a 64% increase.",
+      "zoneA": "Action happening right now with current relevance",
+      "zoneB": "Finished action with no connection to today",
+      "answer": "A",
+      "why": "The present perfect highlights a current state resulting from a recent event."
+    },
+    {
+      "sentence": "Researchers recorded the data in 2018.",
+      "zoneA": "Ongoing experience",
+      "zoneB": "Completed action at a specific past time",
+      "answer": "B",
+      "why": "The past simple is used for events finished at a stated past point."
+    },
+    {
+      "sentence": "Butterflies have travelled thousands of miles.",
+      "zoneA": "Completed journey relevant to the present situation",
+      "zoneB": "A trip that happened yesterday morning",
+      "answer": "A",
+      "why": "Present perfect describes completed journeys that explain today's population size."
+    },
+    {
+      "sentence": "Communities planted new pine trees last month.",
+      "zoneA": "General life experience",
+      "zoneB": "Finished action at a definite past time",
+      "answer": "B",
+      "why": "Specific past time markers like 'last month' require the past simple."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to Past Simple with 'last winter'.",
+      "before": [
+        "Scientists",
+        "have",
+        "counted",
+        "the",
+        "butterflies."
+      ],
+      "after": [
+        "Scientists",
+        "counted",
+        "the",
+        "butterflies",
+        "last",
+        "winter."
+      ],
+      "changed": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "cue": "Change to Present Perfect.",
+      "before": [
+        "The",
+        "colonies",
+        "expanded",
+        "in",
+        "2018."
+      ],
+      "after": [
+        "The",
+        "colonies",
+        "have",
+        "expanded",
+        "recently."
+      ],
+      "changed": [
+        2,
+        4
+      ]
+    },
+    {
+      "cue": "Change to Past Simple using 'yesterday'.",
+      "before": [
+        "Local",
+        "teams",
+        "have",
+        "celebrated",
+        "the",
+        "news."
+      ],
+      "after": [
+        "Local",
+        "teams",
+        "celebrated",
+        "the",
+        "news",
+        "yesterday."
+      ],
+      "changed": [
+        2,
+        5
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What percentage did the monarch butterfly population surge by in Mexico?",
+      "options": [
+        "64 percent",
+        "46 percent",
+        "50 percent",
+        "60 percent"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Where do the monarch butterflies spend the winter?",
+      "options": [
+        "In the pine and fir forests of central Mexico",
+        "In Canadian coastal cities",
+        "In the deserts of northern Mexico",
+        "In United States national parks"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "How large was the area covered by butterfly colonies in this count?",
+      "options": [
+        "Nearly three hectares",
+        "Ten hectares",
+        "Half a hectare",
+        "Five hectares"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "Since which year was this the largest recorded area?",
+      "options": [
+        "2018",
+        "2015",
+        "2020",
+        "2022"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which tense is correct for an action finished at a specific time in the past?",
+      "options": [
+        "Past Simple",
+        "Present Perfect",
+        "Present Continuous"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Conservation teams ",
+      "options": [
+        "have celebrated",
+        "celebrated",
+        "celebrate"
+      ],
+      "answer": "have celebrated",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence correctly uses the present perfect tense?",
+      "options": [
+        "Specialists recorded data last year.",
+        "Scientists have discovered a population surge.",
+        "Butterflies arrived yesterday."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The butterflies ",
+      "options": [
+        "travelled",
+        "have travelled",
+        "travel"
+      ],
+      "answer": "travelled",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "We ",
+      "answer": "have seen",
+      "after": " wonderful conservation results.",
+      "choices": [
+        "have seen",
+        "saw",
+        "see"
+      ]
+    },
+    {
+      "before": "They ",
+      "answer": "counted",
+      "after": " the butterflies last month.",
+      "choices": [
+        "have counted",
+        "counted",
+        "count"
+      ]
+    },
+    {
+      "before": "The forest ",
+      "answer": "has expanded",
+      "after": " its protected zones.",
+      "choices": [
+        "has expanded",
+        "expanded",
+        "expand"
+      ]
+    },
+    {
+      "before": "Volunteers ",
+      "answer": "helped",
+      "after": " protect the trees in 2019.",
+      "choices": [
+        "have helped",
+        "helped",
+        "help"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Scientists",
+        "have",
+        "discovered",
+        "new",
+        "colonies"
+      ],
+      "hint": "Rearrange to make a present perfect sentence about finding butterflies."
+    },
+    {
+      "target": [
+        "Volunteers",
+        "counted",
+        "the",
+        "butterflies",
+        "yesterday"
+      ],
+      "hint": "Put the past simple sentence in order."
+    },
+    {
+      "target": [
+        "Colonies",
+        "expanded",
+        "in",
+        "central",
+        "Mexico"
+      ],
+      "hint": "Unscramble this past simple statement about location."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The monarch butterfly population decreased by 64 percent.",
+      "answer": false,
+      "explain": "The text states that the monarch butterflies experienced a 64 percent surge, not a decrease."
+    },
+    {
+      "statement": "Monarch butterflies migrate from Canada and the United States to Mexico.",
+      "answer": true,
+      "explain": "The story confirms they migrate thousands of kilometres from Canada and the US to central Mexico."
+    },
+    {
+      "statement": "The winter colonies expanded to cover nearly three hectares of land.",
+      "answer": true,
+      "explain": "Specialists discovered that colonies expanded to cover almost three hectares."
+    },
+    {
+      "statement": "This population increase is the smallest recorded since 2018.",
+      "answer": false,
+      "explain": "It was actually the largest area recorded since 2018."
+    }
+  ],
+  "discussionQuestions": [
+    "Why is wildlife migration such an amazing natural phenomenon?",
+    "How can local communities help protect endangered animal habitats?",
+    "What role do volunteers play in modern conservation projects?",
+    "Have you ever seen a remarkable recovery in nature near your home?"
+  ],
+  "starterPhrases": [
+    "I believe that wildlife protection …",
+    "In my opinion, butterfly migration is …",
+    "We can help nature by …"
+  ],
+  "vocabulary": [
+    {
+      "word": "surge",
+      "pos": "noun",
+      "ipa": "sɜːdʒ",
+      "definition": "A sudden and great increase.",
+      "exampleSentence": "There was a wonderful _____ in butterfly numbers this winter.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from Latin surgere meaning to rise.",
+      "components": {
+        "prefix": null,
+        "root": "surge",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A sudden powerful forward or upward movement.",
+          "example": "A surge of water filled the river.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "rebound",
+      "pos": "noun",
+      "ipa": "ˈriːbaʊnd",
+      "definition": "An increase in activity or quantity after a previous decline.",
+      "exampleSentence": "The forest witnessed a brilliant _____ in wildlife population.",
+      "originLanguage": "French",
+      "etymologyNote": "From re- (back) and bounder (to leap).",
+      "components": {
+        "prefix": "re",
+        "root": "bound",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A recovery in value, amount, or strength.",
+          "example": "A strong economic rebound occurred.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "colony",
+      "pos": "noun",
+      "ipa": "ˈkɒləni",
+      "definition": "A group of animals living closely together.",
+      "exampleSentence": "A large _____ of butterflies rested on the pine trees.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin colonia meaning settled land or farm.",
+      "components": {
+        "prefix": null,
+        "root": "colon",
+        "infix": null,
+        "suffix": "y"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A community of animals or plants of one kind living together.",
+          "example": "An ant colony works together.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "delicate",
+      "pos": "adjective",
+      "ipa": "ˈdelɪkət",
+      "definition": "Easily broken or damaged; fragile.",
+      "exampleSentence": "The insects have very _____ wings.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin delicatus meaning pleasing or delicate.",
+      "components": {
+        "prefix": null,
+        "root": "delic",
+        "infix": null,
+        "suffix": "ate"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Fragile and easily damaged.",
+          "example": "Handle the glass vase with delicate care.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "specialist",
+      "pos": "noun",
+      "ipa": "ˈspeʃəlɪst",
+      "definition": "A person who is highly skilled in a specific field.",
+      "exampleSentence": "A wildlife _____ studied the butterfly migration.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From species (particular kind) plus -ist.",
+      "components": {
+        "prefix": null,
+        "root": "special",
+        "infix": null,
+        "suffix": "ist"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An expert in a particular activity or field.",
+          "example": "A medical specialist examined the patient.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "protect",
+      "pos": "verb",
+      "ipa": "prəˈtekt",
+      "definition": "To keep someone or something safe from harm.",
+      "exampleSentence": "Local communities work hard to _____ the trees.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin protegere meaning to cover in front.",
+      "components": {
+        "prefix": "pro",
+        "root": "tect",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To keep safe from injury, harm, or destruction.",
+          "example": "Helmets protect cyclists.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

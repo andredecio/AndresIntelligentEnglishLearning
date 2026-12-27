@@ -1,0 +1,598 @@
+{
+  "lessonId": "lib_thailand_coral_a2",
+  "isPublicLibrary": true,
+  "storySlug": "thailand_coral",
+  "region": "Southeast Asia",
+  "countryTag": "Thailand · Southeast Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/thailand_coral.webp",
+  "TITLE": "Saving Koh Tao's Coral Reefs",
+  "CEFR_LEVEL": "A2",
+  "THEME": "Ocean Restoration & Community Science",
+  "learningPointName": "Modals of Ability & Advice (can / should)",
+  "learningPointProfile": "grammar_modal",
+  "sourceMode": "library",
+  "sourceTitle": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+  "citations": [
+    {
+      "title": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Koh Tao in Thailand has beautiful coral reefs, but they face many dangers today. Local divers and scientists work together because they want to protect marine life. They can plant new coral fragments using special 3D-printed structures in the ocean. These tiny pieces grow fast, and their survival rates are now above eighty percent.",
+    "People should also support local cryobanks that freeze genetic samples for the future. When everyone helps, ocean biodiversity stays safe for tomorrow. Communities can share their knowledge easily, but everyone must act now before the warming water damages more coral habitats around tropical islands."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Welcome to our joyful lesson about saving coral reefs in Thailand using modal verbs.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/thailand_coral.webp"
+  },
+  "formSection": {
+    "profile": "grammar_modal",
+    "headline": "Modals of Ability & Advice (can / should)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Ability & Advice",
+        "formula": "Subject + can / should + base verb",
+        "chips": [
+          {
+            "text": "We",
+            "role": "subj"
+          },
+          {
+            "text": "can",
+            "role": "verb"
+          },
+          {
+            "text": "protect",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "We can plant coral.",
+          "You should help the ocean."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative Form",
+        "formula": "Subject + cannot / should not + base verb",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "cannot",
+            "role": "aux"
+          },
+          {
+            "text": "wait",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "They cannot wait.",
+          "We should not pollute."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_modal",
+    "stops": [
+      {
+        "label": "Ability with Can",
+        "tense": "Present",
+        "sentence": "Divers can plant new coral fragments.",
+        "note": "Use 'can' to show what people can do right now."
+      },
+      {
+        "label": "Advice with Should",
+        "tense": "Present",
+        "sentence": "We should protect marine life.",
+        "note": "Use 'should' to give good advice or recommendations."
+      },
+      {
+        "label": "Negative Ability",
+        "tense": "Present",
+        "sentence": "Coral cannot grow in dirty water.",
+        "note": "Use 'cannot' to talk about things that are impossible."
+      }
+    ],
+    "registerVariants": [
+      "We can help the ocean today.",
+      "You should support local cryobanks.",
+      "Divers cannot ignore damaged reefs."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Local divers ",
+      "answer": "can",
+      "after": " plant new coral fragments easily.",
+      "choices": [
+        "can",
+        "to can",
+        "cans"
+      ],
+      "why": "Use 'can' with the base verb 'plant' to express ability."
+    },
+    {
+      "before": "Everyone ",
+      "answer": "should",
+      "after": " protect marine biodiversity.",
+      "choices": [
+        "should",
+        "shoulds",
+        "to should"
+      ],
+      "why": "Use 'should' for good advice without 'to'."
+    },
+    {
+      "before": "Scientists ",
+      "answer": "cannot",
+      "after": " save reefs without community help.",
+      "choices": [
+        "cannot",
+        "cans not",
+        "not can"
+      ],
+      "why": "Use 'cannot' for negative ability."
+    },
+    {
+      "before": "What ",
+      "answer": "should",
+      "after": " we do to help tropical islands?",
+      "choices": [
+        "should",
+        "can you",
+        "musting"
+      ],
+      "why": "Use 'should' in questions to ask for advice."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Divers can plant corals on 3D-printed structures.",
+      "zoneA": "Ability",
+      "zoneB": "Past habit",
+      "answer": "A",
+      "why": "'Can' expresses present ability."
+    },
+    {
+      "sentence": "People should support ocean conservation projects.",
+      "zoneA": "Advice",
+      "zoneB": "Future doubt",
+      "answer": "A",
+      "why": "'Should' gives good advice."
+    },
+    {
+      "sentence": "The cryobank can freeze genetic samples safely.",
+      "zoneA": "Ability",
+      "zoneB": "Command",
+      "answer": "A",
+      "why": "'Can' states what the cryobank is able to do."
+    },
+    {
+      "sentence": "We should not ignore damaged coral habitats.",
+      "zoneA": "Advice",
+      "zoneB": "Past fact",
+      "answer": "A",
+      "why": "'Should not' gives negative advice."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to ability using can",
+      "before": [
+        "We",
+        "protect",
+        "coral"
+      ],
+      "after": [
+        "We",
+        "can",
+        "protect",
+        "coral"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change to advice using should",
+      "before": [
+        "You",
+        "help",
+        "the",
+        "ocean"
+      ],
+      "after": [
+        "You",
+        "should",
+        "help",
+        "the",
+        "ocean"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change to negative ability",
+      "before": [
+        "Coral",
+        "grow",
+        "here"
+      ],
+      "after": [
+        "Coral",
+        "cannot",
+        "grow",
+        "here"
+      ],
+      "changed": [
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where is Koh Tao located?",
+      "options": [
+        "In Thailand",
+        "In Europe",
+        "In Canada",
+        "In Australia"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What are scientists planting on the reefs?",
+      "options": [
+        "Coral fragments",
+        "Plastic trees",
+        "Green grass",
+        "Desert stones"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What is the survival rate of the new coral fragments?",
+      "options": [
+        "Above eighty percent",
+        "Under ten percent",
+        "Exactly fifty percent",
+        "Zero percent"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What do cryobanks freeze to protect reef biodiversity?",
+      "options": [
+        "Genetic samples",
+        "Cold water",
+        "Ocean sand",
+        "Plastic waste"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct modal for ability:",
+      "options": [
+        "can",
+        "should to",
+        "cans"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "We ",
+      "options": [
+        "should",
+        "shouds",
+        "to should"
+      ],
+      "answer": "should",
+      "after": " protect marine life."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence is grammatically correct?",
+      "options": [
+        "They can plant corals.",
+        "They can to plant corals.",
+        "They cans plant corals."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Divers ",
+      "options": [
+        "can",
+        "cans",
+        "to can"
+      ],
+      "answer": "can",
+      "after": " use 3D-printed structures."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Divers ",
+      "answer": "can",
+      "after": " plant new coral fragments.",
+      "choices": [
+        "can",
+        "cans",
+        "to can"
+      ]
+    },
+    {
+      "before": "We ",
+      "answer": "should",
+      "after": " support local cryobanks.",
+      "choices": [
+        "should",
+        "shoulds",
+        "musting"
+      ]
+    },
+    {
+      "before": "They ",
+      "answer": "cannot",
+      "after": " wait to save the ocean.",
+      "choices": [
+        "cannot",
+        "cans not",
+        "not can"
+      ]
+    },
+    {
+      "before": "You ",
+      "answer": "should",
+      "after": " visit Koh Tao responsibly.",
+      "choices": [
+        "should",
+        "can to",
+        "shoulds"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Divers",
+        "can",
+        "plant",
+        "coral"
+      ],
+      "hint": "Put the words in order to show ability."
+    },
+    {
+      "target": [
+        "We",
+        "should",
+        "protect",
+        "marine",
+        "life"
+      ],
+      "hint": "Put the words in order to give advice."
+    },
+    {
+      "target": [
+        "Cryobanks",
+        "can",
+        "freeze",
+        "genetic",
+        "samples"
+      ],
+      "hint": "Order the words to describe scientific ability."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Koh Tao is an island in Thailand.",
+      "answer": true,
+      "explain": "The text states that Koh Tao is an island in Thailand."
+    },
+    {
+      "statement": "The coral survival rate is below ten percent.",
+      "answer": false,
+      "explain": "Survival rates are actually above eighty percent."
+    },
+    {
+      "statement": "Scientists use a coral cryobank to freeze genetic samples.",
+      "answer": true,
+      "explain": "The text confirms teams combine structures with a coral cryobank."
+    },
+    {
+      "statement": "People should ignore damaged coral habitats.",
+      "answer": false,
+      "explain": "The text explains we must act before warming water damages more habitats."
+    }
+  ],
+  "discussionQuestions": [
+    "What can you do to protect local water sources?",
+    "Why should communities work together to save nature?",
+    "How can technology help restore damaged environments?",
+    "What animals might benefit from healthy coral reefs?"
+  ],
+  "starterPhrases": [
+    "We can protect …",
+    "People should help …",
+    "Scientists can use …"
+  ],
+  "vocabulary": [
+    {
+      "word": "coral",
+      "pos": "noun",
+      "ipa": "ˈkɒrəl",
+      "definition": "A hard marine substance formed from the skeletons of small sea animals.",
+      "exampleSentence": "Colorful _____ live in warm ocean waters.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek korallion.",
+      "components": {
+        "prefix": null,
+        "root": "coral",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Marine invertebrates that build reefs.",
+          "example": "Coral reefs are very busy habitats.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "fragment",
+      "pos": "noun",
+      "ipa": "ˈfræɡmənt",
+      "definition": "A small part broken off or detached from something larger.",
+      "exampleSentence": "Divers planted a tiny coral _____ on the reef.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin fragmentum.",
+      "components": {
+        "prefix": null,
+        "root": "frag",
+        "infix": null,
+        "suffix": "ment"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A broken piece.",
+          "example": "A fragment of shell fell on the sand.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "survival",
+      "pos": "noun",
+      "ipa": "səˈvaɪvəl",
+      "definition": "The state of continuing to live or exist.",
+      "exampleSentence": "The _____ rate of the new corals is very high.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From super- and vivere.",
+      "components": {
+        "prefix": "sur",
+        "root": "viv",
+        "infix": null,
+        "suffix": "al"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Remaining alive.",
+          "example": "Water is essential for survival.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "genetic",
+      "pos": "adjective",
+      "ipa": "dʒəˈnetɪk",
+      "definition": "Relating to genes or heredity in living organisms.",
+      "exampleSentence": "Cryobanks store important _____ samples safely.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From genesis.",
+      "components": {
+        "prefix": null,
+        "root": "gen",
+        "infix": null,
+        "suffix": "ic"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Relating to DNA and inherited traits.",
+          "example": "Genetic diversity keeps species strong.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "habitat",
+      "pos": "noun",
+      "ipa": "ˈhæbɪtæt",
+      "definition": "The natural home or environment of an animal or plant.",
+      "exampleSentence": "Coral reefs provide a safe _____ for fish.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin habitare meaning to dwell.",
+      "components": {
+        "prefix": null,
+        "root": "habit",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Natural dwelling place.",
+          "example": "Forests are the natural habitat of many birds.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "biodiversity",
+      "pos": "noun",
+      "ipa": "ˌbaɪəʊdaɪˈvɜːsɪti",
+      "definition": "The variety of plant and animal life in a particular habitat.",
+      "exampleSentence": "We must protect ocean _____ for the future.",
+      "originLanguage": "Greek and Latin",
+      "etymologyNote": "Combination of bio and diversity.",
+      "components": {
+        "prefix": "bio",
+        "root": "divers",
+        "infix": null,
+        "suffix": "ity"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Rich variety of life forms.",
+          "example": "High biodiversity makes ecosystems healthy.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

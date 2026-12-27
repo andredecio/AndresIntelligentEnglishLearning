@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "enduring-victor-460703-a2"
+    "default": "enduring-victor-460703-a2",
+    "staging": "ai-learning-staging-edu"
   }
 }

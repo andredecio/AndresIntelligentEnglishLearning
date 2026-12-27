@@ -6,14 +6,14 @@
 import { auth, functions, signInWithGoogle, signOutCurrentUser } from "../../firebase-services.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
-import { soundEngine } from "../soundEngine.js?v=perf13";
+import { soundEngine } from "../soundEngine.js?v=perf16";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
-import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab39";
-import { createGameRenderers } from "./tabsGames.js?v=vocab39";
-import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide18";
-import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
-import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc4";
+import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab44";
+import { createGameRenderers } from "./tabsGames.js?v=vocab43";
+import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide20";
+import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js?v=grade2";
+import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc6";
 import { normalizeLangCode, guideLocaleForLang, localeForLang, detectAutoLang, populateLangSelect, loadLangPack } from "../langRegistry.js?v=lang12";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
 
@@ -402,7 +402,16 @@ function finishExerciseWithReplay(onReplay = null) {
     clearTimeout(state.postCompleteTimer);
     state.postCompleteTimer = null;
   }
-  celebrateActivityComplete();
+  if (state.boomDelayTimer) {
+    clearTimeout(state.boomDelayTimer);
+    state.boomDelayTimer = null;
+  }
+  // Let the student clearly see the completed final answer for ~1.35s BEFORE firing the Colour Boom!
+  state.boomDelayTimer = setTimeout(() => {
+    state.boomDelayTimer = null;
+    if (state.tabRenderToken !== token) return;
+    celebrateActivityComplete();
+  }, 1350);
   state.postCompleteTimer = setTimeout(() => {
     state.postCompleteTimer = null;
     if (state.tabRenderToken !== token) return;
@@ -430,12 +439,12 @@ function finishExerciseWithReplay(onReplay = null) {
         }
       };
     }
-  }, 2450);
+  }, 3850);
 }
 
 function computeLiveScorePct() {
   return computeAutoGradedScore8020({
-    scoresIterable: state.scores.values(),
+    scoresMap: state.scores,
     sequentialConformityPct: state.sequentialConformityPct
   }).autoGradedScorePct;
 }
@@ -468,11 +477,10 @@ function computeSkillBreakdown() {
 }
 
 /**
- * Anti-click-spam attempt-decay grading engine:
- * - 1st try right: 100%
- * - 1 wrong click, then right: 50%
- * - 2+ wrong clicks, then right: 20%
- * - 50/50 Hint / Reveal Letter used: capped at 50%
+ * Anti-click-spam strict attempt-decay grading engine:
+ * - Binary True/False (2 choices): 1st try right = 100%, wrong = 0% (no free 50% for clicking the only other button!)
+ * - 3+ choice & game items: 1st try right = 100%, 1 wrong then right = 40%, 2+ wrong = 0%
+ * - Hint / Reveal Letter used: capped at 50%
  * - Show Answer used: 0%
  */
 function recordScore(tabId, itemIdx, isCorrect, totalItems, explicitPct = null, meta = {}) {
@@ -500,7 +508,10 @@ function recordScore(tabId, itemIdx, isCorrect, totalItems, explicitPct = null, 
     }
   } else if (!entry.solved) {
     entry.solved = true;
-    const base = entry.wrongCount === 0 ? 100 : entry.wrongCount === 1 ? 50 : 20;
+    const isBinary = tabId === "l_true_false";
+    const base = isBinary
+      ? (entry.wrongCount === 0 ? 100 : 0)
+      : (entry.wrongCount === 0 ? 100 : entry.wrongCount === 1 ? 40 : 0);
     entry.score = entry.revealed ? 0 : entry.hintUsed ? Math.min(base, 50) : base;
   }
 
@@ -549,6 +560,72 @@ function clearSylSeq() {
   popActiveSylIdx = -1;
 }
 
+function ipaToSpeakableEnglish(rawIpa) {
+  let s = String(rawIpa || "")
+    .replace(/[/[\]ˈˌ.()_'"\\]/g, "")
+    .replace(/ɹ/g, "r")
+    .replace(/ɡ/g, "g")
+    .replace(/:/g, "ː")
+    .trim();
+  if (!s) return "";
+
+  // Step 1: Convert IPA consonants + non-diphthong vowels FIRST (before inserting ASCII magic-e "i"/"a"/"o")
+  const preMap = [
+    ["aɪə", "ire"], ["aʊə", "our"], ["eɪə", "ayer"],
+    ["stjuː", "stew"], ["juː", "you"],
+    ["tʃ", "ch"], ["dʒ", "j"],
+    ["ʃ", "sh"], ["ʒ", "zh"], ["θ", "th"], ["ð", "th"], ["ŋ", "ng"],
+    ["ɪə", "eer"], ["eə", "air"], ["ʊə", "oor"],
+    ["ɔɪ", "oy"], ["aʊ", "ow"],
+    ["iː", "ee"], ["ɑː", "ah"], ["ɔː", "aw"], ["uː", "oo"], ["ɜː", "er"],
+    ["ɒ", "o"], ["ɑ", "o"], ["ɔ", "aw"], ["æ", "a"], ["ʌ", "u"], ["ɐ", "u"],
+    ["ʊ", "oo"], ["ɛ", "e"], ["ɜ", "er"], ["ɝ", "er"], ["ɚ", "er"],
+    ["ɘ", "uh"], ["u", "oo"], ["j", "y"]
+  ];
+
+  // Protect diphthongs aɪ / eɪ / əʊ / oʊ with placeholders so single-char IPA vowels ("ɪ", "i", "ə") never corrupt them
+  s = s
+    .replace(/aɪ/g, "\uE001")
+    .replace(/eɪ/g, "\uE002")
+    .replace(/əʊ|oʊ/g, "\uE003");
+
+  let out = "";
+  let i = 0;
+  while (i < s.length) {
+    let hit = false;
+    for (const [ipaTok, eng] of preMap) {
+      if (s.startsWith(ipaTok, i)) {
+        out += eng;
+        i += ipaTok.length;
+        hit = true;
+        break;
+      }
+    }
+    if (!hit) {
+      const ch = s[i];
+      if (ch === "ɪ") out += "i";
+      else if (ch === "i") out += "ee";
+      else if (ch === "ə") out += "uh";
+      else out += ch;
+      i += 1;
+    }
+  }
+
+  // Step 2: Expand protected diphthongs using context-aware English spelling (e.g. b\uE001nz -> bines, tr\uE003l -> trole, fl\uE001 -> fly)
+  out = out
+    .replace(/\uE001([bcdfghjklmnpqrstvwxz]+?)(s|z)?$/g, (_, c, pl) => `i${c}e${pl || ""}`)
+    .replace(/\uE002([bcdfghjklmnpqrstvwxz]+?)(s|z)?$/g, (_, c, pl) => `a${c}e${pl || ""}`)
+    .replace(/\uE003([bcdfghjklmnpqrstvwxz]+?)(s|z)?$/g, (_, c, pl) => `o${c}e${pl || ""}`)
+    .replace(/\uE001$/g, "y")
+    .replace(/\uE001/g, "igh")
+    .replace(/\uE002/g, "ay")
+    .replace(/\uE003/g, "oh");
+
+  out = out.replace(/[^a-zA-Z\s'-]/g, "").trim();
+  if (/^[bcdfghjklmnpqrstvwxz]+i$/.test(out)) out += "h";
+  return out || rawIpa;
+}
+
 function renderPopSyllables(v) {
   clearSylSeq();
   const sec = document.getElementById("popSyllablesSection");
@@ -574,6 +651,14 @@ function renderPopSyllables(v) {
 
   sec.classList.remove("hidden");
 
+  // Always prefer the true British RP IPA SSML WaveNet MP3 (`en-GB-Wavenet-A`) cached per syllable
+  // so every syllable and phoneme shares one studio-grade British voice with exact IPA accuracy;
+  // fall back to phonetic respelling only if an MP3 is temporarily unavailable offline.
+  const playSyllableConsistently = (syl) => {
+    const speakText = syl.spokenText || ipaToSpeakableEnglish(syl.ipa || syl.syllable || "");
+    soundEngine.playAudioOrSpeak(syl.audioUrl || null, speakText);
+  };
+
   const renderPhonemesForSyllable = (syl) => {
     const phonemes = Array.isArray(syl?.phonemes) ? syl.phonemes : [];
     if (!tray || !pRow || !phonemes.length) {
@@ -589,8 +674,8 @@ function renderPopSyllables(v) {
       pHead.innerHTML = `<span class="uppercase">Phonemes in</span> <span class="ipa-font normal-case text-sm text-amber-100 font-bold tracking-normal">&ldquo;${esc(syl.ipa || syl.spokenText || "")}&rdquo;</span> <span class="uppercase">&middot; Tap Each Sound</span>`;
     }
     pRow.innerHTML = phonemes.map((ph, pi) => {
-      const sym = ph.symbol || ph.ipa || ph.id || ph.grapheme || "?";
-      return `<button type="button" data-ph-idx="${pi}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold border border-amber-300/45 bg-amber-500/18 hover:bg-amber-500/35 text-amber-100 transition cursor-pointer"><span class="text-xs opacity-80">🔊</span><span>/${esc(sym)}/</span></button>`;
+      const sym = String(ph.symbol || ph.ipa || ph.id || ph.grapheme || "?").replace(/^\/+|\/+$/g, "");
+      return `<button type="button" data-ph-idx="${pi}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-bold border border-amber-300/45 bg-amber-500/18 hover:bg-amber-500/35 text-amber-100 transition cursor-pointer"><span class="text-xs opacity-80">🔊</span><span>${esc(sym)}</span></button>`;
     }).join("");
     pRow.querySelectorAll("[data-ph-idx]").forEach((pb) => {
       pb.onclick = () => {
@@ -611,9 +696,10 @@ function renderPopSyllables(v) {
           const desc = ph.description || ph.tip || "";
           const catBadge = ph.category ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-amber-400/20 border border-amber-300/40 text-amber-100">${esc(ph.category)}</span>` : "";
           pDetail.classList.remove("hidden");
+          const cleanSym = String(ph.symbol || ph.id || "").replace(/^\/+|\/+$/g, "");
           pDetail.innerHTML = `
             <div class="flex items-center gap-2 flex-wrap">
-              <strong class="ipa-font text-amber-200">/${esc(ph.symbol || ph.id || "")}/</strong>
+              <strong class="ipa-font text-amber-200">${esc(cleanSym)}</strong>
               ${catBadge}
               <span class="text-white font-semibold">${esc(cleanTitle)}</span>
             </div>
@@ -625,7 +711,7 @@ function renderPopSyllables(v) {
     if (replaySylBtn) {
       replaySylBtn.onclick = () => {
         soundEngine.ensureContext();
-        soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
+        playSyllableConsistently(syl);
       };
     }
   };
@@ -646,7 +732,7 @@ function renderPopSyllables(v) {
         popActiveSylIdx = sIdx;
         renderChips();
         soundEngine.ensureContext();
-        soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
+        playSyllableConsistently(syl);
         renderPhonemesForSyllable(syl);
       };
     });
@@ -670,7 +756,7 @@ function renderPopSyllables(v) {
         renderChips();
         const syl = tree[idx];
         renderPhonemesForSyllable(syl);
-        soundEngine.playAudioOrSpeak(syl.audioUrl || null, syl.spokenText || syl.ipa || "");
+        playSyllableConsistently(syl);
         idx++;
         popSylSeqTimer = setTimeout(step, 700);
       };
@@ -680,13 +766,19 @@ function renderPopSyllables(v) {
 }
 
 function linkifyClearableTokens(text, currentWord, allowDrill) {
-  const escaped = esc(text);
-  if (!allowDrill) return escaped;
-  return escaped.replace(/\b([a-zA-Z]{3,})\b/g, (m) => {
-    const low = m.toLowerCase();
-    if (low === String(currentWord || "").toLowerCase()) return m;
-    return `<button type="button" data-clear-word="${esc(low)}" class="underline decoration-sky-400/45 decoration-dotted underline-offset-2 hover:text-sky-200 hover:bg-sky-500/20 rounded px-0.5 transition cursor-pointer">${m}</button>`;
-  });
+  const raw = String(text || "");
+  if (!allowDrill) return esc(raw);
+  const curLow = String(currentWord || "").toLowerCase();
+  // Tokenize raw text BEFORE HTML-escaping so entities like &quot; / &amp; are NEVER matched or broken!
+  return raw
+    .split(/([a-zA-Z]{3,})/)
+    .map((part, idx) => {
+      if (idx % 2 === 0) return esc(part);
+      const low = part.toLowerCase();
+      if (low === curLow) return esc(part);
+      return `<button type="button" data-clear-word="${esc(low)}" class="underline decoration-sky-400/45 decoration-dotted underline-offset-2 hover:text-sky-200 hover:bg-sky-500/20 rounded px-0.5 transition cursor-pointer">${esc(part)}</button>`;
+    })
+    .join("");
 }
 
 let popAvatarSuggestTimer = null;
@@ -700,7 +792,7 @@ function clearPopAvatarSuggestTimer() {
   }
 }
 
-function renderWordClearingInspector(v, depth = 1) {
+function renderWordClearingInspector(v, depth = 1, { speakNow = true } = {}) {
   popVocab = v;
   const allowDrill = depth < MAX_WORD_CLEARING_DEPTH;
 
@@ -867,8 +959,8 @@ function renderWordClearingInspector(v, depth = 1) {
 
   if (fbEl) {
     fbEl.innerHTML = popSentencesPassed
-      ? `<span class="text-emerald-300 font-semibold">✓ You already mastered &ldquo;${esc(v.word)}&rdquo; — write more or close anytime.</span>`
-      : `<span class="text-slate-400">Optional: Would you like to practice &ldquo;${esc(v.word)}&rdquo; by writing 3 sentences below? Or simply close this window anytime.</span>`;
+      ? `<span class="text-emerald-300 font-semibold">✓ Mastered &ldquo;${esc(v.word)}&rdquo;</span>`
+      : "";
   }
 
   const aiWordClearingOn = Boolean(
@@ -987,22 +1079,28 @@ function renderWordClearingInspector(v, depth = 1) {
   wordPopover.classList.add("flex");
   soundEngine.ensureContext();
   soundEngine.preloadWordTree(v);
-  soundEngine.playAudioOrSpeak(v.audioUrl || null, v.word);
+  if (speakNow) {
+    soundEngine.playAudioOrSpeak(v.audioUrl || null, v.word);
+  }
 }
 
-async function openWordInspector(wordStr, { contextSentence = "", pushTrail = false } = {}) {
+async function openWordInspector(wordStr, { contextSentence = "", pushTrail = false, isProperName = false } = {}) {
   const clean = normalizeClearWord(wordStr);
   if (!clean) return;
   if (pushTrail && popTrail.length >= MAX_WORD_CLEARING_DEPTH) {
     showSessionToast(`Maximum word-clearing depth (${MAX_WORD_CLEARING_DEPTH}) reached. Tap Back in the breadcrumb bar to return.`);
     return;
   }
+  // Lock ONE consistent British voice for the entire Word Panel session (zero mid-word voice switching!)
+  if (!pushTrail) {
+    soundEngine.lockSpeechVoice();
+  }
 
   const fromLesson = (state.payload?.vocabulary || []).find((x) => String(x.word || "").toLowerCase() === clean);
   let resolved = fromLesson || wordClearingCache.get(clean) || null;
 
   if (!resolved) {
-    // Immediate zero-latency placeholder while checking global Firestore cache / Word-Clearing callable
+    // Immediate zero-latency placeholder + instant pronunciation (0ms wait — NEVER wait 3-4s for backend lookup!)
     resolved = {
       word: clean,
       ipa: "",
@@ -1017,7 +1115,7 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
     };
     if (!pushTrail) popTrail = [{ word: clean, data: resolved, contextSentence }];
     else popTrail.push({ word: clean, data: resolved, contextSentence });
-    renderWordClearingInspector(resolved, popTrail.length);
+    renderWordClearingInspector(resolved, popTrail.length, { speakNow: true });
 
     try {
       const res = await lookupWordClearingFn({
@@ -1025,17 +1123,22 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
         depth: popTrail.length,
         lessonId: state.lessonId && !String(state.lessonId).startsWith("starter_") ? state.lessonId : null,
         cefrLevel: state.payload?.CEFR_LEVEL || "B1",
-        contextSentence
+        contextSentence,
+        isProperName: Boolean(isProperName)
       });
       if (res?.data?.word) {
         resolved = res.data;
         wordClearingCache.set(clean, resolved);
-        popTrail[popTrail.length - 1].data = resolved;
-        renderWordClearingInspector(resolved, popTrail.length);
+        const top = popTrail[popTrail.length - 1];
+        if (top && top.word === clean && !wordPopover.classList.contains("hidden")) {
+          top.data = resolved;
+          // Hydrate UI & preload MP3 buffers silently without re-speaking 3 seconds later!
+          renderWordClearingInspector(resolved, popTrail.length, { speakNow: false });
+        }
       }
     } catch (_) {
       resolved.definition = `Tap Audio to hear "${clean}", break it into parts below, and write a sentence with it.`;
-      renderWordClearingInspector(resolved, popTrail.length);
+      renderWordClearingInspector(resolved, popTrail.length, { speakNow: false });
     }
     return;
   }
@@ -1045,19 +1148,110 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
   } else {
     popTrail.push({ word: clean, data: resolved, contextSentence });
   }
-  renderWordClearingInspector(resolved, popTrail.length);
-  // Summon Living Avatar (invoked or not!) right after the word's pronunciation finishes to suggest the 3-sentence task
+  renderWordClearingInspector(resolved, popTrail.length, { speakNow: true });
+
+  // If a cached/lesson vocab entry has no syllableTree yet, hydrate syllables & phonemes in the background at $0.00!
+  if (!Array.isArray(resolved.syllableTree) || resolved.syllableTree.length === 0) {
+    lookupWordClearingFn({
+      word: clean,
+      depth: popTrail.length,
+      lessonId: state.lessonId && !String(state.lessonId).startsWith("starter_") ? state.lessonId : null,
+      cefrLevel: state.payload?.CEFR_LEVEL || "B1",
+      contextSentence,
+      isProperName: Boolean(isProperName)
+    })
+      .then((res) => {
+        const d = res?.data;
+        if (!d || !Array.isArray(d.syllableTree) || !d.syllableTree.length) return;
+        const merged = {
+          ...resolved,
+          ipa: resolved.ipa || d.ipa,
+          syllables: resolved.syllables || d.syllables,
+          syllableTree: d.syllableTree,
+          imageUrl: resolved.imageUrl || d.imageUrl || null,
+          audioUrl: resolved.audioUrl || d.audioUrl || null
+        };
+        wordClearingCache.set(clean, merged);
+        const top = popTrail[popTrail.length - 1];
+        if (top && top.word === clean && !wordPopover.classList.contains("hidden")) {
+          top.data = merged;
+          renderWordClearingInspector(merged, popTrail.length, { speakNow: false });
+        }
+      })
+      .catch(() => {});
+  }
+  // Summon Living Avatar right after the word's pronunciation finishes:
+  // - Opens #1 & #2: speak the 3-sentence practice invitation in the student's chosen language
+  // - Open #3+: keep the avatar present quietly (no tedious repetition!)
   clearPopAvatarSuggestTimer();
   const targetWord = resolved.word;
   popAvatarSuggestTimer = setTimeout(() => {
     if (wordPopover.classList.contains("hidden")) return;
     const anyTyped = [...document.querySelectorAll("[data-wc-sent]")].some((el) => el.value.trim().length > 0);
     if (anyTyped) return;
-    const suggestMsg = `Would you like to practice "${targetWord}" by writing 3 sentences below? Or simply close this window whenever you're ready.`;
+
+    let introCount = 0;
+    try {
+      introCount = Number(sessionStorage.getItem("aiLearning_wcAvatarIntroCount") || "0");
+    } catch (_) {}
+    const shouldSpeakIntro = introCount < 2;
+    if (shouldSpeakIntro) {
+      try { sessionStorage.setItem("aiLearning_wcAvatarIntroCount", String(introCount + 1)); } catch (_) {}
+    }
+
+    const activeLang = (() => {
+      try {
+        const raw =
+          state.studentLang ||
+          localStorage.getItem(STU_LOCALE_KEY) ||
+          localStorage.getItem("aiLearning_studentLang") ||
+          localStorage.getItem("aiLearning_uiLang") ||
+          "en";
+        return String(raw).toLowerCase().split("-")[0];
+      } catch (_) {
+        return "en";
+      }
+    })();
+    const localizedSuggest = {
+      en: `Would you like to practice "${targetWord}" by writing 3 sentences below? Or simply close this window whenever you're ready.`,
+      th: `อยากลองฝึกใช้คำว่า "${targetWord}" โดยเขียน 3 ประโยคด้านล่างไหมคะ? หรือจะปิดหน้าต่างนี้เมื่อพร้อมก็ได้เลยค่ะ`,
+      zh: `想在下面用“${targetWord}”写3个句子练习一下吗？或者准备好后随时关闭此窗口。`,
+      ar: `هل تود التدرب على كلمة "${targetWord}" بكتابة 3 جمل أدناه؟ أو يمكنك إغلاق هذه النافذة متى شئت.`,
+      es: `¿Quieres practicar "${targetWord}" escribiendo 3 frases abajo? O cierra esta ventana cuando estés listo.`,
+      pt: `Gostaria de praticar "${targetWord}" escrevendo 3 frases abaixo? Ou feche esta janela quando estiver pronto.`,
+      uk: `Хочете потренувати слово "${targetWord}", написавши 3 речення нижче? Або просто закрийте це вікно, коли будете готові.`,
+      ru: `Хотите потренировать слово "${targetWord}", написав 3 предложения ниже? Или просто закройте это окно, когда будете готовы.`,
+      id: `Ingin berlatih kata "${targetWord}" dengan menulis 3 kalimat di bawah ini? Atau tutup jendela ini kapan saja.`,
+      vi: `Bạn có muốn luyện từ "${targetWord}" bằng cách viết 3 câu bên dưới không? Hoặc đóng cửa sổ này bất cứ khi nào bạn sẵn sàng.`,
+      ja: `下の欄に「${targetWord}」を使って3つ文を書いて練習してみませんか？準備ができたらこのウィンドウを閉じてください。`,
+      ko: `아래에 "${targetWord}" 단어로 3문장을 써서 연습해 볼까요? 준비되면 언제든 이 창을 닫으세요.`
+    };
+    const localizedQuiet = {
+      en: `Here to help with "${targetWord}" whenever you need.`,
+      th: `พร้อมช่วยเรื่องคำว่า "${targetWord}" ทุกเมื่อนะคะ`,
+      zh: `随时为你解答“${targetWord}”相关问题。`,
+      ar: `أنا هنا لمساعدتك في كلمة "${targetWord}" متى شئت.`,
+      es: `Aquí para ayudarte con "${targetWord}" cuando lo necesites.`,
+      pt: `Aqui para ajudar com "${targetWord}" sempre que precisar.`,
+      uk: `Готова допомогти зі словом "${targetWord}" у будь-який момент.`,
+      ru: `Готова помочь со словом "${targetWord}" в любой момент.`,
+      id: `Siap membantu dengan kata "${targetWord}" kapan saja.`,
+      vi: `Sẵn sàng hỗ trợ bạn với từ "${targetWord}" bất cứ lúc nào.`,
+      ja: `「${targetWord}」についていつでもお手伝いします。`,
+      ko: `"${targetWord}" 학습을 언제든 도와드릴게요.`
+    };
+    const suggestMsg = shouldSpeakIntro
+      ? (localizedSuggest[activeLang] || localizedSuggest.en)
+      : (localizedQuiet[activeLang] || localizedQuiet.en);
     soundEngine.ensureContext();
-    soundEngine.speak(suggestMsg);
     window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", {
-      detail: { text: suggestMsg, target: "stu_wc_sentences", alreadySpoken: true }
+      detail: {
+        text: suggestMsg,
+        target: shouldSpeakIntro ? "stu_wc_sentences" : null,
+        alreadySpoken: !shouldSpeakIntro,
+        silent: !shouldSpeakIntro,
+        lang: activeLang
+      }
     }));
   }, 1150);
 }
@@ -1068,6 +1262,10 @@ const closePop = () => {
   }
   clearSylSeq();
   clearPopAvatarSuggestTimer();
+  // Immediately halt any ongoing Word Panel narration or Living Avatar speech when returning to main screen
+  soundEngine.stopSpeech?.();
+  try { window.dispatchEvent(new CustomEvent("aiLearning:stopGuideVoice", { detail: { hidePointer: true } })); } catch (_) {}
+  soundEngine.unlockSpeechVoice();
   popTrail = [];
   wordPopover.classList.add("hidden");
   wordPopover.classList.remove("flex");
@@ -1100,8 +1298,11 @@ document.addEventListener("click", (e) => {
 const stageContainerEl = document.getElementById("tabStage");
 if (stageContainerEl) {
   const extractWordFromPoint = (ev) => {
+    const isAllowed = (w) => w && (w.length >= 2 || /^[aAiI]$/.test(w));
     const sel = window.getSelection?.()?.toString?.().trim();
-    if (sel && /^[a-zA-Z-]{2,36}$/.test(sel)) return sel;
+    if (sel && /^[a-zA-Z-]{1,36}$/.test(sel) && isAllowed(sel)) {
+      return { token: sel, isProperName: /^[A-Z][a-z]+$/.test(sel) };
+    }
     if (document.caretRangeFromPoint) {
       const range = document.caretRangeFromPoint(ev.clientX, ev.clientY);
       const node = range?.startContainer;
@@ -1112,22 +1313,36 @@ if (stageContainerEl) {
         while (start > 0 && /[a-zA-Z-]/.test(txt[start - 1])) start--;
         while (end < txt.length && /[a-zA-Z-]/.test(txt[end])) end++;
         const tok = txt.slice(start, end).trim();
-        if (tok.length >= 2) return tok;
+        if (isAllowed(tok)) {
+          const before = txt.slice(0, start).trimEnd();
+          const midSentenceCap = /^[A-Z][a-z]+$/.test(tok) && before.length > 0 && !/[.!?:"'(]$/.test(before);
+          return { token: tok, isProperName: midSentenceCap };
+        }
       }
     }
-    return "";
+    return null;
   };
   stageContainerEl.addEventListener("dblclick", (e) => {
     if (e.target.closest("button, input, textarea, select, a, [data-vocab]")) return;
-    const tok = extractWordFromPoint(e);
-    if (tok) openWordInspector(tok, { contextSentence: e.target.textContent?.slice(0, 220) || "", pushTrail: false });
+    const hit = extractWordFromPoint(e);
+    if (hit?.token) {
+      openWordInspector(hit.token, {
+        contextSentence: e.target.textContent?.slice(0, 220) || "",
+        pushTrail: false,
+        isProperName: hit.isProperName
+      });
+    }
   });
   stageContainerEl.addEventListener("contextmenu", (e) => {
     if (e.target.closest("button, input, textarea, select, a, [data-vocab]")) return;
-    const tok = extractWordFromPoint(e);
-    if (tok) {
+    const hit = extractWordFromPoint(e);
+    if (hit?.token) {
       e.preventDefault();
-      openWordInspector(tok, { contextSentence: e.target.textContent?.slice(0, 220) || "", pushTrail: false });
+      openWordInspector(hit.token, {
+        contextSentence: e.target.textContent?.slice(0, 220) || "",
+        pushTrail: false,
+        isProperName: hit.isProperName
+      });
     }
   });
 }
@@ -1457,7 +1672,7 @@ window.addEventListener("online", () => { flushOfflineGradeQueue(); });
 function buildCheckpointPayload() {
   const { completedPct } = computeCompletionStats();
   const grade = computeAutoGradedScore8020({
-    scoresIterable: state.scores.values(),
+    scoresMap: state.scores,
     sequentialConformityPct: state.sequentialConformityPct
   });
   return {
@@ -1525,7 +1740,7 @@ async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
   }
 
   const gradeStats = computeAutoGradedScore8020({
-    scoresIterable: state.scores.values(),
+    scoresMap: state.scores,
     sequentialConformityPct: state.sequentialConformityPct
   });
   const pct = gradeStats.autoGradedScorePct;
@@ -1602,7 +1817,16 @@ async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
   }
 }
 
-submitBtn.onclick = () => submitScoreToClassroom({ autoSubmitted: false });
+submitBtn.title = "Click to show or hide your Journey progress bar";
+submitBtn.onclick = () => {
+  const jBar = document.getElementById("journeyMomentumBar");
+  if (jBar) {
+    const willShow = jBar.classList.contains("hidden");
+    jBar.classList.toggle("hidden", !willShow);
+    submitBtn.setAttribute("aria-expanded", String(willShow));
+  }
+  soundEngine.playTap();
+};
 
 // --- Navigation & Tab Rendering ---
 let allRenderers = {};
@@ -1675,7 +1899,7 @@ function triggerSequenceJumpWarning(prevIdx) {
   const nextRecommended = state.activeTabs[Math.min(prevIdx + 1, state.activeTabs.length - 1)];
   const ui = getShellUi();
   const label = ui.tabs?.[nextRecommended?.id] || nextRecommended?.label || "the next step";
-  const msg = `Hold on! Jumping ahead out of sequence lowers your 20% sequence score — try "${label}" first!`;
+  const msg = `Hold on! Try not to skip ahead — jumping out of sequence can cost up to 10% of your final score. Let's do "${label}" first!`;
   soundEngine.ensureContext();
   soundEngine.playGentleMiss();
   soundEngine.speak(msg);
@@ -2091,12 +2315,20 @@ async function boot() {
     emitTelemetryEvent("session_boot", { lessonId });
     let loadedPayload = null;
     const isStarterSlug = /^starter_(a0|a1|a2|b1|b2|c1|c2)$/i.test(lessonId);
+    const isPublicLibSlug = /^lib_[a-z0-9_]+_(a0|a1|a2|b1|b2|c1|c2)$/i.test(lessonId);
     if (isStarterSlug) {
       try {
         const starterRes = await fetch("/assets/cdn/starter_library.json");
         if (starterRes.ok) {
           const starterJson = await starterRes.json();
           loadedPayload = starterJson?.lessons?.[lessonId.toLowerCase()] || null;
+        }
+      } catch (_) {}
+    } else if (isPublicLibSlug) {
+      try {
+        const libRes = await fetch(`/assets/cdn/library/${encodeURIComponent(lessonId.toLowerCase())}.json`);
+        if (libRes.ok) {
+          loadedPayload = await libRes.json();
         }
       } catch (_) {}
     }

@@ -15,6 +15,7 @@ import * as functions from "firebase-functions/v1";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 import { regionalFunctions, REGION } from "../config.js";
 import { getPricing, roundUsd } from "../helpers/billingService.js";
+import { evaluateTopUpTier } from "./topUpTiers.js";
 import { SUPPORTED_CURRENCIES, FALLBACK_USD_RATES } from "./exchangeRates.js";
 import {
   sendTopUpReceiptEmail,
@@ -28,7 +29,10 @@ if (!getApps().length) {
 
 const db = getFirestore();
 const ZERO_DECIMAL_CURRENCIES = new Set(["JPY", "KRW"]);
-const DEFAULT_PUBLIC_ORIGIN = "https://enduring-victor-460703-a2.web.app";
+const DEFAULT_PUBLIC_ORIGIN =
+  process.env.GCLOUD_PROJECT === "ai-learning-staging-edu"
+    ? "https://ai-learning-staging-edu.web.app"
+    : "https://ailearningeducation.com";
 
 let stripeClient = null;
 let stripeClientKey = "";
@@ -86,9 +90,14 @@ export function sanitizeOrigin(rawOrigin) {
     const u = new URL(String(rawOrigin || ""));
     const host = u.hostname.toLowerCase();
     const allowed =
+      host === "ailearningeducation.com" ||
+      host === "www.ailearningeducation.com" ||
+      host === "ai-learning-staging-edu.web.app" ||
+      host === "ai-learning-staging-edu.firebaseapp.com" ||
+      (host.endsWith(".web.app") && host.startsWith("ai-learning-staging-edu--")) ||
       host === "enduring-victor-460703-a2.web.app" ||
       host === "enduring-victor-460703-a2.firebaseapp.com" ||
-      host.endsWith(".web.app") && host.startsWith("enduring-victor-460703-a2--") ||
+      (host.endsWith(".web.app") && host.startsWith("enduring-victor-460703-a2--")) ||
       host === "localhost" ||
       host === "127.0.0.1";
     if (allowed && (u.protocol === "https:" || u.protocol === "http:")) {
@@ -229,20 +238,32 @@ async function creditSettledStripeTopUp({
     const prevBal = roundUsd(Number(u.currentBalance ?? 0), 6);
     const trialCtrl = trialSnap.exists ? trialSnap.data() || {} : {};
 
-    // Option A Welcome Bonus eligibility check (first settled top-up >= $10 USD)
+    // Multi-tiered top-up & bonus evaluation:
+    // - $1.00 = Library Clone Pass (cloneOnly, 0% bonus, unlocksFullStudio: false)
+    // - $3.00–$4.99 = Try-It Full Studio (0% bonus, unlocksFullStudio: true)
+    // - $5.00–$9.99 = Starter (+5% volume bonus)
+    // - $10.00–$24.99 = Popular (+$3 one-off Welcome OR Give-$3/Get-$3 on 1st top-up; +15% volume bonus thereafter)
+    // - $25.00+ = Power Studio (+25% volume bonus)
+    // Strictly mutually exclusive with Give-3/Get-3 referral promo on $10–$24.99 (never double-stack!)
+    const hasPendingReferralPromo = Boolean(u.referredBy && !u.give3Get3Granted);
     let bonusUsd = 0;
+    let welcomeBonusGrantedNow = false;
     const fp = cardFingerprint || u.cardFingerprint || null;
     const emailHash = u.emailHash || null;
-    const canCheckBonus =
+    const canCheckWelcome =
+      !hasPendingReferralPromo &&
       trialCtrl.freeTrialEnabled !== false &&
-      Number(trialCtrl.welcomeBonusPct ?? 25) > 0 &&
       !u.welcomeBonusGranted &&
       !u.isDisposableEmail &&
       safeCreditUsd >= 10;
 
     let fpClaimRef = null;
     let emailClaimRef = null;
-    if (canCheckBonus) {
+    let isFirstWelcomeEligible = false;
+    const dailyUsed = Number(dailySnap.exists ? dailySnap.data()?.usedUsd ?? 0 : 0);
+    const dailyBudgetCap = Number(trialCtrl.dailyTrialBudgetUsd ?? 25);
+
+    if (canCheckWelcome) {
       const claimReads = [];
       if (fp) {
         fpClaimRef = db.collection("trialClaims").doc(`card_${fp}`);
@@ -254,26 +275,33 @@ async function creditSettledStripeTopUp({
       }
       const claimSnaps = await Promise.all(claimReads);
       const alreadyClaimedElsewhere = claimSnaps.some((s) => s.exists);
+      const welcomeFlatUsd = Number(trialCtrl.welcomeBonusFlatUsd ?? 3.0);
+      if (!alreadyClaimedElsewhere && dailyUsed + welcomeFlatUsd <= dailyBudgetCap) {
+        isFirstWelcomeEligible = true;
+      }
+    }
 
-      const dailyBudgetCap = Number(trialCtrl.dailyTrialBudgetUsd ?? 25);
-      const dailyUsed = Number(dailySnap.exists ? dailySnap.data()?.usedUsd ?? 0 : 0);
-      const pct = Math.min(50, Math.max(0, Number(trialCtrl.welcomeBonusPct ?? 25)));
-      // Cap single welcome bonus at $5.00 USD (e.g., 25% of $10 = $2.50, 25% of $20 = $5.00)
-      const candidateBonus = roundUsd(Math.min(5.0, (safeCreditUsd * pct) / 100), 2);
+    const tierEval = evaluateTopUpTier(safeCreditUsd, {
+      isFirstWelcomeEligible,
+      hasPendingReferralPromo,
+      firstTopUpWelcomeFlatUsd: Number(trialCtrl.welcomeBonusFlatUsd ?? 3.0)
+    });
 
-      if (!alreadyClaimedElsewhere && dailyUsed + candidateBonus <= dailyBudgetCap) {
-        bonusUsd = candidateBonus;
+    if (tierEval.valid) {
+      bonusUsd = tierEval.totalBonusUsd;
+      if (tierEval.welcomeBonusUsd > 0) {
+        welcomeBonusGrantedNow = true;
         if (fpClaimRef) {
-          tx.set(fpClaimRef, { uid, bonusUsd, createdAt: FieldValue.serverTimestamp() });
+          tx.set(fpClaimRef, { uid, bonusUsd: tierEval.welcomeBonusUsd, createdAt: FieldValue.serverTimestamp() });
         }
         if (emailClaimRef) {
-          tx.set(emailClaimRef, { uid, bonusUsd, createdAt: FieldValue.serverTimestamp() });
+          tx.set(emailClaimRef, { uid, bonusUsd: tierEval.welcomeBonusUsd, createdAt: FieldValue.serverTimestamp() });
         }
         tx.set(
           dailyBudgetRef,
           {
             date: todayKey,
-            usedUsd: roundUsd(dailyUsed + bonusUsd, 2),
+            usedUsd: roundUsd(dailyUsed + tierEval.welcomeBonusUsd, 2),
             updatedAt: FieldValue.serverTimestamp()
           },
           { merge: true }
@@ -283,15 +311,34 @@ async function creditSettledStripeTopUp({
 
     const totalAddedUsd = roundUsd(safeCreditUsd + bonusUsd, 4);
     const finalBalanceUsd = roundUsd(prevBal + totalAddedUsd, 6);
+    const unlocksFullStudioNow = safeCreditUsd >= 3;
+    const isClonePassTopUp = safeCreditUsd < 3;
 
     const userPatch = {
       currentBalance: finalBalanceUsd,
       currency: "USD",
+      lastTopUpTierId: tierEval.valid ? tierEval.tierId : "custom",
+      totalTopUpCount: FieldValue.increment(1),
+      qualifiedReferral: !u.isDisposableEmail,
       lastTopUpAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp()
     };
-    if (bonusUsd > 0) {
+    if (unlocksFullStudioNow) {
+      // Preserve any leftover $1 Clone Pass bucket separately under its original $1 terms;
+      // the new $3+ top-up (and its tier bonus) goes strictly into Full Studio credit.
+      userPatch.fullStudioUnlocked = true;
+      userPatch.clonePassActive = Number(u.clonePassRemainingUsd || 0) > 0.01;
+    } else if (isClonePassTopUp) {
+      userPatch.clonePassRemainingUsd = roundUsd(Number(u.clonePassRemainingUsd || 0) + safeCreditUsd, 4);
+      userPatch.clonePassActive = true;
+      if (!u.fullStudioUnlocked) {
+        userPatch.fullStudioUnlocked = false;
+      }
+    }
+    if (welcomeBonusGrantedNow) {
       userPatch.welcomeBonusGranted = true;
+    }
+    if (bonusUsd > 0) {
       userPatch.promoCreditBalanceUsd = FieldValue.increment(bonusUsd);
     }
     if (isAutoTopUp) {
@@ -362,9 +409,14 @@ async function creditSettledStripeTopUp({
     isAutoTopUp
   });
 
-  // Non-blocking Give-3/Get-3 referral credit check on first settled >= $10 top-up
+  // Non-blocking referral tracking:
+  // 1) ANY settled top-up (even $1) counts toward inviter's 5-paid-referral Master Content Creator milestone
+  // 2) First settled >= $10 top-up triggers Give-$3/Get-$3 promo credit
   import("./referralFunctions.js")
-    .then((m) => m.grantGive3Get3OnFirstTopUp?.(uid, safeCreditUsd))
+    .then(async (m) => {
+      await m.syncInviterMasterCreatorProgress?.(uid, safeCreditUsd);
+      await m.grantGive3Get3OnFirstTopUp?.(uid, safeCreditUsd);
+    })
     .catch(() => {});
 
   return { credited: true, ...result };
@@ -383,16 +435,6 @@ export const createTopUpCheckoutSession = regionalFunctions.https.onCall(async (
   const email = context.auth.token.email || "";
   const displayName = context.auth.token.name || "";
 
-  const pricing = await getPricing();
-  const minTopUpUsd = Number(pricing.minTopUpUsd ?? 10);
-  const amountUsd = roundUsd(Number(data?.amountUsd ?? 0), 2);
-  if (!Number.isFinite(amountUsd) || amountUsd < minTopUpUsd || amountUsd > 1000) {
-    throw new functions.https.HttpsError(
-      "invalid-argument",
-      `Top-up amount must be between $${minTopUpUsd.toFixed(2)} and $1,000.00 USD equivalent.`
-    );
-  }
-
   const reqCurrency = String(data?.displayCurrency || "USD").trim().toUpperCase();
   const displayCurrency = SUPPORTED_CURRENCIES.includes(reqCurrency) ? reqCurrency : "USD";
   const saveCard = Boolean(data?.saveCardForAutoTopUp);
@@ -404,7 +446,37 @@ export const createTopUpCheckoutSession = regionalFunctions.https.onCall(async (
     getOrCreateStripeCustomer(stripe, uid, email, displayName)
   ]);
 
-  const { unitAmount, displayLocal, currencyLower } = usdToStripeMinorUnits(amountUsd, displayCurrency, rates);
+  // Option B (Wholesome Rounded Local Currency -> Exact Honest USD Credit):
+  // If client sends a clean local amount (e.g. 40 THB), charge exact 40 THB on Stripe
+  // and credit the exact converted USD equivalent (~$1.14) into the user's wallet.
+  const reqLocal = Number(data?.chargeAmountLocal ?? 0);
+  const fxRate = Number(rates[displayCurrency] ?? 1);
+  let amountUsd = roundUsd(Number(data?.amountUsd ?? 0), 2);
+  let unitAmount;
+  let displayLocal;
+  let currencyLower;
+
+  if (displayCurrency !== "USD" && Number.isFinite(reqLocal) && reqLocal > 0 && fxRate > 0) {
+    amountUsd = roundUsd(reqLocal / fxRate, 2);
+    if (ZERO_DECIMAL_CURRENCIES.has(displayCurrency)) {
+      unitAmount = Math.max(100, Math.round(reqLocal));
+      displayLocal = unitAmount;
+    } else {
+      unitAmount = Math.max(50, Math.round(reqLocal * 100));
+      displayLocal = Number((unitAmount / 100).toFixed(2));
+    }
+    currencyLower = displayCurrency.toLowerCase();
+  } else {
+    const conv = usdToStripeMinorUnits(amountUsd, displayCurrency, rates);
+    unitAmount = conv.unitAmount;
+    displayLocal = conv.displayLocal;
+    currencyLower = conv.currencyLower;
+  }
+
+  const tierCheck = evaluateTopUpTier(amountUsd);
+  if (!tierCheck.valid) {
+    throw new functions.https.HttpsError("invalid-argument", tierCheck.error);
+  }
 
   const sessionParams = {
     mode: "payment",
@@ -419,8 +491,8 @@ export const createTopUpCheckoutSession = regionalFunctions.https.onCall(async (
           unit_amount: unitAmount,
           tax_behavior: "inclusive",
           product_data: {
-            name: `AI Learning Prepaid Lesson Credits ($${amountUsd.toFixed(2)} USD)`,
-            description: "Closed-loop Pay-As-You-Go lesson generation credits — zero monthly subscription.",
+            name: tierCheck.productName,
+            description: tierCheck.productDescription,
             tax_code: "txcd_10103001"
           }
         }
@@ -429,6 +501,8 @@ export const createTopUpCheckoutSession = regionalFunctions.https.onCall(async (
     metadata: {
       kind: "wallet_topup",
       uid,
+      tierId: tierCheck.tierId,
+      unlocksFullStudio: tierCheck.unlocksFullStudio ? "true" : "false",
       creditUsd: amountUsd.toFixed(2),
       displayCurrency,
       chargeAmountLocal: String(displayLocal),
@@ -439,6 +513,8 @@ export const createTopUpCheckoutSession = regionalFunctions.https.onCall(async (
       metadata: {
         kind: "wallet_topup",
         uid,
+        tierId: tierCheck.tierId,
+        unlocksFullStudio: tierCheck.unlocksFullStudio ? "true" : "false",
         creditUsd: amountUsd.toFixed(2),
         displayCurrency,
         chargeAmountLocal: String(displayLocal)
@@ -460,6 +536,75 @@ export const createTopUpCheckoutSession = regionalFunctions.https.onCall(async (
   } catch (err) {
     console.error("[createTopUpCheckoutSession] Stripe error:", err);
     throw new functions.https.HttpsError("failed-precondition", err?.message || "Could not create Stripe Checkout session.");
+  }
+});
+
+/**
+ * 1B. Instant cryptographically verified return-sync for Stripe Checkout (?wallet=success&session_id=...).
+ * Calls Stripe's API directly to verify payment_status === "paid" and uid ownership, then runs the exact
+ * same idempotent creditSettledStripeTopUp() as stripeWebhook (zero double-credit risk, zero webhook lag!).
+ */
+export const confirmTopUpCheckoutSession = regionalFunctions.https.onCall(async (data, context) => {
+  if (!context.auth || context.auth.token.firebase?.sign_in_provider === "anonymous") {
+    throw new functions.https.HttpsError("unauthenticated", "Sign-in required.");
+  }
+  const sessionId = String(data?.sessionId || "").trim();
+  if (!sessionId || !sessionId.startsWith("cs_")) {
+    throw new functions.https.HttpsError("invalid-argument", "Valid Stripe Checkout session ID required.");
+  }
+  const stripe = getStripeClient();
+  const uid = context.auth.uid;
+
+  try {
+    const session = await stripe.checkout.sessions.retrieve(sessionId, {
+      expand: ["payment_intent.payment_method"]
+    });
+    if (!session || session.mode !== "payment") {
+      return { credited: false, reason: "not_payment_session" };
+    }
+    const meta = session.metadata || {};
+    if (String(meta.uid || "").trim() !== uid) {
+      throw new functions.https.HttpsError("permission-denied", "Checkout session does not belong to this account.");
+    }
+    if (session.payment_status !== "paid") {
+      return { credited: false, reason: "not_paid_yet", paymentStatus: session.payment_status };
+    }
+
+    const piObj = typeof session.payment_intent === "object" ? session.payment_intent : null;
+    const piId = piObj?.id || (typeof session.payment_intent === "string" ? session.payment_intent : null);
+    const creditUsd = Number(meta.creditUsd || 0);
+    if (!(creditUsd > 0)) {
+      return { credited: false, reason: "missing_credit_usd" };
+    }
+
+    let cardFingerprint = null;
+    const pmId = typeof piObj?.payment_method === "object" ? piObj.payment_method?.id : piObj?.payment_method;
+    if (piObj?.payment_method && typeof piObj.payment_method === "object" && piObj.payment_method.card?.fingerprint) {
+      cardFingerprint = piObj.payment_method.card.fingerprint;
+    }
+    if (meta.saveCard === "true" && pmId) {
+      const saved = await savePaymentMethodSummary(stripe, uid, pmId);
+      if (saved?.fingerprint) cardFingerprint = saved.fingerprint;
+    }
+
+    const idempotencyKey = piId ? `pi_${piId}` : `cs_${session.id}`;
+    const outcome = await creditSettledStripeTopUp({
+      idempotencyKey,
+      uid,
+      creditUsd,
+      stripeEventId: `return_sync_${session.id}`,
+      stripePaymentIntentId: piId,
+      stripeSessionId: session.id,
+      chargeCurrency: meta.displayCurrency || "USD",
+      chargeAmountLocal: meta.chargeAmountLocal ? Number(meta.chargeAmountLocal) : null,
+      cardFingerprint,
+      isAutoTopUp: false
+    });
+    return { confirmed: true, ...outcome };
+  } catch (err) {
+    if (err instanceof functions.https.HttpsError) throw err;
+    console.error("[confirmTopUpCheckoutSession] Error:", err);
+    throw new functions.https.HttpsError("failed-precondition", err?.message || "Could not verify checkout session.");
   }
 });
 

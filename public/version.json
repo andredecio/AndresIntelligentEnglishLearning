@@ -1,14 +1,16 @@
 {
   "schemaVersion": "ops/v1",
   "tenantId": "ai-learning",
-  "version": "v1.0.0",
-  "commitSha": "2863cf6",
-  "gitTag": "v1.0.0",
-  "deployedAt": "2026-12-23T23:46:00Z",
+  "version": "v1.1.0",
+  "gitTag": "v1.1.0",
+  "rollbackTag": "v1.0.1-pre-v1.1-live",
+  "deployedAt": "2026-12-27T08:30:00Z",
   "channel": "production",
   "changelog": [
-    "Wave 0-2 Master Program v1.0.0 baseline promoted to main and live production Hosting (enduring-victor-460703-a2.web.app)",
-    "12-language UI & Living Studio Guide (Clara/Oliver) with gender-matched voice selection and unambiguous 3-letter ISO mnemonics",
-    "Google Classroom end-to-end auto-grading, Year-Intake CEFR auto-grouping, Supadata YouTube caption sync, Word-Clearing 3-sentence mastery gate, and zero-frosted-glass Diet Gate (7/7 PASS)"
+    "5-Tier Pay-As-You-Go Wallet ($1 Library Clone Pass, $3 Try-It, $5 +5%, $10 +$3/+15%, $25 +25% Power Studio) with floor-bracket mapping, strict purchase-order FIFO $1 Clone Pass bucket, Option B wholesome rounded local pricing, and instant cryptographic Stripe return-sync (confirmTopUpCheckoutSession)",
+    "Automatic 5-Referral Master Content Creator promotion (50% Tier-1 + 1% Tier-2 net profit share) with card-fingerprint/email anti-abuse deduplication and transparent payout FX disclosure",
+    "Wave 1 Global Free Lesson Library (63 complete A0-C2 lessons + 8 editorial WebP covers) with standalone public /library gallery, CEFR/Region/LP/Story filters, Play Free, and 1-click Clone & Own",
+    "Magazine-grade Printable PDF, Ink-Saving Eco Print PDF, PowerPoint-sanitized .pptx (OpenXML clean), and Google Slides exports — 100% free across all tiers with universal CEFR Level Check QR and teacher referral attribution",
+    "Google Classroom 90/10 grading refinement, Word-Clearing IPA British RP WaveNet audio JIT caching, and upgraded 12/12 Tier-1 MOT release verification suite"
   ]
 }

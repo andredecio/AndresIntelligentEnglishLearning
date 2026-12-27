@@ -1,0 +1,618 @@
+{
+  "lessonId": "lib_mena_mangroves_a2",
+  "isPublicLibrary": true,
+  "storySlug": "mena_mangroves",
+  "region": "Middle East & North Africa",
+  "countryTag": "UAE · Middle East (MENA)",
+  "heroImageUrl": "/assets/cdn/library/covers/mena_mangroves.webp",
+  "TITLE": "Planting Mangroves with Drones in the UAE",
+  "CEFR_LEVEL": "A2",
+  "THEME": "Marine Tech & Coastal Restoration",
+  "learningPointName": "Going To & Future Plans",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+  "citations": [
+    {
+      "title": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "In the United Arab Emirates, environmental engineers are using smart technology to protect local coasts. Through the Abu Dhabi Mangrove Initiative, expert teams are planting one hundred million seeds across remote tidal mudflats. They are going to use custom autonomous drones guided by satellite maps because walking on fragile mudflats can damage the environment. These clever flying machines lower restoration costs and protect delicate habitats from heavy footprints.",
+    "When these young mangrove forests grow, they are going to shelter local wildlife and store blue carbon very effectively. The team knows that climate action is vital for our planet. Next month, engineers are going to launch more drones to plant extra seeds in deeper coastal areas. This wonderful project helps nature recover quickly while modern technology makes hard physical work much easier and safer for everyone involved."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Welcome to our exciting lesson about drone technology and coastal restoration in the UAE.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mena_mangroves.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Going To & Future Plans",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Future Plan Pattern",
+        "formula": "Subject + am/is/are + going to + base verb",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "are going to",
+            "role": "aux"
+          },
+          {
+            "text": "plant",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "We are going to visit the wetlands tomorrow.",
+          "She is going to study marine biology next year."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative Future Plan",
+        "formula": "Subject + am/is/are + not + going to + base verb",
+        "chips": [
+          {
+            "text": "We",
+            "role": "subj"
+          },
+          {
+            "text": "are not going to",
+            "role": "aux"
+          },
+          {
+            "text": "use",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "They are not going to disturb the wildlife.",
+          "He is not going to miss the launch."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Immediate Plan",
+        "tense": "Present continuous future",
+        "sentence": "We are going to plant seeds today.",
+        "note": "Use this when you have already decided your plan for the future."
+      },
+      {
+        "label": "Scheduled Action",
+        "tense": "Future intention",
+        "sentence": "Engineers are going to launch more drones.",
+        "note": "Shows a firm intention that was planned before now."
+      },
+      {
+        "label": "Prediction with Evidence",
+        "tense": "Future prediction",
+        "sentence": "The trees are going to grow tall.",
+        "note": "Used when we can see clear signs that something will happen soon."
+      }
+    ],
+    "registerVariants": [
+      "We are going to protect the coast.",
+      "They are gonna plant seeds.",
+      "We plan to restore the wetland."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The engineers",
+      "answer": "are going to",
+      "after": "launch the drones tomorrow.",
+      "choices": [
+        "is going to",
+        "are going to",
+        "going to"
+      ],
+      "why": "Engineers is plural, so we use 'are going to'."
+    },
+    {
+      "before": "She",
+      "answer": "is going to",
+      "after": "visit the mangrove project.",
+      "choices": [
+        "am going to",
+        "is going to",
+        "are going to"
+      ],
+      "why": "She takes the singular auxiliary 'is going to'."
+    },
+    {
+      "before": "We",
+      "answer": "are not going to",
+      "after": "harm the fragile mudflats.",
+      "choices": [
+        "are not going to",
+        "is not going to",
+        "am not going to"
+      ],
+      "why": "We requires 'are not going to' for negative plans."
+    },
+    {
+      "before": "What",
+      "answer": "are you going to",
+      "after": "do next?",
+      "choices": [
+        "is you going to",
+        "are you going to",
+        "you are going to"
+      ],
+      "why": "Questions invert the subject and auxiliary verb."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "We are going to plant trees this afternoon.",
+      "zoneA": "A planned future action",
+      "zoneB": "A completed past action",
+      "answer": "A",
+      "why": "'Going to' expresses a planned intention for the future."
+    },
+    {
+      "sentence": "The drones are going to lower restoration costs.",
+      "zoneA": "A prediction based on present facts",
+      "zoneB": "A random guess about the past",
+      "answer": "A",
+      "why": "It predicts a future result using current evidence."
+    },
+    {
+      "sentence": "She is going to study marine biology next term.",
+      "zoneA": "A personal arrangement",
+      "zoneB": "An ability in the past",
+      "answer": "A",
+      "why": "An arranged future personal plan uses 'is going to'."
+    },
+    {
+      "sentence": "They are going to check the satellite maps.",
+      "zoneA": "An upcoming task",
+      "zoneB": "An old memory",
+      "answer": "A",
+      "why": "It describes an intention for later today."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Make negative",
+      "before": [
+        "They",
+        "are",
+        "going",
+        "to",
+        "plant",
+        "seeds"
+      ],
+      "after": [
+        "They",
+        "are",
+        "not",
+        "going",
+        "to",
+        "plant",
+        "seeds"
+      ],
+      "changed": [
+        2
+      ]
+    },
+    {
+      "cue": "Change subject to She",
+      "before": [
+        "They",
+        "are",
+        "going",
+        "to",
+        "use",
+        "drones"
+      ],
+      "after": [
+        "She",
+        "is",
+        "going",
+        "to",
+        "use",
+        "drones"
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    },
+    {
+      "cue": "Form a question",
+      "before": [
+        "You",
+        "are",
+        "going",
+        "to",
+        "help",
+        "us"
+      ],
+      "after": [
+        "Are",
+        "you",
+        "going",
+        "to",
+        "help",
+        "us"
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where is the mangrove initiative taking place?",
+      "options": [
+        "United Arab Emirates",
+        "United Kingdom",
+        "United States",
+        "New Zealand"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What technology do the engineers use to plant seeds?",
+      "options": [
+        "Autonomous drones",
+        "Submarines",
+        "Tractors",
+        "Helicopters"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Why do they use flying machines instead of walking?",
+      "options": [
+        "To avoid damaging fragile mudflats",
+        "Because walking is illegal",
+        "Because humans are too slow",
+        "To scare birds away"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What do the growing mangrove forests store?",
+      "options": [
+        "Blue carbon",
+        "Fresh water",
+        "Solar power",
+        "Wind energy"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct form for a future plan:",
+      "options": [
+        "We are going to plant trees.",
+        "We is going to plant trees.",
+        "We am going to plant trees."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The team ",
+      "options": [
+        "is going to",
+        "are going to",
+        "am going to"
+      ],
+      "answer": "is going to",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Select the negative future sentence:",
+      "options": [
+        "They are going to help.",
+        "They are not going to stop.",
+        "They is not going to stop."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "What ",
+      "options": [
+        "are you going to",
+        "is you going to",
+        "you are going to"
+      ],
+      "answer": "are you going to",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "I",
+      "answer": "am going to",
+      "after": "visit the UAE.",
+      "choices": [
+        "am going to",
+        "is going to",
+        "are going to"
+      ]
+    },
+    {
+      "before": "He",
+      "answer": "is going to",
+      "after": "launch a drone.",
+      "choices": [
+        "am going to",
+        "is going to",
+        "are going to"
+      ]
+    },
+    {
+      "before": "They",
+      "answer": "are going to",
+      "after": "protect the coast.",
+      "choices": [
+        "am going to",
+        "is going to",
+        "are going to"
+      ]
+    },
+    {
+      "before": "We",
+      "answer": "are going to",
+      "after": "learn about carbon.",
+      "choices": [
+        "am going to",
+        "is going to",
+        "are going to"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "We",
+        "are",
+        "going",
+        "to",
+        "plant",
+        "trees"
+      ],
+      "hint": "Order the future plan sentence."
+    },
+    {
+      "target": [
+        "Drones",
+        "are",
+        "going",
+        "to",
+        "help",
+        "nature"
+      ],
+      "hint": "Order the prediction sentence."
+    },
+    {
+      "target": [
+        "She",
+        "is",
+        "going",
+        "to",
+        "study",
+        "mangroves"
+      ],
+      "hint": "Order the singular intention."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The project plants seeds using autonomous drones.",
+      "answer": true,
+      "explain": "The text confirms environmental engineers use custom autonomous drones."
+    },
+    {
+      "statement": "Walking on mudflats is better than using drones.",
+      "answer": false,
+      "explain": "Walking can damage the environment with heavy footprints, so drones are safer."
+    },
+    {
+      "statement": "Mangrove forests help store blue carbon.",
+      "answer": true,
+      "explain": "The story notes that mangroves store blue carbon effectively."
+    },
+    {
+      "statement": "Engineers are stopping all mangrove planting next month.",
+      "answer": false,
+      "explain": "Engineers are going to launch more drones to plant extra seeds."
+    }
+  ],
+  "discussionQuestions": [
+    "How can technology help us protect natural environments?",
+    "Why are mangrove forests important for coastal wildlife?",
+    "What are you going to do to help our planet this week?",
+    "Would you like to pilot an environmental drone one day?"
+  ],
+  "starterPhrases": [
+    "I think technology helps because …",
+    "Mangrove forests are important because …",
+    "Next week, I am going to …"
+  ],
+  "vocabulary": [
+    {
+      "word": "drone",
+      "pos": "noun",
+      "ipa": "drəʊn",
+      "definition": "An unmanned aircraft guided by remote control or satellite maps.",
+      "exampleSentence": "The engineers used a _____ to plant seeds.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from Old English descriptive words for buzzing sounds.",
+      "components": {
+        "prefix": null,
+        "root": "drone",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An aircraft without a pilot.",
+          "example": "A drone flew over the mudflats.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "habitat",
+      "pos": "noun",
+      "ipa": "ˈhæbɪtæt",
+      "definition": "The natural home or environment of an animal or plant.",
+      "exampleSentence": "Mangroves protect this fragile _____ for wildlife.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin habitare meaning to inhabit or dwell.",
+      "components": {
+        "prefix": null,
+        "root": "habitat",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A natural environment for living things.",
+          "example": "Wetlands are a vital habitat.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "carbon",
+      "pos": "noun",
+      "ipa": "ˈkɑːbən",
+      "definition": "A chemical element stored by plants in natural ecosystems.",
+      "exampleSentence": "Healthy mangrove forests store blue _____ safely.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin carbo meaning charcoal.",
+      "components": {
+        "prefix": null,
+        "root": "carbon",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An element found in organic matter.",
+          "example": "Plants absorb carbon from the air.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "wildlife",
+      "pos": "noun",
+      "ipa": "ˈwaɪldlaɪf",
+      "definition": "Animals and plants that grow wild in their natural environment.",
+      "exampleSentence": "The new trees will shelter local _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Combination of wild and life.",
+      "components": {
+        "prefix": null,
+        "root": "wildlife",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Wild animals and plants collectively.",
+          "example": "Coastal areas support rich wildlife.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "satellite",
+      "pos": "noun",
+      "ipa": "ˈsætəlaɪt",
+      "definition": "An artificial body placed in orbit to collect map data.",
+      "exampleSentence": "The drones are guided by _____ maps.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin satellites meaning attendant.",
+      "components": {
+        "prefix": null,
+        "root": "satellite",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A device orbiting the Earth.",
+          "example": "Satellites help us navigate and map locations.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "engineer",
+      "pos": "noun",
+      "ipa": "ˌɛndʒɪˈnɪə",
+      "definition": "A person who designs and builds complex systems or technology.",
+      "exampleSentence": "Environmental _____ launched the restoration project.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin ingenium meaning skill or cleverness.",
+      "components": {
+        "prefix": null,
+        "root": "engineer",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A professional trained in building or programming technology.",
+          "example": "An engineer tested the drone.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

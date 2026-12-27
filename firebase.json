@@ -78,6 +78,10 @@
         "destination": "/level-test.html"
       },
       {
+        "source": "/library",
+        "destination": "/starter-library.html"
+      },
+      {
         "source": "/starter-library",
         "destination": "/starter-library.html"
       },

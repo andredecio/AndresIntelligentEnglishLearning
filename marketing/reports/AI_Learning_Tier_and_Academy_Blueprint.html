@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Multi-Tier Pricing, 3-Level Membership &amp; Level 3 Academy Audition</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      background: #060b18; color: #f8fafc;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .ribbon { display: grid; grid-template-columns: repeat(4, 1fr); height: 5px; }
+    .r1 { background: #38bdf8; } .r2 { background: #2dd4bf; } .r3 { background: #fb923c; } .r4 { background: #facc15; }
+    header {
+      background: #0b142c; border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 16px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid rgba(56, 189, 248, 0.55); }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7dd3fc; }
+    h1 { margin: 2px 0 0; font-size: 20px; font-weight: 600; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.3); background: #101d3b; color: #cbd5e1; transition: all 0.15s ease;
+    }
+    .tab-btn.active { background: #2dd4bf; color: #06101f; border-color: #2dd4bf; }
+    main { max-width: 1220px; margin: 0 auto; padding: 22px 22px 54px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: #0d162e; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
+    }
+    h2 { margin: 0 0 10px; font-size: 16px; color: #f8fafc; }
+    p.sub { margin: 0 0 14px; font-size: 13px; color: #94a3b8; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      text-align: left; padding: 10px 10px; background: #111f3f; color: #7dd3fc;
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    td { padding: 10px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); color: #e2e8f0; vertical-align: top; }
+    tr.highlight td { background: rgba(45, 212, 191, 0.08); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pill {
+      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+    }
+    .pill-teal { background: rgba(45, 212, 191, 0.2); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.45); }
+    .pill-gold { background: rgba(250, 204, 21, 0.2); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.45); }
+    .pill-sky { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .level-box {
+      background: #101b37; border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 16px; padding: 16px;
+    }
+    .level-box h3 { margin: 8px 0 6px; font-size: 15px; }
+    .level-box ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: #cbd5e1; line-height: 1.55; }
+
+    /* Interactive Level 3 Teacher Website Audition Frame */
+    .controls-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px;
+      background: #101d3b; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 14px; padding: 12px 14px;
+    }
+    .theme-chip {
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2); background: #0a1328; color: #e2e8f0;
+    }
+    .theme-chip.active { outline: 2px solid #2dd4bf; background: #172a54; color: #ffffff; }
+    .site-mockup {
+      border-radius: 20px; overflow: hidden; border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55); transition: background 0.25s ease, color 0.25s ease;
+    }
+    .browser-bar {
+      background: #0b1120; padding: 9px 14px; display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2); font-size: 12px; color: #94a3b8;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; background: #334155; }
+    .url-bar {
+      flex: 1; background: #15223d; border-radius: 999px; padding: 4px 12px; color: #7dd3fc; font-family: monospace; font-size: 12px;
+    }
+    .site-body { padding: 26px 28px; }
+    .site-hero {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+      padding-bottom: 20px; border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .site-id { display: flex; align-items: center; gap: 16px; }
+    .crest {
+      width: 66px; height: 66px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 800; flex-shrink: 0; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+    .site-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .site-cta {
+      padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700; border: none; cursor: pointer;
+    }
+    .lesson-grid {
+      margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;
+    }
+    .lesson-card {
+      border-radius: 16px; overflow: hidden; border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .lesson-thumb {
+      height: 112px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+      background-size: cover; background-position: center; color: #fff;
+    }
+    .lesson-info { padding: 12px 14px; font-size: 12px; }
+    .site-footer {
+      margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px;
+    }
+    /* 4 Theme Variations */
+    .theme-sapphire .site-body { background: linear-gradient(155deg, #091229, #101e40); color: #f8fafc; }
+    .theme-sapphire .lesson-card { background: rgba(15, 29, 61, 0.86); }
+    .theme-emerald .site-body { background: linear-gradient(155deg, #06211e, #0d3632); color: #f0fdfa; }
+    .theme-emerald .lesson-card { background: rgba(10, 44, 40, 0.85); }
+    .theme-ivory .site-body { background: linear-gradient(155deg, #faf7f0, #f1ece1); color: #1e293b; }
+    .theme-ivory .lesson-card { background: #ffffff; border-color: #cbd5e1; color: #1e293b; }
+    .theme-amber .site-body { background: linear-gradient(155deg, #1f130a, #331e10); color: #fffbeb; }
+    .theme-amber .lesson-card { background: rgba(48, 28, 14, 0.85); }
+  </style>
+</head>
+<body>
+  <div class="ribbon"><div class="r1"></div><div class="r2"></div><div class="r3"></div><div class="r4"></div></div>
+  <header>
+    <div class="brand">
+      <img src="https://ai-learning-staging-edu.web.app/assets/brand/eye-open.webp" alt="AI Learning" />
+      <div>
+        <div class="eyebrow">Founder Sign-Off Blueprint · Nothing Deployed Yet</div>
+        <h1>Multi-Tier Top-Up Table · 3-Level Membership · Level 3 Academy Audition</h1>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="pricing">1. Pricing &amp; Membership Table</button>
+      <button class="tab-btn" data-tab="academy">2. Level 3 Website Audition (4 Styles)</button>
+      <button class="tab-btn" data-tab="pipeline">3. Scheduled Auto-Lesson Pipeline</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: PRICING TABLE + 3 MEMBERSHIP LEVELS -->
+    <section id="tab-pricing" class="panel active">
+      <div class="card">
+        <h2>Multi-Tiered Top-Up Pricing Table (For Your Review Before Staging Deploy)</h2>
+        <p class="sub">
+          Base dials recommended for <strong>v1.0 lock-in</strong>: <code>MarkUpFactor = 1.3</code> + <code>lessonPlatformFeeUsd = $0.55</code>
+          (<code>~$0.92</code> base flagship · <code>~$0.14</code> studio clone · <code>$0.25</code> on $1 Clone Pass). All bonuses are non-refundable closed-loop credits and never double-stack with Give-$3/Get-$3.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Top-Up Tier</th>
+              <th>What Unlocks</th>
+              <th class="num">User Pays</th>
+              <th class="num">Bonus Credit</th>
+              <th class="num">Wallet Credit</th>
+              <th class="num">Effective Rate</th>
+              <th class="num">Cash After Stripe</th>
+              <th class="num">Raw Google Cost</th>
+              <th class="num">Net Profit (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>$1 Clone Pass</strong><br><span class="pill pill-teal">Impulse Entry</span></td>
+              <td>Free Library cloning only (CEFR, LP, L1, tabs &amp; exports; <strong>vocab locked</strong>)</td>
+              <td class="num">$1.00</td>
+              <td class="num">$0.00</td>
+              <td class="num"><strong>$1.00</strong></td>
+              <td class="num">$0.25 / clone (4 clones)</td>
+              <td class="num">$0.665</td>
+              <td class="num">$0.03</td>
+              <td class="num"><strong style="color:#4ade80">+$0.64 (64%)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>$3 Try-It Studio</strong><br><span class="pill pill-sky">Unrestricted</span></td>
+              <td>Full Studio unlocked — custom articles, PDFs, YouTube &amp; clones</td>
+              <td class="num">$3.00</td>
+              <td class="num">$0.00</td>
+              <td class="num"><strong>$3.00</strong></td>
+              <td class="num">~$0.92 new · $0.14 clone</td>
+              <td class="num">$2.59</td>
+              <td class="num">$0.72</td>
+              <td class="num"><strong style="color:#4ade80">+$1.87 (62%)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>$5 Starter</strong></td>
+              <td>Full Studio + automatic 5% volume bonus</td>
+              <td class="num">$5.00</td>
+              <td class="num">+$0.25 (+5%)</td>
+              <td class="num"><strong>$5.25</strong></td>
+              <td class="num">~$0.88 new · $0.38 blended</td>
+              <td class="num">$4.53</td>
+              <td class="num">$1.30</td>
+              <td class="num"><strong style="color:#4ade80">+$3.23 (65%)</strong></td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>$10 Popular ★</strong><br><span class="pill pill-gold">+$3 One-Off 1st</span></td>
+              <td>Full Studio · One-off <strong>+$3 Welcome</strong> ($13) 1st time · +15% ($11.50) repeat</td>
+              <td class="num">$10.00</td>
+              <td class="num">+$3.00 1st<br>+$1.50 repeat</td>
+              <td class="num"><strong>$13.00 1st</strong><br>$11.50 rep</td>
+              <td class="num">~$0.71 1st · $0.80 repeat</td>
+              <td class="num">$9.35</td>
+              <td class="num">$3.22 1st<br>$2.84 rep</td>
+              <td class="num"><strong style="color:#4ade80">+$6.13 (61%)</strong><br>+$6.51 (65%)</td>
+            </tr>
+            <tr>
+              <td><strong>$25 Power Studio</strong><br><span class="pill pill-teal">+25% Best Value</span></td>
+              <td>Full Studio + automatic 25% volume bonus (schools &amp; heavy tutors)</td>
+              <td class="num">$25.00</td>
+              <td class="num">+$6.25 (+25%)</td>
+              <td class="num"><strong>$31.25</strong></td>
+              <td class="num">~$0.74 new · $0.32 blended</td>
+              <td class="num">$23.83</td>
+              <td class="num">$7.73</td>
+              <td class="num"><strong style="color:#4ade80">+$16.10 (64%)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Your 3-Level Membership Architecture (v1.0 → v2.0)</h2>
+        <div class="grid-3">
+          <div class="level-box">
+            <span class="pill pill-sky">LEVEL 1 · v1.0 READY</span>
+            <h3>Standard Member / Creator</h3>
+            <ul>
+              <li>Sign up &amp; pay first top-up ($1 Clone Pass or $3–$25 Full Studio).</li>
+              <li><strong>10% Tier-1 / 1% Tier-2</strong> net profit share on invited users.</li>
+              <li>Full Magazine PDF, Eco Print PDF, PPTX, Slides &amp; Google Classroom auto-grading.</li>
+            </ul>
+          </div>
+          <div class="level-box">
+            <span class="pill pill-gold">LEVEL 2 · v1.0 READY</span>
+            <h3>High Master Content Creator</h3>
+            <ul>
+              <li>Unlocked by inviting paying qualified members (or Founder approval).</li>
+              <li><strong>50% Tier-1 / 1% Tier-2</strong> net profit share (tracked live in <code>referralFunctions.js</code>).</li>
+              <li>Every exported lesson carries their referral <strong>Free CEFR Test QR</strong> automatically!</li>
+            </ul>
+          </div>
+          <div class="level-box" style="border-color: rgba(45, 212, 191, 0.55);">
+            <span class="pill pill-teal">LEVEL 3 · v2.0 TURNKEY ACADEMY</span>
+            <h3>Personal Website Academy Partner</h3>
+            <ul>
+              <li>Scan QR &amp; consent → instant branded site (<code>ailearningeducation.com/t/name</code>) pre-loaded with starter lessons.</li>
+              <li>Choice of 4 visual themes + upload own logo OR 1-click unique AI crest logo.</li>
+              <li>Clone fresh library lessons straight onto their site (~$0.14–$0.25 each; <strong>~90% margin for you</strong>) &amp; hook up their own Google Classroom!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE LEVEL 3 TEACHER WEBSITE AUDITION -->
+    <section id="tab-academy" class="panel">
+      <div class="card">
+        <h2>Interactive Audition: Level 3 Turnkey Teacher Website (One Template Engine · 4 Style Choices)</h2>
+        <p class="sub">
+          Click the 4 themes or generate a unique emblem below to see how an entrepreneurial teacher (e.g., Ms. Amira in Tripoli) receives a ready-made academy "on a plate" — zero coding, $0 extra server cost, pre-loaded lessons, Classroom connect, and your universal CEFR QR!
+        </p>
+
+        <div class="controls-bar">
+          <strong style="font-size:12px; color:#7dd3fc">Choose Template Style:</strong>
+          <button class="theme-chip active" data-style="theme-sapphire">1. Midnight Sapphire</button>
+          <button class="theme-chip" data-style="theme-emerald">2. Emerald Oasis</button>
+          <button class="theme-chip" data-style="theme-ivory">3. Editorial Ivory (Light)</button>
+          <button class="theme-chip" data-style="theme-amber">4. Warm Sunrise Amber</button>
+          <button class="theme-chip" id="genLogoBtn" style="margin-left:auto; background:#2dd4bf; color:#06101f; border-color:#2dd4bf">✦ Generate Unique Crest Logo</button>
+        </div>
+
+        <div id="siteMockup" class="site-mockup theme-sapphire">
+          <div class="browser-bar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="url-bar">https://ailearningeducation.com/t/amira-english-tripoli</div>
+            <span class="pill pill-teal">Level 3 Academy · Live</span>
+          </div>
+          <div class="site-body">
+            <div class="site-hero">
+              <div class="site-id">
+                <div id="logoCrest" class="crest" style="background:linear-gradient(135deg,#38bdf8,#2dd4bf); color:#06101f">AE</div>
+                <div>
+                  <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.12em; opacity:0.75">Certified Independent English Academy · Tripoli, Libya</div>
+                  <h2 style="margin:3px 0 2px; font-size:22px; color:inherit">Amira's Modern English Studio</h2>
+                  <div style="font-size:12.5px; opacity:0.85">British RP Audio · Interactive Mobile Lessons · Google Classroom Graded (A0 – C2)</div>
+                </div>
+              </div>
+              <div class="site-actions">
+                <button class="site-cta" style="background:#2dd4bf; color:#06101f">Take Free 2-Min CEFR Check →</button>
+                <button class="site-cta" style="background:#1e3a8a; color:#fff">Join My Google Classroom</button>
+              </div>
+            </div>
+
+            <div class="lesson-grid">
+              <div class="lesson-card">
+                <div class="lesson-thumb" style="background-image:linear-gradient(180deg,rgba(6,11,24,0.3),rgba(6,11,24,0.85)),url('https://ai-learning-staging-edu.web.app/assets/evocation-teachers-default.webp')">
+                  <span class="pill pill-sky" style="width:fit-content">CEFR A2 · MENA</span>
+                  <strong>Drone-Seeded "Climate Hero" Mangroves</strong>
+                </div>
+                <div class="lesson-info">
+                  Present Continuous · Interactive Audio, Wordsearch &amp; Speaking Wheel · <strong>Pre-Loaded Starter</strong>
+                </div>
+              </div>
+              <div class="lesson-card">
+                <div class="lesson-thumb" style="background-image:linear-gradient(180deg,rgba(6,11,24,0.3),rgba(6,11,24,0.85)),url('https://ai-learning-staging-edu.web.app/assets/evocation-teachers-default.webp')">
+                  <span class="pill pill-gold" style="width:fit-content">CEFR B1 · Global</span>
+                  <strong>How Music Keeps Your Brain Young</strong>
+                </div>
+                <div class="lesson-info">
+                  Habits &amp; Gerunds · Cloned from Library for <strong>$0.14</strong> → Published straight to Amira's site!
+                </div>
+              </div>
+              <div class="lesson-card">
+                <div class="lesson-thumb" style="background-image:linear-gradient(180deg,rgba(6,11,24,0.3),rgba(6,11,24,0.85)),url('https://ai-learning-staging-edu.web.app/assets/evocation-teachers-default.webp')">
+                  <span class="pill pill-teal" style="width:fit-content">CEFR A1 · China</span>
+                  <strong>The "Solar Great Wall" Bringing Green Life Back</strong>
+                </div>
+                <div class="lesson-info">
+                  Cause &amp; Effect · Assign to Classroom or Print Eco PDF in 1 click!
+                </div>
+              </div>
+            </div>
+
+            <div class="site-footer">
+              <div><strong>Teacher Admin:</strong> + Clone More Lessons From Library ($0.14–$0.25) · Upload Own Logo · Sync Google Classroom</div>
+              <div style="opacity:0.8">Powered by <strong>AI Learning</strong> · Universal <strong>Free CEFR Check QR</strong> embedded on every lesson</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCHEDULED AUTO-LESSON PIPELINE -->
+    <section id="tab-pipeline" class="panel">
+      <div class="card">
+        <h2>Scheduled Auto-Generation Lesson Pipeline (Fueling Your Free Library &amp; Level 3 Websites)</h2>
+        <p class="sub">
+          Runs automatically on a weekly/daily schedule (<code>/schedule</code>) with a 1-click founder vetting gate so zero money is spent without your nod — keeping the Free Library endlessly fresh for Level 3 teachers to clone at ~90% net margin!
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>What Runs Automatically</th>
+              <th>Regions &amp; Filters Tagged</th>
+              <th class="num">Raw Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Scheduled Curate</strong></td>
+              <td>Polls positive science, green-tech, culture &amp; heritage news (BBC, ScienceDaily, Positive News, Smithsonian)</td>
+              <td>China · MENA · Mexico/LatAm · SE Asia · Europe · Global</td>
+              <td class="num">$0.00</td>
+            </tr>
+            <tr>
+              <td><strong>2. Founder 1-Click Vet</strong></td>
+              <td>Presents 3–5 verified headlines + suggested Learning Points for your quick approve/skip</td>
+              <td>Guarantees school-safe, upbeat, zero-controversy stories</td>
+              <td class="num">$0.00</td>
+            </tr>
+            <tr>
+              <td><strong>3. 1 Flagship + 6 CEFR Clones</strong></td>
+              <td>Direct web fetch ($0.001) + 1 Flagship ($0.235) + 6 CEFR clones A0–C2 ($0.042) = <strong>7 full lessons per story</strong></td>
+              <td>Indexed by <strong>Country/Region</strong>, <strong>CEFR (A0–C2)</strong> &amp; <strong>Learning Point (LP)</strong></td>
+              <td class="num"><strong>~$0.28 / 7 lessons</strong></td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>4. Instant Library &amp; L3 Clone Feed</strong></td>
+              <td>Publishes cover-rich cards to Free Library → Level 3 teachers clone straight onto their websites for $0.14–$0.25</td>
+              <td>20 teachers cloning 1 new story pays back your $0.28 production cost <strong>10× over!</strong></td>
+              <td class="num"><strong style="color:#4ade80">~90% margin</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const mockup = document.getElementById("siteMockup");
+    document.querySelectorAll(".theme-chip[data-style]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".theme-chip[data-style]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        mockup.className = "site-mockup " + btn.dataset.style;
+      });
+    });
+
+    const logoPresets = [
+      { bg: "linear-gradient(135deg,#38bdf8,#2dd4bf)", text: "AE", color: "#06101f" },
+      { bg: "linear-gradient(135deg,#f59e0b,#ef4444)", text: "✦A", color: "#ffffff" },
+      { bg: "linear-gradient(135deg,#10b981,#047857)", text: "AM", color: "#ecfdf5" },
+      { bg: "linear-gradient(135deg,#8b5cf6,#ec4899)", text: "★E", color: "#ffffff" },
+      { bg: "linear-gradient(135deg,#0ea5e9,#1d4ed8)", text: "◈A", color: "#ffffff" }
+    ];
+    let logoIdx = 0;
+    document.getElementById("genLogoBtn").addEventListener("click", () => {
+      logoIdx = (logoIdx + 1) % logoPresets.length;
+      const p = logoPresets[logoIdx];
+      const el = document.getElementById("logoCrest");
+      el.style.background = p.bg;
+      el.style.color = p.color;
+      el.textContent = p.text;
+    });
+  </script>
+</body>
+</html>

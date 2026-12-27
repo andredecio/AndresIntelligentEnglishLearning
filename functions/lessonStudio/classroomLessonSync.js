@@ -14,7 +14,12 @@ if (!getApps().length) {
 }
 
 const db = getFirestore();
-const HOSTING_ORIGIN = "https://enduring-victor-460703-a2.web.app";
+const HOSTING_ORIGIN =
+  process.env.GCLOUD_PROJECT === "ai-learning-staging-edu"
+    ? "https://ai-learning-staging-edu.web.app"
+    : "https://ailearningeducation.com";
+const ALLOWED_ORIGIN_RE =
+  /^https:\/\/((www\.)?ailearningeducation\.com|(enduring-victor-460703-a2|ai-learning-staging-edu)(--[a-z0-9-]+)?\.web\.app)$/i;
 
 function getClassroomTokenKey() {
   const secret = String(process.env.CLASSROOM_TOKEN_SECRET || "").trim();
@@ -543,7 +548,7 @@ export function verifyAttemptBeaconToken(tokenStr, { expectedLessonId = null } =
 export function computeServer8020Score({ firstAttemptMasteryPct = 0, sequentialConformityPct = 100 } = {}) {
   const m = Math.max(0, Math.min(100, Number(firstAttemptMasteryPct) || 0));
   const c = Math.max(0, Math.min(100, Number(sequentialConformityPct) || 0));
-  return Math.round(m * 0.8 + c * 0.2);
+  return Math.round(m * 0.9 + c * 0.1);
 }
 
 function getOAuthCredentials() {
@@ -787,7 +792,7 @@ export const publishLessonToClassroom = regionalFunctions.https.onCall(async (da
     });
 
     const reqOrigin = typeof data?.hostingOrigin === "string" ? data.hostingOrigin.trim().replace(/\/$/, "") : "";
-    const safeOrigin = /^https:\/\/enduring-victor-460703-a2(--[a-z0-9-]+)?\.web\.app$/i.test(reqOrigin)
+    const safeOrigin = ALLOWED_ORIGIN_RE.test(reqOrigin)
       ? reqOrigin
       : HOSTING_ORIGIN;
     const sessionLink = `${safeOrigin}/session/${lessonId}?v=${lesson.payloadVersion || 1}&ct=${encodeURIComponent(ct)}`;
@@ -1206,6 +1211,67 @@ export const syncCourseClassroomRoster = regionalFunctions.https.onCall(async (d
       );
     }
 
+    // Automatically push any locally saved submissions whose Google Classroom sync was previously pending
+    let pushedPendingGradesCount = 0;
+    try {
+      const pendingSnap = await courseRef
+        .collection("submissions")
+        .where("classroomSynced", "==", false)
+        .get();
+      if (!pendingSnap.empty) {
+        const mergedCourseData = {
+          ...courseData,
+          ownerUid: courseData.ownerUid || uid,
+          studentRoster,
+          classroomAssignments: existingAssignments
+        };
+        for (const subDoc of pendingSnap.docs) {
+          const s = subDoc.data() || {};
+          const lid = String(s.lessonId || "").trim();
+          const cwId = String(s.courseWorkId || existingAssignments?.[lid]?.courseWorkId || "").trim();
+          const email = String(s.studentEmail || "").trim().toLowerCase();
+          if (!cwId || !email) continue;
+          const scoreVal = Math.round(
+            Number(
+              typeof s.officialFirstScore === "number"
+                ? s.officialFirstScore
+                : (s.combinedScore ?? s.overallScore ?? 0)
+            )
+          );
+          const pushRes = await syncScoreToGoogleClassroom({
+            courseData: mergedCourseData,
+            classroomCourseId,
+            courseWorkId: cwId,
+            studentUid: s.studentUid || null,
+            studentEmail: email,
+            combinedScore: scoreVal,
+            classroomClientOverride: classroom
+          });
+          if (pushRes.classroomSynced) {
+            pushedPendingGradesCount += 1;
+            const syncPatch = {
+              classroomSynced: true,
+              classroomNote: pushRes.classroomNote,
+              classroomSyncedAt: FieldValue.serverTimestamp(),
+              updatedAt: FieldValue.serverTimestamp()
+            };
+            await subDoc.ref.set(syncPatch, { merge: true });
+            if (lid && s.studentUid) {
+              await db
+                .collection("LESSON")
+                .doc(lid)
+                .collection("submissions")
+                .doc(s.studentUid)
+                .set(syncPatch, { merge: true })
+                .catch(() => {});
+            }
+          }
+        }
+      }
+    } catch (pushErr) {
+      functions.logger.warn("Pending Classroom grade push skipped:", pushErr.message);
+    }
+
     return {
       success: true,
       status: "synced",
@@ -1216,7 +1282,8 @@ export const syncCourseClassroomRoster = regionalFunctions.https.onCall(async (d
       rosterCount,
       studentRoster,
       remoteClassName,
-      nameMismatch
+      nameMismatch,
+      pushedPendingGradesCount
     };
   } catch (err) {
     if (isClassroomNotFoundError(err)) {
@@ -1799,7 +1866,7 @@ export const publishIntakeLevelCheckToClassroom = regionalFunctions.https.onCall
   }
 
   const reqOrigin = typeof data?.hostingOrigin === "string" ? data.hostingOrigin.trim().replace(/\/$/, "") : "";
-  const safeOrigin = /^https:\/\/enduring-victor-460703-a2(--[a-z0-9-]+)?\.web\.app$/i.test(reqOrigin)
+  const safeOrigin = ALLOWED_ORIGIN_RE.test(reqOrigin)
     ? reqOrigin
     : HOSTING_ORIGIN;
 

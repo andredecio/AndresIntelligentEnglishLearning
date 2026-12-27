@@ -1,0 +1,616 @@
+{
+  "lessonId": "lib_europe_forest_city_c2",
+  "isPublicLibrary": true,
+  "storySlug": "europe_forest_city",
+  "region": "Europe",
+  "countryTag": "Sweden & EU · Europe",
+  "heroImageUrl": "/assets/cdn/library/covers/europe_forest_city.webp",
+  "TITLE": "Verdant Mosaics of European Urban Resilience",
+  "CEFR_LEVEL": "C2",
+  "THEME": "Urban Forests & Community Living",
+  "learningPointName": "Nuanced Discourse Markers & Cohesion",
+  "learningPointProfile": "grammar_style",
+  "sourceMode": "library",
+  "sourceTitle": "European Forest Institute & Tree Cities of Europe Report",
+  "citations": [
+    {
+      "title": "European Forest Institute & Tree Cities of Europe Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Notwithstanding the historical prioritization of concrete and asphalt in post-war European municipal planning, forward-thinking municipalities are fundamentally redefining urban density. Case in point: Växjö, deservedly hailed as a premier European Forest City, seamlessly weaves lush woodland paths directly through residential neighbourhoods. Granted that concrete absorption of solar radiation once exacerbated urban heat islands, contemporary initiatives have profoundly mitigated this phenomenon. Indeed, urban trees actively cool hot summer streets while simultaneously filtering particulate matter from the air, proving that municipal ecology is indispensable rather than ornamental.",
+    "Be that as it may, this arboreal renaissance extends far beyond Swedish borders. Across Portugal, Italy, and Croatia, grassroots coalitions are reclaiming barren, neglected city lots and transforming them into thriving community orchards and gardens. By the same token, these citizen-led interventions foster profound social cohesion, bridging generational divides as neighbours collaborate on cultivation and harvest. Far from serving merely as aesthetic embellishments, these shared green sanctuaries cultivate robust civic resilience and biological biodiversity right outside apartment doorsteps.",
+    "Concurrently, local authorities increasingly recognise that community-built woodlands offer profound psychological and ecological dividends. Albeit initial logistical hurdles often deter municipal planners, the enduring benefits consistently outweigh bureaucratic friction. To put it another way, integrating nature into the urban fabric is a prerequisite for sustainable human habitat design. Ultimately, as these grassroots green corridors expand across the continent, they establish a triumphant blueprint for harmonious, climate-resilient urban living."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to our advanced C2 exploration of urban forestry and sophisticated cohesion. Let us master nuanced discourse markers together.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/europe_forest_city.webp"
+  },
+  "formSection": {
+    "profile": "grammar_style",
+    "headline": "Nuanced Discourse Markers & Cohesion",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Concession & Contrast",
+        "formula": "Notwithstanding / Granted that + Clause, Main Clause",
+        "chips": [
+          {
+            "text": "Notwithstanding",
+            "role": "subj"
+          },
+          {
+            "text": "municipal planning",
+            "role": "verb"
+          },
+          {
+            "text": "cities adapt",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Notwithstanding initial skepticism, the project flourished.",
+          "Granted that funding was scarce, the community succeeded."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Counter-Argument",
+        "formula": "Be that as it may, + Main Clause",
+        "chips": [
+          {
+            "text": "Be that as it may",
+            "role": "subj"
+          },
+          {
+            "text": "challenges",
+            "role": "aux"
+          },
+          {
+            "text": "remain",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Be that as it may, the ecological benefits are undeniable."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "stops": [
+      {
+        "label": "Concession",
+        "tense": "Present",
+        "sentence": "Notwithstanding the hurdles, green spaces expanded.",
+        "note": "Used to acknowledge a difficult fact before stating a contrasting reality."
+      },
+      {
+        "label": "Equivalence",
+        "tense": "Present",
+        "sentence": "By the same token, community bonds grew stronger.",
+        "note": "Indicates that a similar principle or comparison applies."
+      },
+      {
+        "label": "Clarification",
+        "tense": "Present",
+        "sentence": "To put it another way, urban nature is essential.",
+        "note": "Rephrases a complex idea into simpler, more direct terms."
+      }
+    ],
+    "registerVariants": [
+      "Notwithstanding administrative friction, the initiative succeeded.",
+      "Despite bureaucratic hurdles, the project worked out.",
+      "Even with red tape, they got it done."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "_____ the financial constraints, the municipality completed the urban forest project.",
+      "answer": "Notwithstanding",
+      "after": "the financial constraints, the municipality completed the urban forest project.",
+      "choices": [
+        "Notwithstanding",
+        "Because",
+        "Unless"
+      ],
+      "why": "Notwithstanding acts as a formal preposition of concession, perfectly matching the C2 register."
+    },
+    {
+      "before": "_____ that initial public skepticism was high, the community gardens ultimately won widespread praise.",
+      "answer": "Granted",
+      "after": "that initial public skepticism was high, the community gardens ultimately won widespread praise.",
+      "choices": [
+        "Granted",
+        "Denying",
+        "Supposing"
+      ],
+      "why": "Granted that is a standard concessive clause starter in formal discourse."
+    },
+    {
+      "before": "The soil quality was poor. _____ , dedicated neighbours enriched it with organic compost.",
+      "answer": "Nonetheless",
+      "after": ", dedicated neighbours enriched it with organic compost.",
+      "choices": [
+        "Nonetheless",
+        "Therefore",
+        "Consequently"
+      ],
+      "why": "Nonetheless introduces a contrasting result following a difficult condition."
+    },
+    {
+      "before": "Urban greening reduces ambient temperatures. _____ , it fosters profound intergenerational bonds.",
+      "answer": "Moreover",
+      "after": ", it fosters profound intergenerational bonds.",
+      "choices": [
+        "Moreover",
+        "Instead",
+        "Whereas"
+      ],
+      "why": "Moreover adds further supporting evidence to the previous statement."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Notwithstanding the heavy rain, citizens planted trees.",
+      "zoneA": "Concession",
+      "zoneB": "Result",
+      "answer": "A",
+      "why": "Notwithstanding establishes that the rain did not prevent the action."
+    },
+    {
+      "sentence": "By the same token, community orchards reduce food insecurity.",
+      "zoneA": "Comparison",
+      "zoneB": "Contradiction",
+      "answer": "A",
+      "why": "By the same token links two parallel, mutually reinforcing benefits."
+    },
+    {
+      "sentence": "Be that as it may, maintenance requires ongoing funding.",
+      "zoneA": "Acceptance of a point",
+      "zoneB": "Complete denial",
+      "answer": "A",
+      "why": "Be that as it may acknowledges a previous point before raising a caveat."
+    },
+    {
+      "sentence": "To put it another way, trees act as natural air conditioners.",
+      "zoneA": "Explanation",
+      "zoneB": "Chronology",
+      "answer": "A",
+      "why": "To put it another way signals a rephrasing for greater clarity."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Replace despite with a single formal C2 preposition.",
+      "before": [
+        "Despite",
+        "the",
+        "bureaucratic",
+        "hurdles",
+        "they",
+        "planted",
+        "trees"
+      ],
+      "after": [
+        "Notwithstanding",
+        "the",
+        "bureaucratic",
+        "hurdles",
+        "they",
+        "planted",
+        "trees"
+      ],
+      "changed": [
+        0
+      ]
+    },
+    {
+      "cue": "Change Although to a participial concession phrase.",
+      "before": [
+        "Although",
+        "acknowledging",
+        "costs",
+        "they",
+        "proceeded"
+      ],
+      "after": [
+        "Granted",
+        "that",
+        "costs",
+        "existed",
+        "they",
+        "proceeded"
+      ],
+      "changed": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "Replace Furthermore with an advanced transitional adverb.",
+      "before": [
+        "Furthermore",
+        "urban",
+        "trees",
+        "clean",
+        "air"
+      ],
+      "after": [
+        "Moreover",
+        "urban",
+        "trees",
+        "clean",
+        "air"
+      ],
+      "changed": [
+        0
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What distinguishes Växjö according to the text?",
+      "options": [
+        "It weaves woodland paths through neighbourhoods.",
+        "It relies exclusively on concrete infrastructure.",
+        "It bans all residential housing near forests.",
+        "It depends entirely on imported timber."
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "How are empty city lots being utilised in Portugal, Italy, and Croatia?",
+      "options": [
+        "As commercial parking lots",
+        "As community orchards and gardens",
+        "As industrial warehouse sites",
+        "As private gated properties"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 3,
+      "question": "What role do urban trees play during summer months?",
+      "options": [
+        "They amplify heat radiation.",
+        "They cool hot streets.",
+        "They block all sunlight completely.",
+        "They generate heavy industrial smog."
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 4,
+      "question": "What broader social impact do these green sanctuaries provide?",
+      "options": [
+        "They isolate different age groups.",
+        "They bridge generational divides among neighbours.",
+        "They increase neighborhood friction.",
+        "They eliminate all civic engagement."
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which discourse marker introduces a valid concession in formal C2 writing?",
+      "options": [
+        "Notwithstanding",
+        "Because",
+        "Therefore"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "_____ initial bureaucratic resistance, the grassroots initiative triumphed",
+      "options": [
+        "Notwithstanding",
+        "Unless",
+        "Because"
+      ],
+      "answer": "Notwithstanding",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "What does the phrase 'by the same token' signify?",
+      "options": [
+        "A parallel supporting argument or comparison",
+        "A direct contradiction of facts",
+        "A chronological timeline of events"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The logistical hurdles were significant. _____ , the volunteers persevered",
+      "options": [
+        "Nonetheless",
+        "Consequently",
+        "Hence"
+      ],
+      "answer": "Nonetheless",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "_____ the administrative delays, the community orchard project blossomed.",
+      "answer": "Notwithstanding",
+      "after": "the administrative delays, the community orchard project blossomed.",
+      "choices": [
+        "Notwithstanding",
+        "Because",
+        "Unless"
+      ]
+    },
+    {
+      "before": "_____ that funding was initially sparse, local residents contributed their own tools.",
+      "answer": "Granted",
+      "after": "that funding was initially sparse, local residents contributed their own tools.",
+      "choices": [
+        "Granted",
+        "Denied",
+        "Supposing"
+      ]
+    },
+    {
+      "before": "The initial setup was challenging. _____ , the long-term ecological rewards proved immense.",
+      "answer": "Nonetheless",
+      "after": ", the long-term ecological rewards proved immense.",
+      "choices": [
+        "Nonetheless",
+        "Therefore",
+        "Thus"
+      ]
+    },
+    {
+      "before": "Urban woodlands reduce ambient summer temperatures. _____ , they enhance community well-being.",
+      "answer": "Moreover",
+      "after": ", they enhance community well-being.",
+      "choices": [
+        "Moreover",
+        "Instead",
+        "Otherwise"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Notwithstanding",
+        "initial",
+        "friction",
+        "the",
+        "project",
+        "flourished"
+      ],
+      "hint": "Start with the formal concessive preposition."
+    },
+    {
+      "target": [
+        "Urban",
+        "trees",
+        "actively",
+        "cool",
+        "hot",
+        "summer",
+        "streets"
+      ],
+      "hint": "Describe the thermal benefit of city trees."
+    },
+    {
+      "target": [
+        "Grassroots",
+        "coalitions",
+        "reclaim",
+        "neglected",
+        "city",
+        "lots"
+      ],
+      "hint": "Explain what local citizen groups are doing."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Växjö integrates woodland paths directly through its residential neighbourhoods.",
+      "answer": true,
+      "explain": "The text confirms that Växjö weaves green woodland paths directly through neighbourhoods."
+    },
+    {
+      "statement": "Urban trees increase ambient summer temperatures in cities.",
+      "answer": false,
+      "explain": "Urban trees actually cool hot streets in summer, mitigating urban heat islands."
+    },
+    {
+      "statement": "Community orchards in Portugal, Italy, and Croatia are built solely by municipal governments.",
+      "answer": false,
+      "explain": "Citizens across those regions are actively turning empty city lots into orchards."
+    },
+    {
+      "statement": "Shared green spaces help bridge generational divides among neighbours.",
+      "answer": true,
+      "explain": "Collaborating on cultivation and harvest brings neighbours of every generation together."
+    }
+  ],
+  "discussionQuestions": [
+    "How can densely populated metropolises implement woodland paths without displacing vital housing?",
+    "In what ways do community-led green spaces alter the social dynamics of urban neighbourhoods?",
+    "What role should local municipal governments play in supporting citizen-built urban orchards?",
+    "How do discourse markers like notwithstanding enhance the persuasive power of formal policy writing?"
+  ],
+  "starterPhrases": [
+    "Notwithstanding the challenge of space …",
+    "From my perspective, integrating woodlands …",
+    "It is worth noting that citizen-led initiatives …"
+  ],
+  "vocabulary": [
+    {
+      "word": "notwithstanding",
+      "pos": "preposition",
+      "ipa": "nɒt.wɪðˈstæn.dɪŋ",
+      "definition": "In spite of; without being prevented by.",
+      "exampleSentence": "_____ the heavy rain, the community planted new trees.",
+      "originLanguage": "Middle English",
+      "etymologyNote": "From not + with + standing, translating Latin non obstante.",
+      "components": {
+        "prefix": "not",
+        "root": "withstand",
+        "infix": null,
+        "suffix": "ing"
+      },
+      "allMeanings": [
+        {
+          "pos": "preposition",
+          "definition": "In spite of.",
+          "example": "Notwithstanding the obstacles, they succeeded.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "mitigated",
+      "pos": "verb",
+      "ipa": "ˈmɪt.ɪ.ɡeɪ.tɪd",
+      "definition": "Made less severe, serious, or painful.",
+      "exampleSentence": "Urban trees have _____ the urban heat island effect.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin mitigatus, past participle of mitigare (to soften).",
+      "components": {
+        "prefix": null,
+        "root": "mitig",
+        "infix": null,
+        "suffix": "ated"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "Lessened the severity of something.",
+          "example": "Measures were taken to mitigate the risks.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "arboreal",
+      "pos": "adjective",
+      "ipa": "ɑːˈbɔː.ri.əl",
+      "definition": "Relating to, or resembling trees.",
+      "exampleSentence": "This vibrant _____ renaissance extends across European borders.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from Latin arbor meaning tree.",
+      "components": {
+        "prefix": null,
+        "root": "arbor",
+        "infix": null,
+        "suffix": "eal"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Connected with trees.",
+          "example": "Arboreal biodiversity is vital for cities.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "concurrently",
+      "pos": "adverb",
+      "ipa": "kənˈkʌr.ənt.li",
+      "definition": "At the same time; simultaneously.",
+      "exampleSentence": "_____, local authorities recognise the dividends of urban forests.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin concurrentem (running together).",
+      "components": {
+        "prefix": "con",
+        "root": "current",
+        "infix": null,
+        "suffix": "ly"
+      },
+      "allMeanings": [
+        {
+          "pos": "adverb",
+          "definition": "Happening at the same time.",
+          "example": "Two events occurred concurrently.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "prerequisite",
+      "pos": "noun",
+      "ipa": "priːˈrek.wɪ.zɪt",
+      "definition": "A thing that is required as a prior condition for something else to happen.",
+      "exampleSentence": "Integrating nature into the urban fabric is a _____ for sustainable living.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From prae (before) + requisitus (required).",
+      "components": {
+        "prefix": "pre",
+        "root": "requisite",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An essential prior condition.",
+          "example": "Trust is a prerequisite for effective cooperation.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sanctuaries",
+      "pos": "noun",
+      "ipa": "ˈsæŋk.tʃʊ.ər.iz",
+      "definition": "Places of safety, refuge, or natural conservation.",
+      "exampleSentence": "These shared green _____ cultivate robust civic resilience.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin sanctuarium, from sanctus (holy).",
+      "components": {
+        "prefix": null,
+        "root": "sanctuary",
+        "infix": null,
+        "suffix": "ies"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Nature reserves or safe havens.",
+          "example": "Wildlife sanctuaries protect endangered species.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,9 @@ import { getFirestore, FieldValue } from "firebase-admin/firestore";
 import * as functions from "firebase-functions/v1";
 import { regionalFunctions } from "../config.js";
 import { GEMINI_MODELS, generateStructuredJson } from "../helpers/gemini.js";
-import { sanitizeIpaNoSlashes } from "./phonologyHelper.js";
+import { sanitizeIpaNoSlashes, splitCleanIpaToSyllableIds } from "./phonologyHelper.js";
+import { getPhonemeIDsFromSyllableIPA } from "../helpers/ipaUtils.js";
+import { generateAudioAndUpload } from "../helpers/generateAudioAndUpload.js";
 import {
   getPricing,
   estimateOperationCost,
@@ -67,18 +69,273 @@ export function deriveHeuristicComponents(word) {
   return { prefix, root: rem || clean, infix: null, suffix };
 }
 
-function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache") {
-  const def = d.definition || d.DEFINITION || `Meaning of "${word}"`;
-  const sentence = d.exampleSentence || d.sentence || `Look closely at how "${word}" is used here.`;
+const RP_VOWEL_TOKENS = [
+  "aɪə", "aʊə", "eɪə", "ɔɪə", "əʊə",
+  "ɪə", "eə", "ʊə", "eɪ", "aɪ", "ɔɪ", "əʊ", "aʊ",
+  "iː", "ɑː", "ɔː", "uː", "ɜː",
+  "ɪ", "e", "æ", "ʌ", "ɒ", "ʊ", "ə", "i", "u"
+];
+
+const RP_VALID_ONSETS = new Set([
+  "p", "b", "t", "d", "k", "ɡ", "f", "v", "θ", "ð", "s", "z", "ʃ", "ʒ", "h", "m", "n", "l", "r", "j", "w", "tʃ", "dʒ",
+  "pl", "pr", "pj", "bl", "br", "bj", "tr", "tw", "tj", "dr", "dw", "dj", "kl", "kr", "kw", "kj", "ɡl", "ɡr", "ɡw", "ɡj",
+  "fl", "fr", "fj", "vj", "θr", "θw", "θj", "sp", "st", "sk", "sm", "sn", "sl", "sw", "sj", "sf", "ʃr", "hj", "mj", "nj", "lj",
+  "spl", "spr", "spj", "str", "stj", "skl", "skr", "skw", "skj"
+]);
+
+function normalizeExternalRpIpa(rawIpa) {
+  let s = String(rawIpa || "").trim();
+  if (!s) return "";
+  s = s
+    .replace(/^[/[\s]+|[/\]\s]+$/g, "")
+    .replace(/\(ɹ\)|\(r\)/g, "")
+    .replace(/ɹ/g, "r")
+    .replace(/ɐ/g, "ʌ")
+    .replace(/ɘ/g, "ə")
+    .replace(/ɝ/g, "ɜː")
+    .replace(/ɚ/g, "ə")
+    .replace(/oʊ/g, "əʊ")
+    .replace(/ɑ(?!ː)/g, "ɒ")
+    .replace(/ɛ/g, "e")
+    .replace(/a(?!ɪ|ʊ|ː)/g, "æ")
+    .replace(/g/g, "ɡ")
+    .replace(/:/g, "ː")
+    .replace(/[()_'"\\]/g, "")
+    .trim();
+  return s;
+}
+
+/**
+ * Splits a British RP IPA string into accurate phonological syllables:
+ * 1. Respects explicit stress/dot boundaries (ˈ, ˌ, .)
+ * 2. Within any multi-vowel chunk that lacks explicit dots (e.g. "stɪəri" in "mɪˈstɪəɹi.əs"),
+ *    splits cleanly between vowel nuclei using English Maximal Onset Principle!
+ * Example: "/mɪˈstɪəɹi.əs/" -> ["mɪ", "stɪə", "ri", "əs"]
+ */
+export function splitIpaIntoTrueSyllables(rawIpa) {
+  const norm = normalizeExternalRpIpa(rawIpa);
+  if (!norm) return [];
+  const roughChunks = splitCleanIpaToSyllableIds(norm);
+  const finalSyls = [];
+
+  for (const chunk of roughChunks) {
+    const tokens = getPhonemeIDsFromSyllableIPA(chunk);
+    if (!tokens.length) {
+      if (chunk) finalSyls.push(chunk);
+      continue;
+    }
+    const vowelIndices = [];
+    tokens.forEach((tok, idx) => {
+      if (RP_VOWEL_TOKENS.includes(tok)) vowelIndices.push(idx);
+    });
+    if (vowelIndices.length <= 1) {
+      finalSyls.push(tokens.join(""));
+      continue;
+    }
+    // Split between consecutive vowel nuclei using Maximal Onset Principle
+    const cuts = [0];
+    for (let k = 0; k < vowelIndices.length - 1; k++) {
+      const v1 = vowelIndices[k];
+      const v2 = vowelIndices[k + 1];
+      const cluster = tokens.slice(v1 + 1, v2);
+      if (cluster.length === 0) {
+        cuts.push(v2);
+      } else {
+        // Find longest valid English onset at the right edge of the consonant cluster
+        let onsetStart = v2;
+        for (let sIdx = 0; sIdx < cluster.length; sIdx++) {
+          const cand = cluster.slice(sIdx).join("");
+          if (RP_VALID_ONSETS.has(cand)) {
+            onsetStart = v1 + 1 + sIdx;
+            break;
+          }
+        }
+        cuts.push(onsetStart);
+      }
+    }
+    cuts.push(tokens.length);
+    for (let c = 0; c < cuts.length - 1; c++) {
+      const part = tokens.slice(cuts[c], cuts[c + 1]).join("");
+      if (part) finalSyls.push(part);
+    }
+  }
+  return finalSyls;
+}
+
+async function fetchFreeDictionaryEntry(word) {
+  const clean = normalizeWordClearingToken(word);
+  if (!clean) return null;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3500);
+  try {
+    const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`, {
+      signal: ctrl.signal
+    });
+    if (!res.ok) return null;
+    const arr = await res.json();
+    if (!Array.isArray(arr) || !arr.length) return null;
+    const entry = arr[0] || {};
+    const phonetics = Array.isArray(entry.phonetics) ? entry.phonetics : [];
+    const ukPh =
+      phonetics.find((p) => p?.text && String(p.audio || "").includes("-uk")) ||
+      phonetics.find((p) => p?.text && !String(p.audio || "").includes("-us")) ||
+      phonetics.find((p) => p?.text) ||
+      {};
+    const ukAudio =
+      phonetics.find((p) => String(p.audio || "").includes("-uk"))?.audio ||
+      phonetics.find((p) => p?.audio)?.audio ||
+      null;
+    const rawIpa = normalizeExternalRpIpa(ukPh.text || entry.phonetic || "");
+    const allMeanings = [];
+    for (const m of entry.meanings || []) {
+      const pos = String(m.partOfSpeech || "word").trim();
+      for (const defObj of (m.definitions || []).slice(0, 2)) {
+        const defText = String(defObj?.definition || "").trim();
+        if (!defText) continue;
+        allMeanings.push({
+          pos,
+          definition: defText,
+          example: String(defObj?.example || "").trim(),
+          isPrimary: allMeanings.length === 0
+        });
+        if (allMeanings.length >= 4) break;
+      }
+      if (allMeanings.length >= 4) break;
+    }
+    if (!rawIpa && !allMeanings.length) return null;
+    return {
+      ipa: rawIpa,
+      pos: allMeanings[0]?.pos || "word",
+      definition: allMeanings[0]?.definition || "",
+      exampleSentence: allMeanings[0]?.example || "",
+      allMeanings,
+      audioUrl: ukAudio || null,
+      etymologyNote: String(entry.origin || "").trim()
+    };
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function resolveCachedSyllableTree(d = {}, word = "") {
+  try {
+    const rawIpa = normalizeExternalRpIpa(d.ipa || d.IPA || d.phonetic || "");
+    let sylIds = Array.isArray(d.MODULEID_ARRAY) && d.MODULEID_ARRAY.length
+      ? d.MODULEID_ARRAY.flatMap((x) => splitIpaIntoTrueSyllables(x)).filter(Boolean)
+      : rawIpa
+        ? splitIpaIntoTrueSyllables(rawIpa)
+        : [];
+    if (!sylIds.length) return [];
+    const uniqueSylIds = [...new Set(sylIds)];
+
+    const sylMap = new Map();
+    if (uniqueSylIds.length) {
+      const sylSnaps = await db.getAll(...uniqueSylIds.map((id) => db.collection("syllables").doc(id)));
+      const missingForSynth = [];
+      sylSnaps.forEach((snap, idx) => {
+        const sid = uniqueSylIds[idx];
+        const sd = snap.exists ? snap.data() || {} : {};
+        const parsedPh = getPhonemeIDsFromSyllableIPA(sid);
+        const storedPh = Array.isArray(sd.MODULEID_ARRAY) ? sd.MODULEID_ARRAY.filter(Boolean) : [];
+        const phIds = parsedPh.length >= storedPh.length ? parsedPh : storedPh;
+        const audioUrl = sd.audioUrl || sd.AUDIOURL || null;
+        sylMap.set(sid, {
+          id: sid,
+          ipa: sid,
+          audioUrl,
+          phonemeIds: phIds
+        });
+        if (!audioUrl && sid.length <= 16 && missingForSynth.length < 8) {
+          missingForSynth.push({ sid, phIds, existed: snap.exists, existingDesc: sd.DESCRIPTION || "" });
+        }
+      });
+
+      // JIT-synthesize any missing syllable ONCE via true British RP IPA SSML (en-GB-Wavenet-A)
+      // and cache permanently in Firestore `syllables/{sid}` (~$0.00006 once forever, identical voice to phonemes!).
+      if (missingForSynth.length) {
+        await Promise.all(
+          missingForSynth.map(async ({ sid, phIds, existed, existingDesc }) => {
+            try {
+              const safeHex = Buffer.from(sid, "utf8").toString("hex").slice(0, 24);
+              const newUrl = await generateAudioAndUpload(sid, sid, "", `syl_wv_${safeHex}`, "syllable_audio/");
+              if (!newUrl) return;
+              const entry = sylMap.get(sid);
+              if (entry) entry.audioUrl = newUrl;
+              const docPayload = {
+                MODULEID: sid,
+                MODULETYPE: "SYLLABLE",
+                TITLE: sid,
+                IPA: sid,
+                DESCRIPTION: existingDesc || `Audio and details for the English syllable "${sid}".`,
+                normalizedTitle: sid.toLowerCase(),
+                audioUrl: newUrl,
+                MODULEID_ARRAY: phIds,
+                updatedAt: FieldValue.serverTimestamp()
+              };
+              if (!existed) docPayload.createdAt = FieldValue.serverTimestamp();
+              await db.collection("syllables").doc(sid).set(docPayload, { merge: true }).catch(() => {});
+            } catch (err) {
+              functions.logger.warn(`JIT syllable IPA TTS failed for "${sid}":`, err?.message || err);
+            }
+          })
+        );
+      }
+    }
+
+    const allPhIds = [...new Set(uniqueSylIds.flatMap((id) => sylMap.get(id)?.phonemeIds || []))];
+    const phMap = new Map();
+    if (allPhIds.length) {
+      const phSnaps = await db.getAll(...allPhIds.map((id) => db.collection("phonemes").doc(id)));
+      phSnaps.forEach((snap, idx) => {
+        const pid = allPhIds[idx];
+        const pd = snap.exists ? snap.data() || {} : {};
+        phMap.set(pid, {
+          id: pid,
+          symbol: pd.IPA_SYMBOL || pid,
+          title: pd.TITLE || pid,
+          category: pd.THEME || "",
+          description: pd.DESCRIPTION || "",
+          audioUrl: pd.audioUrl || null
+        });
+      });
+    }
+
+    return sylIds.map((sid) => {
+      const s = sylMap.get(sid) || { id: sid, ipa: sid, audioUrl: null, phonemeIds: [] };
+      const phIds = s.phonemeIds || [];
+      return {
+        id: sid,
+        ipa: sid,
+        audioUrl: s.audioUrl || null,
+        phonemeIds: phIds,
+        phonemes: phIds.map((pid) => phMap.get(pid) || { id: pid, symbol: pid, title: pid, category: "", description: "", audioUrl: null })
+      };
+    });
+  } catch (_) {
+    return [];
+  }
+}
+
+function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache", syllableTree = []) {
+  const def = d.definition || d.DEFINITION || d.DESCRIPTION || `Tap Audio to hear "${word}" and see its pronunciation below.`;
+  const sentence = d.exampleSentence || d.sentence || "";
   const allMeanings = Array.isArray(d.allMeanings) && d.allMeanings.length
     ? d.allMeanings
     : [{ pos: d.pos || d.WORD_TYPE || "word", definition: def, example: sentence.replace("_____", word), isPrimary: true }];
 
+  const cleanIpa = normalizeExternalRpIpa(d.ipa || d.IPA || d.phonetic || "");
+  const cleanSylDisplay = syllableTree.length
+    ? syllableTree.map((s) => s.ipa).join(" · ")
+    : (d.syllables || "");
+
   return {
     word,
-    ipa: sanitizeIpaNoSlashes(d.ipa || d.IPA || d.phonetic || word),
+    ipa: cleanIpa,
     pos: d.pos || d.WORD_TYPE || allMeanings[0]?.pos || "word",
-    syllables: d.syllables || word,
+    syllables: cleanSylDisplay,
+    syllableTree: Array.isArray(syllableTree) ? syllableTree : [],
     definition: def,
     sentence,
     tip: d.tip || "",
@@ -94,20 +351,134 @@ function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache") {
   };
 }
 
+const BUILTIN_FOUNDATION_WORDS = {
+  a: { ipa: "ə", pos: "article", syllables: "a", definition: "Used before a singular noun to mean 'one' (for example: a book, a student).", exampleSentence: "I am _____ student.", originLanguage: "Old English", etymologyNote: "Shortened form of Old English 'ān' (meaning 'one')." },
+  i: { ipa: "aɪ", pos: "pronoun", syllables: "I", definition: "The word you use to talk about yourself as the subject of a sentence.", exampleSentence: "_____ am happy to meet you.", originLanguage: "Old English", etymologyNote: "From Old English 'ic', always written with a capital letter 'I'." },
+  the: { ipa: "ðə", pos: "article", syllables: "the", definition: "Used before a noun to point to a specific person or thing.", exampleSentence: "_____ teacher is in the classroom.", originLanguage: "Old English" },
+  am: { ipa: "æm", pos: "verb", syllables: "am", definition: "Present tense of 'be' used with 'I'.", exampleSentence: "I _____ a student.", originLanguage: "Old English" },
+  is: { ipa: "ɪz", pos: "verb", syllables: "is", definition: "Present tense of 'be' used with 'he', 'she', 'it', or a singular noun.", exampleSentence: "He _____ my brother.", originLanguage: "Old English" },
+  are: { ipa: "ɑː", pos: "verb", syllables: "are", definition: "Present tense of 'be' used with 'you', 'we', 'they', or plural nouns.", exampleSentence: "They _____ my friends.", originLanguage: "Old English" },
+  was: { ipa: "wɒz", pos: "verb", syllables: "was", definition: "Past tense of 'be' used with 'I', 'he', 'she', or 'it'.", exampleSentence: "She _____ at home yesterday.", originLanguage: "Old English" },
+  were: { ipa: "wɜː", pos: "verb", syllables: "were", definition: "Past tense of 'be' used with 'you', 'we', or 'they'.", exampleSentence: "We _____ happy to help.", originLanguage: "Old English" },
+  be: { ipa: "biː", pos: "verb", syllables: "be", definition: "To exist, happen, or have a certain state or identity.", exampleSentence: "I want to _____ a teacher.", originLanguage: "Old English" },
+  my: { ipa: "maɪ", pos: "determiner", syllables: "my", definition: "Belonging to me.", exampleSentence: "This is _____ book.", originLanguage: "Old English" },
+  your: { ipa: "jɔː", pos: "determiner", syllables: "your", definition: "Belonging to you.", exampleSentence: "What is _____ name?", originLanguage: "Old English" },
+  his: { ipa: "hɪz", pos: "determiner", syllables: "his", definition: "Belonging to a man or boy.", exampleSentence: "That is _____ sister.", originLanguage: "Old English" },
+  her: { ipa: "hɜː", pos: "determiner", syllables: "her", definition: "Belonging to a woman or girl.", exampleSentence: "_____ bag is blue.", originLanguage: "Old English" },
+  its: { ipa: "ɪts", pos: "determiner", syllables: "its", definition: "Belonging to an animal or thing.", exampleSentence: "The dog wagged _____ tail.", originLanguage: "English" },
+  our: { ipa: "aʊə", pos: "determiner", syllables: "our", definition: "Belonging to us.", exampleSentence: "_____ class starts at nine.", originLanguage: "Old English" },
+  their: { ipa: "ðeə", pos: "determiner", syllables: "their", definition: "Belonging to them.", exampleSentence: "_____ house is near the park.", originLanguage: "Old Norse" },
+  this: { ipa: "ðɪs", pos: "determiner", syllables: "this", definition: "Used to point to one person or thing close to you.", exampleSentence: "_____ is my friend Anna.", originLanguage: "Old English" },
+  that: { ipa: "ðæt", pos: "determiner", syllables: "that", definition: "Used to point to one person or thing further away.", exampleSentence: "_____ building is our school.", originLanguage: "Old English" },
+  these: { ipa: "ðiːz", pos: "determiner", syllables: "these", definition: "Plural of 'this' — things or people close to you.", exampleSentence: "_____ books are very useful.", originLanguage: "Old English" },
+  those: { ipa: "ðəʊz", pos: "determiner", syllables: "those", definition: "Plural of 'that' — things or people further away.", exampleSentence: "_____ students are in Class B.", originLanguage: "Old English" },
+  brother: { ipa: "ˈbrʌð.ə", pos: "noun", syllables: "broth·er", definition: "A boy or man who has the same parents as you.", exampleSentence: "He is my _____.", originLanguage: "Old English", etymologyNote: "From Old English 'brōþor', related to Latin 'frāter'." },
+  sister: { ipa: "ˈsɪs.tə", pos: "noun", syllables: "sis·ter", definition: "A girl or woman who has the same parents as you.", exampleSentence: "My _____ lives in London.", originLanguage: "Old English" },
+  mother: { ipa: "ˈmʌð.ə", pos: "noun", syllables: "moth·er", definition: "A female parent.", exampleSentence: "My _____ is a kind teacher.", originLanguage: "Old English" },
+  father: { ipa: "ˈfɑː.ðə", pos: "noun", syllables: "fa·ther", definition: "A male parent.", exampleSentence: "My _____ works in an office.", originLanguage: "Old English" },
+  family: { ipa: "ˈfæm.əl.i", pos: "noun", syllables: "fam·i·ly", definition: "Parents, children, and close relatives.", exampleSentence: "I love spending time with my _____.", originLanguage: "Latin" },
+  from: { ipa: "frɒm", pos: "preposition", syllables: "from", definition: "Shows the place where someone or something starts or comes.", exampleSentence: "She is _____ Thailand.", originLanguage: "Old English" },
+  live: { ipa: "lɪv", pos: "verb", syllables: "live", definition: "To have your home in a particular place.", exampleSentence: "We _____ in a quiet town.", originLanguage: "Old English" },
+  like: { ipa: "laɪk", pos: "verb", syllables: "like", definition: "To enjoy or think something or someone is pleasant.", exampleSentence: "I _____ learning English.", originLanguage: "Old English" },
+  love: { ipa: "lʌv", pos: "verb", syllables: "love", definition: "To care deeply for someone or enjoy something very much.", exampleSentence: "They _____ reading stories.", originLanguage: "Old English" },
+  meet: { ipa: "miːt", pos: "verb", syllables: "meet", definition: "To see and speak with someone for the first time or by arrangement.", exampleSentence: "Nice to _____ you!", originLanguage: "Old English" },
+  nice: { ipa: "naɪs", pos: "adjective", syllables: "nice", definition: "Pleasant, kind, or enjoyable.", exampleSentence: "It is very _____ to see you.", originLanguage: "Old French" },
+  good: { ipa: "ɡʊd", pos: "adjective", syllables: "good", definition: "Of high quality, pleasant, or helpful.", exampleSentence: "_____ morning, everyone!", originLanguage: "Old English" },
+  yes: { ipa: "jes", pos: "adverb", syllables: "yes", definition: "Used to agree or say that something is true.", exampleSentence: "_____, I understand.", originLanguage: "Old English" },
+  no: { ipa: "nəʊ", pos: "adverb", syllables: "no", definition: "Used to say that something is not true or to refuse politely.", exampleSentence: "_____, thank you.", originLanguage: "Old English" },
+  not: { ipa: "nɒt", pos: "adverb", syllables: "not", definition: "Used to make a verb or statement negative.", exampleSentence: "It is _____ raining today.", originLanguage: "Old English" },
+  and: { ipa: "ænd", pos: "conjunction", syllables: "and", definition: "Used to join two words, ideas, or sentences together.", exampleSentence: "Anna _____ Tom are students.", originLanguage: "Old English" },
+  or: { ipa: "ɔː", pos: "conjunction", syllables: "or", definition: "Used to show a choice between two or more things.", exampleSentence: "Would you like tea _____ coffee?", originLanguage: "Old English" },
+  but: { ipa: "bʌt", pos: "conjunction", syllables: "but", definition: "Used to introduce a contrast or a different idea.", exampleSentence: "The lesson is short _____ helpful.", originLanguage: "Old English" },
+  in: { ipa: "ɪn", pos: "preposition", syllables: "in", definition: "Inside a place, area, or period of time.", exampleSentence: "The students are _____ the room.", originLanguage: "Old English" },
+  on: { ipa: "ɒn", pos: "preposition", syllables: "on", definition: "Resting on top of a surface, or used with days.", exampleSentence: "The notebook is _____ the desk.", originLanguage: "Old English" },
+  at: { ipa: "æt", pos: "preposition", syllables: "at", definition: "Shows an exact place or exact clock time.", exampleSentence: "Class starts _____ nine o'clock.", originLanguage: "Old English" },
+  to: { ipa: "tuː", pos: "preposition", syllables: "to", definition: "Shows movement toward a place or introduces an infinitive verb.", exampleSentence: "I walk _____ school every day.", originLanguage: "Old English" },
+  for: { ipa: "fɔː", pos: "preposition", syllables: "for", definition: "Intended to be given to or used by someone, or for a purpose.", exampleSentence: "This gift is _____ you.", originLanguage: "Old English" },
+  of: { ipa: "ɒv", pos: "preposition", syllables: "of", definition: "Shows belonging, connection, or what something is made of.", exampleSentence: "A cup _____ warm tea.", originLanguage: "Old English" },
+  with: { ipa: "wɪð", pos: "preposition", syllables: "with", definition: "Together alongside someone or using something.", exampleSentence: "I study _____ my friend.", originLanguage: "Old English" },
+  have: { ipa: "hæv", pos: "verb", syllables: "have", definition: "To own, hold, or experience something.", exampleSentence: "I _____ two sisters.", originLanguage: "Old English" },
+  has: { ipa: "hæz", pos: "verb", syllables: "has", definition: "Form of 'have' used with 'he', 'she', 'it', or a singular noun.", exampleSentence: "She _____ a new notebook.", originLanguage: "Old English" },
+  do: { ipa: "duː", pos: "verb", syllables: "do", definition: "To perform an action or task; also used to make questions.", exampleSentence: "_____ you speak English?", originLanguage: "Old English" },
+  does: { ipa: "dʌz", pos: "verb", syllables: "does", definition: "Form of 'do' used with 'he', 'she', or 'it'.", exampleSentence: "Where _____ he live?", originLanguage: "Old English" },
+  can: { ipa: "kæn", pos: "modal verb", syllables: "can", definition: "To be able to do something or have permission.", exampleSentence: "I _____ read this sentence.", originLanguage: "Old English" },
+  will: { ipa: "wɪl", pos: "modal verb", syllables: "will", definition: "Used to talk about the future.", exampleSentence: "We _____ practise again tomorrow.", originLanguage: "Old English" },
+  here: { ipa: "hɪə", pos: "adverb", syllables: "here", definition: "In or at this place.", exampleSentence: "Please sit _____.", originLanguage: "Old English" },
+  there: { ipa: "ðeə", pos: "adverb", syllables: "there", definition: "In or at that place.", exampleSentence: "The library is over _____.", originLanguage: "Old English" },
+  what: { ipa: "wɒt", pos: "pronoun", syllables: "what", definition: "Used to ask for information about something.", exampleSentence: "_____ is your favourite colour?", originLanguage: "Old English" },
+  who: { ipa: "huː", pos: "pronoun", syllables: "who", definition: "Used to ask about a person.", exampleSentence: "_____ is your teacher?", originLanguage: "Old English" },
+  where: { ipa: "weə", pos: "adverb", syllables: "where", definition: "Used to ask about a place.", exampleSentence: "_____ are you from?", originLanguage: "Old English" },
+  when: { ipa: "wen", pos: "adverb", syllables: "when", definition: "Used to ask about a time.", exampleSentence: "_____ does the class begin?", originLanguage: "Old English" },
+  why: { ipa: "waɪ", pos: "adverb", syllables: "why", definition: "Used to ask for a reason.", exampleSentence: "_____ are you smiling?", originLanguage: "Old English" },
+  how: { ipa: "haʊ", pos: "adverb", syllables: "how", definition: "Used to ask about the way something happens or someone's state.", exampleSentence: "_____ are you today?", originLanguage: "Old English" },
+  very: { ipa: "ˈver.i", pos: "adverb", syllables: "ver·y", definition: "To a high degree; extremely.", exampleSentence: "Thank you _____ much.", originLanguage: "Old French" },
+  much: { ipa: "mʌtʃ", pos: "determiner", syllables: "much", definition: "A large amount of something.", exampleSentence: "I like this lesson very _____.", originLanguage: "Old English" },
+  also: { ipa: "ˈɔːl.səʊ", pos: "adverb", syllables: "al·so", definition: "In addition; too.", exampleSentence: "She _____ plays the piano.", originLanguage: "Old English" },
+  too: { ipa: "tuː", pos: "adverb", syllables: "too", definition: "As well, or more than is needed.", exampleSentence: "Nice to meet you _____!", originLanguage: "Old English" },
+  thank: { ipa: "θæŋk", pos: "verb", syllables: "thank", definition: "To express gratitude to someone.", exampleSentence: "_____ you for your help.", originLanguage: "Old English" },
+  please: { ipa: "pliːz", pos: "adverb", syllables: "please", definition: "A polite word used when asking for something.", exampleSentence: "Can you repeat that, _____?", originLanguage: "Old French" },
+  sorry: { ipa: "ˈsɒr.i", pos: "adjective", syllables: "sor·ry", definition: "Feeling regret or used politely to apologise.", exampleSentence: "I am _____ I am late.", originLanguage: "Old English" },
+  welcome: { ipa: "ˈwel.kəm", pos: "exclamation", syllables: "wel·come", definition: "A friendly greeting when someone arrives.", exampleSentence: "_____ to our English lesson!", originLanguage: "Old English" },
+  morning: { ipa: "ˈmɔː.nɪŋ", pos: "noun", syllables: "morn·ing", definition: "The early part of the day from sunrise until noon.", exampleSentence: "Good _____, class!", originLanguage: "Old English" },
+  book: { ipa: "bʊk", pos: "noun", syllables: "book", definition: "Printed or written pages bound together for reading.", exampleSentence: "Open your _____ to page one.", originLanguage: "Old English" },
+  class: { ipa: "klɑːs", pos: "noun", syllables: "class", definition: "A group of students who learn together.", exampleSentence: "Our _____ is friendly and helpful.", originLanguage: "Latin" },
+  word: { ipa: "wɜːd", pos: "noun", syllables: "word", definition: "A single unit of language with a meaning.", exampleSentence: "Tap any _____ to hear how it sounds.", originLanguage: "Old English" },
+  sentence: { ipa: "ˈsen.təns", pos: "noun", syllables: "sen·tence", definition: "A group of words that expresses a complete thought.", exampleSentence: "Write a short _____ using this word.", originLanguage: "Latin" },
+  english: { ipa: "ˈɪŋ.ɡlɪʃ", pos: "noun", syllables: "Eng·lish", definition: "The international language spoken in the UK and around the world.", exampleSentence: "We practise _____ every day.", originLanguage: "Old English" },
+  work: { ipa: "wɜːk", pos: "verb", syllables: "work", definition: "To do a job or put effort into a task.", exampleSentence: "They _____ together on the project.", originLanguage: "Old English" },
+  home: { ipa: "həʊm", pos: "noun", syllables: "home", definition: "The place where you live.", exampleSentence: "I go _____ after school.", originLanguage: "Old English" },
+  day: { ipa: "deɪ", pos: "noun", syllables: "day", definition: "A period of twenty-four hours.", exampleSentence: "Have a wonderful _____!", originLanguage: "Old English" },
+  today: { ipa: "təˈdeɪ", pos: "adverb", syllables: "to·day", definition: "On this present day.", exampleSentence: "_____ we are learning pronouns.", originLanguage: "Old English" },
+  man: { ipa: "mæn", pos: "noun", syllables: "man", definition: "An adult male person.", exampleSentence: "The _____ is reading a newspaper.", originLanguage: "Old English" },
+  woman: { ipa: "ˈwʊm.ən", pos: "noun", syllables: "wom·an", definition: "An adult female person.", exampleSentence: "The _____ is our new teacher.", originLanguage: "Old English" },
+  boy: { ipa: "bɔɪ", pos: "noun", syllables: "boy", definition: "A male child.", exampleSentence: "The _____ is playing football.", originLanguage: "Middle English" },
+  girl: { ipa: "ɡɜːl", pos: "noun", syllables: "girl", definition: "A female child.", exampleSentence: "The _____ likes painting.", originLanguage: "Middle English" },
+  people: { ipa: "ˈpiː.pəl", pos: "noun", syllables: "peo·ple", definition: "Men, women, and children as a group.", exampleSentence: "Many _____ enjoy travelling.", originLanguage: "Latin" },
+  person: { ipa: "ˈpɜː.sən", pos: "noun", syllables: "per·son", definition: "An individual human being.", exampleSentence: "She is a very kind _____.", originLanguage: "Latin" },
+  time: { ipa: "taɪm", pos: "noun", syllables: "time", definition: "Minutes, hours, days, and years passing.", exampleSentence: "What _____ is it now?", originLanguage: "Old English" }
+};
+
+function candidateStemLookups(word) {
+  const cands = [word];
+  if (word.length > 3 && word.endsWith("ies")) cands.push(`${word.slice(0, -3)}y`);
+  if (word.length > 3 && word.endsWith("es")) cands.push(word.slice(0, -2));
+  if (word.length > 2 && word.endsWith("s") && !word.endsWith("ss")) cands.push(word.slice(0, -1));
+  if (word.length > 4 && word.endsWith("ing")) {
+    cands.push(word.slice(0, -3));
+    cands.push(`${word.slice(0, -3)}e`);
+  }
+  if (word.length > 3 && word.endsWith("ed")) {
+    cands.push(word.slice(0, -2));
+    cands.push(word.slice(0, -1));
+  }
+  return [...new Set(cands)];
+}
+
 export const lookupWordClearing = regionalFunctions.https.onCall(async (data, context) => {
-  const word = normalizeWordClearingToken(data?.word);
+  const rawToken = String(data?.word || "").trim();
+  const word = normalizeWordClearingToken(rawToken);
   const depth = clampClearingDepth(data?.depth);
   const lessonId = String(data?.lessonId || "").trim();
   const cefrLevel = String(data?.cefrLevel || "B1").toUpperCase();
   const contextSentence = String(data?.contextSentence || "").trim().slice(0, 260);
+  const looksProperName = Boolean(data?.isProperName);
 
   if (!word || word.length < 1) {
     throw new functions.https.HttpsError("invalid-argument", "A valid English word is required.");
   }
 
-  // 1. Always check global `vocabulary` collection first ($0.00 AI cost!)
-  const vocabRef = db.collection("vocabulary").doc(word);
-  const vocabSnap = await vocabRef.get();
+  // 1. Always check global `vocabulary` collection first ($0.00 AI cost!), including plural/inflection stems
+  let vocabRef = db.collection("vocabulary").doc(word);
+  let vocabSnap = await vocabRef.get();
+  if (!vocabSnap.exists) {
+    for (const stem of candidateStemLookups(word).slice(1)) {
+      const stemSnap = await db.collection("vocabulary").doc(stem).get();
+      if (stemSnap.exists) {
+        vocabSnap = stemSnap;
+        break;
+      }
+    }
+  }
   if (vocabSnap.exists) {
     const existing = vocabSnap.data() || {};
     const hasRich = Boolean(
@@ -118,12 +489,65 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
       existing.components
     );
     if (hasRich) {
+      const sylTree = await resolveCachedSyllableTree(existing, word);
       return {
-        ...formatStoredWordClearing(word, existing, "global_vocabulary_cache"),
+        ...formatStoredWordClearing(word, existing, "global_vocabulary_cache", sylTree),
         depth,
         aiUsed: false
       };
     }
+  }
+
+  // 1b. Built-in $0.00 foundation words (exact or stem match, e.g. 'brother', 'is', 'my', 'a', 'I', 'likes') + proper names
+  if (!vocabSnap.exists) {
+    let builtinKey = BUILTIN_FOUNDATION_WORDS[word] ? word : null;
+    if (!builtinKey) {
+      for (const stem of candidateStemLookups(word).slice(1)) {
+        if (BUILTIN_FOUNDATION_WORDS[stem]) {
+          builtinKey = stem;
+          break;
+        }
+      }
+    }
+    if (builtinKey) {
+      const bw = BUILTIN_FOUNDATION_WORDS[builtinKey];
+      const sylTree = await resolveCachedSyllableTree(bw, word);
+      return {
+        ...formatStoredWordClearing(word === "i" ? "I" : word, bw, "builtin_foundation", sylTree),
+        depth,
+        aiUsed: false
+      };
+    }
+  }
+  if (!vocabSnap.exists && looksProperName) {
+    const titled = rawToken.replace(/[^a-zA-Z-]/g, "") || word;
+    return {
+      ...formatStoredWordClearing(
+        titled,
+        {
+          ipa: "",
+          pos: "proper noun",
+          definition: `"${titled}" is a proper name (a specific person, place, or brand) rather than a general dictionary word.`,
+          exampleSentence: `Hello, my name is ${titled}.`,
+          originLanguage: "Proper Name",
+          etymologyNote: "Proper nouns always begin with a capital letter in English."
+        },
+        "proper_noun_fastpath",
+        []
+      ),
+      depth,
+      aiUsed: false
+    };
+  }
+
+  // 1c. Check the 16,646 seeded `vocabulary/{word}-{pos}` entries by TITLE + hydrate real British RP IPA
+  //     from $0.00 Free Dictionary API when missing, caching back into `vocabulary/{word}` for 20ms global reuse!
+  let seededDocs = [];
+  if (!vocabSnap.exists) {
+    try {
+      const qSnap = await db.collection("vocabulary").where("TITLE", "==", word).limit(4).get();
+      if (!qSnap.empty) seededDocs = qSnap.docs.map((doc) => doc.data() || {});
+    } catch (_) {}
   }
 
   // 2. Check whether Opt-In Paid AI Word-Clearing is active for this lesson & signed-in user
@@ -148,8 +572,85 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
 
   if (!canUsePaidAi) {
     const existing = vocabSnap.exists ? vocabSnap.data() || {} : {};
+    const seededPrimary = seededDocs[0] || {};
+    const seededMeanings = seededDocs
+      .filter((s) => s.DESCRIPTION || s.DEFINITION)
+      .map((s, idx) => ({
+        pos: s.WORD_TYPE || "word",
+        definition: s.DESCRIPTION || s.DEFINITION,
+        example: "",
+        isPrimary: idx === 0
+      }));
+
+    let merged = {
+      ...seededPrimary,
+      ...existing,
+      definition: existing.definition || existing.DEFINITION || seededPrimary.DESCRIPTION || "",
+      pos: existing.pos || existing.WORD_TYPE || seededPrimary.WORD_TYPE || "word",
+      ipa: existing.ipa || existing.IPA || seededPrimary.IPA || "",
+      allMeanings: Array.isArray(existing.allMeanings) && existing.allMeanings.length
+        ? existing.allMeanings
+        : seededMeanings
+    };
+
+    // Hydrate real British RP IPA & full dictionary meanings at $0.00 if missing, then cache in Firestore forever!
+    let dictHit = null;
+    if (!merged.ipa || !merged.definition) {
+      dictHit = await fetchFreeDictionaryEntry(word);
+      if (!dictHit) {
+        for (const stem of candidateStemLookups(word).slice(1)) {
+          dictHit = await fetchFreeDictionaryEntry(stem);
+          if (dictHit) break;
+        }
+      }
+      if (dictHit) {
+        merged = {
+          ...merged,
+          ipa: merged.ipa || dictHit.ipa || "",
+          pos: merged.pos && merged.pos !== "word" ? merged.pos : (dictHit.pos || "word"),
+          definition: merged.definition || dictHit.definition || "",
+          exampleSentence: merged.exampleSentence || dictHit.exampleSentence || "",
+          audioUrl: merged.audioUrl || merged.AUDIOURL || dictHit.audioUrl || null,
+          etymologyNote: merged.etymologyNote || dictHit.etymologyNote || "",
+          allMeanings: (merged.allMeanings && merged.allMeanings.length) ? merged.allMeanings : (dictHit.allMeanings || [])
+        };
+      }
+    }
+
+    const sylTree = await resolveCachedSyllableTree(merged, word);
+
+    // Persist newly hydrated dictionary IPA/meanings to `vocabulary/{word}` once for $0.00 instant future lookups
+    if (dictHit && !vocabSnap.exists && (merged.ipa || merged.definition)) {
+      const sylIds = sylTree.map((s) => s.id).filter(Boolean);
+      await vocabRef.set(
+        {
+          word,
+          ipa: merged.ipa || "",
+          IPA: merged.ipa || "",
+          pos: merged.pos || "word",
+          definition: merged.definition || "",
+          exampleSentence: merged.exampleSentence || "",
+          allMeanings: merged.allMeanings || [],
+          etymologyNote: merged.etymologyNote || "",
+          audioUrl: merged.audioUrl || "",
+          ...(sylIds.length ? { MODULEID_ARRAY: sylIds } : {}),
+          dictionaryCachedAt: FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp()
+        },
+        { merge: true }
+      ).catch(() => {});
+    }
+
+    const src = vocabSnap.exists
+      ? "global_vocabulary_partial"
+      : seededDocs.length
+        ? "firestore_16k_dictionary"
+        : dictHit
+          ? "free_dictionary_cached"
+          : "free_cdn_fallback";
+
     return {
-      ...formatStoredWordClearing(word, existing, vocabSnap.exists ? "global_vocabulary_partial" : "free_cdn_fallback"),
+      ...formatStoredWordClearing(word, merged, src, sylTree),
       depth,
       aiUsed: false
     };
@@ -224,6 +725,12 @@ Return STRICT JSON:
       allMeanings,
       updatedAt: FieldValue.serverTimestamp()
     };
+    const mergedAi = { ...existing, ...patch };
+    const sylTree = await resolveCachedSyllableTree(mergedAi, word);
+    const sylIds = sylTree.map((s) => s.id).filter(Boolean);
+    if (sylIds.length) {
+      patch.MODULEID_ARRAY = sylIds;
+    }
     if (!vocabSnap.exists) {
       patch.createdAt = FieldValue.serverTimestamp();
       patch.translations = {};
@@ -239,7 +746,7 @@ Return STRICT JSON:
     );
 
     return {
-      ...formatStoredWordClearing(word, { ...existing, ...patch }, "ai_enriched_cached"),
+      ...formatStoredWordClearing(word, { ...existing, ...patch }, "ai_enriched_cached", sylTree),
       depth,
       aiUsed: true
     };
@@ -247,8 +754,9 @@ Return STRICT JSON:
     await refundLessonAiSpend(lessonId, hold.teacherUid, hold.holdId, err.message);
     functions.logger.warn(`lookupWordClearing fallback for "${word}":`, err.message);
     const existing = vocabSnap.exists ? vocabSnap.data() || {} : {};
+    const fallbackSylTree = await resolveCachedSyllableTree(existing, word);
     return {
-      ...formatStoredWordClearing(word, existing, "fallback_after_error"),
+      ...formatStoredWordClearing(word, existing, "fallback_after_error", fallbackSylTree),
       depth,
       aiUsed: false
     };

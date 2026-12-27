@@ -19,8 +19,8 @@ import { getStorage } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-s
 // --- NEW: Centralized Region Configuration ---
 export const REGION = 'asia-east2'; // Change this once to update your entire frontend!
 
-// --- 2. Your Firebase project configuration ---
-const firebaseConfig = {
+// --- 2. Your Firebase project configuration (Auto-switches cleanly on Staging hostname) ---
+const PROD_FIREBASE_CONFIG = {
     apiKey: "AIzaSyAPEIXnhZ7_CFU6mId54c3IBCFgzqye-3g",
     authDomain: "enduring-victor-460703-a2.firebaseapp.com",
     projectId: "enduring-victor-460703-a2",
@@ -29,6 +29,40 @@ const firebaseConfig = {
     appId: "1:190391960875:web:0585d07fcb53f52755316e",
     measurementId: "490452908"
 };
+
+const STAGING_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyA0tbc3xw0lNrZUX2T6s1gZxOca5_ZDYHE",
+    authDomain: "ai-learning-staging-edu.firebaseapp.com",
+    projectId: "ai-learning-staging-edu",
+    storageBucket: "ai-learning-staging-edu.firebasestorage.app",
+    messagingSenderId: "410485670511",
+    appId: "1:410485670511:web:3ab81bd46e2bd45562c39a"
+};
+
+export const IS_STAGING = typeof window !== 'undefined' && (
+    window.location.hostname === 'ai-learning-staging-edu.web.app' ||
+    window.location.hostname === 'ai-learning-staging-edu.firebaseapp.com' ||
+    window.location.hostname.startsWith('ai-learning-staging-edu--')
+);
+
+const firebaseConfig = IS_STAGING ? STAGING_FIREBASE_CONFIG : PROD_FIREBASE_CONFIG;
+
+if (IS_STAGING && typeof document !== 'undefined') {
+    const mountStagingPill = () => {
+        if (document.getElementById('aiLearningStagingBadge')) return;
+        const badge = document.createElement('div');
+        badge.id = 'aiLearningStagingBadge';
+        badge.textContent = 'STAGING · ISOLATED DB';
+        badge.title = 'Isolated Staging Environment (ai-learning-staging-edu) — safe for testing, separate from Live production data';
+        badge.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;padding:4px 12px;border-radius:999px;font-family:system-ui,sans-serif;font-size:11px;font-weight:800;letter-spacing:0.08em;background:rgba(251,146,60,0.95);color:#0f172a;box-shadow:0 2px 12px rgba(251,146,60,0.45);border:1px solid rgba(255,237,213,0.7);';
+        document.body?.appendChild(badge);
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mountStagingPill, { once: true });
+    } else {
+        mountStagingPill();
+    }
+}
 
 // --- 3. Initialize Firebase App and get service instances ---
 export const app = initializeApp(firebaseConfig);

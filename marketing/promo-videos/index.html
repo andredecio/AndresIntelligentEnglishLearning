@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Promotional Video Screening Room</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #040914;
+      color: #f8fafc;
+      line-height: 1.55;
+      padding: 36px 24px 72px;
+      background-image:
+        radial-gradient(75% 50% at 50% 0%, rgba(56, 189, 248, 0.22), rgba(4, 9, 20, 0.94) 70%),
+        url("/assets/marble-clean.webp");
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+      padding: 34px 28px;
+      border-radius: 28px;
+      background: rgba(7, 15, 34, 0.86);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .brand-row { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .brand-row img { width: 64px; height: 64px; border-radius: 50%; filter: drop-shadow(0 0 18px rgba(45, 212, 191, 0.65)); }
+    .brand-row span { font-size: 28px; font-weight: 800; letter-spacing: 0.03em; }
+    .spectrum { height: 5px; width: 320px; max-width: 85%; margin: 12px auto 18px; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #2dd4bf, #fb923c, #facc15); }
+    header h1 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
+    header p { color: #cbd5e1; max-width: 780px; margin: 10px auto 0; font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 26px; margin-bottom: 38px; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: rgba(7, 15, 34, 0.90);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      border-radius: 26px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.55);
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .t-blue { background: rgba(56, 189, 248, 0.16); border: 1px solid #38bdf8; color: #7dd3fc; }
+    .t-teal { background: rgba(45, 212, 191, 0.16); border: 1px solid #2dd4bf; color: #5eead4; }
+    .t-orange { background: rgba(251, 146, 60, 0.16); border: 1px solid #fb923c; color: #fdba74; }
+    .t-gold { background: rgba(250, 204, 21, 0.16); border: 1px solid #facc15; color: #fde047; }
+    .card h2 { font-size: 22px; font-weight: 800; color: #fff; margin-top: 4px; }
+    .video-stage {
+      width: 100%;
+      background: #020612;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px;
+    }
+    .video-stage video.wide { width: 100%; max-height: 360px; border-radius: 12px; background: #000; }
+    .video-stage video.vert { height: 470px; max-width: 100%; border-radius: 12px; background: #000; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); color: #e2e8f0; }
+    .desc { font-size: 14px; color: #cbd5e1; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      text-decoration: none; color: #fff;
+      background: linear-gradient(90deg, #0284c7, #0d9488);
+      border: 1px solid rgba(186, 230, 253, 0.55);
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .matrix {
+      background: rgba(7, 15, 34, 0.90);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      border-radius: 26px;
+      padding: 28px;
+      overflow-x: auto;
+    }
+    .matrix h2 { font-size: 24px; font-weight: 800; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.10); vertical-align: top; }
+    th { color: #7dd3fc; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; }
+    abbr { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand-row">
+        <img src="/assets/brand/eye-open.webp" alt="AI Learning Eye Logo" />
+        <span>AI Learning</span>
+      </div>
+      <div class="spectrum"></div>
+      <h1>Promotional Video Screening Room</h1>
+      <p>Seven broadcast-ready promotional films (&lt; 60 seconds each), scored with bespoke Concert-Hall Orchestral audio, British <abbr title="Received Pronunciation — standard British English accent">RP</abbr> &amp; native-language dialogue, and our Midnight Sapphire brand identity — showcasing all flagship features mapped to their highest-converting channels.</p>
+      <div style="margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <a class="btn" href="/vault" style="background: linear-gradient(90deg, #b45309, #eab308); color: #04101f;">🗂️ Founder Vault</a>
+        <a class="btn" href="/vault/promo/playbook.html">📋 Concepts &amp; Cultural Humour Playbook →</a>
+        <a class="btn" href="/vault/promo/financial_model.html" style="background: linear-gradient(90deg, #0d9488, #d97706);">📊 Founder Runway &amp; P&amp;L Model →</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="tag t-teal">Video 1 · 9:16 Vertical · TikTok / Reels / Shorts</span>
+            <h2>Clear Every Word</h2>
+          </div>
+          <span class="pill">44.5s · 720×1280</span>
+        </div>
+        <div class="video-stage">
+          <video class="vert" controls playsinline preload="metadata" poster="/promo/posters/v1_poster.png" src="/promo/01_Clear_Every_Word_9x16.mp4"></video>
+        </div>
+        <p class="desc"><strong>Story:</strong> A befuddled student freezes on a difficult word, double-clicks it right on screen to open the Black &amp; Gold Word-Clearing Panel (British <abbr title="Received Pronunciation">RP</abbr> syllables, phonemes, and 3-sentence mastery), and transforms into a clear, bright, grinning learner enjoying interactive games.</p>
+        <div class="meta-pills">
+          <span class="pill">Feature #1: Double-Click + 3 Sentences</span>
+          <span class="pill">Feature #3: Usability &amp; Fun Games</span>
+          <span class="pill">Audience: Students, Parents &amp; Self-Learners</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/promo/01_Clear_Every_Word_9x16.mp4" download>⬇ Download MP4 (9:16)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="tag t-blue">Video 2 · 16:9 Widescreen · YouTube / LinkedIn / Facebook</span>
+            <h2>One Class, Every Level</h2>
+          </div>
+          <span class="pill">45.1s · 1280×720</span>
+        </div>
+        <div class="video-stage">
+          <video class="wide" controls playsinline preload="metadata" poster="/promo/posters/v2_poster.png" src="/promo/02_One_Class_Every_Level_16x9.mp4"></video>
+        </div>
+        <p class="desc"><strong>Story:</strong> A mixed-ability intake of 30 students takes the 2-minute Adaptive <abbr title="Common European Framework of Reference for Languages (A0–C2)">CEFR</abbr> Level Check, streams automatically into bands, and receives privately differentiated Google Classroom lessons from a smiling teacher — showing the full Course → Email Invite → Student Completion → Automatic Gradebook Score loop.</p>
+        <div class="meta-pills">
+          <span class="pill">Feature #2: Adaptive CEFR Auto-Grouping</span>
+          <span class="pill">Feature #7: End-to-End Google Classroom Sync</span>
+          <span class="pill">Audience: English Teachers &amp; Schools</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/promo/02_One_Class_Every_Level_16x9.mp4" download>⬇ Download MP4 (16:9)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="tag t-orange">Video 3 · 9:16 Vertical · Instagram Reels / Facebook Reels / TikTok</span>
+            <h2>Snap, Paste, Teach Forever</h2>
+          </div>
+          <span class="pill">43.3s · 720×1280</span>
+        </div>
+        <div class="video-stage">
+          <video class="vert" controls playsinline preload="metadata" poster="/promo/posters/v3_poster.png" src="/promo/03_Snap_Paste_Teach_Forever_9x16.mp4"></video>
+        </div>
+        <p class="desc"><strong>Story:</strong> A weary teacher photographs a tired old paper worksheet on her phone and watches it transform into a vibrant interactive lesson in under 60 seconds, followed by <strong>Latest on the Internet</strong> turning today's viral news into class — closing on the permanent, reusable-forever lesson vault (~$0.35 pay-as-you-go).</p>
+        <div class="meta-pills">
+          <span class="pill">Feature #4: Old Worksheet Photo → Live Lesson</span>
+          <span class="pill">Feature #6: Latest on the Internet Viral News</span>
+          <span class="pill">Feature #8: Permanent Reusable Ad Infinitum</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/promo/03_Snap_Paste_Teach_Forever_9x16.mp4" download>⬇ Download MP4 (9:16)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="tag t-gold">Video 4 · 16:9 Widescreen · YouTube Trailer / Website Hero / Investors</span>
+            <h2>English Comes Alive</h2>
+          </div>
+          <span class="pill">42.7s · 1280×720</span>
+        </div>
+        <div class="video-stage">
+          <video class="wide" controls playsinline preload="metadata" poster="/promo/posters/v4_poster.png" src="/promo/04_English_Comes_Alive_16x9.mp4"></video>
+        </div>
+        <p class="desc"><strong>Story:</strong> A happy student turns a favourite YouTube video into a complete Midnight Sapphire Broadcast Studio lesson — showcasing the 4-stage AI Learning Sequence, warm British hosts, playful Dunk Bucket Cipher games, concert-hall audio, and permanent lifetime lesson ownership.</p>
+        <div class="meta-pills">
+          <span class="pill">Feature #5: YouTube Video → Interactive Lesson</span>
+          <span class="pill">Feature #3: Living 4-Stage Studio Joy</span>
+          <span class="pill">Feature #8: Permanent Library Forever</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/promo/04_English_Comes_Alive_16x9.mp4" download>⬇ Download MP4 (16:9)</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="tag t-teal">Video 5 · 9:16 Vertical · Dynamic Mini-Drama · TikTok / Reels / Shorts</span>
+            <h2>The Slump to "Wow!"</h2>
+          </div>
+          <span class="pill">~45s · 720×1280 · Live Dialogue</span>
+        </div>
+        <div class="video-stage">
+          <video class="vert" controls playsinline preload="metadata" poster="/promo/posters/v5_poster.png" src="/promo/05_The_Slump_To_Wow_9x16.mp4"></video>
+        </div>
+        <p class="desc"><strong>Story:</strong> Starting on the wrong foot after seeing his girlfriend chatting with a polished white British classmate, a young international student slumps over the stubborn word <em>extraordinary</em> — until one double-click opens our Black &amp; Gold Word Panel, 3 sentences spoken aloud restore his spark, and his girlfriend returns affectionately: <em>"How's it going?"</em> → <em>"Honestly, today has been extraordinary."</em> → <strong>"Wow!"</strong></p>
+        <div class="meta-pills">
+          <span class="pill">Feature #1: Double-Click + 3 Sentences Aloud</span>
+          <span class="pill">Character-Locked Drama + Live Synced Dialogue</span>
+          <span class="pill">Bespoke Tense-to-Radiant Lyria 4 Score</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/promo/05_The_Slump_To_Wow_9x16.mp4" download>⬇ Download MP4 (9:16)</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="tag t-gold">Video 6 · 16:9 Widescreen · Flagship Prestige Brand Film</span>
+            <h2>Built on All the Masters of the Past</h2>
+          </div>
+          <span class="pill">20.5s · 1280×720 · ~$1.17</span>
+        </div>
+        <div class="video-stage">
+          <video class="wide" controls playsinline preload="metadata" poster="/promo/posters/v6_poster.png" src="/promo/06_Masters_Of_The_Past_16x9.mp4"></video>
+        </div>
+        <p class="desc"><strong>Story:</strong> Five unmistakable giants of English literature gather around a sunlit antique Oxford library table, stack their hands over a crystal orb holding the real luminous <strong>AI Learning Eye</strong> as turquoise-and-gold energy surges in, then lift their hands in perfect unison into <em>"AI Learning — Built on all the masters of the past."</em></p>
+        <div class="meta-pills">
+          <span class="pill">Prestige Brand Sting / Hero Intro</span>
+          <span class="pill">Real AI Learning Eye Inside Crystal Orb</span>
+          <span class="pill">Bespoke Lyria 4 Orchestral Fanfare</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/promo/06_Masters_Of_The_Past_16x9.mp4" download>⬇ Download MP4 (16:9)</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="tag t-orange">Video 7 · 9:16 Vertical · Chinese Comedy &amp; Multilingual Avatar</span>
+            <h2>"Dāi Méng (呆萌)" — Your Avatar Speaks Your Language</h2>
+          </div>
+          <span class="pill">26.2s · 720×1280 · ~$1.50</span>
+        </div>
+        <div class="video-stage">
+          <video class="vert" controls playsinline preload="metadata" poster="/promo/posters/v7_poster.png" src="/promo/07_Dai_Meng_Chinese_Comedy_9x16.mp4"></video>
+        </div>
+        <p class="desc"><strong>Story:</strong> A lovable, slightly podgy young Chinese man in an unconventional retro knit vest &amp; round glasses fumbles hilariously trying to read <em>entrepreneur</em> while three cheerful friends giggle over his shoulder—until AI Learning's Mandarin tutor playfully teases him (<em>"哈哈，别犯呆萌啦！其实超简单，跟我读！"</em>), sparking warm laughter, a luminous 4-colour celebration, and a cheering high-five.</p>
+        <div class="meta-pills">
+          <span class="pill">12-Language Living Tutor Avatar</span>
+          <span class="pill">Youthful Chinese Comedy (Douyin / Xiaohongshu / TikTok)</span>
+          <span class="pill">Real AI Learning Eye Branding</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/promo/07_Dai_Meng_Chinese_Comedy_9x16.mp4" download>⬇ Download MP4 (9:16)</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <span class="tag t-gold">Video 8 · 16:9 Widescreen · v1.0 Journey Explainer (Tariq &amp; Nadia)</span>
+            <h2>From First QR Scan to 50% Master Content Creator</h2>
+          </div>
+          <span class="pill">113.4s · 1280×720 · ~$0.05</span>
+        </div>
+        <div class="video-stage">
+          <video class="wide" controls playsinline preload="metadata" src="/promo/07_From_QR_To_Master_Creator_16x9.mp4"></video>
+        </div>
+        <p class="desc"><strong>Story (v1.0 Stages 1–5):</strong> Dual independent entrepreneurs <strong>Tariq &amp; Nadia</strong> walk viewers clearly step-by-step from scanning a Free 2-Minute <abbr title="Common European Framework of Reference for Languages">CEFR</abbr> QR code → trying the <strong>$1 Library Clone Pass</strong> (4 lessons + free Magazine PDF, Eco Print PDF, PowerPoint &amp; Google Slides) → unlocking <strong>$3+ Full Studio</strong> → syncing live classes with <strong>Google Classroom</strong> → sharing lesson QR codes to unlock <strong>50% Master Content Creator</strong> status at 5 paid referrals.</p>
+        <div class="meta-pills">
+          <span class="pill">Tariq &amp; Nadia Dual Protagonists</span>
+          <span class="pill">British RP Studio Narration</span>
+          <span class="pill">100% Meta / Google / Stripe Ad-Compliant</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/promo/07_From_QR_To_Master_Creator_16x9.mp4" download>⬇ Download MP4 (16:9)</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="matrix">
+      <h2>Channel Placement &amp; Marketing Integration Matrix</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Video</th>
+            <th>Format</th>
+            <th>Best Media &amp; Placements</th>
+            <th>Target Audience</th>
+            <th>Conversion Funnel Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Clear Every Word</strong></td>
+            <td>9:16 Vertical</td>
+            <td>TikTok, Instagram Reels, YouTube Shorts, Facebook Reels</td>
+            <td>Students, Parents, Self-Learners (Thailand, MENA, LatAm, Asia)</td>
+            <td>Top-of-funnel viral hook → Free 2-Minute Adaptive Level Check → Starter Lesson</td>
+          </tr>
+          <tr>
+            <td><strong>2. One Class, Every Level</strong></td>
+            <td>16:9 Widescreen</td>
+            <td>YouTube In-Stream Ads, LinkedIn, Facebook Teacher Groups, Teacher Landing Hero</td>
+            <td>Google Classroom English Teachers, Heads of Department, Language Schools</td>
+            <td>Primary <abbr title="Business-to-Business">B2B</abbr> wedge → Free Teacher Sign-In → First $10 Top-Up (+$3 Referral)</td>
+          </tr>
+          <tr>
+            <td><strong>3. Snap, Paste, Teach Forever</strong></td>
+            <td>9:16 Vertical</td>
+            <td>Instagram Reels, Facebook Mobile Feed/Reels, TikTok EduTok</td>
+            <td>Time-poor EFL/ESL Teachers &amp; Private Tutors tired of $30/mo subscriptions</td>
+            <td>Pain-relief &amp; <abbr title="Return on Investment">ROI</abbr> closer → Highlights permanent reusable asset (~$0.35/lesson)</td>
+          </tr>
+          <tr>
+            <td><strong>4. English Comes Alive</strong></td>
+            <td>16:9 Widescreen</td>
+            <td>YouTube Channel Trailer, Website Hero Banner (muted loop or click-sound), Investor Deck Companion, Facebook Desktop Video</td>
+            <td>Global Learners, School Directors &amp; Angel Investors</td>
+            <td>Flagship prestige showcase proving sensory craft, joy, and brand authority</td>
+          </tr>
+          <tr>
+            <td><strong>5. The Slump to "Wow!"</strong></td>
+            <td>9:16 Vertical</td>
+            <td>TikTok, Instagram Reels, YouTube Shorts, Facebook Reels</td>
+            <td>International Students, Young Adults &amp; Global Self-Learners</td>
+            <td>High-emotion mini-drama hook → Free 2-Minute Level Check &amp; Double-Click Word Clearing</td>
+          </tr>
+          <tr>
+            <td><strong>6. Built on All the Masters of the Past</strong></td>
+            <td>16:9 Widescreen</td>
+            <td>YouTube Channel Intro, Website Prestige Hero, LinkedIn &amp; Investor Meetings</td>
+            <td>School Directors, Teachers, Angel Investors &amp; Prestige Brand Audience</td>
+            <td>Flagship brand authority sting — links timeless literary mastery directly to AI Learning</td>
+          </tr>
+          <tr>
+            <td><strong>7. "Dāi Méng (呆萌)" — Chinese Avatar Comedy</strong></td>
+            <td>9:16 Vertical</td>
+            <td>Douyin, Xiaohongshu (Little Red Book), WeChat Channels, TikTok, YouTube Shorts</td>
+            <td>Chinese University Students, Young Adults &amp; Global Mandarin-Speaking Learners</td>
+            <td>High-shareability cultural comedy hook → Free 2-Minute <abbr title="Common European Framework of Reference for Languages">CEFR</abbr> Level Check in Mandarin UI</td>
+          </tr>
+          <tr>
+            <td><strong>8. From First QR Scan to 50% Master Creator (Tariq &amp; Nadia)</strong></td>
+            <td>16:9 Widescreen</td>
+            <td>YouTube Explainer, WhatsApp/Telegram Educator Groups, LinkedIn, Free Library / Referral Page</td>
+            <td>Aspiring Independent Educators (Women &amp; Men in MENA, SE Asia, LatAm, Global)</td>
+            <td>Full v1.0 transparent journey explainer — QR scan → $1 Clone Pass → $3+ Full Studio → Google Classroom → 50% Master Content Creator</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+  <script>
+    document.querySelectorAll('video').forEach(v => { v.volume = 0.5; });
+  </script>
+</body>
+</html>

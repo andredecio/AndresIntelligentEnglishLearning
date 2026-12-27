@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Staged Journey Video Storyboard, Storage Scaling & Multi-Tier Test Plan</title>
+  <style>
+    :root {
+      --bg: #070d1d;
+      --card: #0e1832;
+      --card2: #121f40;
+      --border: rgba(148, 163, 184, 0.22);
+      --sky: #38bdf8;
+      --teal: #2dd4bf;
+      --orange: #fb923c;
+      --yellow: #facc15;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .ribbon {
+      height: 5px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .ribbon span:nth-child(1) { background: var(--sky); }
+    .ribbon span:nth-child(2) { background: var(--teal); }
+    .ribbon span:nth-child(3) { background: var(--orange); }
+    .ribbon span:nth-child(4) { background: var(--yellow); }
+    header {
+      background: #0b142c;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      position: sticky;
+      top: 5px;
+      z-index: 50;
+    }
+    .hdr-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(56,189,248,0.45); object-fit: cover; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.01em; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: #142244;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { border-color: rgba(56,189,248,0.65); color: #fff; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      color: #06101f;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    main { max-width: 1220px; margin: 0 auto; padding: 26px 24px 64px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .callout {
+      background: linear-gradient(135deg, rgba(14,165,233,0.12), rgba(45,212,191,0.09));
+      border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+    }
+    .callout strong { color: #7dd3fc; }
+    .warn-callout {
+      background: rgba(250,204,21,0.08);
+      border: 1px solid rgba(250,204,21,0.38);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: #fef08a;
+    }
+    .stage-grid { display: grid; gap: 22px; }
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(320px, 1.12fr) 1fr;
+    }
+    @media (max-width: 860px) {
+      .stage-card { grid-template-columns: 1fr; }
+    }
+    .stage-media {
+      position: relative;
+      background: #050a18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+    .stage-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .time-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(7, 13, 29, 0.88);
+      border: 1px solid rgba(56,189,248,0.5);
+      color: #7dd3fc;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .stage-num {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(7, 13, 29, 0.9);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .stage-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .stage-title { margin: 0; font-size: 17px; font-weight: 700; color: #fff; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.14);
+      border: 1px solid rgba(56,189,248,0.34);
+      color: #bae6fd;
+    }
+    .chip.teal { background: rgba(45,212,191,0.14); border-color: rgba(45,212,191,0.38); color: #99f6e4; }
+    .chip.gold { background: rgba(250,204,21,0.14); border-color: rgba(250,204,21,0.38); color: #fef08a; }
+    .chip.orange { background: rgba(251,146,60,0.14); border-color: rgba(251,146,60,0.38); color: #fed7aa; }
+    .vo-box {
+      background: rgba(6, 12, 26, 0.72);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 13px;
+      font-size: 13px;
+      color: #e2e8f0;
+      font-style: italic;
+    }
+    .vo-label {
+      font-style: normal;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .meta-list {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 12.8px;
+      color: #cbd5e1;
+    }
+    .meta-list li { margin-bottom: 5px; }
+    .meta-list strong { color: #f8fafc; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(148,163,184,0.14);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #132042;
+      color: #93c5fd;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .green { color: #4ade80; }
+    .gold { color: #fde047; }
+    .sky { color: #7dd3fc; }
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+    .kpi .val { font-size: 24px; font-weight: 700; margin: 4px 0; color: #fff; }
+    .kpi .sub { font-size: 12px; color: #cbd5e1; }
+    .test-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .test-check input { margin-top: 3px; width: 17px; height: 17px; accent-color: #2dd4bf; }
+    .test-check.done { border-color: rgba(74, 222, 128, 0.5); background: rgba(20, 83, 45, 0.22); }
+    abbr { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      color: #06101f;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="ribbon"><span></span><span></span><span></span><span></span></div>
+  <header>
+    <div class="hdr-inner">
+      <div class="brand">
+        <img src="/assets/brand/eye-open.webp" alt="AI Learning Eye" />
+        <div>
+          <h1>AI Learning — Journey Video Storyboard, Storage Scaling &amp; Staging Test Plan</h1>
+          <p>Pre-Production Founder Review Board · Zero video spend until you approve every beat!</p>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="storyboard">1. 6-Stage Video Storyboard (~100s)</button>
+        <button class="tab-btn" data-tab="storage">2. Storage &amp; Auto-Lesson Controls</button>
+        <button class="tab-btn" data-tab="testplan">3. Staging Multi-Tier Test Plan</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: 6-STAGE JOURNEY VIDEO STORYBOARD -->
+    <section id="tab-storyboard" class="panel active">
+      <div class="callout">
+        <strong>Staged Pre-Production Concept (Dual-Protagonist Independent Entrepreneurs):</strong> A crystal-clear, <strong>~105-second flagship explainer video</strong> following <strong>two independent learners-turned-educators — Tariq &amp; Nadia</strong> — each discovering AI Learning from a single <abbr title="Common European Framework of Reference for Languages (A0–C2)">CEFR</abbr> QR code, building their own teaching income via <strong>Google Classroom</strong>, unlocking <strong>50% Master Content Creator</strong> profit-share, and launching their own branded <strong>Level 3 English Academy</strong> on their own terms.
+      </div>
+      <div class="warn-callout">
+        <strong>Ad-Compliance Guardrail (Meta / Google Ads / TikTok / Stripe):</strong> Never use the label "MLM" or "guaranteed income" in public video copy — platforms auto-reject MLM ads. This script uses 100% compliant, prestigious framing: <em>"Creator Profit-Share (10% → 50% Master Content Creator + 1% Educator Network) on genuine lesson creation"</em> + <em>"Build Your Own English Teaching Practice."</em>
+      </div>
+
+      <div class="stage-grid">
+        <!-- STAGE 1 -->
+        <article class="stage-card">
+          <div class="stage-media">
+            <img src="/vault/reports/journey_stage_1.webp" alt="Stage 1: Scanning the Free CEFR QR Code" />
+            <span class="time-badge">0:00 – 0:16</span>
+            <span class="stage-num">Stage 1 · Entry Hook</span>
+          </div>
+          <div class="stage-body">
+            <h2 class="stage-title">1. One Scan: Free 2-Minute CEFR Level Check</h2>
+            <div class="chip-row">
+              <span class="chip">Mobile QR Scan</span>
+              <span class="chip teal">Email / 1-Tap Google Sign-In</span>
+              <span class="chip gold">Instant A0–C2 Grade</span>
+            </div>
+            <div class="vo-box">
+              <span class="vo-label">Voiceover (Warm British RP Narration)</span>
+              "It starts with a single scan. Tariq sees a Free CEFR Level Test QR code on a friend's English worksheet. In two minutes on his phone, AI Learning grades his exact level — B1 — and unlocks a free library of real-world interactive lessons."
+            </div>
+            <ul class="meta-list">
+              <li><strong>Visual &amp; Motion:</strong> Camera pushes smoothly from Tariq's phone scanning the printed QR → crisp graphic overlay showing <code>CEFR B1 · 2-Min Result</code> + 1-tap Google sign-in confirmation.</li>
+              <li><strong>Explicit Detail Shown:</strong> Zero subscription wall, zero card asked upfront — instant free access to real lessons matching his exact level.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STAGE 2 (NADIA) -->
+        <article class="stage-card">
+          <div class="stage-media">
+            <img src="/vault/reports/journey_stage_2_nadia.webp" alt="Stage 2: Nadia tries the $1 Library Clone Pass from home" />
+            <span class="time-badge">0:16 – 0:34</span>
+            <span class="stage-num">Stage 2 · Nadia · $1 First Step</span>
+          </div>
+          <div class="stage-body">
+            <h2 class="stage-title">2. Try It for $1: Nadia Clones 4 Tailored Library Lessons From Home</h2>
+            <div class="chip-row">
+              <span class="chip teal">$1 Clone Pass</span>
+              <span class="chip">Independent Home Desk</span>
+              <span class="chip gold">Free PDF · Eco PDF · PPTX · Slides</span>
+            </div>
+            <div class="vo-box">
+              <span class="vo-label">Voiceover</span>
+              "Loved it? No $24 monthly subscription here. At her home desk, Nadia tries the one-dollar Library Clone Pass — customizing four real-world lessons to her learners' exact CEFR level, grammar point, and native-language hints, complete with free glossy PDFs, ink-saving Eco PDFs, PowerPoint, and Google Slides."
+            </div>
+            <ul class="meta-list">
+              <li><strong>Visual &amp; Motion:</strong> Clean transition to Nadia's bright home studio → glowing <code>$1 Clone Pass</code> pill → 4 cloned world-story cards + Magazine PDF &amp; Eco Print PDF icons.</li>
+              <li><strong>Explicit Detail Shown:</strong> The instant Nadia clones a lesson, <strong>she owns it</strong> — and every handout automatically stamps <strong>her personal CEFR QR code</strong>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STAGE 3 -->
+        <article class="stage-card">
+          <div class="stage-media">
+            <img src="/vault/reports/journey_stage_3.webp" alt="Stage 3: $3+ Full Studio Creation" />
+            <span class="time-badge">0:34 – 0:52</span>
+            <span class="stage-num">Stage 3 · Full Studio</span>
+          </div>
+          <div class="stage-body">
+            <h2 class="stage-title">3. Unlock Full Studio ($3+): Create From Any Article, Video, or Photo</h2>
+            <div class="chip-row">
+              <span class="chip">$3 / $5 / $10 (+$3 FREE) / $25 (+25%)</span>
+              <span class="chip orange">Articles · YouTube · Textbook Scans</span>
+            </div>
+            <div class="vo-box">
+              <span class="vo-label">Voiceover</span>
+              "Ready to create your own material? Top up three dollars — or ten dollars to unlock a three-dollar welcome bonus — and Full Studio opens up. Paste any news article, YouTube clip, or textbook photo, and build a complete four-stage interactive lesson in under a minute."
+            </div>
+            <ul class="meta-list">
+              <li><strong>Visual &amp; Motion:</strong> Clean top-up ladder pill bar (<code>$1 → $3 → $5 (+5%) → $10 (+$3) → $25 (+25%)</code>) transitioning into the 4-colour AI Learning Sequence (Blue · Turquoise · Orange · Yellow) with British audio waveform and illustrated vocabulary cards.</li>
+              <li><strong>Explicit Detail Shown:</strong> Transparent Pay-As-You-Go — credits never expire and larger top-ups give up to +25% bonus credit.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STAGE 4 (NADIA) -->
+        <article class="stage-card">
+          <div class="stage-media">
+            <img src="/vault/reports/journey_stage_4_nadia.webp" alt="Stage 4: Nadia teaching hybrid & online students via Google Classroom" />
+            <span class="time-badge">0:52 – 1:10</span>
+            <span class="stage-num">Stage 4 · Nadia · Teaching &amp; Google Classroom</span>
+          </div>
+          <div class="stage-body">
+            <h2 class="stage-title">4. Teach Live &amp; Online Students — Synced With Google Classroom</h2>
+            <div class="chip-row">
+              <span class="chip teal">Unlimited Free Student Visits</span>
+              <span class="chip">Google Classroom Sync</span>
+              <span class="chip gold">90/10 Auto-Grading</span>
+            </div>
+            <div class="vo-box">
+              <span class="vo-label">Voiceover</span>
+              "Now Nadia is running her own thriving online and small-group classes — earning real independent income on her own schedule. She publishes lessons straight into Google Classroom with one click; students scan her QR code or tap their Google assignment, play every audio exercise on their phones for free, and their grades sync straight back automatically."
+            </div>
+            <ul class="meta-list">
+              <li><strong>Visual &amp; Motion:</strong> Nadia teaching both remote video learners and seated students tapping smartphones, paired with crisp floating Google Classroom green-and-gold badge + auto-grade checkmarks (<code>94/100</code>, <code>88/100</code>).</li>
+              <li><strong>Explicit Detail Shown:</strong> Zero per-student fee and instant Google account sign-in — empowering independent women &amp; men educators anywhere in the world.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STAGE 5 -->
+        <article class="stage-card">
+          <div class="stage-media">
+            <img src="/vault/reports/journey_stage_5.webp" alt="Stage 5: 50% Master Content Creator" />
+            <span class="time-badge">1:10 – 1:26</span>
+            <span class="stage-num">Stage 5 · 50% Profit-Share</span>
+          </div>
+          <div class="stage-body">
+            <h2 class="stage-title">5. Share Your QR → 5 Paying Teachers Unlock 50% Master Content Creator</h2>
+            <div class="chip-row">
+              <span class="chip">Level 1: 10% + 1%</span>
+              <span class="chip gold">Level 2: 50% + 1% Master Creator</span>
+              <span class="chip teal">Auto-Tracked via QR</span>
+            </div>
+            <div class="vo-box">
+              <span class="vo-label">Voiceover</span>
+              "Every worksheet and slide Tariq shares carries his personal CEFR QR code. Anyone who scans, joins, and tops up earns him ten percent of net profit — plus one percent from teachers they invite. The moment five real people top up — even just one dollar — Tariq automatically unlocks Master Content Creator status: fifty percent of net profit."
+            </div>
+            <ul class="meta-list">
+              <li><strong>Visual &amp; Motion:</strong> Crisp network graphic lighting up <code>1 → 2 → 3 → 4 → 5</code> unique educator nodes → golden unlock animation to <strong>50% Tier-1 + 1% Tier-2</strong> + Stripe Connect / Wise payout badges.</li>
+              <li><strong>Explicit Detail Shown:</strong> 100% transparent math — paid from real settled platform net profit, tracked automatically from his lesson QR codes.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STAGE 6 (NADIA & TARIQ DUAL FINALE) -->
+        <article class="stage-card">
+          <div class="stage-media" style="display:grid;grid-template-rows:1fr 1fr;gap:4px;background:#050a18;">
+            <div style="position:relative;overflow:hidden;">
+              <img src="/vault/reports/journey_stage_6_nadia.webp" alt="Stage 6A: Nadia's Branded English Academy Hub" />
+              <span class="time-badge">1:26 – 1:45</span>
+              <span class="stage-num">Stage 6 · Nadia's Academy</span>
+            </div>
+            <div style="position:relative;overflow:hidden;">
+              <img src="/vault/reports/journey_stage_6.webp" alt="Stage 6B: Tariq's Branded English Academy Hub" />
+              <span class="stage-num">Stage 6 · Tariq's Academy</span>
+            </div>
+          </div>
+          <div class="stage-body">
+            <h2 class="stage-title">6. Two Independent Entrepreneurs, Two Branded Academies — Ready on a Plate</h2>
+            <div class="chip-row">
+              <span class="chip gold">Level 3 Academy Website</span>
+              <span class="chip teal">Custom Logo on Site &amp; Exports</span>
+              <span class="chip">Google Classroom Ready</span>
+            </div>
+            <div class="vo-box">
+              <span class="vo-label">Voiceover</span>
+              "And for ambitious independent educators — women and men alike — Level Three hands you your own turnkey English Academy website: your custom logo on both your site and every exported lesson, pre-loaded CEFR packs, one-click library cloning, and Google Classroom built right in. From one free QR scan to your own thriving global teaching business. Scan now to find your level — AI Learning."
+            </div>
+            <ul class="meta-list">
+              <li><strong>Visual &amp; Motion:</strong> Triumphant split/intercut finale showcasing <strong>Nadia's</strong> and <strong>Tariq's</strong> independent branded academies &amp; custom-logo handouts → clean dark end-card with glowing blinking <strong>AI Learning Eye</strong> + giant scannable <strong>FREE CEFR LEVEL TEST</strong> QR code.</li>
+              <li><strong>Production Cost Estimate (Only Once You Approve!):</strong> ~6–8 Veo / Omni clips + British RP studio narration + subtle Lyria orchestral swell ≈ <strong>~$4.50–$6.50 raw total</strong>.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: STORAGE SCALING & AUTO-LESSON CONTROLS -->
+    <section id="tab-storage" class="panel">
+      <div class="callout">
+        <strong>Storage &amp; Scaling Verdict:</strong> Even at <strong>10,000 full multimedia lessons</strong>, static storage costs literally <strong>$0.00 to pennies per month</strong> — because every lesson JSON is tiny (`~18 KB`), cover photos &amp; vocabulary images are compressed WebP (`~50–90 KB`) shared globally, and audio is compact MP3!
+      </div>
+
+      <div class="cards-3">
+        <div class="kpi">
+          <div class="lbl">1 Full Lesson Footprint</div>
+          <div class="val sky">~270 KB</div>
+          <div class="sub">18 KB JSON + ~250 KB British RP MP3 (cover photo &amp; vocab art shared across clones!)</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">1,000 Lessons Storage Cost</div>
+          <div class="val green">$0.00 / mo</div>
+          <div class="sub">~0.27 GB total — fits 18× inside Firebase's free 5 GB Storage tier</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">10,000 Lessons + 5,000 Vocab</div>
+          <div class="val gold">~$0.00–$0.10 / mo</div>
+          <div class="sub">~3.1 GB total (above 5 GB free tier, Cloud Storage is just $0.026/GB/mo)</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Scale Milestone</th>
+            <th>Firestore JSON Size</th>
+            <th>Cloud Storage (WebP + MP3)</th>
+            <th class="num">Monthly Storage Bill</th>
+            <th class="num">100k Student Views Egress</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Launch Library (100 lessons)</strong></td>
+            <td>~1.8 MB</td>
+            <td>~35 MB</td>
+            <td class="num green">$0.00 / mo</td>
+            <td class="num green">$0.00 (inside 10 GB free)</td>
+          </tr>
+          <tr>
+            <td><strong>Year 1 Library (1,000 lessons + 2,500 vocab)</strong></td>
+            <td>~18 MB</td>
+            <td>~450 MB</td>
+            <td class="num green">$0.00 / mo</td>
+            <td class="num sky">~$0.50–$1.20 / mo</td>
+          </tr>
+          <tr>
+            <td><strong>Global Scale (10,000 lessons + 5,000 vocab)</strong></td>
+            <td>~180 MB (free &lt;1 GB)</td>
+            <td>~3.1 GB (free &lt;5 GB)</td>
+            <td class="num green">$0.00 / mo</td>
+            <td class="num sky">~$1.20 / 100k views</td>
+          </tr>
+          <tr>
+            <td><strong>1,000 Level 3 Teacher Websites (/t/&lt;slug&gt;)</strong></td>
+            <td>~3 MB profiles</td>
+            <td>~50 MB custom logos</td>
+            <td class="num green">$0.00 / mo</td>
+            <td class="num green">&lt;1 penny / teacher / yr</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Planned Founder Auto-Lesson Control Dials (Configurable Anytime in Command Hub):</strong>
+        <ul class="meta-list" style="margin-top:8px;">
+          <li><strong>Daily / Weekly Quota:</strong> Slide from <code>0</code> (Paused) up to <code>5 stories/day</code>.</li>
+          <li><strong><abbr title="Common European Framework of Reference for Languages">CEFR</abbr> Band Checkboxes:</strong> Choose which levels auto-generate per story (e.g., all <code>A0–C2</code>, or only <code>A1 · A2 · B1 · B2</code> to cut cost 40%!).</li>
+          <li><strong>Region &amp; Theme Mix:</strong> Toggle China, Middle East/MENA, Mexico/LatAm, SE Asia, Europe, Ancient Origins, Space/Science, Positive Community.</li>
+          <li><strong>Hard Monthly Spend Ceiling:</strong> e.g., <code>$5.00/mo</code> auto-stop safety cap.</li>
+          <li><strong>Approval Mode:</strong> <em>Founder 1-Click Shortlist Approval</em> (default, $0 until approved) or <em>Auto-Publish to Staging</em>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 3: REUSABLE STAGING MULTI-TIER TEST PLAN -->
+    <section id="tab-testplan" class="panel">
+      <div class="callout" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <strong>Reusable Multi-Tier &amp; Commercial Exports Test Plan (v1.0.2):</strong> Permanently registered in our Central Command Hub Test Matrix (<code>tests/TEST_REQUIREMENTS_MATRIX.md</code>) so you can re-run it before every release.
+        </div>
+        <a class="btn-link" href="https://ai-learning-staging-edu.web.app" target="_blank" rel="noopener">Open Isolated Staging App ↗</a>
+      </div>
+
+      <div id="checklistWrap">
+        <label class="test-check"><input type="checkbox" /><div><strong>MT-1 · 5-Tier Wallet Modal Display ($1 / $3 / $5 / $10 / $25):</strong> Open Staging → click Blue Wallet pill → confirm all 5 tiers appear cleanly in your chosen currency, `$1 Clone Pass` explicitly shows <em>"Library clones + PDF/PPTX/Slides"</em>, `$10 Popular` highlights <em>"+$3 FREE 1st"</em> (or <em>"+15% Credit"</em> repeat), and `$25 Power Studio` shows <em>"+25% Best Value"</em>.</div></label>
+        <label class="test-check"><input type="checkbox" /><div><strong>MT-2 · Custom Amount Floor-Bracket Mapping ($12 → $10 tier, $7 → $5 tier, $2 blocked):</strong> Type <code>12</code> in Custom Studio Amount → verify preview maps to `$10` tier bonus (`+$3` 1st / `+15%` repeat). Type <code>7</code> → maps to `$5` tier (`+5%`). Type <code>2</code> → cleanly blocked with prompt to pick `$1` or `$3+`.</div></label>
+        <label class="test-check"><input type="checkbox" /><div><strong>MT-3 · $1 Clone Pass Scope &amp; Free Commercial Exports:</strong> Using a fresh test account with a `$1` top-up, confirm brand-new custom lesson creation is politely blocked with a $3+ upgrade message, while cloning an existing library lesson works (vocab locked) AND <strong>Magazine PDF</strong>, <strong>Eco Print PDF</strong>, <strong>PowerPoint (.pptx)</strong>, and <strong>Google Slides</strong> all export at <strong>$0.00</strong>.</div></label>
+        <label class="test-check"><input type="checkbox" /><div><strong>MT-4 · FIFO Purchase-Order Bucket ($1 First → $5 Second):</strong> On a `$1` account with leftover credit (e.g., `$0.50`), top up `$5.00` → confirm wallet receives <strong>$5.25</strong> (`+5%` strictly on the `$5`, NEVER retroactively on the `$1`), Full Studio unlocks immediately, and cloning deducts the remaining `$0.50` first at `$1` terms while new flagship lessons draw strictly from the `$5.25` Full Studio balance.</div></label>
+        <label class="test-check"><input type="checkbox" /><div><strong>MT-5 · 5-Paid-Referral Automatic Master Content Creator (50%) &amp; Card Deduplication:</strong> Confirm 5 unique referred accounts completing any settled top-up (even `$1`) automatically advance `paidReferralCount` → <code>5</code> and promote `advocateTier` to <code>high_master_50</code> (50% Tier-1 + 1% Tier-2), while duplicate card fingerprints or self-referrals are ignored.</div></label>
+        <label class="test-check"><input type="checkbox" /><div><strong>MT-6 · Dual QR Attribution Rule (Neutral Free Library vs. Teacher-Owned Clone):</strong> Export a system Free Library lesson → verify CEFR QR points neutrally to <code>/level-test</code> (no `?ref=`). Export a teacher-owned or cloned lesson → verify CEFR QR embeds <code>/level-test?ref=&lt;teacherUid&gt;</code> and Live Lesson QR opens <code>/session/&lt;lessonId&gt;</code>.</div></label>
+        <label class="test-check"><input type="checkbox" /><div><strong>MT-7 · PowerPoint-Clean .PPTX &amp; Eco Print PDF Visual Verification:</strong> Download **Eco Print PDF** from the Lesson Detail Drawer → verify crisp white ink-saving header, 0.75pt rectangular border, and readable puzzle grids. Download **Studio PowerPoint (.pptx)** → open in Microsoft PowerPoint → verify <strong>zero "found content it did not understand" pop-up</strong>!</div></label>
+        <label class="test-check"><input type="checkbox" /><div><strong>MT-8 · Post-CEFR Results CTA Flow:</strong> Complete `/level-test` on Staging → verify results screen offers both <strong>Browse Free Library →</strong> (zero paywall!) and the one-off <strong>+$3 Welcome Credit / $1 Clone Pass</strong> callout.</div></label>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+    document.querySelectorAll(".test-check input").forEach((chk) => {
+      chk.addEventListener("change", () => {
+        chk.closest(".test-check").classList.toggle("done", chk.checked);
+      });
+    });
+  </script>
+</body>
+</html>

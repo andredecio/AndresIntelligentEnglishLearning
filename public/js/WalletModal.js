@@ -9,15 +9,53 @@ import {
   CURRENCY_META,
   formatMoneyFromUsd,
   formatLocalAmount,
+  roundUpWholesomeLocal,
   usdToDisplay,
   displayToUsd,
   hydrateFxCache,
   setDisplayCurrencyLocal,
   getDisplayCurrency
-} from "./currencyHelper.js?v=wallet1";
+} from "./currencyHelper.js?v=wallet2";
 
 function esc(str) {
   return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+const OPERATION_LABELS = {
+  stripe_topup: "Wallet Top-Up",
+  wallet_topup: "Wallet Top-Up",
+  topup: "Wallet Top-Up",
+  auto_topup: "Automatic Wallet Top-Up",
+  scheduled_topup: "Scheduled Wallet Top-Up",
+  welcome_bonus: "Welcome Credit Bonus",
+  referral_bonus: "Referral Credit Bonus",
+  give_get_bonus: "Give-$3 / Get-$3 Bonus",
+  earnings_conversion: "Profit-Share Credit Swap",
+  convert_earnings: "Profit-Share Credit Swap",
+  admin_credit: "Account Credit Adjustment",
+  lesson_compile: "Full Lesson Generation",
+  compile_lesson: "Full Lesson Generation",
+  compile_lesson_payload: "Full Lesson Generation",
+  prepare_main_text: "Lesson Source & Text Preparation",
+  prepare_main_text_paste_adapt: "Beginner Text Adaptation",
+  prepare_main_text_latest_news: "Latest Web Lesson Search",
+  word_clearing_lookup: "Word Lookup & Pronunciation",
+  word_clearing_sentence: "Word Practice Feedback",
+  inspect_vocabulary: "Vocabulary Preview",
+  validate_custom_curriculum: "Custom Curriculum Validation",
+  studio_guide_ask: "Studio AI Guide Question",
+  student_guide_ask: "Student AI Guide Question",
+  acoustic_quiz: "AI Voice Pronunciation Quiz",
+  lesson_chat: "AI Conversation Partner"
+};
+
+function formatOperationLabel(rawOp) {
+  const key = String(rawOp || "").trim().toLowerCase();
+  if (!key) return "Wallet Activity";
+  if (OPERATION_LABELS[key]) return OPERATION_LABELS[key];
+  return key
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
 }
 
 export class WalletModal {
@@ -26,6 +64,7 @@ export class WalletModal {
     this.getOverviewFn = httpsCallable(functions, "getWalletOverview", { timeout: 60000 });
     this.updatePrefsFn = httpsCallable(functions, "updateWalletPreferences", { timeout: 60000 });
     this.createCheckoutFn = httpsCallable(functions, "createTopUpCheckoutSession", { timeout: 60000 });
+    this.confirmCheckoutFn = httpsCallable(functions, "confirmTopUpCheckoutSession", { timeout: 60000 });
     this.createCardSetupFn = httpsCallable(functions, "createCardSetupSession", { timeout: 60000 });
     this.convertEarningsFn = httpsCallable(functions, "convertEarningsToWallet", { timeout: 60000 });
     this.requestPayoutFn = httpsCallable(functions, "requestReferralPayout", { timeout: 60000 });
@@ -46,8 +85,14 @@ export class WalletModal {
       advocateTier: "standard_10_1",
       stripeConnectChargesEnabled: false,
       displayCurrency: getDisplayCurrency(),
-      minTopUpUsd: 10,
-      selectedTopUpUsd: 20,
+      minTopUpUsd: 1,
+      fullStudioMinUsd: 3,
+      fullStudioUnlocked: true,
+      clonePassActive: false,
+      welcomeBonusAvailable: false,
+      hasReferrer: false,
+      selectedTopUpUsd: 10,
+      selectedLocalAmount: null,
       saveCardForAutoTopUp: false,
       stripeReady: false,
       savedCardSummary: null,
@@ -60,6 +105,7 @@ export class WalletModal {
         requireApprovalBeforeCharge: true
       },
       recentActivity: [],
+      showDetailedUsage: false,
       statusMsg: "",
       errorMsg: ""
     };
@@ -83,11 +129,12 @@ export class WalletModal {
     this.overlay = el;
   }
 
-  async open({ initialTab = "topup", bannerMsg = "", bannerIsError = false } = {}) {
+  async open({ initialTab = "topup", bannerMsg = "", bannerIsError = false, confirmSessionId = "" } = {}) {
     soundEngine.ensureContext();
     soundEngine.playTap();
     this.state.open = true;
     this.state.tab = initialTab;
+    this.state.showDetailedUsage = false;
     this.state.statusMsg = bannerIsError ? "" : bannerMsg;
     this.state.errorMsg = bannerIsError ? bannerMsg : "";
     this.state.loading = true;
@@ -97,6 +144,13 @@ export class WalletModal {
     this._render();
 
     try {
+      if (confirmSessionId && String(confirmSessionId).startsWith("cs_")) {
+        try {
+          await this.confirmCheckoutFn({ sessionId: String(confirmSessionId).trim() });
+        } catch (confirmErr) {
+          console.warn("[WalletModal] Return-sync check:", confirmErr?.message || confirmErr);
+        }
+      }
       const res = await this.getOverviewFn({});
       const d = res.data || {};
       hydrateFxCache(d.exchangeRates);
@@ -109,7 +163,12 @@ export class WalletModal {
       this.state.stripeConnectChargesEnabled = Boolean(d.stripeConnectChargesEnabled);
       this.state.displayCurrency = d.displayCurrency || getDisplayCurrency();
       setDisplayCurrencyLocal(this.state.displayCurrency);
-      this.state.minTopUpUsd = Number(d.minTopUpUsd ?? 10);
+      this.state.minTopUpUsd = Number(d.minTopUpUsd ?? 1);
+      this.state.fullStudioMinUsd = Number(d.fullStudioMinUsd ?? 3);
+      this.state.fullStudioUnlocked = d.fullStudioUnlocked !== false;
+      this.state.clonePassActive = Boolean(d.clonePassActive);
+      this.state.welcomeBonusAvailable = Boolean(d.welcomeBonusAvailable);
+      this.state.hasReferrer = Boolean(d.hasReferrer);
       this.state.stripeReady = Boolean(d.stripeReady);
       this.state.savedCardSummary = d.savedCardSummary || null;
       this.state.autoTopUp = { ...this.state.autoTopUp, ...(d.autoTopUp || {}) };
@@ -182,6 +241,9 @@ export class WalletModal {
         `).join("")}
       </div>
 
+      ${s.statusMsg ? `<div class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-xs sm:text-sm text-emerald-200 text-center font-medium">${esc(s.statusMsg)}</div>` : ""}
+      ${s.errorMsg ? `<div class="p-3 rounded-2xl bg-rose-500/15 border border-rose-400/40 text-xs sm:text-sm text-rose-200 text-center">${esc(s.errorMsg)}</div>` : ""}
+
       ${s.loading ? `
         <div class="py-12 text-center text-sm text-slate-400">Loading your wallet &amp; live exchange rates…</div>
       ` : s.tab === "topup"
@@ -191,9 +253,6 @@ export class WalletModal {
           : s.tab === "referrals"
             ? this._renderReferralsTab(cur)
             : this._renderHistoryTab(cur)}
-
-      ${s.statusMsg ? `<div class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-200 text-center">${esc(s.statusMsg)}</div>` : ""}
-      ${s.errorMsg ? `<div class="p-3 rounded-2xl bg-rose-500/15 border border-rose-400/40 text-xs text-rose-200 text-center">${esc(s.errorMsg)}</div>` : ""}
     `;
 
     box.querySelector("#wmCloseBtn").onclick = () => this.close();
@@ -210,6 +269,7 @@ export class WalletModal {
     box.querySelector("#wmCurrencySel").onchange = async (e) => {
       const nextCur = e.target.value;
       s.displayCurrency = nextCur;
+      s.selectedLocalAmount = null;
       setDisplayCurrencyLocal(nextCur);
       this._render();
       try {
@@ -232,26 +292,88 @@ export class WalletModal {
 
   _renderTopUpTab(cur, minLocal) {
     const s = this.state;
-    const presetsUsd = [10, 20, 50];
-    const customLocalVal = usdToDisplay(s.selectedTopUpUsd, cur);
-    const roundedCustom = ["JPY", "KRW"].includes(cur) ? Math.round(customLocalVal) : Number(customLocalVal.toFixed(2));
-    const estLessonsLow = Math.max(1, Math.floor(s.selectedTopUpUsd / 0.74));
-    const estLessonsHigh = Math.max(1, Math.floor(s.selectedTopUpUsd / 0.38));
+    const isFirstTenPromo = s.welcomeBonusAvailable;
+    const tierDefs = [
+      {
+        usd: 1,
+        name: "Clone Pass",
+        tag: "4 Library Clones",
+        accent: "border-teal-400/50",
+        bonusUsd: 0,
+        note: "Library clones + PDF/PPTX/Slides"
+      },
+      {
+        usd: 3,
+        name: "Try-It Studio",
+        tag: "Unrestricted",
+        accent: "border-sky-400/50",
+        bonusUsd: 0,
+        note: "Full Studio — custom & clones"
+      },
+      {
+        usd: 5,
+        name: "Starter",
+        tag: "+5% Credit",
+        accent: "border-sky-400/50",
+        bonusUsd: 0.25,
+        note: "$5.25 credit · Full Studio"
+      },
+      {
+        usd: 10,
+        name: "Popular ★",
+        tag: isFirstTenPromo ? "+$3 FREE 1st" : "+15% Credit",
+        accent: "border-amber-400/70",
+        bonusUsd: isFirstTenPromo ? 3.0 : 1.5,
+        note: isFirstTenPromo ? "$13.00 credit (one-off!)" : "$11.50 credit · Best seller"
+      },
+      {
+        usd: 25,
+        name: "Power Studio",
+        tag: "+25% Best Value",
+        accent: "border-emerald-400/60",
+        bonusUsd: 6.25,
+        note: "$31.25 credit · Lowest rate"
+      }
+    ];
+
+    const amt = Number(s.selectedTopUpUsd || 10);
+    const isClonePassSel = amt >= 1 && amt <= 1.49;
+    let bonusUsd = 0;
+    if (!isClonePassSel) {
+      if (amt >= 25) bonusUsd = Number(Math.min(125, amt * 0.25).toFixed(2));
+      else if (amt >= 10) bonusUsd = isFirstTenPromo ? 3.0 : Number((amt * 0.15).toFixed(2));
+      else if (amt >= 5) bonusUsd = Number((amt * 0.05).toFixed(2));
+    }
+    const totalCreditUsd = Number((amt + bonusUsd).toFixed(2));
+    const customLocalVal = s.selectedLocalAmount != null ? s.selectedLocalAmount : roundUpWholesomeLocal(usdToDisplay(amt, cur), cur);
+    const roundedCustom = ["JPY", "KRW"].includes(cur) ? Math.round(customLocalVal) : Number(Number(customLocalVal).toFixed(2));
+    const estFlagships = isClonePassSel ? 0 : Math.max(1, Math.floor(totalCreditUsd / 0.85));
+    const estClones = isClonePassSel ? Math.max(4, Math.floor(totalCreditUsd / 0.25)) : Math.max(4, Math.floor(totalCreditUsd / 0.15));
 
     return `
-      <div class="space-y-4">
+      <div class="space-y-3.5">
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Pay strictly for what you build — zero monthly subscriptions, unlimited free student visits. Credit is added to your wallet immediately upon settled Stripe payment (minimum ${esc(minLocal)}).
+          Pay strictly for what you build — zero monthly subscriptions, unlimited free student visits. Larger top-ups automatically unlock bonus credits for lower per-lesson rates, and <strong><abbr title="Common European Framework of Reference for Languages (A0–C2)" class="underline decoration-dotted underline-offset-2 cursor-help">CEFR</abbr> cloning costs ~80% less</strong> than building from scratch!
         </p>
 
-        <div class="grid grid-cols-3 gap-3">
-          ${presetsUsd.map((usd) => {
-            const active = Math.abs(s.selectedTopUpUsd - usd) < 0.05;
-            const localLbl = formatMoneyFromUsd(usd, cur, { showCodeIfUsd: false });
+        ${s.clonePassActive ? `
+          <div class="p-3 rounded-2xl bg-teal-500/12 border border-teal-400/35 text-xs text-teal-100 leading-relaxed">
+            <strong>$1 Clone Pass Active:</strong> Clone &amp; customize lessons from the Free Library anytime. Top up <strong>$3+</strong> whenever you're ready to unlock brand-new custom articles, PDFs &amp; YouTube lessons — your balance carries straight over.
+          </div>
+        ` : ""}
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          ${tierDefs.map((t) => {
+            const presetLocal = cur === "USD" ? t.usd : roundUpWholesomeLocal(usdToDisplay(t.usd, cur), cur);
+            const presetExactUsd = cur === "USD" ? t.usd : Number(displayToUsd(presetLocal, cur).toFixed(2));
+            const active = Math.abs(amt - presetExactUsd) < 0.06 || Math.abs(amt - t.usd) < 0.04;
+            const localLbl = formatLocalAmount(presetLocal, cur);
             return `
-              <button type="button" data-preset="${usd}" class="p-4 rounded-2xl border text-center transition ${active ? "bg-sky-500/25 border-sky-400 text-white shadow-lg" : "bg-white/5 border-white/10 text-slate-200 hover:border-white/25"}">
-                <div class="text-lg sm:text-xl font-bold">${esc(localLbl)}</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">${usd === 10 ? "Starter Pack" : usd === 20 ? "Popular" : "Best Value"}</div>
+              <button type="button" data-preset="${t.usd}" data-preset-local="${presetLocal}" data-preset-usd="${presetExactUsd}" class="p-3 rounded-2xl border text-center transition flex flex-col justify-between gap-1 ${active ? `bg-sky-500/25 ${t.accent} text-white shadow-lg ring-1 ring-sky-300/40` : "bg-white/5 border-white/12 text-slate-200 hover:border-white/30"}">
+                <div class="text-[10px] font-bold uppercase tracking-wider ${t.usd === 10 ? "text-amber-300" : t.usd === 25 ? "text-emerald-300" : "text-sky-300"}">${esc(t.tag)}</div>
+                <div class="text-lg font-bold">${esc(localLbl)}</div>
+                <div class="text-[11px] font-semibold text-white/95">${esc(t.name)}</div>
+                <div class="text-[10px] text-slate-400 leading-tight">${esc(t.note)}</div>
               </button>
             `;
           }).join("")}
@@ -259,12 +381,15 @@ export class WalletModal {
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
           <div class="flex-1">
-            <label for="wmCustomAmount" class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Custom Amount (${esc(cur)})</label>
+            <label for="wmCustomAmount" class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Custom Studio Amount (${esc(cur)} · Clone Pass or $3+ equiv.)</label>
             <input id="wmCustomAmount" type="number" step="any" min="1" value="${roundedCustom}" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm font-bold text-white outline-none focus:border-sky-400" />
           </div>
-          <div class="text-xs text-slate-300 sm:text-right space-y-0.5">
-            <div>Builds approx. <strong class="text-emerald-300">${estLessonsLow}–${estLessonsHigh} full lessons</strong></div>
-            <div class="text-[11px] text-slate-400">Settled credit: $${Number(s.selectedTopUpUsd).toFixed(2)} USD</div>
+          <div id="wmLiveCalcBox" class="text-xs text-slate-300 sm:text-right space-y-0.5">
+            ${isClonePassSel
+              ? `<div>Unlocks <strong class="text-teal-300">${estClones} tailored Free Library clones</strong> + free <strong class="text-sky-300">PDF, Eco PDF, PPTX &amp; Slides</strong></div>
+                 <div class="text-[11px] text-slate-400">Exact wallet credit: <strong class="text-amber-200">$${totalCreditUsd.toFixed(2)} USD</strong> (vocab locked to cached library words)</div>`
+              : `<div>Builds approx. <strong class="text-emerald-300">${estFlagships} new lessons</strong> or <strong class="text-sky-300">${estClones} CEFR clones</strong></div>
+                 <div class="text-[11px] text-slate-300">Total wallet credit: <strong class="text-amber-200">$${totalCreditUsd.toFixed(2)} USD</strong>${bonusUsd > 0 ? ` <span class="text-emerald-300">(includes +$${bonusUsd.toFixed(2)} bonus!)</span>` : ""}</div>`}
           </div>
         </div>
 
@@ -276,8 +401,8 @@ export class WalletModal {
         <button id="wmProceedStripeBtn" type="button" ${s.redirecting ? "disabled" : ""} class="w-full py-3.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 hover:brightness-110 border border-sky-300/40 shadow-lg transition disabled:opacity-60">
           ${s.redirecting
             ? "Opening Secure Stripe Checkout…"
-            : s.stripeReady
-              ? `Continue to Secure Stripe Checkout (${esc(formatLocalAmount(roundedCustom, cur))}) →`
+            : isClonePassSel
+              ? `Get $1 Library Clone Pass (${esc(formatLocalAmount(roundedCustom, cur))}) →`
               : `Continue to Secure Stripe Checkout (${esc(formatLocalAmount(roundedCustom, cur))}) →`}
         </button>
 
@@ -400,7 +525,7 @@ export class WalletModal {
             </div>
           </div>
           <span class="px-3 py-1 rounded-full text-[11px] font-bold border ${isHmc ? "border-amber-300/60 bg-amber-400/15 text-amber-200" : "border-sky-300/40 bg-sky-500/15 text-sky-200"}">
-            ${isHmc ? "★ 50% HMC" : "Standard 10%"}
+            ${isHmc ? `★ 50% <abbr title="High Master Creator — invitation-only 50% net-profit share tier" class="underline decoration-dotted underline-offset-2 cursor-help">HMC</abbr>` : "Standard 10%"}
           </span>
         </div>
 
@@ -431,6 +556,11 @@ export class WalletModal {
             </button>
           </div>
         ` : ""}
+
+        <div class="p-3 rounded-2xl bg-slate-950/60 border border-white/10 text-[11px] text-slate-300 leading-relaxed">
+          <strong class="text-sky-300">Transparent Payout &amp; Currency Conversion Note:</strong>
+          Swapping earnings to lesson credits (&ge; $1) carries <strong>$0 fee (0% <abbr title="Foreign Exchange currency conversion" class="underline decoration-dotted underline-offset-2 cursor-help">FX</abbr> loss)</strong>. When withdrawing cash to a non-USD local bank via Stripe Connect (&ge; $25) or Wise (&ge; $50), your payout provider converts USD into your local currency and deducts its standard FX/transfer fee (typically <strong>~0.5%–2%</strong>), so the net local amount arriving in your bank will be slightly lower than the USD figure shown.
+        </div>
       </div>
     `;
   }
@@ -512,6 +642,14 @@ export class WalletModal {
   }
 
   _bindHistoryEvents(box) {
+    const toggleBtn = box.querySelector("#wmToggleDetailedUsageBtn");
+    if (toggleBtn) {
+      toggleBtn.onclick = () => {
+        soundEngine.playTap();
+        this.state.showDetailedUsage = !this.state.showDetailedUsage;
+        this._render();
+      };
+    }
     const closeBtn = box.querySelector("#wmRequestClosureBtn");
     if (closeBtn) {
       closeBtn.onclick = async () => {
@@ -531,19 +669,28 @@ export class WalletModal {
   }
 
   _renderHistoryTab(cur) {
-    const rows = this.state.recentActivity || [];
+    const allRows = this.state.recentActivity || [];
+    const creditRows = allRows.filter((r) => Number(r.amountUsd || 0) >= 0);
+    const usageCount = allRows.length - creditRows.length;
+    const rows = this.state.showDetailedUsage ? allRows : creditRows;
+
     const listHtml = !rows.length
-      ? `<div class="py-8 text-center text-sm text-slate-400">No wallet transactions recorded yet.</div>`
-      : `<div class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
+      ? `<div class="py-6 text-center text-sm text-slate-300">
+           ${usageCount > 0
+             ? "No recent top-ups recorded in this window. Use the button below if you'd like to inspect itemized lesson &amp; usage expenses."
+             : "No wallet transactions recorded yet."}
+         </div>`
+      : `<div class="space-y-2 max-h-[260px] overflow-y-auto pr-1">
           ${rows.map((r) => {
-            const isCredit = r.amountUsd >= 0;
+            const isCredit = Number(r.amountUsd || 0) >= 0;
             const dateStr = r.createdMs ? new Date(r.createdMs).toLocaleDateString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
             const amtText = `${isCredit ? "+" : "-"}${formatMoneyFromUsd(Math.abs(r.amountUsd), cur, { showCodeIfUsd: false })}`;
+            const friendlyLabel = formatOperationLabel(r.operation);
             return `
               <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-950/55 border border-white/15 text-xs">
                 <div class="min-w-0">
-                  <div class="font-semibold text-white truncate">${esc(r.operation)}</div>
-                  <div class="text-[11px] text-slate-400">${esc(dateStr)} · ${esc(r.status)}</div>
+                  <div class="font-semibold text-white truncate">${esc(friendlyLabel)}</div>
+                  <div class="text-[11px] text-slate-400">${esc(dateStr)} · ${esc(r.status || "settled")}</div>
                 </div>
                 <div class="font-bold shrink-0 ${isCredit ? "text-emerald-300" : "text-slate-200"}">${esc(amtText)}</div>
               </div>
@@ -551,9 +698,18 @@ export class WalletModal {
           }).join("")}
         </div>`;
 
+    const breakdownToggleHtml = usageCount > 0
+      ? `<div class="flex justify-center">
+           <button id="wmToggleDetailedUsageBtn" type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/15 text-sky-200 transition">
+             ${this.state.showDetailedUsage ? "Hide itemized usage breakdown" : `Show itemized usage breakdown (${usageCount})`}
+           </button>
+         </div>`
+      : "";
+
     return `
-      <div class="space-y-4">
+      <div class="space-y-3">
         ${listHtml}
+        ${breakdownToggleHtml}
         <details class="rounded-2xl border border-rose-400/20 bg-rose-950/20 p-3 text-xs">
           <summary class="cursor-pointer font-semibold text-rose-200/90">Account Closure &amp; <abbr title="General Data Protection Regulation — EU/UK data privacy law giving you the right to have your personal data permanently erased" class="underline decoration-dotted underline-offset-2 cursor-help">GDPR</abbr> Data Lifecycle</summary>
           <p class="mt-2 text-slate-300 leading-relaxed">
@@ -572,26 +728,59 @@ export class WalletModal {
     box.querySelectorAll("[data-preset]").forEach((b) => {
       b.onclick = () => {
         soundEngine.playTap();
-        s.selectedTopUpUsd = Number(b.dataset.preset);
+        const exactUsd = Number(b.dataset.presetUsd || b.dataset.preset);
+        const exactLocal = Number(b.dataset.presetLocal || exactUsd);
+        s.selectedTopUpUsd = exactUsd;
+        s.selectedLocalAmount = exactLocal;
         s.errorMsg = "";
         this._render();
       };
     });
     const customInput = box.querySelector("#wmCustomAmount");
     if (customInput) {
-      customInput.onchange = () => {
+      const syncLivePreview = (commitRerender = false) => {
         const localVal = Number(customInput.value);
         if (!Number.isFinite(localVal) || localVal <= 0) return;
-        const asUsd = displayToUsd(localVal, cur);
-        if (asUsd < s.minTopUpUsd) {
-          s.errorMsg = `Minimum top-up is ${formatMoneyFromUsd(s.minTopUpUsd, cur)} so payment fees stay tiny.`;
-          s.selectedTopUpUsd = s.minTopUpUsd;
+        const asUsd = Number(displayToUsd(localVal, cur).toFixed(2));
+        const liveBox = box.querySelector("#wmLiveCalcBox");
+        const payBtn = box.querySelector("#wmProceedStripeBtn");
+        if (asUsd >= 1 && asUsd <= 1.49) {
+          s.errorMsg = "";
+          s.selectedTopUpUsd = asUsd;
+          s.selectedLocalAmount = localVal;
+          const clones = Math.max(4, Math.floor(asUsd / 0.25));
+          if (liveBox) {
+            liveBox.innerHTML = `<div>Unlocks <strong class="text-teal-300">${clones} tailored Free Library clones</strong> + free <strong class="text-sky-300">PDF, Eco PDF, PPTX &amp; Slides</strong></div><div class="text-[11px] text-slate-400">Exact wallet credit: <strong class="text-amber-200">$${asUsd.toFixed(2)} USD</strong> (vocab locked to cached library words)</div>`;
+          }
+          if (payBtn) payBtn.textContent = `Get $1 Library Clone Pass (${formatLocalAmount(localVal, cur)}) →`;
+        } else if (asUsd < 3) {
+          if (commitRerender) {
+            s.errorMsg = "Choose the $1.00 Clone Pass or $3.00+ for unrestricted Full Studio access.";
+            s.selectedTopUpUsd = 3;
+            s.selectedLocalAmount = cur === "USD" ? 3 : roundUpWholesomeLocal(usdToDisplay(3, cur), cur);
+          } else if (liveBox) {
+            liveBox.innerHTML = `<div class="text-rose-300">Choose Clone Pass (~$1) or $3+ equiv. for Full Studio.</div>`;
+          }
         } else {
           s.errorMsg = "";
-          s.selectedTopUpUsd = Number(asUsd.toFixed(2));
+          s.selectedTopUpUsd = asUsd;
+          s.selectedLocalAmount = localVal;
+          let bonus = 0;
+          if (asUsd >= 25) bonus = Number(Math.min(125, asUsd * 0.25).toFixed(2));
+          else if (asUsd >= 10) bonus = s.welcomeBonusAvailable ? 3.0 : Number((asUsd * 0.15).toFixed(2));
+          else if (asUsd >= 5) bonus = Number((asUsd * 0.05).toFixed(2));
+          const tot = Number((asUsd + bonus).toFixed(2));
+          const estF = Math.max(1, Math.floor(tot / 0.85));
+          const estC = Math.max(4, Math.floor(tot / 0.15));
+          if (liveBox) {
+            liveBox.innerHTML = `<div>Builds approx. <strong class="text-emerald-300">${estF} new lessons</strong> or <strong class="text-sky-300">${estC} CEFR clones</strong></div><div class="text-[11px] text-slate-300">Total wallet credit: <strong class="text-amber-200">$${tot.toFixed(2)} USD</strong>${bonus > 0 ? ` <span class="text-emerald-300">(includes +$${bonus.toFixed(2)} bonus!)</span>` : ""}</div>`;
+          }
+          if (payBtn) payBtn.textContent = `Continue to Secure Stripe Checkout (${formatLocalAmount(localVal, cur)}) →`;
         }
-        this._render();
+        if (commitRerender) this._render();
       };
+      customInput.oninput = () => syncLivePreview(false);
+      customInput.onchange = () => syncLivePreview(true);
     }
     const saveCardChk = box.querySelector("#wmSaveCardChk");
     if (saveCardChk) {
@@ -616,6 +805,7 @@ export class WalletModal {
         try {
           const res = await this.createCheckoutFn({
             amountUsd: s.selectedTopUpUsd,
+            chargeAmountLocal: cur !== "USD" && s.selectedLocalAmount ? s.selectedLocalAmount : undefined,
             displayCurrency: cur,
             saveCardForAutoTopUp: s.saveCardForAutoTopUp,
             origin: window.location.origin,

@@ -19,6 +19,7 @@ import {
 } from "../../functions/lessonStudio/classroomLessonSync.js";
 import {
   computeSequentialConformityPct,
+  computeWeightedMasteryPct,
   computeAutoGradedScore8020,
   combineWithAcousticScore
 } from "../../public/js/session/gradingMath.js";
@@ -73,7 +74,7 @@ test("GC-2: HMAC-SHA256 bound sendBeacon token binds attemptId + studentUid + le
   assert.equal(verifyAttemptBeaconToken(`${p}.${s.slice(0, -1)}${s.endsWith("a") ? "b" : "a"}`, { expectedLessonId: "lesson_b1" }), null);
 });
 
-test("GC-3: Client <-> Server 80/20 Auto-Grading Math Parity across full progression, skipped tabs & 60/40 acoustic blend", () => {
+test("GC-3: Client <-> Server 90/10 Weighted Auto-Grading Math Parity across full progression, skipped tabs, 75/25 core/game weighting & 60/40 acoustic blend", () => {
   // Perfect sequential completion (5 in-order moves, 0 jumps) with 100% 1st-attempt mastery -> 100%
   const seq100 = computeSequentialConformityPct({ sequentialMoves: 5, outOfOrderMoves: 0 });
   assert.equal(seq100, 100);
@@ -82,15 +83,28 @@ test("GC-3: Client <-> Server 80/20 Auto-Grading Math Parity across full progres
   assert.equal(client100.autoGradedScorePct, 100);
   assert.equal(server100, 100);
 
-  // Jumped past tabs (1 sequential move, 4 jumps -> 20% conformity) with 75% mastery -> 0.8*75 + 0.2*20 = 64%
+  // Jumped past tabs (1 sequential move, 4 jumps -> 20% conformity) with 75% mastery -> 0.9*75 + 0.1*20 = 69.5 -> 70%
   const seqSkip = computeSequentialConformityPct({ sequentialMoves: 1, outOfOrderMoves: 4 });
   assert.equal(seqSkip, 20);
   const clientSkip = computeAutoGradedScore8020({ scoresIterable: [100, 50], sequentialConformityPct: seqSkip });
   const serverSkip = computeServer8020Score({ firstAttemptMasteryPct: clientSkip.firstAttemptMasteryPct, sequentialConformityPct: seqSkip });
-  assert.equal(clientSkip.autoGradedScorePct, 64);
-  assert.equal(serverSkip, 64);
+  assert.equal(clientSkip.autoGradedScorePct, 70);
+  assert.equal(serverSkip, 70);
 
-  // Unopened lesson returns 0% (never free 20%)
+  // Weighted 75% Core / 25% Games mastery prevents perfect games from masking weak quiz/grammar performance
+  const weightedMap = new Map([
+    ["h_quiz:0", 40],
+    ["g_comp:0", 60],
+    ["p_wordsearch:0", 100],
+    ["r_cipher:0", 100]
+  ]);
+  // Core avg = 50, Games avg = 100 -> 0.75*50 + 0.25*100 = 62.5 -> 90/10 with 100% conformity = round(62.5*0.9 + 10) = 66%
+  const wm = computeWeightedMasteryPct(weightedMap);
+  assert.equal(wm.pct, 62.5);
+  const clientWeighted = computeAutoGradedScore8020({ scoresMap: weightedMap, sequentialConformityPct: 100 });
+  assert.equal(clientWeighted.autoGradedScorePct, 66);
+
+  // Unopened lesson returns 0% (never free 10%)
   const unopened = computeAutoGradedScore8020({ scoresIterable: [], sequentialConformityPct: 100 });
   assert.equal(unopened.autoGradedScorePct, 0);
 

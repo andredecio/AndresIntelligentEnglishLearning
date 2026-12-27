@@ -1,7 +1,7 @@
 // public/js/session/tabsCore.js
 // Stage 1 (Evocation), Stage 2 (Adaptive Intake), and Stage 3A (Structured Practice, Reading+6-Clips, Listening, Quizzes)
 
-import { soundEngine } from "../soundEngine.js?v=perf13";
+import { soundEngine } from "../soundEngine.js?v=perf16";
 import { pickWelcomeStudioClip } from "./welcomeStudioManifest.js?v=studio1";
 
 export function esc(str) {
@@ -86,6 +86,74 @@ function formatTransformCue(rawCue) {
   return `Click the button below to see this sentence transformed (${clean})`;
 }
 
+const NON_INFLECTING_FUNCTION_WORDS = new Set([
+  "a", "an", "the",
+  "i", "me", "my", "mine", "myself",
+  "you", "your", "yours", "yourself", "yourselves",
+  "he", "him", "his", "himself",
+  "she", "her", "hers", "herself",
+  "it", "its", "itself",
+  "we", "us", "our", "ours", "ourselves",
+  "they", "them", "their", "theirs", "themselves",
+  "this", "that", "these", "those",
+  "who", "whom", "whose", "which", "what", "where", "when", "why", "how",
+  "here", "there", "now", "then", "today", "tomorrow", "yesterday",
+  "in", "on", "at", "to", "for", "of", "with", "by", "from", "up", "down",
+  "out", "off", "over", "under", "into", "onto", "about", "after", "before",
+  "and", "or", "but", "nor", "so", "yet", "as", "if", "because", "while", "until",
+  "not", "no", "yes", "all", "any", "both", "each", "every", "few", "many",
+  "much", "more", "most", "some", "such", "own", "same", "than", "too", "very",
+  "just", "only", "also", "even", "still", "already", "never", "always", "often",
+  "am", "is", "are", "was", "were", "be", "been", "being",
+  "do", "does", "did", "have", "has", "had",
+  "can", "could", "will", "would", "shall", "should", "may", "might", "must"
+]);
+
+export function buildInflectedForms(rawWord) {
+  const w = String(rawWord || "").trim().toLowerCase();
+  if (!w) return [];
+  // Multi-word phrases, short <=2-letter words, or closed-class function words (e.g. "her", "us", "me", "them"):
+  // match EXACTLY so "her" never matches "here" and "us" never matches "uses".
+  if (w.includes(" ") || w.length <= 2 || NON_INFLECTING_FUNCTION_WORDS.has(w)) {
+    return [w];
+  }
+  const forms = new Set([w]);
+  // Plural / 3rd-person singular
+  if (/[bcdfghjklmnpqrstvwxyz]y$/.test(w)) {
+    const stem = w.slice(0, -1);
+    forms.add(stem + "ies");
+    forms.add(stem + "ied");
+    forms.add(stem + "ier");
+    forms.add(stem + "iest");
+    forms.add(w + "ing");
+  } else {
+    if (/(?:s|x|z|ch|sh|o)$/.test(w)) forms.add(w + "es");
+    else forms.add(w + "s");
+
+    if (w.endsWith("e") && w.length >= 3) {
+      forms.add(w + "d");
+      if (!w.endsWith("ee")) forms.add(w.slice(0, -1) + "ing");
+      else forms.add(w + "ing");
+      if (w.length >= 4) {
+        forms.add(w + "r");
+        forms.add(w + "st");
+      }
+    } else {
+      forms.add(w + "ed");
+      forms.add(w + "ing");
+      // Short CVC doubling (e.g. stop -> stopped/stopping, patrol -> patrolled/patrolling)
+      if (/^[a-z]*[bcdfghjklmnpqrstvwxyz][aeiou][bcdfgklmnprstz]$/.test(w)) {
+        const dbl = w + w[w.length - 1];
+        forms.add(dbl + "ed");
+        forms.add(dbl + "ing");
+        forms.add(dbl + "er");
+        forms.add(dbl + "est");
+      }
+    }
+  }
+  return Array.from(forms);
+}
+
 export function highlightVocabClientSide(text, vocabList) {
   const escaped = esc(text);
   const words = (vocabList || [])
@@ -94,12 +162,27 @@ export function highlightVocabClientSide(text, vocabList) {
     .sort((a, b) => b.length - a.length);
   if (!words.length) return escaped;
 
-  // Single-pass combined regex prevents matching inside previously inserted <span data-vocab="..."> HTML attributes
-  const pattern = words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-z]*").join("|");
+  // Map every genuine inflected form strictly to its exact vocabulary base word
+  // (exact matches take precedence over inflected forms so overlapping words never collide).
+  const formToBase = new Map();
+  for (const w of words) {
+    formToBase.set(w.toLowerCase(), w);
+  }
+  for (const w of words) {
+    for (const form of buildInflectedForms(w)) {
+      if (!formToBase.has(form)) {
+        formToBase.set(form, w);
+      }
+    }
+  }
+
+  const allForms = Array.from(formToBase.keys()).sort((a, b) => b.length - a.length);
+  const pattern = allForms.map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
   const re = new RegExp(`\\b(${pattern})\\b`, "gi");
   return escaped.replace(re, (match) => {
     const lower = match.toLowerCase();
-    const base = words.find((w) => lower === w.toLowerCase() || lower.startsWith(w.toLowerCase())) || lower;
+    const base = formToBase.get(lower);
+    if (!base) return match;
     return `<span class="pre-highlighted-vocab" data-vocab="${esc(base)}">${match}</span>`;
   });
 }
@@ -354,6 +437,21 @@ export function createCoreRenderers(ctx) {
         if (evocVid) { try { evocVid.pause(); } catch (_) {} }
       };
 
+      let nextBoomTimer = null;
+      const triggerNextPillColourBoom = () => {
+        const wrap = document.getElementById("nextTabBtnWrap");
+        if (!wrap || disposed) return;
+        wrap.classList.remove("boom-active");
+        void wrap.offsetWidth; // Force reflow so re-triggers always fire cleanly
+        wrap.classList.add("boom-active");
+        try { window.triggerBrandEyeBlink?.({ count: 1 }); } catch (_) {}
+        if (nextBoomTimer) clearTimeout(nextBoomTimer);
+        nextBoomTimer = setTimeout(() => {
+          wrap.classList.remove("boom-active");
+          nextBoomTimer = null;
+        }, 2650);
+      };
+
       const togglePlay = () => {
         soundEngine.ensureContext();
         const ov = document.getElementById("evocPlayBtn");
@@ -389,6 +487,7 @@ export function createCoreRenderers(ctx) {
             if (f) f.style.width = "100%";
             if (ov) { ov.style.opacity = "1"; ov.style.pointerEvents = "auto"; }
             if (tb) tb.textContent = "↺ Replay";
+            triggerNextPillColourBoom();
           }
         });
       };
@@ -406,6 +505,11 @@ export function createCoreRenderers(ctx) {
           try { evocVid.load(); } catch (_) {}
         }
         Object.values(blobUrls).forEach((u) => { try { URL.revokeObjectURL(u); } catch (_) {} });
+        if (nextBoomTimer) {
+          clearTimeout(nextBoomTimer);
+          nextBoomTimer = null;
+        }
+        document.getElementById("nextTabBtnWrap")?.classList.remove("boom-active");
         if (rafId) cancelAnimationFrame(rafId);
         window.removeEventListener("resize", syncBokehSize);
       });
@@ -528,13 +632,14 @@ export function createCoreRenderers(ctx) {
     // STAGE 2 · (b) MEANING — TAP-TO-HEAR STATEMENTS & REGISTER CARDS (ZERO SLIDERS/RAF)
     // -------------------------------------------------------------------------
     b_meaning() {
+      const isA0 = String(payload.CEFR_LEVEL || "").toUpperCase() === "A0";
       const mSec = payload.meaningSection || {};
       const stops = Array.isArray(mSec.stops) && mSec.stops.length
         ? mSec.stops
         : [
-            { label: "Past", tense: "Past Reference", sentence: paragraphs[0] || payload.TITLE, note: "Completed context." },
-            { label: "Present", tense: payload.learningPointName, sentence: paragraphs[1] || paragraphs[0] || "", note: "Core lesson usage." },
-            { label: "General", tense: "Broad Use", sentence: paragraphs[2] || paragraphs[0] || "", note: "Ongoing pattern." }
+            { label: isA0 ? "Example 1" : "Past", tense: isA0 ? "" : "Past Reference", sentence: paragraphs[0] || payload.TITLE, note: isA0 ? "" : "Completed context." },
+            { label: isA0 ? "Example 2" : "Present", tense: isA0 ? "" : payload.learningPointName, sentence: paragraphs[1] || paragraphs[0] || "", note: isA0 ? "" : "Core lesson usage." },
+            { label: isA0 ? "Example 3" : "General", tense: isA0 ? "" : "Broad Use", sentence: paragraphs[2] || paragraphs[0] || "", note: isA0 ? "" : "Ongoing pattern." }
           ];
       const rawRegs = Array.isArray(mSec.registerVariants) && mSec.registerVariants.length >= 3
         ? mSec.registerVariants
@@ -557,7 +662,7 @@ export function createCoreRenderers(ctx) {
         <div class="glide-in max-w-4xl mx-auto space-y-4 text-center">
           <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3.5">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <h2 class="text-sm sm:text-base font-bold text-teal-300 uppercase tracking-wider">When &amp; How We Use It · Tap Any Statement to Hear</h2>
+              <h2 class="text-sm sm:text-base font-bold text-teal-300 uppercase tracking-wider">${isA0 ? "Listen &amp; Repeat · Simple Examples" : "When &amp; How We Use It · Tap Any Statement to Hear"}</h2>
               <span id="meaningPlayedCount" class="text-xs text-slate-400">0 / ${stops.length} heard</span>
             </div>
             <div class="grid grid-cols-1 gap-3 text-left">
@@ -565,11 +670,11 @@ export function createCoreRenderers(ctx) {
                 <div class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-teal-300/50 transition flex items-start justify-between gap-3">
                   <div class="space-y-1 flex-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
-                      <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-teal-500/20 border border-teal-300/45 text-teal-100">${esc(s.label || `Example ${i + 1}`)}</span>
-                      ${s.tense ? `<span class="text-xs font-semibold text-sky-300">${esc(s.tense)}</span>` : ""}
+                      <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-teal-500/20 border border-teal-300/45 text-teal-100">${esc(isA0 ? `Example ${i + 1}` : (s.label || `Example ${i + 1}`))}</span>
+                      ${!isA0 && s.tense ? `<span class="text-xs font-semibold text-sky-300">${esc(s.tense)}</span>` : ""}
                     </div>
                     <p class="text-lg sm:text-xl font-bold text-white leading-snug pt-1" dir="ltr">${highlightVocabClientSide(s.sentence || "", vocab)}</p>
-                    ${s.note ? `<p class="text-xs sm:text-sm text-slate-300">${esc(s.note)}</p>` : ""}
+                    ${!isA0 && s.note ? `<p class="text-xs sm:text-sm text-slate-300">${esc(s.note)}</p>` : ""}
                   </div>
                   <button type="button" data-meaning-idx="${i}" data-meaning-play="${esc(s.sentence || "")}" class="glass-pill px-3.5 py-2 rounded-full text-xs font-bold text-teal-100 shrink-0 cursor-pointer" aria-label="Play audio">🔊 Play</button>
                 </div>
@@ -577,20 +682,22 @@ export function createCoreRenderers(ctx) {
             </div>
           </div>
 
-          <div class="glass-card rounded-2xl p-5 space-y-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-sky-300">Tone &amp; Register · Tap to Compare</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-              ${regs.map((r) => `
-                <div class="glass-soft rounded-2xl p-3.5 border ${r.cls} flex flex-col justify-between gap-2.5">
-                  <div class="space-y-1">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 ${r.cls}">${esc(r.tag)}</span>
-                    <p class="text-sm sm:text-base font-semibold text-white leading-snug pt-1" dir="ltr">“${esc(r.text)}”</p>
+          ${!isA0 ? `
+            <div class="glass-card rounded-2xl p-5 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-sky-300">Tone &amp; Register · Tap to Compare</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+                ${regs.map((r) => `
+                  <div class="glass-soft rounded-2xl p-3.5 border ${r.cls} flex flex-col justify-between gap-2.5">
+                    <div class="space-y-1">
+                      <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 ${r.cls}">${esc(r.tag)}</span>
+                      <p class="text-sm sm:text-base font-semibold text-white leading-snug pt-1" dir="ltr">“${esc(r.text)}”</p>
+                    </div>
+                    <button type="button" data-meaning-play="${esc(r.text)}" class="glass-pill self-start px-3 py-1 rounded-full text-xs font-semibold text-sky-100 cursor-pointer">🔊 Hear ${esc(r.tag)}</button>
                   </div>
-                  <button type="button" data-meaning-play="${esc(r.text)}" class="glass-pill self-start px-3 py-1 rounded-full text-xs font-semibold text-sky-100 cursor-pointer">🔊 Hear ${esc(r.tag)}</button>
-                </div>
-              `).join("")}
+                `).join("")}
+              </div>
             </div>
-          </div>
+          ` : ""}
         </div>
       `;
 

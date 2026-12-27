@@ -1,0 +1,603 @@
+{
+  "lessonId": "lib_japan_wooden_sat_a1",
+  "isPublicLibrary": true,
+  "storySlug": "japan_wooden_sat",
+  "region": "Japan & East Asia",
+  "countryTag": "Japan · Space Innovation",
+  "heroImageUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp",
+  "TITLE": "LignoSat: The Wooden Satellite",
+  "CEFR_LEVEL": "A1",
+  "THEME": "Sustainable Space Technology",
+  "learningPointName": "Made Of / Used For",
+  "learningPointProfile": "grammar_preposition",
+  "sourceMode": "library",
+  "sourceTitle": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+  "citations": [
+    {
+      "title": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Engineers in Japan build a special satellite made of strong wood. They use natural magnolia wood with no glue or metal screws. This box protects technology in space very well.",
+    "When the wooden machine finishes its long mission, it falls back to Earth. It burns cleanly in the sky instead of leaving harmful metal dust."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Let us explore a wonderful wooden satellite from Japan today.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp"
+  },
+  "formSection": {
+    "profile": "grammar_preposition",
+    "headline": "Made Of / Used For",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Made of",
+        "formula": "Subject + is made of + material",
+        "chips": [
+          {
+            "text": "The box",
+            "role": "subj"
+          },
+          {
+            "text": "is made of",
+            "role": "verb"
+          },
+          {
+            "text": "wood",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "The table is made of wood.",
+          "The cup is made of glass."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Used for",
+        "formula": "Subject + is used for + action-ing",
+        "chips": [
+          {
+            "text": "Wood",
+            "role": "subj"
+          },
+          {
+            "text": "is used for",
+            "role": "verb"
+          },
+          {
+            "text": "building",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Wood is used for building.",
+          "Metal is used for making cars."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_preposition",
+    "stops": [
+      {
+        "label": "Material",
+        "tense": "Present Simple",
+        "sentence": "The satellite is made of wood.",
+        "note": "Use 'made of' to talk about the physical substance of an object."
+      },
+      {
+        "label": "Purpose",
+        "tense": "Present Simple",
+        "sentence": "Wood is used for space travel.",
+        "note": "Use 'used for' followed by an ing-verb to explain a function."
+      },
+      {
+        "label": "Action",
+        "tense": "Present Simple",
+        "sentence": "It burns cleanly in the sky.",
+        "note": "Use simple verbs to describe what happens during re-entry."
+      }
+    ],
+    "registerVariants": [
+      "The satellite is made of wood.",
+      "Engineers use wood for building space tools.",
+      "The box burns cleanly in the atmosphere."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The satellite is ",
+      "answer": "made",
+      "after": " of wood.",
+      "choices": [
+        "made",
+        "built",
+        "crafted"
+      ],
+      "why": "We use 'made of' to show the material."
+    },
+    {
+      "before": "Magnolia wood is used ",
+      "answer": "for",
+      "after": " building things.",
+      "choices": [
+        "for",
+        "to",
+        "by"
+      ],
+      "why": "We use 'used for' with an ing-verb."
+    },
+    {
+      "before": "Engineers in Japan ",
+      "answer": "built",
+      "after": " a wooden satellite.",
+      "choices": [
+        "built",
+        "builds",
+        "building"
+      ],
+      "why": "The past simple verb 'built' matches the completed action."
+    },
+    {
+      "before": "The box protects ",
+      "answer": "technology",
+      "after": " in space.",
+      "choices": [
+        "technology",
+        "technologies",
+        "technological"
+      ],
+      "why": "We use the uncountable noun 'technology'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "The satellite is made of wood.",
+      "zoneA": "Material",
+      "zoneB": "Action",
+      "answer": "A",
+      "why": "Wood describes the physical material."
+    },
+    {
+      "sentence": "It burns cleanly in the sky.",
+      "zoneA": "Material",
+      "zoneB": "Action",
+      "answer": "B",
+      "why": "Burning describes what the satellite does."
+    },
+    {
+      "sentence": "Magnolia wood is strong.",
+      "zoneA": "Quality",
+      "zoneB": "Location",
+      "answer": "A",
+      "why": "Strong is a quality of the wood."
+    },
+    {
+      "sentence": "Engineers work in Japan.",
+      "zoneA": "Quality",
+      "zoneB": "Location",
+      "answer": "B",
+      "why": "Japan is the country location."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to negative meaning",
+      "before": [
+        "The",
+        "satellite",
+        "is",
+        "made",
+        "of",
+        "wood"
+      ],
+      "after": [
+        "The",
+        "satellite",
+        "is",
+        "not",
+        "made",
+        "of",
+        "wood"
+      ],
+      "changed": [
+        3
+      ]
+    },
+    {
+      "cue": "Change subject pronoun",
+      "before": [
+        "It",
+        "burns",
+        "cleanly"
+      ],
+      "after": [
+        "They",
+        "burn",
+        "cleanly"
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    },
+    {
+      "cue": "Change tense to past",
+      "before": [
+        "Engineers",
+        "build",
+        "a",
+        "satellite"
+      ],
+      "after": [
+        "Engineers",
+        "built",
+        "a",
+        "satellite"
+      ],
+      "changed": [
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What is the satellite made of?",
+      "options": [
+        "Wood",
+        "Metal",
+        "Plastic",
+        "Glass"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Where are the engineers from?",
+      "options": [
+        "Japan",
+        "France",
+        "Canada",
+        "Brazil"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What happens when the satellite finishes its mission?",
+      "options": [
+        "It burns cleanly",
+        "It crashes on houses",
+        "It floats forever",
+        "It turns into gold"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What kind of dust does it avoid leaving?",
+      "options": [
+        "Metallic dust",
+        "Magic dust",
+        "Golden dust",
+        "Plastic dust"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct phrase for material:",
+      "options": [
+        "made of wood",
+        "made for wood",
+        "made by wood"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The box is used ",
+      "options": [
+        "for",
+        "to",
+        "at"
+      ],
+      "answer": "for",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct verb form:",
+      "options": [
+        "Wood burn cleanly",
+        "Wood burns cleanly",
+        "Wood burning cleanly"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Engineers built a satellite ",
+      "options": [
+        "of",
+        "in",
+        "on"
+      ],
+      "answer": "in",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The box is ",
+      "answer": "made",
+      "after": " of wood.",
+      "choices": [
+        "made",
+        "make",
+        "making"
+      ]
+    },
+    {
+      "before": "Wood is used ",
+      "answer": "for",
+      "after": " building.",
+      "choices": [
+        "for",
+        "to",
+        "at"
+      ]
+    },
+    {
+      "before": "It ",
+      "answer": "burns",
+      "after": " in the sky.",
+      "choices": [
+        "burns",
+        "burn",
+        "burned"
+      ]
+    },
+    {
+      "before": "The mission ",
+      "answer": "finishes",
+      "after": " in space.",
+      "choices": [
+        "finishes",
+        "finish",
+        "finishing"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Satellite",
+        "is",
+        "made",
+        "of",
+        "wood"
+      ],
+      "hint": "Order the words to describe the material."
+    },
+    {
+      "target": [
+        "Wood",
+        "burns",
+        "cleanly",
+        "in",
+        "sky"
+      ],
+      "hint": "Order the words about the atmospheric entry."
+    },
+    {
+      "target": [
+        "Engineers",
+        "built",
+        "wooden",
+        "satellite"
+      ],
+      "hint": "Order the words about the creators."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The satellite is made of wood.",
+      "answer": true,
+      "explain": "Yes, engineers crafted it from magnolia wood."
+    },
+    {
+      "statement": "The satellite uses many metal screws.",
+      "answer": false,
+      "explain": "No, it uses traditional joinery with zero screws or glue."
+    },
+    {
+      "statement": "It leaves harmful metal dust in the sky.",
+      "answer": false,
+      "explain": "No, it burns cleanly without leaving metallic dust."
+    },
+    {
+      "statement": "Engineers in Japan built the satellite.",
+      "answer": true,
+      "explain": "Yes, teams at Kyoto University and Sumitomo Forestry built it."
+    }
+  ],
+  "discussionQuestions": [
+    "Why is wood a good material for a satellite?",
+    "How does a wooden satellite help protect the Earth's atmosphere?",
+    "Would you like to send a wooden object into space?",
+    "What other things can we build using wood?"
+  ],
+  "starterPhrases": [
+    "The satellite is made of …",
+    "Wood is used for …",
+    "It burns cleanly because …"
+  ],
+  "vocabulary": [
+    {
+      "word": "satellite",
+      "pos": "noun",
+      "ipa": "sat.əl.aɪt",
+      "definition": "An object sent into space to orbit the Earth.",
+      "exampleSentence": "The _____ travels around the Earth.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin satellites, meaning attendant guard.",
+      "components": {
+        "prefix": null,
+        "root": "satellite",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An artificial body placed in orbit round the earth or another planet.",
+          "example": "A weather satellite.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "wood",
+      "pos": "noun",
+      "ipa": "wʊd",
+      "definition": "The hard material that trees are made of.",
+      "exampleSentence": "The box is made of _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English wudu, meaning tree or forest.",
+      "components": {
+        "prefix": null,
+        "root": "wood",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The hard fibrous material forming the main part of the trunks or branches of a tree.",
+          "example": "A table made of wood.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "space",
+      "pos": "noun",
+      "ipa": "speɪs",
+      "definition": "The empty area outside Earth where stars and planets are.",
+      "exampleSentence": "The satellite goes into _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin spatium, meaning room or area.",
+      "components": {
+        "prefix": null,
+        "root": "space",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A continuous area or expanse which is free, available, or unoccupied.",
+          "example": "Travel into space.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "metal",
+      "pos": "noun",
+      "ipa": "met.əl",
+      "definition": "A hard shiny material like iron or gold.",
+      "exampleSentence": "Old satellites leave _____ dust.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek metallon, meaning mine or quarry.",
+      "components": {
+        "prefix": null,
+        "root": "metal",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A solid material that is typically hard, shiny, malleable, fusible, and ductile.",
+          "example": "Made of metal.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "mission",
+      "pos": "noun",
+      "ipa": "mɪʃ.ən",
+      "definition": "An important job or task that someone is sent to do.",
+      "exampleSentence": "The long _____ finishes in space.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin missio, meaning a sending.",
+      "components": {
+        "prefix": null,
+        "root": "mission",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An important assignment given to a person or group.",
+          "example": "A space mission.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sky",
+      "pos": "noun",
+      "ipa": "skaɪ",
+      "definition": "The space above the Earth where clouds and stars appear.",
+      "exampleSentence": "It burns cleanly in the _____.",
+      "originLanguage": "Old Norse",
+      "etymologyNote": "From Old Norse sky, meaning cloud.",
+      "components": {
+        "prefix": null,
+        "root": "sky",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The region of the atmosphere and outer space seen from the earth.",
+          "example": "Birds in the sky.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

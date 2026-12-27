@@ -1,0 +1,605 @@
+{
+  "lessonId": "lib_china_solar_b1",
+  "isPublicLibrary": true,
+  "storySlug": "china_solar",
+  "region": "China",
+  "countryTag": "China · East Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/china_solar.webp",
+  "TITLE": "China's Great Solar Wall Turns the Desert Green",
+  "CEFR_LEVEL": "B1",
+  "THEME": "Clean Energy & Desert Greening",
+  "learningPointName": "Present Perfect for Change",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+  "citations": [
+    {
+      "title": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Across the vast deserts of China, a remarkable environmental transformation has occurred. Engineers have installed countless rows of blue solar panels that generate clean electricity while shading the hot sand below. Because these panels block strong winds and reduce water evaporation, grass coverage has surged significantly in recent years. This brilliant project has turned barren land into thriving green pasture.",
+    "Local herders have noticed amazing changes across the region. They have brought thousands of sheep to graze safely underneath the protective panels. The climate has improved remarkably, and local wildlife has returned in large numbers. Through clever engineering, humanity and nature have successfully partnered to heal the damaged earth."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello and welcome! Today we will explore how brilliant engineering has changed barren deserts into green pastures.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/china_solar.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Present Perfect for Change",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pattern",
+        "formula": "Subject + have/has + past participle",
+        "chips": [
+          {
+            "text": "coverage",
+            "role": "subj"
+          },
+          {
+            "text": "has",
+            "role": "aux"
+          },
+          {
+            "text": "increased",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Grass coverage has surged.",
+          "Local herders have returned."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative / Variation",
+        "formula": "Subject + have/has not + past participle",
+        "chips": [
+          {
+            "text": "temperatures",
+            "role": "subj"
+          },
+          {
+            "text": "have not",
+            "role": "aux"
+          },
+          {
+            "text": "risen",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Temperatures have not stayed high."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Past Action",
+        "tense": "Simple Past",
+        "sentence": "Workers installed panels last year.",
+        "note": "Focuses on when the action happened."
+      },
+      {
+        "label": "Ongoing Result",
+        "tense": "Present Perfect",
+        "sentence": "Workers have installed solar panels.",
+        "note": "Connects the past action to the present change."
+      },
+      {
+        "label": "New State",
+        "tense": "Present Perfect",
+        "sentence": "The desert has become green.",
+        "note": "Shows a finished action resulting in a new situation now."
+      }
+    ],
+    "registerVariants": [
+      "The landscape has changed dramatically.",
+      "Grass coverage has increased over time.",
+      "Herder communities have seen great benefits."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Grass coverage",
+      "answer": "has surged",
+      "after": " across the region.",
+      "choices": [
+        "has surged",
+        "surged",
+        "surging"
+      ],
+      "why": "We use 'has surged' with a singular subject to show a completed change affecting the present."
+    },
+    {
+      "before": "Local herders",
+      "answer": "have brought",
+      "after": " their sheep here.",
+      "choices": [
+        "have brought",
+        "brought",
+        "bringing"
+      ],
+      "why": "Plural subject 'herders' takes 'have' plus the past participle 'brought'."
+    },
+    {
+      "before": "The environment",
+      "answer": "has improved",
+      "after": " remarkably.",
+      "choices": [
+        "has improved",
+        "improved",
+        "improving"
+      ],
+      "why": "Singular noun 'environment' takes 'has' for a present perfect change."
+    },
+    {
+      "before": "Scientists",
+      "answer": "have recorded",
+      "after": " higher rainfall.",
+      "choices": [
+        "have recorded",
+        "recorded",
+        "recording"
+      ],
+      "why": "Plural subject 'scientists' takes 'have recorded' to report recent findings."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "The desert has turned green.",
+      "zoneA": "The change is visible now",
+      "zoneB": "The change happened yesterday only",
+      "answer": "A",
+      "why": "Present perfect connects a past event to a current visible result."
+    },
+    {
+      "sentence": "The panels have reduced wind speed.",
+      "zoneA": "Wind is still calmer today",
+      "zoneB": "Wind speed never changed",
+      "answer": "A",
+      "why": "The action has a lasting effect on current conditions."
+    },
+    {
+      "sentence": "Sheep have grazed safely under the shade.",
+      "zoneA": "The grazing happened in ancient history",
+      "zoneB": "The grazing is part of ongoing recent life",
+      "answer": "B",
+      "why": "It describes recent experiences leading up to now."
+    },
+    {
+      "sentence": "Temperatures have dropped.",
+      "zoneA": "It is cooler now than before",
+      "zoneB": "It is hotter now than before",
+      "answer": "A",
+      "why": "A drop in temperature is the current state resulting from past change."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to present perfect affirmative",
+      "before": [
+        "Grass",
+        "coverage",
+        "surged",
+        "significantly"
+      ],
+      "after": [
+        "Grass",
+        "coverage",
+        "has",
+        "surged",
+        "significantly"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Change to present perfect affirmative",
+      "before": [
+        "Herders",
+        "brought",
+        "sheep",
+        "here"
+      ],
+      "after": [
+        "Herders",
+        "have",
+        "brought",
+        "sheep",
+        "here"
+      ],
+      "changed": [
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "Change to present perfect affirmative",
+      "before": [
+        "The",
+        "region",
+        "improved",
+        "greatly"
+      ],
+      "after": [
+        "The",
+        "region",
+        "has",
+        "improved",
+        "greatly"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What do the solar panels mainly do for the desert sand?",
+      "options": [
+        "Heat it up further",
+        "Shade and protect it",
+        "Blow it away",
+        "Turn it into glass"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 1,
+      "question": "Why has grass coverage increased in the area?",
+      "options": [
+        "Panels reduce wind and water evaporation",
+        "Farmers water the sand daily",
+        "Heavy rain falls constantly",
+        "Chemicals were sprayed"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "Who grazes their animals underneath the panels?",
+      "options": [
+        "Local herders",
+        "Foreign tourists",
+        "Factory workers",
+        "Engineers"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What animals graze safely beneath the solar panels?",
+      "options": [
+        "Cows",
+        "Horses",
+        "Sheep",
+        "Camels"
+      ],
+      "correct": 2
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct present perfect form for change:",
+      "options": [
+        "The climate has changed for the better.",
+        "The climate changed yesterday.",
+        "The climate is change now."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Scientists _____ recorded amazing green growth.",
+      "options": [
+        "have",
+        "has",
+        "had"
+      ],
+      "answer": "have",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Select the correct sentence describing ongoing environmental progress:",
+      "options": [
+        "Grass grow last year.",
+        "Grass has grown significantly.",
+        "Grass growing now."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The desert landscape _____ transformed completely.",
+      "options": [
+        "have",
+        "has",
+        "is"
+      ],
+      "answer": "has",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The desert",
+      "answer": "has",
+      "after": " changed.",
+      "choices": [
+        "has",
+        "have",
+        "is"
+      ]
+    },
+    {
+      "before": "Local plants",
+      "answer": "have",
+      "after": " returned.",
+      "choices": [
+        "has",
+        "have",
+        "are"
+      ]
+    },
+    {
+      "before": "Solar energy",
+      "answer": "has",
+      "after": " helped nature.",
+      "choices": [
+        "have",
+        "has",
+        "did"
+      ]
+    },
+    {
+      "before": "Herders",
+      "answer": "have",
+      "after": " found pasture.",
+      "choices": [
+        "has",
+        "have",
+        "had"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Grass",
+        "coverage",
+        "has",
+        "surged"
+      ],
+      "hint": "Put the words in order to show an increase in grass."
+    },
+    {
+      "target": [
+        "Solar",
+        "panels",
+        "have",
+        "shaded",
+        "the",
+        "sand"
+      ],
+      "hint": "Order the words to explain what the panels do."
+    },
+    {
+      "target": [
+        "Herders",
+        "have",
+        "brought",
+        "sheep",
+        "here"
+      ],
+      "hint": "Arrange the words to describe the sheep returning."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Solar panels in the desert generate clean electricity.",
+      "answer": true,
+      "explain": "The text states the panels generate clean electricity while shading the sand."
+    },
+    {
+      "statement": "Grass coverage has decreased across the solar parks.",
+      "answer": false,
+      "explain": "Grass coverage has actually surged up to 80% in some parks."
+    },
+    {
+      "statement": "Local herders safely graze thousands of sheep under the panels.",
+      "answer": true,
+      "explain": "The text confirms herders safely graze thousands of sheep underneath."
+    },
+    {
+      "statement": "Water evaporation has increased because of the solar panels.",
+      "answer": false,
+      "explain": "The panels reduce water evaporation, helping grass grow."
+    }
+  ],
+  "discussionQuestions": [
+    "How can renewable energy projects also help local ecosystems?",
+    "Why is turning barren deserts into green pastures important for herders?",
+    "What other technologies could help protect dry regions from harsh winds?",
+    "How do you feel about combining solar power with agriculture?"
+  ],
+  "starterPhrases": [
+    "I believe that renewable energy …",
+    "The project shows how humans can …",
+    "In my opinion, combining farming and solar power …"
+  ],
+  "vocabulary": [
+    {
+      "word": "plateau",
+      "pos": "noun",
+      "ipa": "platəʊ",
+      "definition": "A large area of flat land that is higher than the land around it.",
+      "exampleSentence": "Across Qinghai's Talatan _____ the sun shines brightly.",
+      "originLanguage": "French",
+      "etymologyNote": "Derived from Old French 'platel', meaning a flat piece.",
+      "components": {
+        "prefix": null,
+        "root": "plate",
+        "infix": null,
+        "suffix": "eau"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An elevated flat land area.",
+          "example": "They built the solar farm on a high plateau.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "evaporation",
+      "pos": "noun",
+      "ipa": "ɪˌvapəˈreɪʃn",
+      "definition": "The process of liquid changing into gas or vapour.",
+      "exampleSentence": "The solar panels reduce water _____ in the soil.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin 'evaporare', meaning to disperse in vapour.",
+      "components": {
+        "prefix": "e",
+        "root": "vapor",
+        "infix": null,
+        "suffix": "ation"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The turning of liquid into vapour.",
+          "example": "Trees and shade prevent rapid evaporation.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "barren",
+      "pos": "adjective",
+      "ipa": "barən",
+      "definition": "Too poor to produce much or any vegetation.",
+      "exampleSentence": "The project turned _____ land into a green pasture.",
+      "originLanguage": "Old French",
+      "etymologyNote": "From Old French 'barain', meaning unproductive.",
+      "components": {
+        "prefix": null,
+        "root": "barr",
+        "infix": null,
+        "suffix": "en"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Unproductive and bare of plant life.",
+          "example": "Nothing grew in the barren desert sand.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "pasture",
+      "pos": "noun",
+      "ipa": "pɑːstʃə",
+      "definition": "Land covered with grass and other plants suitable for animals to graze on.",
+      "exampleSentence": "Sheep enjoy eating fresh grass in the green _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin 'pastura', meaning grazing or pasture.",
+      "components": {
+        "prefix": null,
+        "root": "past",
+        "infix": null,
+        "suffix": "ure"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Grassland used for feeding livestock.",
+          "example": "The desert transformed into a rich pasture.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "herder",
+      "pos": "noun",
+      "ipa": "hɜːdə",
+      "definition": "A person who looks after a herd of livestock.",
+      "exampleSentence": "Local _____ safely guide their sheep beneath the panels.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English 'hierde', meaning keeper of a flock.",
+      "components": {
+        "prefix": null,
+        "root": "herd",
+        "infix": null,
+        "suffix": "er"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Someone who manages herds of animals.",
+          "example": "The herder watched the sheep graze peacefully.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "electricity",
+      "pos": "noun",
+      "ipa": "ɪˌlɛkˈtrɪsɪti",
+      "definition": "A form of energy resulting from charged particles.",
+      "exampleSentence": "Solar panels generate clean _____ for homes.",
+      "originLanguage": "Greek",
+      "etymologyNote": "New Latin from Greek 'elektron', meaning amber.",
+      "components": {
+        "prefix": null,
+        "root": "electric",
+        "infix": null,
+        "suffix": "ity"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Electric current used as a power source.",
+          "example": "The solar wall produces massive amounts of electricity.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

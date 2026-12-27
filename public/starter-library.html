@@ -3,50 +3,224 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Starter Library (A0–C2) — AI Learning</title>
+  <title>Free Global Lesson Library (A0–C2) — AI Learning</title>
+  <link rel="icon" type="image/png" href="/assets/brand/favicon-open-32.png?v=eye5" />
   <link rel="stylesheet" href="/css/tailwind.compiled.css?v=v100" />
-  <script defer src="/js/brandEyeBlink.js"></script>
+  <script defer src="/js/brandEyeBlink.js?v=eye5"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: #060914;
+      color: #f8fafc;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .mc-marble-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("/assets/marble-clean.webp");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.34;
+    }
+    .mc-marble-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(65% 55% at 50% 40%, rgba(7, 11, 24, 0.24), rgba(6, 9, 20, 0.84) 100%),
+        radial-gradient(48% 38% at 15% 12%, rgba(56, 189, 248, 0.12), transparent 65%),
+        radial-gradient(42% 36% at 85% 18%, rgba(45, 212, 191, 0.10), transparent 62%);
+    }
+    .brand-eye-sm {
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+    }
+    .glass-panel {
+      background: rgba(11, 18, 36, 0.90);
+      border: 1px solid rgba(203, 213, 225, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 42px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .glass-panel:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+    .luminous-btn {
+      background: linear-gradient(135deg, #2e94ce, #5c68d6 58%, #7c5ccc);
+      color: #f8fafc;
+      border: 1px solid rgba(186, 230, 253, 0.42);
+      transition: transform 0.18s ease, filter 0.18s ease, border-color 0.18s ease;
+    }
+    .luminous-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.09);
+      border-color: rgba(186, 230, 253, 0.72);
+    }
+    .frosted-pill {
+      background: #131e3a;
+      color: #f1f5f9;
+      border: 1px solid rgba(203, 213, 225, 0.28);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .frosted-pill:hover {
+      background: #1d2c52;
+      border-color: rgba(186, 230, 253, 0.56);
+      color: #ffffff;
+    }
+    .filter-input {
+      background: #0d162e;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .filter-input:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+    .filter-active {
+      border-color: rgba(248, 113, 113, 0.82) !important;
+      background: rgba(127, 29, 29, 0.24) !important;
+    }
+    .cefr-chip {
+      background: #111b36;
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      transition: all 0.16s ease;
+    }
+    .cefr-chip:hover {
+      border-color: rgba(125, 211, 252, 0.55);
+      color: #fff;
+    }
+    .cefr-chip.active {
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      color: #06101f;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .seq-ribbon {
+      height: 4px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .seq-ribbon span:nth-child(1) { background: #38bdf8; }
+    .seq-ribbon span:nth-child(2) { background: #2dd4bf; }
+    .seq-ribbon span:nth-child(3) { background: #fb923c; }
+    .seq-ribbon span:nth-child(4) { background: #facc15; }
+  </style>
 </head>
-<body class="min-h-[100dvh] bg-slate-950 text-slate-100 antialiased">
-  <div class="min-h-[100dvh] flex flex-col bg-[radial-gradient(circle_at_12%_12%,rgba(56,189,248,0.16),transparent_42%),radial-gradient(circle_at_88%_14%,rgba(45,212,191,0.14),transparent_42%),radial-gradient(circle_at_50%_92%,rgba(250,204,21,0.12),transparent_45%)]">
-    <header class="border-b border-white/10 bg-slate-950/95 px-4 sm:px-8 py-3.5">
-      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+<body class="min-h-[100dvh] text-slate-100 antialiased">
+  <div class="mc-marble-bg" aria-hidden="true"></div>
+  <div class="mc-marble-veil" aria-hidden="true"></div>
+
+  <div class="relative z-10 min-h-[100dvh] flex flex-col">
+    <div class="seq-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+    <header class="border-b border-white/12 bg-[#070d1d]/92 px-4 sm:px-8 py-3.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-3">
-          <img src="/assets/brand/eye-open.webp" alt="AI Learning" class="w-9 h-9 object-contain" />
+          <img src="/assets/brand/eye-open.webp?v=eye5" alt="AI Learning" class="w-10 h-10 rounded-xl object-cover brand-eye-sm shrink-0" />
           <div>
             <div class="text-sm font-semibold text-white">AI Learning</div>
-            <div class="text-[11px] text-slate-400">Starter Showcase Library (A0–C2)</div>
+            <div class="text-[11px] text-slate-300">Open Global Lesson Library (A0–C2)</div>
           </div>
         </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/level-test" class="rounded-full bg-gradient-to-r from-sky-400 to-teal-400 px-4 py-1.5 text-xs font-bold text-slate-950 hover:opacity-95">What's My Level?</a>
-          <a href="/guide.html" class="rounded-full border border-white/15 bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800">Guide</a>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="/level-test" class="luminous-btn rounded-full px-4 py-1.5 text-xs font-semibold">Free 2-Min CEFR Test</a>
+          <a href="/AdminSystem.html" class="frosted-pill rounded-full px-3.5 py-1.5 text-xs font-medium">Teacher Studio</a>
+          <a href="/guide.html" class="frosted-pill rounded-full px-3.5 py-1.5 text-xs font-medium">Guide</a>
         </div>
       </div>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12">
-      <div class="max-w-2xl mb-8">
-        <div class="inline-flex items-center gap-2 rounded-full border border-amber-300/35 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-200 mb-3">
-          <span>Zero-Cost Live Showcase</span>
-          <span>·</span>
-          <span>All 7 CEFR Bands</span>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-7 sm:py-10">
+      <!-- Hero Intro -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
+        <div class="max-w-3xl">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-teal-300/35 bg-teal-400/10 px-3.5 py-1 text-xs font-semibold text-teal-200 mb-3">
+            <span>100% Free to Play — Zero Paywall</span>
+            <span>·</span>
+            <span id="totalLessonsPill">56+ Interactive Lessons</span>
+            <span>·</span>
+            <span>All 7 <abbr title="Common European Framework of Reference for Languages (A0–C2)" class="underline decoration-dotted underline-offset-2 cursor-help">CEFR</abbr> Levels</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-light text-white tracking-tight">Explore Real-World English Lessons</h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-200/90 leading-relaxed">
+            Every lesson opens immediately on phone, tablet, or desktop with clickable vocabulary, British <abbr title="Received Pronunciation (standard British accent)" class="underline decoration-dotted underline-offset-2 cursor-help">RP</abbr> audio, comprehension, puzzles, and speaking prompts — no account required to play.
+          </p>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-light text-white tracking-tight">Explore the Starter Lesson Library</h1>
-        <p class="mt-2 text-sm sm:text-base text-slate-300">
-          Every level from Absolute Beginner (A0) to Mastery (C2) runs directly inside the AI Learning interactive session with clickable vocabulary, games, and audio.
-        </p>
+
+        <!-- Micro-Cloning Teacher Callout -->
+        <div class="rounded-2xl border border-amber-300/30 bg-[#0d1833] p-4 max-w-md shrink-0">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">For Teachers &amp; Tutors</div>
+          <p class="mt-1 text-xs text-slate-200 leading-relaxed">
+            Want to customize any lesson below for your own class — with <strong>free Magazine PDF, Eco Print PDF, PowerPoint, Google Slides &amp; your personal referral QR code</strong>? Clone from our library for ~80% less (start with a <strong>$1 Clone Pass</strong> for 4 tailored lessons!).
+          </p>
+        </div>
       </div>
 
+      <!-- Filter Bar: CEFR Chips + Region + Learning Point + Instant Search -->
+      <section aria-label="Library Filters" class="rounded-3xl border border-white/15 bg-[#0b142c] p-4 sm:p-5 mb-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="cefrChipRow">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold me-1">
+              <abbr title="Common European Framework of Reference for Languages (A0 Absolute Beginner through C2 Mastery)" class="underline decoration-dotted underline-offset-2 cursor-help">CEFR</abbr> Level:
+            </span>
+            <button type="button" data-cefr="ALL" class="cefr-chip active rounded-full px-3 py-1 text-xs font-semibold">All Levels</button>
+            <button type="button" data-cefr="A0" class="cefr-chip rounded-full px-3 py-1 text-xs font-semibold">A0</button>
+            <button type="button" data-cefr="A1" class="cefr-chip rounded-full px-3 py-1 text-xs font-semibold">A1</button>
+            <button type="button" data-cefr="A2" class="cefr-chip rounded-full px-3 py-1 text-xs font-semibold">A2</button>
+            <button type="button" data-cefr="B1" class="cefr-chip rounded-full px-3 py-1 text-xs font-semibold">B1</button>
+            <button type="button" data-cefr="B2" class="cefr-chip rounded-full px-3 py-1 text-xs font-semibold">B2</button>
+            <button type="button" data-cefr="C1" class="cefr-chip rounded-full px-3 py-1 text-xs font-semibold">C1</button>
+            <button type="button" data-cefr="C2" class="cefr-chip rounded-full px-3 py-1 text-xs font-semibold">C2</button>
+          </div>
+          <div id="resultCountLabel" class="text-xs font-semibold text-sky-300">Loading library…</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="regionFilter" class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Country / Region</label>
+            <select id="regionFilter" class="filter-input w-full rounded-xl px-3 py-2 text-xs sm:text-sm">
+              <option value="ALL">All Regions Worldwide</option>
+            </select>
+          </div>
+          <div>
+            <label for="lpFilter" class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">
+              <abbr title="Learning Point — the target grammar, vocabulary, or functional language pattern" class="underline decoration-dotted underline-offset-2 cursor-help">LP</abbr> / Grammar Focus
+            </label>
+            <select id="lpFilter" class="filter-input w-full rounded-xl px-3 py-2 text-xs sm:text-sm">
+              <option value="ALL">All Learning Points</option>
+            </select>
+          </div>
+          <div>
+            <label for="storyFilter" class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Global Story / Topic</label>
+            <select id="storyFilter" class="filter-input w-full rounded-xl px-3 py-2 text-xs sm:text-sm">
+              <option value="ALL">All Stories</option>
+            </select>
+          </div>
+          <div>
+            <label for="searchFilter" class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Search Title, Word or Topic</label>
+            <input id="searchFilter" type="search" placeholder="e.g. solar, coral, Egypt, passive…" class="filter-input w-full rounded-xl px-3 py-2 text-xs sm:text-sm" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Photo-Rich Lesson Grid -->
       <div id="starterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="col-span-full text-sm text-slate-400 py-12 text-center">Loading curated A0–C2 lessons…</div>
+        <div class="col-span-full text-sm text-slate-300 py-14 text-center">Loading curated global A0–C2 lessons…</div>
       </div>
     </main>
 
-    <footer class="border-t border-white/10 px-4 py-4 text-center text-xs text-slate-500">
-      <a href="/terms.html" class="hover:text-slate-300">Terms</a> ·
-      <a href="/privacy.html" class="hover:text-slate-300">Privacy</a> ·
-      <span>AI Learning Starter Library</span>
+    <footer class="border-t border-white/10 bg-[#070d1d]/85 px-4 py-4 text-center text-xs text-slate-400">
+      <a href="/terms.html" class="hover:text-slate-200 transition">Terms</a> ·
+      <a href="/privacy.html" class="hover:text-slate-200 transition">Privacy</a> ·
+      <a href="/level-test" class="hover:text-slate-200 transition">Free CEFR Level Test</a> ·
+      <span>AI Learning Education Ltd</span>
     </footer>
   </div>
 
@@ -57,56 +231,229 @@
     emitTelemetryEvent("showcase_opened", { surface: "starter_library" }).catch(() => {});
 
     const BADGE_STYLE = {
-      A0: "border-sky-300/40 bg-sky-500/15 text-sky-200",
-      A1: "border-sky-400/40 bg-sky-500/20 text-sky-100",
-      A2: "border-teal-400/40 bg-teal-500/20 text-teal-100",
-      B1: "border-emerald-400/40 bg-emerald-500/20 text-emerald-100",
-      B2: "border-orange-400/40 bg-orange-500/20 text-orange-100",
-      C1: "border-amber-400/40 bg-amber-500/20 text-amber-100",
-      C2: "border-yellow-300/50 bg-yellow-400/20 text-yellow-100"
+      A0: "border-sky-300/50 bg-sky-500/20 text-sky-100",
+      A1: "border-sky-400/50 bg-sky-500/25 text-sky-100",
+      A2: "border-teal-400/50 bg-teal-500/25 text-teal-100",
+      B1: "border-emerald-400/50 bg-emerald-500/25 text-emerald-100",
+      B2: "border-orange-400/50 bg-orange-500/25 text-orange-100",
+      C1: "border-amber-400/50 bg-amber-500/25 text-amber-100",
+      C2: "border-yellow-300/60 bg-yellow-400/25 text-yellow-100"
     };
+
+    const CEFR_ORDER = { A0: 0, A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    async function load() {
-      const grid = document.getElementById("starterGrid");
-      try {
-        const res = await fetch("/assets/cdn/starter_library.json");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const pack = await res.json();
-        const order = ["starter_a0", "starter_a1", "starter_a2", "starter_b1", "starter_b2", "starter_c1", "starter_c2"];
-        const lessons = order.map((k) => pack.lessons?.[k]).filter(Boolean);
-        grid.innerHTML = lessons.map((l) => {
-          const lvl = String(l.CEFR_LEVEL || "B1").toUpperCase();
-          const badgeCls = BADGE_STYLE[lvl] || BADGE_STYLE.B1;
-          const preview = Array.isArray(l.Main_Text) ? l.Main_Text[0] : "";
-          return `
-            <article class="flex flex-col justify-between rounded-3xl border border-white/15 bg-slate-900/95 p-5 shadow-xl">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="rounded-full border px-3 py-0.5 text-xs font-bold ${badgeCls}">CEFR ${esc(lvl)}</span>
-                  <span class="text-[11px] text-slate-400">${esc(l.THEME)}</span>
+    const state = {
+      lessons: [],
+      cefr: "ALL",
+      region: "ALL",
+      lp: "ALL",
+      story: "ALL",
+      query: ""
+    };
+
+    // Pre-apply ?level=B1 or ?region=China from CEFR results screen!
+    const qs = new URLSearchParams(window.location.search);
+    const initLvl = String(qs.get("level") || qs.get("cefr") || "").toUpperCase();
+    if (initLvl && initLvl in CEFR_ORDER) state.cefr = initLvl;
+
+    const regionSel = document.getElementById("regionFilter");
+    const lpSel = document.getElementById("lpFilter");
+    const storySel = document.getElementById("storyFilter");
+    const searchInput = document.getElementById("searchFilter");
+    const grid = document.getElementById("starterGrid");
+    const countLabel = document.getElementById("resultCountLabel");
+    const totalPill = document.getElementById("totalLessonsPill");
+
+    function syncFilterHighlights() {
+      regionSel.classList.toggle("filter-active", state.region !== "ALL");
+      lpSel.classList.toggle("filter-active", state.lp !== "ALL");
+      storySel.classList.toggle("filter-active", state.story !== "ALL");
+      searchInput.classList.toggle("filter-active", state.query.trim().length > 0);
+      document.querySelectorAll("#cefrChipRow [data-cefr]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cefr === state.cefr);
+      });
+    }
+
+    function renderGrid() {
+      syncFilterHighlights();
+      const q = state.query.trim().toLowerCase();
+      const filtered = state.lessons.filter((l) => {
+        if (state.cefr !== "ALL" && l.CEFR_LEVEL !== state.cefr) return false;
+        if (state.region !== "ALL" && l.region !== state.region) return false;
+        if (state.lp !== "ALL" && l.learningPointName !== state.lp) return false;
+        if (state.story !== "ALL" && l.storySlug !== state.story) return false;
+        if (q) {
+          const hay = `${l.TITLE} ${l.THEME} ${l.learningPointName} ${l.countryTag} ${l.region} ${l.preview} ${(l.vocabularyWords || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      countLabel.textContent = `Showing ${filtered.length} of ${state.lessons.length} free lessons`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl border border-white/12 bg-[#0b142c] py-12 px-6 text-center space-y-3">
+            <div class="text-base font-semibold text-white">No lessons match that exact filter combination.</div>
+            <p class="text-xs text-slate-300">Try clearing one of the highlighted red filters to explore more CEFR levels or regions.</p>
+            <button id="clearFiltersBtn" type="button" class="luminous-btn rounded-full px-4 py-1.5 text-xs font-semibold">Show All Lessons</button>
+          </div>`;
+        document.getElementById("clearFiltersBtn")?.addEventListener("click", () => {
+          state.cefr = "ALL";
+          state.region = "ALL";
+          state.lp = "ALL";
+          state.story = "ALL";
+          state.query = "";
+          regionSel.value = "ALL";
+          lpSel.value = "ALL";
+          storySel.value = "ALL";
+          searchInput.value = "";
+          renderGrid();
+        });
+        return;
+      }
+
+      grid.innerHTML = filtered.map((l) => {
+        const lvl = String(l.CEFR_LEVEL || "B1").toUpperCase();
+        const badgeCls = BADGE_STYLE[lvl] || BADGE_STYLE.B1;
+        const cover = l.heroImageUrl || "/assets/evocation-teachers-default.webp";
+        return `
+          <article class="glass-panel flex flex-col justify-between rounded-3xl overflow-hidden">
+            <div>
+              <div class="relative h-44 bg-slate-950 overflow-hidden">
+                <img src="${esc(cover)}" alt="${esc(l.TITLE)}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b1224] via-transparent to-black/35"></div>
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-bold bg-[#070d1d]/85 ${badgeCls}">CEFR ${esc(lvl)}</span>
+                  <span class="rounded-full bg-[#070d1d]/85 border border-white/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-200">${esc(l.countryTag || l.region || "Global")}</span>
                 </div>
-                <h2 class="text-lg font-semibold text-white">${esc(l.TITLE)}</h2>
-                <div class="mt-1 text-xs font-medium text-teal-300">${esc(l.learningPointName)}</div>
-                <p dir="ltr" class="mt-3 text-xs text-slate-300 leading-relaxed line-clamp-3">${esc(preview)}</p>
+                <div class="absolute bottom-2.5 left-3 right-3">
+                  <div class="text-[11px] font-medium text-sky-200/95 truncate">${esc(l.THEME)}</div>
+                </div>
               </div>
-              <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
-                <span class="text-[11px] text-slate-400">${(l.vocabulary || []).length} target words</span>
-                <a href="/session/${esc(l.lessonId)}"
-                  class="rounded-full bg-gradient-to-r from-sky-400 to-teal-400 px-4 py-1.5 text-xs font-bold text-slate-950 hover:opacity-95">
-                  Launch Lesson →
+              <div class="p-5 pb-3">
+                <h2 class="text-base sm:text-lg font-semibold text-white leading-snug">${esc(l.TITLE)}</h2>
+                <div class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-teal-300">
+                  <abbr title="Learning Point — target grammar or language skill" class="underline decoration-dotted underline-offset-2 cursor-help text-slate-400 font-semibold">LP:</abbr>
+                  <span>${esc(l.learningPointName)}</span>
+                </div>
+                <p dir="ltr" class="mt-2.5 text-xs text-slate-300 leading-relaxed line-clamp-3">${esc(l.preview)}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400">${Number(l.wordCount || 6)} target words</span>
+              <div class="flex items-center gap-2">
+                <a href="/ModuleContent.html?cloneLibrary=${encodeURIComponent(l.lessonId)}"
+                  title="Clone & own this lesson in your Studio with free PDF, Eco PDF, PowerPoint & Google Slides exports plus your personal referral QR"
+                  class="frosted-pill rounded-full px-3 py-1.5 text-[11.5px] font-semibold">
+                  Clone &amp; Own
+                </a>
+                <a href="/session/${encodeURIComponent(l.lessonId)}"
+                  class="luminous-btn rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold">
+                  Play Free →
                 </a>
               </div>
-            </article>
-          `;
-        }).join("");
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function load() {
+      try {
+        const [catRes, starterRes] = await Promise.all([
+          fetch("/assets/cdn/library_catalog.json").catch(() => null),
+          fetch("/assets/cdn/starter_library.json").catch(() => null)
+        ]);
+
+        const combined = [];
+        const storyMap = new Map();
+
+        if (catRes && catRes.ok) {
+          const cat = await catRes.json();
+          for (const l of cat.lessons || []) {
+            combined.push(l);
+            if (l.storySlug && !storyMap.has(l.storySlug)) {
+              storyMap.set(l.storySlug, `${l.countryTag} — ${l.THEME}`);
+            }
+          }
+        }
+
+        if (starterRes && starterRes.ok) {
+          const pack = await starterRes.json();
+          const order = ["starter_a0", "starter_a1", "starter_a2", "starter_b1", "starter_b2", "starter_c1", "starter_c2"];
+          for (const k of order) {
+            const s = pack.lessons?.[k];
+            if (!s) continue;
+            combined.push({
+              lessonId: s.lessonId,
+              storySlug: "starter_core",
+              region: "Global",
+              countryTag: "Core Starter · Global",
+              CEFR_LEVEL: String(s.CEFR_LEVEL || "B1").toUpperCase(),
+              THEME: s.THEME,
+              TITLE: s.TITLE,
+              learningPointName: s.learningPointName,
+              heroImageUrl: s.evocation?.studioBackdropUrl || "/assets/evocation-teachers-default.webp",
+              preview: Array.isArray(s.Main_Text) ? s.Main_Text[0] : "",
+              wordCount: (s.vocabulary || []).length,
+              vocabularyWords: (s.vocabulary || []).map((v) => v.word)
+            });
+          }
+          if (!storyMap.has("starter_core")) {
+            storyMap.set("starter_core", "Core Everyday English Showcase");
+          }
+        }
+
+        combined.sort((a, b) => (CEFR_ORDER[a.CEFR_LEVEL] ?? 9) - (CEFR_ORDER[b.CEFR_LEVEL] ?? 9));
+        state.lessons = combined;
+        totalPill.textContent = `${combined.length} Interactive Lessons`;
+
+        // Populate Region, LP, and Story dropdowns cleanly
+        const regions = [...new Set(combined.map((l) => l.region).filter(Boolean))].sort();
+        regions.forEach((r) => {
+          const opt = document.createElement("option");
+          opt.value = r;
+          opt.textContent = r;
+          regionSel.appendChild(opt);
+        });
+
+        const lps = [...new Set(combined.map((l) => l.learningPointName).filter(Boolean))].sort();
+        lps.forEach((lp) => {
+          const opt = document.createElement("option");
+          opt.value = lp;
+          opt.textContent = lp;
+          lpSel.appendChild(opt);
+        });
+
+        for (const [slug, label] of storyMap.entries()) {
+          const opt = document.createElement("option");
+          opt.value = slug;
+          opt.textContent = label;
+          storySel.appendChild(opt);
+        }
+
+        renderGrid();
       } catch (err) {
-        grid.innerHTML = `<div class="col-span-full text-center text-sm text-rose-300 py-10">Could not load Starter Library: ${esc(err.message)}</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center text-sm text-rose-300 py-10">Could not load Free Lesson Library: ${esc(err.message)}</div>`;
       }
     }
+
+    document.querySelectorAll("#cefrChipRow [data-cefr]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cefr = btn.dataset.cefr;
+        renderGrid();
+      });
+    });
+    regionSel.addEventListener("change", () => { state.region = regionSel.value; renderGrid(); });
+    lpSel.addEventListener("change", () => { state.lp = lpSel.value; renderGrid(); });
+    storySel.addEventListener("change", () => { state.story = storySel.value; renderGrid(); });
+    searchInput.addEventListener("input", () => { state.query = searchInput.value; renderGrid(); });
+
     load();
   </script>
 </body>

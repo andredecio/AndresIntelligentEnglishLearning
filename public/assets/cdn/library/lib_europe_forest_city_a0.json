@@ -1,0 +1,481 @@
+{
+  "lessonId": "lib_europe_forest_city_a0",
+  "isPublicLibrary": true,
+  "storySlug": "europe_forest_city",
+  "region": "Europe",
+  "countryTag": "Sweden & EU · Europe",
+  "heroImageUrl": "/assets/cdn/library/covers/europe_forest_city.webp",
+  "TITLE": "Green Cities and Trees",
+  "CEFR_LEVEL": "A0",
+  "THEME": "Urban Forests & Community Living",
+  "learningPointName": "Like / Love + Noun",
+  "learningPointProfile": "grammar_verb",
+  "sourceMode": "library",
+  "sourceTitle": "European Forest Institute & Tree Cities of Europe Report",
+  "citations": [
+    {
+      "title": "European Forest Institute & Tree Cities of Europe Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Green trees grow in lovely Swedish towns. People walk past the fresh green park every day. Children like the cool shade on warm sunny days. Everyone loves the clean air and pretty flowers.",
+    "Happy neighbours plant fresh food in local gardens. Families enjoy the quiet woodland path near home. People love the bright green leaves on tall trees. Green spaces bring all friendly neighbours together."
+  ],
+  "enabledTabs": [
+    "first",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Welcome to our fun English lesson about green cities and happy trees.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/europe_forest_city.webp"
+  },
+  "formSection": {
+    "profile": "grammar_verb",
+    "headline": "Like / Love + Noun",
+    "views": []
+  },
+  "meaningSection": {
+    "profile": "grammar_verb",
+    "stops": [
+      {
+        "label": "like + noun",
+        "tense": "Present Simple",
+        "sentence": "Children like the cool shade.",
+        "note": "We use like to talk about things we enjoy."
+      },
+      {
+        "label": "love + noun",
+        "tense": "Present Simple",
+        "sentence": "Everyone loves the clean air.",
+        "note": "We use love to talk about things we enjoy very much."
+      },
+      {
+        "label": "enjoy + noun",
+        "tense": "Present Simple",
+        "sentence": "Families enjoy the quiet woodland path.",
+        "note": "We use enjoy to show happiness with a place or thing."
+      }
+    ],
+    "registerVariants": [
+      "I like the green park.",
+      "We love the tall trees.",
+      "They enjoy fresh food."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Children ",
+      "answer": "like",
+      "after": " the cool shade.",
+      "choices": [
+        "like",
+        "likes",
+        "liked"
+      ],
+      "why": "Use 'like' with plural subjects in the present simple tense."
+    },
+    {
+      "before": "Everyone ",
+      "answer": "loves",
+      "after": " the clean air.",
+      "choices": [
+        "love",
+        "loves",
+        "loving"
+      ],
+      "why": "Use 'loves' with singular pronouns like everyone."
+    },
+    {
+      "before": "Families ",
+      "answer": "enjoy",
+      "after": " the woodland path.",
+      "choices": [
+        "enjoys",
+        "enjoy",
+        "enjoyed"
+      ],
+      "why": "Use 'enjoy' with plural subjects."
+    },
+    {
+      "before": "We ",
+      "answer": "love",
+      "after": " the green trees.",
+      "choices": [
+        "loves",
+        "love",
+        "loved"
+      ],
+      "why": "Use 'love' with the pronoun we."
+    }
+  ],
+  "practiceMeaningCards": [],
+  "transforms": [
+    {
+      "cue": "Change to love",
+      "before": [
+        "Children",
+        "like",
+        "the",
+        "shade"
+      ],
+      "after": [
+        "Children",
+        "love",
+        "the",
+        "shade"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change to enjoy",
+      "before": [
+        "We",
+        "love",
+        "fresh",
+        "food"
+      ],
+      "after": [
+        "We",
+        "enjoy",
+        "fresh",
+        "food"
+      ],
+      "changed": [
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What grows in lovely Swedish towns?",
+      "options": [
+        "Green trees",
+        "Tall buildings",
+        "Fast cars",
+        "Big shops"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What do children like on warm sunny days?",
+      "options": [
+        "Hot sand",
+        "Cool shade",
+        "Cold rain",
+        "Dark rooms"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What do families enjoy near home?",
+      "options": [
+        "Busy roads",
+        "Quiet woodland path",
+        "Noisy markets",
+        "Empty walls"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What do green spaces bring together?",
+      "options": [
+        "Wild animals",
+        "Friendly neighbours",
+        "Fast runners",
+        "Lost travellers"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct sentence:",
+      "options": [
+        "She like the green park.",
+        "She likes the green park.",
+        "She liking the green park."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "They ",
+      "options": [
+        "love",
+        "loves",
+        "loving"
+      ],
+      "answer": "love",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which word completes the phrase: 'We ___ the fresh air.'",
+      "options": [
+        "enjoys",
+        "enjoy",
+        "enjoying"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "He ",
+      "options": [
+        "like",
+        "likes",
+        "liking"
+      ],
+      "answer": "likes",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "I ",
+      "answer": "like",
+      "after": " trees.",
+      "choices": [
+        "like",
+        "likes",
+        "liked"
+      ]
+    },
+    {
+      "before": "You ",
+      "answer": "love",
+      "after": " the park.",
+      "choices": [
+        "love",
+        "loves",
+        "loved"
+      ]
+    },
+    {
+      "before": "They ",
+      "answer": "enjoy",
+      "after": " the shade.",
+      "choices": [
+        "enjoy",
+        "enjoys",
+        "enjoyed"
+      ]
+    },
+    {
+      "before": "She ",
+      "answer": "likes",
+      "after": " fresh food.",
+      "choices": [
+        "like",
+        "likes",
+        "liked"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Children",
+        "like",
+        "the",
+        "cool",
+        "shade"
+      ],
+      "hint": "Put the words in order to make a sentence."
+    },
+    {
+      "target": [
+        "Everyone",
+        "loves",
+        "the",
+        "clean",
+        "air"
+      ],
+      "hint": "Put the words in order to make a sentence."
+    },
+    {
+      "target": [
+        "Families",
+        "enjoy",
+        "the",
+        "quiet",
+        "path"
+      ],
+      "hint": "Put the words in order to make a sentence."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Green trees grow in Swedish towns.",
+      "answer": true,
+      "explain": "The text says green trees grow in lovely Swedish towns."
+    },
+    {
+      "statement": "Children like the hot sun.",
+      "answer": false,
+      "explain": "Children like the cool shade on warm sunny days."
+    },
+    {
+      "statement": "Everyone loves the clean air.",
+      "answer": true,
+      "explain": "The text states everyone loves the clean air."
+    },
+    {
+      "statement": "Families dislike woodland paths.",
+      "answer": false,
+      "explain": "Families enjoy the quiet woodland path near home."
+    }
+  ],
+  "discussionQuestions": [
+    "Do you like trees in your city?",
+    "What is your favourite green place?",
+    "Do you like walking in the park?",
+    "What flowers do you love?"
+  ],
+  "starterPhrases": [
+    "I like …",
+    "We love …",
+    "I enjoy …"
+  ],
+  "vocabulary": [
+    {
+      "word": "shade",
+      "pos": "noun",
+      "ipa": "ʃeɪd",
+      "definition": "A dark place out of the sun.",
+      "exampleSentence": "Children like the cool _____ on warm sunny days.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English scead, meaning darkness or shadow.",
+      "components": {
+        "prefix": null,
+        "root": "shade",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Comparative darkness caused by shelter from direct light.",
+          "example": "We sat in the shade of the big tree.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "air",
+      "pos": "noun",
+      "ipa": "eə",
+      "definition": "The invisible mixture of gases around the Earth.",
+      "exampleSentence": "Everyone loves the clean _____.",
+      "originLanguage": "Old French",
+      "etymologyNote": "From Old French air, meaning atmosphere or sky.",
+      "components": {
+        "prefix": null,
+        "root": "air",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The mixture of gases that surrounds the earth.",
+          "example": "Open the window to let fresh air in.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "path",
+      "pos": "noun",
+      "ipa": "pɑːθ",
+      "definition": "A track walked on by people.",
+      "exampleSentence": "Families enjoy the quiet woodland _____ near home.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English pæþ, meaning a trodden way.",
+      "components": {
+        "prefix": null,
+        "root": "path",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A way or track built for walking.",
+          "example": "Follow the path through the green park.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "flower",
+      "pos": "noun",
+      "ipa": "ˈflaʊə",
+      "definition": "The colourful part of a plant.",
+      "exampleSentence": "We can see a pretty yellow _____.",
+      "originLanguage": "Old French",
+      "etymologyNote": "From Old French flour, meaning blossom.",
+      "components": {
+        "prefix": null,
+        "root": "flower",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The seed-bearing part of a plant.",
+          "example": "She picked a lovely red flower.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "neighbour",
+      "pos": "noun",
+      "ipa": "ˈneɪbə",
+      "definition": "A person living near you.",
+      "exampleSentence": "Every friendly _____ helps in the garden.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English nēahġebūr, meaning near dweller.",
+      "components": {
+        "prefix": null,
+        "root": "neighbour",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A person living near or next door.",
+          "example": "Our neighbour has a lovely green tree.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

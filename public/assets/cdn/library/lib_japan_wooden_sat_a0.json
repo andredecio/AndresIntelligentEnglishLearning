@@ -1,0 +1,485 @@
+{
+  "lessonId": "lib_japan_wooden_sat_a0",
+  "isPublicLibrary": true,
+  "storySlug": "japan_wooden_sat",
+  "region": "Japan & East Asia",
+  "countryTag": "Japan · Space Innovation",
+  "heroImageUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp",
+  "TITLE": "A Tiny Wooden Star in Space",
+  "CEFR_LEVEL": "A0",
+  "THEME": "Sustainable Space Technology",
+  "learningPointName": "Adjectives Before Nouns",
+  "learningPointProfile": "grammar_adjective",
+  "sourceMode": "library",
+  "sourceTitle": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+  "citations": [
+    {
+      "title": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Clever people in Japan make a small wooden satellite for space. The clever team uses strong natural wood to build the tiny box.",
+    "This special craft flies high up in the blue sky. When the journey ends, the sweet wood burns clean."
+  ],
+  "enabledTabs": [
+    "first",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Let us read a wonderful story about a wooden star in space.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp"
+  },
+  "formSection": {
+    "profile": "grammar_adjective",
+    "headline": "Adjectives Before Nouns",
+    "views": []
+  },
+  "meaningSection": {
+    "profile": "grammar_adjective",
+    "stops": [
+      {
+        "label": "Describing words",
+        "tense": "present",
+        "sentence": "The small satellite flies.",
+        "note": "We put words like small before things."
+      },
+      {
+        "label": "Natural materials",
+        "tense": "present",
+        "sentence": "It is strong wood.",
+        "note": "Wood comes from trees."
+      },
+      {
+        "label": "Clean sky",
+        "tense": "present",
+        "sentence": "The blue sky is clear.",
+        "note": "Blue tells us the colour of the sky."
+      }
+    ],
+    "registerVariants": [
+      "It is a small satellite.",
+      "They build a wooden box.",
+      "We see a blue sky."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "It is a ",
+      "answer": "small",
+      "after": " satellite.",
+      "choices": [
+        "small",
+        "run",
+        "fast"
+      ],
+      "why": "We use small to describe the size of the satellite."
+    },
+    {
+      "before": "They built a ",
+      "answer": "wooden",
+      "after": " box.",
+      "choices": [
+        "wooden",
+        "jump",
+        "loud"
+      ],
+      "why": "Wooden describes what the box is made from."
+    },
+    {
+      "before": "We look at the ",
+      "answer": "blue",
+      "after": " sky.",
+      "choices": [
+        "blue",
+        "sit",
+        "eat"
+      ],
+      "why": "Blue tells us the colour of the sky."
+    },
+    {
+      "before": "It is a ",
+      "answer": "strong",
+      "after": " tree.",
+      "choices": [
+        "strong",
+        "walk",
+        "sing"
+      ],
+      "why": "Strong describes the power of the tree."
+    }
+  ],
+  "practiceMeaningCards": [],
+  "transforms": [
+    {
+      "cue": "Make the noun small",
+      "before": [
+        "It",
+        "is",
+        "a",
+        "big",
+        "box"
+      ],
+      "after": [
+        "It",
+        "is",
+        "a",
+        "small",
+        "box"
+      ],
+      "changed": [
+        3
+      ]
+    },
+    {
+      "cue": "Make the sky blue",
+      "before": [
+        "It",
+        "is",
+        "a",
+        "red",
+        "sky"
+      ],
+      "after": [
+        "It",
+        "is",
+        "a",
+        "blue",
+        "sky"
+      ],
+      "changed": [
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where do people make the satellite?",
+      "options": [
+        "Japan",
+        "London",
+        "Paris",
+        "Rome"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What is the satellite made of?",
+      "options": [
+        "Metal",
+        "Wood",
+        "Glass",
+        "Stone"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Where does the craft fly?",
+      "options": [
+        "Under the ground",
+        "In the sea",
+        "High in the sky",
+        "On a bus"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 2,
+      "question": "How does the wood burn?",
+      "options": [
+        "Dirty",
+        "Clean",
+        "Loud",
+        "Slow"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "What material is the satellite made from?",
+      "options": [
+        "Wood",
+        "Plastic",
+        "Iron"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "It is a ",
+      "options": [
+        "wooden",
+        "run",
+        "happy"
+      ],
+      "answer": "wooden",
+      "after": " satellite."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Where does the satellite go?",
+      "options": [
+        "Space",
+        "Ocean",
+        "Desert"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "We see a ",
+      "options": [
+        "blue",
+        "sing",
+        "drink"
+      ],
+      "answer": "blue",
+      "after": " sky."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "She has a ",
+      "answer": "red",
+      "after": " pen.",
+      "choices": [
+        "red",
+        "run",
+        "jump"
+      ]
+    },
+    {
+      "before": "He likes ",
+      "answer": "hot",
+      "after": " tea.",
+      "choices": [
+        "hot",
+        "sit",
+        "sleep"
+      ]
+    },
+    {
+      "before": "They see a ",
+      "answer": "tall",
+      "after": " tree.",
+      "choices": [
+        "tall",
+        "eat",
+        "play"
+      ]
+    },
+    {
+      "before": "It is a ",
+      "answer": "good",
+      "after": " book.",
+      "choices": [
+        "good",
+        "fly",
+        "walk"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "It",
+        "is",
+        "a",
+        "wooden",
+        "box"
+      ],
+      "hint": "Describe the box"
+    },
+    {
+      "target": [
+        "The",
+        "sky",
+        "is",
+        "very",
+        "blue"
+      ],
+      "hint": "Describe the sky"
+    },
+    {
+      "target": [
+        "We",
+        "have",
+        "one",
+        "small",
+        "satellite"
+      ],
+      "hint": "Count the satellite"
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The satellite is made of wood.",
+      "answer": true,
+      "explain": "Engineers built it using natural wood."
+    },
+    {
+      "statement": "The satellite flies in the sea.",
+      "answer": false,
+      "explain": "It flies high up in space."
+    },
+    {
+      "statement": "The wood burns clean in the end.",
+      "answer": true,
+      "explain": "It burns cleanly without leaving metal dust."
+    },
+    {
+      "statement": "People make it in London.",
+      "answer": false,
+      "explain": "They make it in Japan."
+    }
+  ],
+  "discussionQuestions": [
+    "Do you like wood?",
+    "Is space far away?",
+    "What colour is the sky?",
+    "Do you like looking at stars?"
+  ],
+  "starterPhrases": [
+    "I like …",
+    "It is a …",
+    "The sky is …"
+  ],
+  "vocabulary": [
+    {
+      "word": "wood",
+      "pos": "noun",
+      "ipa": "wʊd",
+      "definition": "The hard material from trees.",
+      "exampleSentence": "The box is made of _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English wudu, meaning tree or forest.",
+      "components": {
+        "prefix": null,
+        "root": "wood",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The hard material from trees.",
+          "example": "A piece of wood.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "space",
+      "pos": "noun",
+      "ipa": "speɪs",
+      "definition": "The area far above the Earth.",
+      "exampleSentence": "The satellite flies in _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin spatium.",
+      "components": {
+        "prefix": null,
+        "root": "space",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The area far above the Earth.",
+          "example": "Journey into space.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sky",
+      "pos": "noun",
+      "ipa": "skaɪ",
+      "definition": "The space above the Earth where we see clouds.",
+      "exampleSentence": "The bird flies in the _____.",
+      "originLanguage": "Old Norse",
+      "etymologyNote": "From Old Norse sky, meaning cloud.",
+      "components": {
+        "prefix": null,
+        "root": "sky",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The space above the Earth.",
+          "example": "A blue sky.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "box",
+      "pos": "noun",
+      "ipa": "bɒks",
+      "definition": "A container with flat sides.",
+      "exampleSentence": "He put the toy in a _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Late Latin buxus.",
+      "components": {
+        "prefix": null,
+        "root": "box",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A container.",
+          "example": "A wooden box.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "team",
+      "pos": "noun",
+      "ipa": "tiːm",
+      "definition": "A group of people working together.",
+      "exampleSentence": "The _____ builds the satellite.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English team, meaning family or group of animals.",
+      "components": {
+        "prefix": null,
+        "root": "team",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A group of people.",
+          "example": "A smart team.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

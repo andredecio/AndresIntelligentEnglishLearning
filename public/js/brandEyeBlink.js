@@ -295,10 +295,31 @@
     });
   }
 
+  function triggerBrandEyeBlink({ count = 2 } = {}) {
+    upgradeAllEyes();
+    if (document.hidden || isReducedMotion()) return;
+    preloadBlinkAssets();
+    const total = Math.max(1, Math.min(3, Number(count) || 1));
+    const runNext = (remaining) => {
+      if (remaining <= 0 || document.hidden || isReducedMotion()) return;
+      animateSingleBlink(() => {
+        if (remaining > 1) {
+          schedule(() => runNext(remaining - 1), 240);
+        }
+      });
+    };
+    if (stripReady) {
+      runNext(total);
+    } else {
+      schedule(() => runNext(total), 180);
+    }
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot, { once: true });
   } else {
     boot();
   }
   window.initBrandEyeBlink = boot;
+  window.triggerBrandEyeBlink = triggerBrandEyeBlink;
 })();

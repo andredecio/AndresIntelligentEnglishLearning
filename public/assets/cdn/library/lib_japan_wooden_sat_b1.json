@@ -1,0 +1,629 @@
+{
+  "lessonId": "lib_japan_wooden_sat_b1",
+  "isPublicLibrary": true,
+  "storySlug": "japan_wooden_sat",
+  "region": "Japan & East Asia",
+  "countryTag": "Japan · Space Innovation",
+  "heroImageUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp",
+  "TITLE": "LignoSat: The World's First Wooden Satellite",
+  "CEFR_LEVEL": "B1",
+  "THEME": "Sustainable Space Technology",
+  "learningPointName": "Zero & First Conditionals",
+  "learningPointProfile": "grammar_conditional",
+  "sourceMode": "library",
+  "sourceTitle": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+  "citations": [
+    {
+      "title": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "If engineers design modern space technology, they usually rely heavily on durable metals and heavy hardware. However, a clever team in Japan built LignoSat, the world's first wooden satellite, using traditional interlocking joinery instead of screws or glue. When this compact device enters the upper atmosphere, it burns cleanly rather than leaving tiny metallic fragments floating in orbit.",
+    "Crafted from sturdy magnolia timber, the structure proves that natural materials can withstand extreme rocket launches. If researchers launch sustainable payloads, society will protect future orbital environments from harmful space debris. This brilliant innovation demonstrates how clever craftsmanship merges ancient techniques with modern aerospace science to keep our skies sparkling and clear."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello brilliant explorer! Let us discover how Japanese engineers built a wooden satellite using grammar rules.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp"
+  },
+  "formSection": {
+    "profile": "grammar_conditional",
+    "headline": "Zero & First Conditionals",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Zero Conditional",
+        "formula": "If + present simple, present simple",
+        "chips": [
+          {
+            "text": "If",
+            "role": "conj"
+          },
+          {
+            "text": "engineers design",
+            "role": "verb"
+          },
+          {
+            "text": "technology works",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "If timber burns, it creates ash."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "First Conditional",
+        "formula": "If + present simple, will + base verb",
+        "chips": [
+          {
+            "text": "If",
+            "role": "conj"
+          },
+          {
+            "text": "we launch wood",
+            "role": "verb"
+          },
+          {
+            "text": "it will burn",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "If they launch LignoSat, it will orbit Earth safely."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_conditional",
+    "stops": [
+      {
+        "label": "Zero Conditional Fact",
+        "tense": "Present Simple",
+        "sentence": "If wood re-enters the atmosphere, it burns completely.",
+        "note": "Use this for universal scientific facts that are always true."
+      },
+      {
+        "label": "First Conditional Future",
+        "tense": "Future Simple",
+        "sentence": "If LignoSat completes its mission, scientists will study the timber.",
+        "note": "Use this for specific real possibilities in the future."
+      },
+      {
+        "label": "Inverted Order",
+        "tense": "Mixed",
+        "sentence": "The satellite will burn cleanly if it enters the atmosphere.",
+        "note": "You do not need a comma when the 'if' clause comes second."
+      }
+    ],
+    "registerVariants": [
+      "If you heat wood, it chars.",
+      "Should the satellite re-enter, it will dissolve cleanly.",
+      "If researchers build wooden probes, space stays clean."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "If engineers ",
+      "answer": "design",
+      "after": " satellites carefully, they work well.",
+      "choices": [
+        "design",
+        "designed",
+        "will design"
+      ],
+      "why": "Zero conditionals use present simple in the condition clause for general truths."
+    },
+    {
+      "before": "If the timber ",
+      "answer": "re-enters",
+      "after": " the atmosphere, it burns cleanly.",
+      "choices": [
+        "re-enters",
+        "re-entered",
+        "will re-enter"
+      ],
+      "why": "Present simple is required in scientific zero conditional statements."
+    },
+    {
+      "before": "If they launch the wooden device, it ",
+      "answer": "will burn",
+      "after": " without leaving metal dust.",
+      "choices": [
+        "burns",
+        "will burn",
+        "burned"
+      ],
+      "why": "First conditionals use 'will' plus the base verb for specific future outcomes."
+    },
+    {
+      "before": "Society protects the stars if everyone ",
+      "answer": "reduces",
+      "after": " space debris.",
+      "choices": [
+        "reduces",
+        "reduced",
+        "will reduce"
+      ],
+      "why": "Zero conditional rules state that both clauses use present simple for facts."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "If wood heats up, it burns.",
+      "zoneA": "General Scientific Fact",
+      "zoneB": "Uncertain Future Guess",
+      "answer": "A",
+      "why": "Zero conditionals express absolute scientific rules."
+    },
+    {
+      "sentence": "If LignoSat launches, it will orbit Earth.",
+      "zoneA": "General Scientific Fact",
+      "zoneB": "Specific Future Prediction",
+      "answer": "B",
+      "why": "First conditionals predict specific future events."
+    },
+    {
+      "sentence": "If water boils, it turns to steam.",
+      "zoneA": "General Scientific Fact",
+      "zoneB": "Specific Future Prediction",
+      "answer": "A",
+      "why": "This is a dependable natural fact."
+    },
+    {
+      "sentence": "If scientists test the wood, they will publish results.",
+      "zoneA": "General Scientific Fact",
+      "zoneB": "Specific Future Prediction",
+      "answer": "B",
+      "why": "This describes a planned future action."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to first conditional",
+      "before": [
+        "If",
+        "we",
+        "use",
+        "wood,",
+        "it",
+        "protects",
+        "orbit."
+      ],
+      "after": [
+        "If",
+        "we",
+        "use",
+        "wood,",
+        "it",
+        "will",
+        "protect",
+        "orbit."
+      ],
+      "changed": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "cue": "Change verb tense",
+      "before": [
+        "If",
+        "satellites",
+        "re-enter,",
+        "they",
+        "leave",
+        "metal."
+      ],
+      "after": [
+        "If",
+        "satellites",
+        "re-enter,",
+        "they",
+        "will",
+        "leave",
+        "metal."
+      ],
+      "changed": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "cue": "Invert clause order",
+      "before": [
+        "If",
+        "it",
+        "burns,",
+        "the",
+        "satellite",
+        "disappears."
+      ],
+      "after": [
+        "The",
+        "satellite",
+        "disappears",
+        "if",
+        "it",
+        "burns."
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What unique material was used to build LignoSat?",
+      "options": [
+        "Durable titanium metal",
+        "Sustainable magnolia wood",
+        "Flexible carbon fiber",
+        "Recycled plastic polymers"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 1,
+      "question": "Which universities and institutions built the satellite?",
+      "options": [
+        "Kyoto University and Sumitomo Forestry",
+        "NASA and MIT",
+        "Tokyo Institute of Technology",
+        "Oxford University and ESA"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What happens when LignoSat re-enters Earth's atmosphere?",
+      "options": [
+        "It crashes into the ocean intact",
+        "It scatters heavy metal dust",
+        "It burns cleanly without leaving metallic dust",
+        "It bounces back into deep space"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 2,
+      "question": "How are the wooden pieces joined together?",
+      "options": [
+        "With strong steel screws",
+        "Using industrial epoxy glue",
+        "Through traditional interlocking joinery",
+        "With heavy metal brackets"
+      ],
+      "correct": 2
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct zero conditional form for general facts.",
+      "options": [
+        "If wood burns, it creates ash.",
+        "If wood will burn, it creates ash.",
+        "If wood burned, it will create ash."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "If researchers test the timber, it ",
+      "options": [
+        "will survive",
+        "survives",
+        "survived"
+      ],
+      "answer": "will survive",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Select the correct first conditional sentence.",
+      "options": [
+        "If LignoSat orbits, it stays forever.",
+        "If LignoSat re-enters, it will burn cleanly.",
+        "If LignoSat will launch, it burns."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Satellites cause pollution if they ",
+      "options": [
+        "leave",
+        "will leave",
+        "leaving"
+      ],
+      "answer": "leave",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "If engineers build with wood, space debris ",
+      "answer": "decreases",
+      "after": ".",
+      "choices": [
+        "decreases",
+        "decreased",
+        "will decrease"
+      ]
+    },
+    {
+      "before": "If we protect orbit, future generations ",
+      "answer": "will benefit",
+      "after": ".",
+      "choices": [
+        "benefit",
+        "will benefit",
+        "benefited"
+      ]
+    },
+    {
+      "before": "If timber enters the atmosphere, it ",
+      "answer": "disappears",
+      "after": ".",
+      "choices": [
+        "disappears",
+        "will disappear",
+        "disappeared"
+      ]
+    },
+    {
+      "before": "If scientists launch LignoSat, the world ",
+      "answer": "will watch",
+      "after": ".",
+      "choices": [
+        "watches",
+        "will watch",
+        "watched"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "If",
+        "the",
+        "satellite",
+        "re-enters,",
+        "it",
+        "will",
+        "burn"
+      ],
+      "hint": "Order the first conditional sentence about re-entry."
+    },
+    {
+      "target": [
+        "Wood",
+        "burns",
+        "cleanly",
+        "if",
+        "it",
+        "is",
+        "pure"
+      ],
+      "hint": "Order the zero conditional fact."
+    },
+    {
+      "target": [
+        "Researchers",
+        "will",
+        "celebrate",
+        "if",
+        "the",
+        "launch",
+        "succeeds"
+      ],
+      "hint": "Order the future prediction."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "LignoSat is the world's first wooden satellite.",
+      "answer": true,
+      "explain": "Kyoto University and Sumitomo Forestry successfully built the world's first wooden satellite."
+    },
+    {
+      "statement": "The satellite was constructed using steel screws and glue.",
+      "answer": false,
+      "explain": "It was crafted with traditional interlocking joinery with zero screws or glue."
+    },
+    {
+      "statement": "Wooden satellites burn cleanly upon atmospheric re-entry.",
+      "answer": true,
+      "explain": "They burn cleanly instead of leaving metallic dust in the upper atmosphere."
+    },
+    {
+      "statement": "The satellite is made from fragile pine wood.",
+      "answer": false,
+      "explain": "It is crafted from durable Japanese honoki magnolia wood."
+    }
+  ],
+  "discussionQuestions": [
+    "Why do you think scientists decided to use wood instead of metal for a satellite?",
+    "How does traditional Japanese joinery help modern engineering projects?",
+    "What other industries could benefit from using biodegradable materials like wood?",
+    "How does reducing space debris protect future space exploration?"
+  ],
+  "starterPhrases": [
+    "I believe wood is better because …",
+    "Traditional joinery helps by …",
+    "If we use biodegradable materials, then …"
+  ],
+  "vocabulary": [
+    {
+      "word": "satellite",
+      "pos": "noun",
+      "ipa": "sat.əl.aɪt",
+      "definition": "An artificial object placed in orbit round the earth or another planet.",
+      "exampleSentence": "The new _____ orbits Earth every ninety minutes.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from satellitem meaning attendant or guard.",
+      "components": {
+        "prefix": null,
+        "root": "satell",
+        "infix": null,
+        "suffix": "ite"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An artificial body placed in orbit.",
+          "example": "LignoSat is a wooden satellite.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "biodegradable",
+      "pos": "adjective",
+      "ipa": "baɪ.əʊ.dɪˈɡreɪ.də.bəl",
+      "definition": "Capable of being decomposed by bacteria or other living organisms.",
+      "exampleSentence": "Using _____ materials protects nature from pollution.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Combined from bio (life) and degradare (to reduce down).",
+      "components": {
+        "prefix": "bio",
+        "root": "degrad",
+        "infix": null,
+        "suffix": "able"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Able to decay naturally.",
+          "example": "Magnolia wood is biodegradable.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "durable",
+      "pos": "adjective",
+      "ipa": "dʊə.rə.bəl",
+      "definition": "Able to withstand wear, pressure, or damage; hard-wearing.",
+      "exampleSentence": "Honoki wood is very _____ in harsh weather.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From durare, meaning to last or endure.",
+      "components": {
+        "prefix": null,
+        "root": "dur",
+        "infix": null,
+        "suffix": "able"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Long-lasting and tough.",
+          "example": "The structure proves durable.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "atmosphere",
+      "pos": "noun",
+      "ipa": "æt.mə.sfɪə",
+      "definition": "The envelope of gases surrounding the earth or another planet.",
+      "exampleSentence": "The satellite burned up as it entered Earth's _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From atmos (vapour) and sphaira (sphere).",
+      "components": {
+        "prefix": null,
+        "root": "atmos",
+        "infix": null,
+        "suffix": "phere"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The layer of gases around a planet.",
+          "example": "Upper atmosphere air is very thin.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "debris",
+      "pos": "noun",
+      "ipa": "deb.riː",
+      "definition": "Scattered pieces of waste or remains.",
+      "exampleSentence": "Engineers want to clean up floating space _____.",
+      "originLanguage": "French",
+      "etymologyNote": "From Old French debrisier, meaning to break apart.",
+      "components": {
+        "prefix": "de",
+        "root": "bris",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Pieces of rubbish or wreckage.",
+          "example": "Space debris orbits our planet.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "timber",
+      "pos": "noun",
+      "ipa": "tɪm.bə",
+      "definition": "Wood prepared for use in building and carpentry.",
+      "exampleSentence": "Magnolia _____ was selected for the satellite.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from timbor, meaning building or material.",
+      "components": {
+        "prefix": null,
+        "root": "timb",
+        "infix": null,
+        "suffix": "er"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Wood ready for construction.",
+          "example": "The timber frame is very strong.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

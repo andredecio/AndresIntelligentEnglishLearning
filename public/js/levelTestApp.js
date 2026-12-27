@@ -1,22 +1,25 @@
 // public/js/levelTestApp.js
-// Static $0.00 AI-cost CEFR A0-C2 Placement Diagnostic
+// True Computer-Adaptive $0.00 AI-cost CEFR A0-C2 Placement Diagnostic
 
-import { soundEngine } from "./soundEngine.js?v=perf9";
+import { soundEngine } from "./soundEngine.js?v=perf10";
 import {
-  CEFR_ORDER,
+  ADAPTIVE_MAX_QUESTIONS,
   shouldBypassEmailGate,
   extractReferrerFromSearch,
-  scorePlacementAnswers
-} from "./placementScoring.js";
+  pickNextAdaptiveQuestion,
+  scoreAdaptivePlacement
+} from "./placementScoring.js?v=cat1";
 import {
   storePendingPlacement,
   savePlacementProfileToServer
 } from "./profileOnboarding.js";
 import { initAiLearningOpsBridge, emitTelemetryEvent } from "./telemetryBridge.js";
-import { auth, functions, observeAuthState, signInWithGoogle, signOutCurrentUser } from "../firebase-services.js";
+import { functions, observeAuthState, signInWithGoogle, signOutCurrentUser } from "../firebase-services.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 
 initAiLearningOpsBridge();
+
+const CEFR_ABBR = `<abbr title="Common European Framework of Reference for Languages (A0 Absolute Beginner to C2 Mastery)" class="underline decoration-dotted underline-offset-2 cursor-help">CEFR</abbr>`;
 
 const LEVEL_DESCRIPTIONS = {
   A0: "Pre-Beginner Foundation — Start with everyday concrete words, pictures, and short step-by-step phrases.",
@@ -30,8 +33,10 @@ const LEVEL_DESCRIPTIONS = {
 
 const state = {
   pack: null,
+  askedQuestions: [], // Ordered adaptive sequence presented to the student
   currentIndex: 0,
-  answers: {},
+  answers: {}, // { [questionId]: originalOptionIndex }
+  optionOrders: {}, // { [questionId]: number[] } Fisher-Yates shuffled display order (stable on Back)
   email: "",
   marketingConsent: false,
   referrerId: null,
@@ -44,6 +49,52 @@ const state = {
 
 function esc(str) {
   return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function getShuffledOptionOrder(q) {
+  if (state.optionOrders[q.id]) return state.optionOrders[q.id];
+  const n = Array.isArray(q.options) ? q.options.length : 0;
+  const order = Array.from({ length: n }, (_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  state.optionOrders[q.id] = order;
+  return order;
+}
+
+function buildAdaptiveHistory(upToExclusive) {
+  const limit = typeof upToExclusive === "number" ? upToExclusive : state.askedQuestions.length;
+  const hist = [];
+  for (let i = 0; i < limit; i++) {
+    const q = state.askedQuestions[i];
+    if (!q || state.answers[q.id] === undefined) continue;
+    hist.push({
+      id: q.id,
+      level: q.level,
+      skill: q.skill,
+      correct: Number(state.answers[q.id]) === Number(q.answerIndex)
+    });
+  }
+  return hist;
+}
+
+function ensureQuestionAt(index) {
+  if (state.askedQuestions[index]) return state.askedQuestions[index];
+  const allQs = state.pack?.questions || [];
+  const hist = buildAdaptiveHistory(index);
+  const nextQ = pickNextAdaptiveQuestion(allQs, hist);
+  if (!nextQ) return null;
+  state.askedQuestions[index] = nextQ;
+  return nextQ;
+}
+
+function startAdaptiveTest() {
+  state.askedQuestions = [];
+  state.answers = {};
+  state.optionOrders = {};
+  state.currentIndex = 0;
+  renderQuestion();
 }
 
 function hydrateParams() {
@@ -69,40 +120,46 @@ function renderIntakeSignInGate() {
 
   root.innerHTML = `
     <div class="max-w-xl mx-auto">
-      <div class="rounded-3xl border border-sky-400/35 bg-slate-900/95 p-6 sm:p-8 shadow-2xl text-center space-y-5">
-        <div class="inline-flex items-center gap-2 rounded-full border border-teal-400/35 bg-teal-500/15 px-3.5 py-1 text-xs font-semibold text-teal-200">
-          <span>Class CEFR Level Check</span>
-          <span>·</span>
-          <span>A0 – C2</span>
-          <span>·</span>
-          <span>~4 Minutes</span>
-        </div>
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-light text-white tracking-tight">Ready for Your English Level Check?</h1>
-          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-            Your result will automatically place you into the right CEFR group for your class so every lesson matches your level.
-          </p>
+      <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl text-center">
+        <div class="drawer-stone-banner px-6 pt-7 pb-6">
+          <img src="/assets/brand/eye-open.webp?v=eye5" alt="AI Learning" class="w-16 h-16 mx-auto rounded-2xl object-cover brand-eye-hero mb-4" />
+          <div class="inline-flex items-center gap-2 rounded-full border border-teal-300/40 bg-slate-950/60 px-3.5 py-1 text-xs font-semibold text-teal-200">
+            <span>Adaptive Class ${CEFR_ABBR} Check</span>
+            <span>·</span>
+            <span>A0 – C2</span>
+            <span>·</span>
+            <span>~2 Minutes</span>
+          </div>
+          <h1 class="mt-3 text-2xl sm:text-3xl font-light text-white tracking-tight">Ready for Your English Level Check?</h1>
         </div>
 
-        ${u ? `
-          <div class="rounded-2xl border border-emerald-400/30 bg-emerald-950/50 px-4 py-3 text-xs text-emerald-100 flex items-center justify-between gap-3 flex-wrap">
-            <span class="truncate">Signed in as <strong>${esc(u.email || u.displayName || "Student")}</strong></span>
-            <button type="button" id="ltSwitchAcctBtn" class="text-sky-300 hover:text-white underline font-semibold shrink-0">Switch account</button>
-          </div>
-          <button type="button" id="ltStartIntakeBtn"
-            class="w-full rounded-2xl bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg hover:opacity-95 transition-opacity">
-            Start Level Check →
-          </button>
-        ` : `
-          <button type="button" id="ltGoogleSignInBtn"
-            class="w-full rounded-2xl bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg hover:opacity-95 transition-opacity">
-            Sign in with Google to Start →
-          </button>
-        `}
-        <div id="ltIntakeAuthErr" class="hidden text-xs text-rose-300"></div>
+        <div class="p-6 sm:p-8 space-y-5">
+          <p class="text-sm text-slate-200 leading-relaxed">
+            Questions adjust smoothly to your answers — stepping gently down if anything feels tricky and moving up when you're confident — so your teacher can tailor every lesson to your exact ${CEFR_ABBR} level.
+          </p>
+
+          ${u ? `
+            <div class="rounded-2xl border border-emerald-400/35 bg-emerald-950/55 px-4 py-3 text-xs text-emerald-100 flex items-center justify-between gap-3 flex-wrap">
+              <span class="truncate">Signed in as <strong>${esc(u.email || u.displayName || "Student")}</strong></span>
+              <button type="button" id="ltSwitchAcctBtn" class="text-sky-300 hover:text-white underline font-semibold shrink-0">Switch account</button>
+            </div>
+            <button type="button" id="ltStartIntakeBtn"
+              class="luminous-btn w-full rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide">
+              Start Adaptive Level Check →
+            </button>
+          ` : `
+            <button type="button" id="ltGoogleSignInBtn"
+              class="luminous-btn w-full rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide">
+              Sign in with Google to Start →
+            </button>
+          `}
+          <div id="ltIntakeAuthErr" class="hidden text-xs text-rose-300"></div>
+        </div>
       </div>
     </div>
   `;
+
+  window.initBrandEyeBlink?.();
 
   document.getElementById("ltGoogleSignInBtn")?.addEventListener("click", async () => {
     const errEl = document.getElementById("ltIntakeAuthErr");
@@ -115,7 +172,7 @@ function renderIntakeSignInGate() {
       state.email = user?.email || "";
       state.intakeStarted = true;
       soundEngine.playTap();
-      renderQuestion();
+      startAdaptiveTest();
     } catch (err) {
       if (btn) btn.disabled = false;
       if (errEl) {
@@ -129,7 +186,7 @@ function renderIntakeSignInGate() {
     state.email = state.currentUser?.email || "";
     state.intakeStarted = true;
     soundEngine.playTap();
-    renderQuestion();
+    startAdaptiveTest();
   });
 
   document.getElementById("ltSwitchAcctBtn")?.addEventListener("click", async () => {
@@ -142,7 +199,7 @@ function renderIntakeSignInGate() {
 function renderEmailGate() {
   const root = document.getElementById("ltStage");
   const refBanner = state.referrerId
-    ? `<div class="mb-5 rounded-2xl border border-emerald-400/30 bg-emerald-950/60 px-4 py-3 text-sm text-emerald-100">
+    ? `<div class="mb-5 rounded-2xl border border-emerald-400/35 bg-emerald-950/75 px-4 py-3 text-sm text-emerald-100">
          Invited by an <strong>AI Learning</strong> partner — finish your placement check to unlock your <strong>$3 Welcome Bonus</strong>!
        </div>`
     : "";
@@ -150,35 +207,40 @@ function renderEmailGate() {
   root.innerHTML = `
     <div class="max-w-xl mx-auto">
       ${refBanner}
-      <div class="rounded-3xl border border-white/15 bg-slate-900/95 p-6 sm:p-8 shadow-2xl">
-        <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-200 mb-3">
-          <span>A0 – C2 Diagnostic</span>
-          <span>·</span>
-          <span>~4 Minutes</span>
+      <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl">
+        <div class="drawer-stone-banner px-6 pt-7 pb-6 text-center">
+          <img src="/assets/brand/eye-open.webp?v=eye5" alt="AI Learning" class="w-16 h-16 mx-auto rounded-2xl object-cover brand-eye-hero mb-4" />
+          <div class="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-slate-950/60 px-3.5 py-1 text-xs font-semibold text-sky-200 mb-3">
+            <span>Adaptive A0 – C2 Diagnostic</span>
+            <span>·</span>
+            <span>~2 Minutes</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-light text-white tracking-tight">What's My English Level?</h1>
+          <p class="mt-2 text-sm text-slate-200/90 leading-relaxed max-w-md mx-auto">
+            Smart questions adapt to every answer so you find your exact ${CEFR_ABBR} profile across Vocabulary, Grammar, and Reading without slogging through mismatched levels.
+          </p>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-light text-white tracking-tight">What's My English Level?</h1>
-        <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-          Receive an instant, calibrated CEFR profile across Vocabulary, Grammar, and Reading Comprehension, plus a personalised starter lesson.
-        </p>
 
-        <form id="ltEmailForm" class="mt-6 space-y-4">
+        <form id="ltEmailForm" class="p-6 sm:p-8 space-y-4">
           <div>
-            <label for="ltEmailInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Email Address (for your CEFR report & welcome bonus)</label>
+            <label for="ltEmailInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Email Address (for your ${CEFR_ABBR} report &amp; welcome bonus)</label>
             <input id="ltEmailInput" type="email" required autocomplete="email" placeholder="you@example.com"
-              class="w-full rounded-2xl border border-white/20 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+              class="w-full rounded-2xl border border-slate-300/20 bg-slate-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
           </div>
           <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
             <input id="ltConsentChk" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-white/25 bg-slate-950 text-teal-400" />
-            <span>Send me personalised CEFR study tips and starter lesson recommendations (optional; you can unsubscribe anytime).</span>
+            <span>Send me personalised ${CEFR_ABBR} study tips and starter lesson recommendations (optional; you can unsubscribe anytime).</span>
           </label>
           <button type="submit"
-            class="w-full rounded-2xl bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg hover:opacity-95 transition-opacity">
-            Begin Placement Check →
+            class="luminous-btn w-full rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide">
+            Begin Adaptive Level Check →
           </button>
         </form>
       </div>
     </div>
   `;
+
+  window.initBrandEyeBlink?.();
 
   document.getElementById("ltEmailForm").onsubmit = (e) => {
     e.preventDefault();
@@ -187,79 +249,84 @@ function renderEmailGate() {
     state.email = emailVal;
     state.marketingConsent = !!document.getElementById("ltConsentChk").checked;
     soundEngine.playTap();
-    renderQuestion();
+    startAdaptiveTest();
   };
 }
 
 function renderQuestion() {
-  const qs = state.pack?.questions || [];
-  const total = qs.length;
-  if (!total || state.currentIndex >= total) {
+  const q = ensureQuestionAt(state.currentIndex);
+  if (!q) {
     renderResult();
     return;
   }
 
-  const q = qs[state.currentIndex];
-  const pct = Math.round(((state.currentIndex) / total) * 100);
-  const selectedIdx = state.answers[q.id];
+  const pct = Math.min(94, Math.max(8, Math.round(((state.currentIndex + 1) / ADAPTIVE_MAX_QUESTIONS) * 100)));
+  const selectedOrigIdx = state.answers[q.id];
+  const displayOrder = getShuffledOptionOrder(q);
+  const skillLabel = q.skill === "readingListening" ? "Reading" : q.skill === "grammar" ? "Grammar" : "Vocabulary";
   const root = document.getElementById("ltStage");
 
   root.innerHTML = `
-    <div class="max-w-2xl mx-auto rounded-3xl border border-white/15 bg-slate-900/95 p-6 sm:p-8 shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <span class="rounded-full border border-teal-400/35 bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-200">
-          Question ${state.currentIndex + 1} of ${total} · ${esc(q.skill === "readingListening" ? "Reading" : q.skill === "grammar" ? "Grammar" : "Vocabulary")}
-        </span>
-        <span class="text-xs font-medium text-slate-400">Target Band ${esc(q.level)}</span>
+    <div class="max-w-2xl mx-auto glass-panel rounded-3xl overflow-hidden shadow-2xl">
+      <div class="drawer-stone-banner px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-2">
+          <span class="rounded-full border border-teal-300/45 bg-slate-950/65 px-3 py-1 text-xs font-semibold text-teal-200">
+            Question ${state.currentIndex + 1} · ${esc(skillLabel)}
+          </span>
+        </div>
+        <span class="text-[11px] font-medium text-amber-200/90 tracking-wide">✦ Adapting to your level</span>
       </div>
 
-      <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-6">
-        <div class="h-full bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 transition-all duration-300" style="width:${Math.max(4, pct)}%"></div>
+      <div class="w-full h-1.5 bg-slate-900/90 overflow-hidden">
+        <div class="h-full bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 transition-all duration-300" style="width:${pct}%"></div>
       </div>
 
-      ${q.passage ? `
-        <div dir="ltr" class="mb-5 rounded-2xl border border-white/10 bg-slate-950/90 p-4 text-sm sm:text-base text-slate-100 leading-relaxed flex items-start justify-between gap-3">
-          <span>${esc(q.passage)}</span>
-          <button type="button" id="ltSpeakPassageBtn" aria-label="Listen to passage"
-            class="shrink-0 rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-sky-500/25">
-            🔊 Listen
+      <div class="p-6 sm:p-8">
+        ${q.passage ? `
+          <div dir="ltr" class="mb-5 rounded-2xl border border-sky-300/20 bg-slate-950/80 p-4 text-sm sm:text-base text-slate-100 leading-relaxed flex items-start justify-between gap-3">
+            <span>${esc(q.passage)}</span>
+            <button type="button" id="ltSpeakPassageBtn" aria-label="Listen to passage"
+              class="frosted-pill shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold text-sky-200">
+              🔊 Listen
+            </button>
+          </div>
+        ` : ""}
+
+        <div dir="ltr" class="flex items-start justify-between gap-3 mb-5">
+          <h2 class="text-lg sm:text-xl font-medium text-white leading-snug">${esc(q.prompt)}</h2>
+          <button type="button" id="ltSpeakPromptBtn" aria-label="Listen to question"
+            class="frosted-pill shrink-0 rounded-full px-3 py-1.5 text-xs text-slate-200">
+            🔊
           </button>
         </div>
-      ` : ""}
 
-      <div dir="ltr" class="flex items-start justify-between gap-3 mb-5">
-        <h2 class="text-lg sm:text-xl font-medium text-white leading-snug">${esc(q.prompt)}</h2>
-        <button type="button" id="ltSpeakPromptBtn" aria-label="Listen to question"
-          class="shrink-0 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-slate-200 hover:bg-white/10">
-          🔊
-        </button>
-      </div>
+        <div dir="ltr" class="grid grid-cols-1 gap-3" id="ltOptionsGrid">
+          ${displayOrder.map((origIdx, dispIdx) => {
+            const opt = q.options[origIdx];
+            const isPicked = selectedOrigIdx !== undefined && Number(selectedOrigIdx) === origIdx;
+            return `
+              <button type="button" data-orig-idx="${origIdx}"
+                class="lt-opt-btn text-left rounded-2xl border px-4 py-3.5 text-sm sm:text-base transition-colors ${
+                  isPicked
+                    ? "border-teal-300 bg-teal-500/25 text-white font-semibold shadow-[0_0_18px_rgba(45,212,191,0.22)]"
+                    : "border-slate-300/20 bg-slate-950/75 text-slate-200 hover:border-sky-400/55 hover:bg-slate-800/80"
+                }">
+                <span class="inline-block w-6 text-sky-300/85 font-semibold">${String.fromCharCode(65 + dispIdx)}.</span> ${esc(opt)}
+              </button>
+            `;
+          }).join("")}
+        </div>
 
-      <div dir="ltr" class="grid grid-cols-1 gap-3" id="ltOptionsGrid">
-        ${(q.options || []).map((opt, idx) => {
-          const isPicked = Number(selectedIdx) === idx;
-          return `
-            <button type="button" data-opt-idx="${idx}"
-              class="lt-opt-btn text-left rounded-2xl border px-4 py-3.5 text-sm sm:text-base transition-colors ${
-                isPicked
-                  ? "border-teal-400 bg-teal-500/20 text-white font-semibold"
-                  : "border-white/15 bg-slate-950/80 text-slate-200 hover:border-sky-400/50 hover:bg-slate-800/80"
-              }">
-              <span class="inline-block w-6 text-slate-400 font-semibold">${String.fromCharCode(65 + idx)}.</span> ${esc(opt)}
-            </button>
-          `;
-        }).join("")}
-      </div>
-
-      <div class="mt-6 flex items-center justify-between gap-3">
-        <button type="button" id="ltPrevBtn" ${state.currentIndex === 0 ? "disabled" : ""}
-          class="rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-slate-300 disabled:opacity-35 hover:bg-white/5">
-          ← Back
-        </button>
-        <button type="button" id="ltNextBtn" ${selectedIdx === undefined ? "disabled" : ""}
-          class="rounded-full bg-gradient-to-r from-sky-400 to-teal-400 px-6 py-2.5 text-xs font-bold text-slate-950 disabled:opacity-40 hover:opacity-95">
-          ${state.currentIndex === total - 1 ? "See My CEFR Level →" : "Next →"}
-        </button>
+        <div class="mt-6 flex items-center justify-between gap-3">
+          <button type="button" id="ltPrevBtn" ${state.currentIndex === 0 ? "disabled" : ""}
+            class="frosted-pill rounded-full px-4 py-2 text-xs font-semibold disabled:opacity-35">
+            ← Back
+          </button>
+          <button type="button" id="ltNextBtn" ${selectedOrigIdx === undefined ? "disabled" : ""}
+            class="luminous-btn rounded-full px-6 py-2.5 text-xs font-semibold disabled:opacity-40">
+            Continue →
+          </button>
+        </div>
       </div>
     </div>
   `;
@@ -273,7 +340,17 @@ function renderQuestion() {
 
   document.querySelectorAll(".lt-opt-btn").forEach((btn) => {
     btn.onclick = () => {
-      state.answers[q.id] = Number(btn.getAttribute("data-opt-idx"));
+      const chosenOrigIdx = Number(btn.getAttribute("data-orig-idx"));
+      const prevAnswer = state.answers[q.id];
+      state.answers[q.id] = chosenOrigIdx;
+
+      // If student went Back and changed an answer, discard any later branched questions so the adaptive path recalculates cleanly
+      if (prevAnswer !== undefined && prevAnswer !== chosenOrigIdx && state.askedQuestions.length > state.currentIndex + 1) {
+        const trimmed = state.askedQuestions.slice(state.currentIndex + 1);
+        for (const oldQ of trimmed) delete state.answers[oldQ.id];
+        state.askedQuestions = state.askedQuestions.slice(0, state.currentIndex + 1);
+      }
+
       soundEngine.playTap();
       renderQuestion();
     };
@@ -293,11 +370,9 @@ function renderQuestion() {
 }
 
 async function renderResult() {
-  const qs = state.pack?.questions || [];
-  const profile = scorePlacementAnswers(qs, state.answers);
-  const totalQ = qs.length || 1;
-  const correctQ = qs.reduce((acc, q) => acc + (Number(state.answers[q.id]) === Number(q.correct) ? 1 : 0), 0);
-  const pctScore = Math.round((correctQ / totalQ) * 100);
+  const answeredQs = state.askedQuestions.filter((q) => q && state.answers[q.id] !== undefined);
+  const profile = scoreAdaptivePlacement(answeredQs, state.answers);
+  const pctScore = profile.accuracyPct;
   soundEngine.playRainbowBoom();
 
   const starterSlug = `starter_${profile.overall.toLowerCase()}`;
@@ -316,6 +391,8 @@ async function renderResult() {
 
   emitTelemetryEvent("placement_completed", {
     ...cleanProfile,
+    questionsAnswered: answeredQs.length,
+    adaptiveMode: true,
     referredBy: state.referrerId || null,
     isClassIntake: Boolean(state.intakeCt)
   }, {
@@ -350,52 +427,55 @@ async function renderResult() {
   const root = document.getElementById("ltStage");
   const bottomCardHtml = state.intakeCt
     ? `
-      <div class="rounded-3xl border ${intakeSyncError ? "border-rose-400/40 bg-rose-950/50" : "border-emerald-400/40 bg-emerald-950/60"} p-6 shadow-2xl text-center space-y-3">
+      <div class="glass-panel rounded-3xl border ${intakeSyncError ? "border-rose-400/45" : "border-emerald-400/45"} p-6 shadow-2xl text-center space-y-3">
         ${intakeSyncError ? `
           <div class="text-xs font-bold uppercase tracking-wider text-rose-300">Sync Attention Needed</div>
           <p class="text-sm text-rose-100">${esc(intakeSyncError)}</p>
           <button type="button" id="ltRetryIntakeSyncBtn" class="rounded-full bg-amber-400 px-5 py-2 text-xs font-bold text-slate-950 hover:opacity-95">Retry Recording Result</button>
         ` : `
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">✓ Placed in Your Class CEFR Group</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">✓ Placed in Your Class ${CEFR_ABBR} Group</div>
           <h3 class="text-lg font-semibold text-white">
-            Recorded for ${esc(intakeSyncStatus?.courseTitle || "your class")} — <strong>CEFR ${esc(profile.overall)} Group</strong>
+            Recorded for ${esc(intakeSyncStatus?.courseTitle || "your class")} — <strong>${CEFR_ABBR} ${esc(profile.overall)} Group</strong>
           </h3>
           <p class="text-xs text-slate-200 max-w-lg mx-auto">
             ${intakeSyncStatus?.classroomSynced ? "Your completion has been synced to Google Classroom. " : ""}
-            ${intakeSyncStatus?.latecomerAssignmentsAdded ? `${intakeSyncStatus.latecomerAssignmentsAdded} tailored ${esc(profile.overall)} assignment${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "" : "s"} ${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "has" : "have"} already been unlocked in your Classroom feed.` : "Watch your Google Classroom feed for lessons tailored to your exact CEFR level."}
+            ${intakeSyncStatus?.latecomerAssignmentsAdded ? `${intakeSyncStatus.latecomerAssignmentsAdded} tailored ${esc(profile.overall)} assignment${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "" : "s"} ${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "has" : "have"} already been unlocked in your Classroom feed.` : "Watch your Google Classroom feed for lessons tailored to your exact level."}
+          </p>
+          <p class="pt-2 border-t border-white/10 text-[11px] text-sky-200/90">
+            Want to build your own custom AI English lessons? Tap <strong>Wallet + Top Up</strong> in the top bar anytime ($10 min).
           </p>
         `}
       </div>
     `
     : `
-      <div class="rounded-3xl border border-emerald-400/35 bg-gradient-to-br from-emerald-950/80 to-slate-900/95 p-6 shadow-2xl">
+      <div class="glass-panel rounded-3xl border border-emerald-400/35 p-6 shadow-2xl">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Welcome Bonus Ready</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">${state.referrerId ? "One-Off Referral Bonus on First $10+ Top-Up" : "Free Library Unlocked · One-Off +$3 Welcome Credit"}</div>
             <h3 class="text-lg font-semibold text-white mt-0.5">
-              ${state.referrerId ? "Claim Your $3 Referral Welcome Credit" : "Start Your Recommended Lesson Free"}
+              ${state.referrerId ? "Get +$3 Free Credit With Your First $10 Top-Up" : "Play Free Lessons Now — Or Start Cloning from Just $1"}
             </h3>
             <p class="text-xs text-slate-300 mt-1">
-              Jump straight into your calibrated <strong>CEFR ${esc(profile.overall)}</strong> lesson or explore all 7 levels in the Starter Library.
+              Play your calibrated <strong>${CEFR_ABBR} ${esc(profile.overall)}</strong> lesson completely free (no subscription ever), explore our open Free Library, or tap <strong>Wallet + Top Up</strong> to try the <strong>$1 Clone Pass</strong> or claim your one-off <strong>+$3 Welcome Credit</strong> on your first $10 top-up!
             </p>
           </div>
-          <div class="flex flex-wrap gap-2.5 shrink-0">
+          <div class="flex flex-wrap gap-2 shrink-0">
             <a href="/session/${esc(starterSlug)}"
-              class="rounded-full bg-gradient-to-r from-sky-400 to-teal-400 px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg hover:opacity-95">
+              class="luminous-btn rounded-full px-5 py-2.5 text-xs font-semibold">
               Play My ${esc(profile.overall)} Lesson →
             </a>
             <a href="/starter-library"
-              class="rounded-full border border-white/20 bg-slate-950 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800">
-              Browse All 7 Levels
+              class="frosted-pill rounded-full px-4 py-2.5 text-xs font-semibold text-sky-200">
+              Browse Free Library →
             </a>
           </div>
         </div>
         ${!state.currentUser ? `
           <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs text-slate-300">Save your ${esc(profile.overall)} profile & claim free credits by creating or opening your account:</span>
+            <span class="text-xs text-slate-300">Save your ${esc(profile.overall)} profile &amp; manage your wallet in your account:</span>
             <a href="/AdminSystem.html${state.referrerId ? `?ref=${encodeURIComponent(state.referrerId)}` : ""}"
               class="rounded-full border border-amber-300/45 bg-amber-400/15 px-4 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-400/25">
-              Save Profile & Sign In →
+              Save Profile &amp; Sign In →
             </a>
           </div>
         ` : ""}
@@ -404,25 +484,30 @@ async function renderResult() {
 
   root.innerHTML = `
     <div class="max-w-2xl mx-auto space-y-5">
-      <div class="rounded-3xl border border-amber-300/35 bg-slate-900/95 p-6 sm:p-8 shadow-2xl text-center">
-        <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-300 mb-2">Your Calibrated Profile</div>
-        <div class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 px-8 py-3 text-4xl font-extrabold text-slate-950 shadow-xl">
-          CEFR ${esc(profile.overall)}
+      <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl text-center">
+        <div class="drawer-stone-banner px-6 pt-7 pb-6">
+          <img src="/assets/brand/eye-open.webp?v=eye5" alt="AI Learning" class="w-14 h-14 mx-auto rounded-2xl object-cover brand-eye-hero mb-3" />
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-200 mb-2">Your Calibrated Profile · ${answeredQs.length} Adaptive Steps</div>
+          <div class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 px-8 py-3 text-4xl font-extrabold text-slate-950 shadow-xl">
+            CEFR ${esc(profile.overall)}
+          </div>
+          <p class="mt-4 text-sm sm:text-base text-slate-100 max-w-lg mx-auto">${esc(LEVEL_DESCRIPTIONS[profile.overall] || "")}</p>
         </div>
-        <p class="mt-4 text-sm sm:text-base text-slate-200 max-w-lg mx-auto">${esc(LEVEL_DESCRIPTIONS[profile.overall] || "")}</p>
 
-        <div class="mt-6 grid grid-cols-3 gap-3 text-center">
-          <div class="rounded-2xl border border-sky-400/25 bg-slate-950/90 p-3">
-            <div class="text-[11px] text-sky-300 uppercase font-semibold">Vocabulary</div>
-            <div class="mt-1 text-xl font-bold text-white">${esc(profile.vocab)}</div>
-          </div>
-          <div class="rounded-2xl border border-teal-400/25 bg-slate-950/90 p-3">
-            <div class="text-[11px] text-teal-300 uppercase font-semibold">Grammar</div>
-            <div class="mt-1 text-xl font-bold text-white">${esc(profile.grammar)}</div>
-          </div>
-          <div class="rounded-2xl border border-orange-400/25 bg-slate-950/90 p-3">
-            <div class="text-[11px] text-orange-300 uppercase font-semibold">Reading</div>
-            <div class="mt-1 text-xl font-bold text-white">${esc(profile.readingListening)}</div>
+        <div class="p-6 sm:p-7">
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-2xl border border-sky-400/30 bg-slate-950/75 p-3.5">
+              <div class="text-[11px] text-sky-300 uppercase font-semibold">Vocabulary</div>
+              <div class="mt-1 text-xl font-bold text-white">${esc(profile.vocab)}</div>
+            </div>
+            <div class="rounded-2xl border border-teal-400/30 bg-slate-950/75 p-3.5">
+              <div class="text-[11px] text-teal-300 uppercase font-semibold">Grammar</div>
+              <div class="mt-1 text-xl font-bold text-white">${esc(profile.grammar)}</div>
+            </div>
+            <div class="rounded-2xl border border-orange-400/30 bg-slate-950/75 p-3.5">
+              <div class="text-[11px] text-orange-300 uppercase font-semibold">Reading</div>
+              <div class="mt-1 text-xl font-bold text-white">${esc(profile.readingListening)}</div>
+            </div>
           </div>
         </div>
       </div>
@@ -431,13 +516,53 @@ async function renderResult() {
     </div>
   `;
 
+  window.initBrandEyeBlink?.();
+
+  // One-shot 4-colour AI Learning boom on the top-bar Wallet + Top Up pill + synced double Eye blink!
+  const headerWrap = document.getElementById("ltHeaderTopUpWrap");
+  setTimeout(() => {
+    if (headerWrap) {
+      headerWrap.classList.remove("boom-active");
+      void headerWrap.offsetWidth;
+      headerWrap.classList.add("boom-active");
+    }
+    window.triggerBrandEyeBlink?.({ count: 2 });
+  }, 550);
+
   document.getElementById("ltRetryIntakeSyncBtn")?.addEventListener("click", () => {
     renderResult();
   });
 }
 
+function wireHeaderTopUpButton() {
+  const btn = document.getElementById("ltHeaderTopUpBtn");
+  if (!btn || btn.dataset.wired === "1") return;
+  btn.dataset.wired = "1";
+  btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    try {
+      soundEngine.playTap();
+      if (!state.currentUser || state.currentUser.isAnonymous) {
+        const user = await signInWithGoogle();
+        state.currentUser = user;
+        state.email = user?.email || state.email;
+      }
+      const { WalletModal } = await import("./WalletModal.js?v=tiers7");
+      if (!window.__sharedWalletModal) {
+        window.__sharedWalletModal = new WalletModal();
+      }
+      window.__sharedWalletModal.open("topup");
+    } catch (err) {
+      console.warn("[levelTest] Top-up launch cancelled/failed:", err?.message || err);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
 async function boot() {
   window.initBrandEyeBlink?.();
+  wireHeaderTopUpButton();
   hydrateParams();
   observeAuthState((user) => {
     state.currentUser = user || null;
@@ -447,21 +572,20 @@ async function boot() {
   });
 
   try {
-    const res = await fetch("/assets/cdn/placement_a0_c2.json");
+    const res = await fetch("/assets/cdn/placement_a0_c2.json?v=cat1");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.pack = await res.json();
     if (state.intakeCt) {
       renderIntakeSignInGate();
-    } else if (state.bypassEmail || (auth.currentUser && auth.currentUser.email)) {
-      state.email = auth.currentUser?.email || "";
-      renderQuestion();
+    } else if (state.bypassEmail) {
+      startAdaptiveTest();
     } else {
       renderEmailGate();
     }
   } catch (err) {
     document.getElementById("ltStage").innerHTML = `
-      <div class="max-w-lg mx-auto rounded-3xl border border-rose-400/35 bg-slate-900/95 p-6 text-center text-sm text-rose-200">
-        Unable to load the placement assessment (${esc(err.message)}). Please refresh and try again.
+      <div class="max-w-lg mx-auto glass-panel rounded-3xl border border-rose-400/40 p-6 text-center text-sm text-rose-200">
+        Unable to load the placement check right now (${esc(err.message)}). Please refresh and try again.
       </div>
     `;
   }

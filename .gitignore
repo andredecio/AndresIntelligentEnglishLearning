@@ -100,3 +100,10 @@ Videos/*.mp4
 !Videos/edited/
 
 
+
+# Personal contact exports & large local promo videos / sample binaries (NEVER commit PII or binaries)
+Contacts Exports/
+marketing/promo-videos/*.mp4
+*.local.json
+marketing/reports/sample_magazine_deck.pptx
+marketing/reports/sample_magazine_worksheet.pdf

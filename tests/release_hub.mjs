@@ -19,6 +19,12 @@ import {
   loadQaRosterSafe,
   renderReleaseDashboardHtml
 } from "./lib/render_release_dashboard.mjs";
+import {
+  buildTestMatrix,
+  buildTestRequirementsMarkdown,
+  writeTestRequirementsMarkdown,
+  renderTestMatrixHtml
+} from "./lib/test_matrix.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -26,8 +32,19 @@ const SCRATCH_ROOT = "C:\\Users\\ACER\\.gemini\\antigravity\\scratch";
 const PME_ROOT = path.join(SCRATCH_ROOT, "Problem Management Engine");
 const MKT_ROOT = path.join(SCRATCH_ROOT, "Marketing Engine");
 const REPORT_DIR = path.join(ROOT, ".local-secrets", "release-reports");
-const PREVIEW_URL = process.env.PREVIEW_URL || "https://enduring-victor-460703-a2--v1-preview-u2wu2zph.web.app";
+const PREVIEW_URL = process.env.PREVIEW_URL || "https://ai-learning-staging-edu.web.app";
 const PORT = Number(process.argv.find((a) => a.startsWith("--port="))?.split("=")[1] || 4177);
+
+// Load local RESEND_API_KEY in memory (never logged) so human-approved Outreach Campaigns can send branded emails
+try {
+  const fnEnv = path.join(ROOT, "functions", ".env");
+  if (!process.env.RESEND_API_KEY && fs.existsSync(fnEnv)) {
+    for (const line of fs.readFileSync(fnEnv, "utf8").split(/\r?\n/)) {
+      const m = line.match(/^\s*RESEND_API_KEY\s*=\s*(.+?)\s*$/);
+      if (m) process.env.RESEND_API_KEY = m[1].replace(/^["']|["']$/g, "").trim();
+    }
+  }
+} catch (_) {}
 
 // --- Lazy-load PME & Marketing Engine local backends so all 3 systems work live in 1 hub ---
 let pmeRuntime = null;
@@ -418,6 +435,141 @@ function startSubprocess(label, args) {
   return true;
 }
 
+const matrixRunner = {
+  status: "idle",
+  startedAt: null,
+  finishedAt: null,
+  durationMs: 0,
+  activeSuiteId: null,
+  activeSuiteTitle: "",
+  totalPlanned: 0,
+  passedCount: 0,
+  failedCount: 0,
+  subtestResults: {}
+};
+
+function startMatrixWalkthrough({ suiteId = null, tier = 0 } = {}) {
+  if (matrixRunner.status === "running") return false;
+  const matrix = buildTestMatrix(ROOT);
+  const selected = suiteId
+    ? matrix.suites.filter((s) => s.id === suiteId && s.exists)
+    : matrix.suites.filter((s) => s.tier <= Number(tier || 0) && s.exists);
+  if (!selected.length) return false;
+
+  const startMs = Date.now();
+  matrixRunner.status = "running";
+  matrixRunner.startedAt = new Date().toISOString();
+  matrixRunner.finishedAt = null;
+  matrixRunner.durationMs = 0;
+  matrixRunner.activeSuiteId = selected[0].id;
+  matrixRunner.activeSuiteTitle = selected[0].title;
+  matrixRunner.totalPlanned = selected.reduce((sum, s) => sum + s.subtestCount, 0);
+  matrixRunner.passedCount = 0;
+  matrixRunner.failedCount = 0;
+  matrixRunner.subtestResults = {};
+
+  (async () => {
+    try {
+      for (const suite of selected) {
+        matrixRunner.activeSuiteId = suite.id;
+        matrixRunner.activeSuiteTitle = suite.title;
+        const baseFile = path.basename(suite.relFile);
+        await new Promise((resolve) => {
+          const child = spawn(process.execPath, ["--test", "--test-reporter=tap", suite.relFile], {
+            cwd: ROOT,
+            env: { ...process.env, PREVIEW_URL }
+          });
+          let buf = "";
+          let lastKey = null;
+          let inYaml = false;
+          let yamlLines = [];
+
+          const flushYaml = () => {
+            if (!lastKey || !yamlLines.length) return;
+            const entry = matrixRunner.subtestResults[lastKey];
+            if (!entry) return;
+            const joined = yamlLines.join("\n");
+            const durM = joined.match(/duration_ms:\s*([\d.]+)/);
+            if (durM) entry.durationMs = Number(durM[1]);
+            if (entry.status === "fail") {
+              const errM = joined.match(/error:\s*['"]?(.+)/);
+              entry.error = errM ? errM[1].slice(0, 420) : joined.slice(0, 420);
+            }
+            yamlLines = [];
+          };
+
+          const processLine = (rawLine) => {
+            const line = rawLine.replace(/\r$/, "");
+            if (/^\s+---$/.test(line)) { inYaml = true; yamlLines = []; return; }
+            if (/^\s+\.\.\.$/.test(line)) { inYaml = false; flushYaml(); return; }
+            if (inYaml) { yamlLines.push(line.trim()); return; }
+
+            const m = line.match(/^(ok|not ok)\s+\d+\s+-\s+(.+)$/);
+            if (!m) return;
+            const ok = m[1] === "ok";
+            const testName = m[2].trim();
+            // Skip suite-level wrapper line matching filename
+            if (testName.endsWith(".mjs") || testName === suite.relFile) return;
+            const matchedSub = suite.subtests.find((st) => st.rawName === testName)
+              || suite.subtests.find((st) => testName.includes(st.rawName) || st.rawName.includes(testName));
+            const key = matchedSub ? matchedSub.key : `${baseFile}::${testName}`;
+            lastKey = key;
+            const prev = matrixRunner.subtestResults[key];
+            matrixRunner.subtestResults[key] = {
+              status: ok ? "pass" : "fail",
+              durationMs: prev?.durationMs ?? null,
+              error: ok ? "" : (prev?.error || "")
+            };
+            if (!prev) {
+              if (ok) matrixRunner.passedCount += 1;
+              else matrixRunner.failedCount += 1;
+            }
+          };
+
+          child.stdout.on("data", (chunk) => {
+            buf += chunk.toString("utf8");
+            const parts = buf.split("\n");
+            buf = parts.pop() || "";
+            for (const p of parts) processLine(p);
+          });
+          child.stderr.on("data", () => {});
+          child.on("close", (code) => {
+            if (buf.trim()) processLine(buf);
+            flushYaml();
+            // Mark any unmatched subtests if whole file crashed before emitting TAP lines
+            for (const st of suite.subtests) {
+              if (!matrixRunner.subtestResults[st.key]) {
+                const ok = code === 0;
+                matrixRunner.subtestResults[st.key] = { status: ok ? "pass" : "fail", durationMs: null, error: ok ? "" : `Suite exited with code ${code}` };
+                if (ok) matrixRunner.passedCount += 1;
+                else matrixRunner.failedCount += 1;
+              }
+            }
+            resolve();
+          });
+          child.on("error", (err) => {
+            for (const st of suite.subtests) {
+              if (!matrixRunner.subtestResults[st.key]) {
+                matrixRunner.subtestResults[st.key] = { status: "fail", durationMs: null, error: err.message };
+                matrixRunner.failedCount += 1;
+              }
+            }
+            resolve();
+          });
+        });
+      }
+    } finally {
+      matrixRunner.status = "done";
+      matrixRunner.activeSuiteId = null;
+      matrixRunner.activeSuiteTitle = "";
+      matrixRunner.finishedAt = new Date().toISOString();
+      matrixRunner.durationMs = Date.now() - startMs;
+    }
+  })();
+
+  return true;
+}
+
 const MIME_MAP = {
   ".html": "text/html; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
@@ -653,6 +805,100 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // 2C. Founder Vault — Permanent Auto-Starting Home for Screening Room, Playbook, Runway Model, Investor Reports & Human MOT
+  const serveVaultFile = (filePath) => {
+    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+      res.writeHead(404); res.end("Not found"); return;
+    }
+    const stat = fs.statSync(filePath);
+    const ext = path.extname(filePath).toLowerCase();
+    const mimeMap = {
+      ".html": "text/html; charset=utf-8", ".mp4": "video/mp4", ".webp": "image/webp",
+      ".png": "image/png", ".jpg": "image/jpeg", ".css": "text/css", ".js": "application/javascript",
+      ".md": "text/markdown; charset=utf-8"
+    };
+    const ct = mimeMap[ext] || "application/octet-stream";
+    const range = req.headers.range;
+    if (range) {
+      const m = /^bytes=(\d*)-(\d*)$/.exec(range);
+      const start = m && m[1] ? parseInt(m[1], 10) : 0;
+      const end = m && m[2] ? Math.min(parseInt(m[2], 10), stat.size - 1) : stat.size - 1;
+      if (start > end || start >= stat.size) {
+        res.writeHead(416, { "Content-Range": `bytes */${stat.size}` }); res.end(); return;
+      }
+      res.writeHead(206, {
+        "Content-Range": `bytes ${start}-${end}/${stat.size}`,
+        "Accept-Ranges": "bytes", "Content-Length": end - start + 1, "Content-Type": ct
+      });
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
+    res.writeHead(200, { "Accept-Ranges": "bytes", "Content-Length": stat.size, "Content-Type": ct, "Cache-Control": "no-store" });
+    fs.createReadStream(filePath).pipe(res);
+  };
+
+  if (req.method === "GET" && (pathname === "/vault" || pathname === "/vault/")) {
+    serveVaultFile(path.join(ROOT, "marketing", "vault.html"));
+    return;
+  }
+  if (req.method === "GET" && (pathname === "/vault/mot" || pathname === "/vault/mot.html")) {
+    serveVaultFile(path.join(ROOT, "marketing", "FOUNDER_MANUAL_PREPROD_MOT.html"));
+    return;
+  }
+  if (req.method === "GET" && (pathname === "/vault/partner-pack" || pathname === "/vault/partner-pack.html")) {
+    const packPath = path.join(ROOT, "marketing", "PARTNER_CONSULTATION_AND_MONITORING_PACK.md");
+    const md = fs.existsSync(packPath) ? fs.readFileSync(packPath, "utf8") : "# Partner Consultation Pack\n\nNot found.";
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(renderCommandGuideHtml(md));
+    return;
+  }
+  if (req.method === "GET" && (pathname === "/vault/test-matrix" || pathname === "/vault/test-matrix.html")) {
+    const matrix = buildTestMatrix(ROOT);
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(renderTestMatrixHtml(matrix));
+    return;
+  }
+  if (req.method === "GET" && pathname === "/api/test-matrix") {
+    const matrix = buildTestMatrix(ROOT);
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(JSON.stringify({ ok: true, matrix, runner: matrixRunner }));
+    return;
+  }
+  if (req.method === "GET" && pathname === "/api/test-matrix/markdown") {
+    const md = buildTestRequirementsMarkdown(ROOT);
+    res.writeHead(200, { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(md);
+    return;
+  }
+  if (req.method === "POST" && pathname === "/api/test-matrix/run") {
+    const body = await readRequestBody(req);
+    const started = startMatrixWalkthrough(body || {});
+    res.writeHead(started ? 202 : 409, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(JSON.stringify({ ok: started, busy: !started, runner: matrixRunner }));
+    return;
+  }
+  if (req.method === "GET" && (pathname.startsWith("/vault/promo/posters/") || pathname.startsWith("/promo/posters/"))) {
+    serveVaultFile(path.join(ROOT, "marketing", "promo-videos", "posters", path.basename(pathname)));
+    return;
+  }
+  if (req.method === "GET" && (pathname.startsWith("/vault/promo/") || pathname.startsWith("/promo/"))) {
+    const base = path.basename(pathname) || "index.html";
+    serveVaultFile(path.join(ROOT, "marketing", "promo-videos", base));
+    return;
+  }
+  if (req.method === "GET" && pathname.startsWith("/vault/reports/")) {
+    serveVaultFile(path.join(ROOT, "marketing", "reports", path.basename(pathname)));
+    return;
+  }
+  if (req.method === "GET" && pathname.startsWith("/assets/")) {
+    const safeRel = path.normalize(pathname.slice(1)).replace(/^(\.\.(\/|\\|$))+/, "");
+    const pubPath = path.join(ROOT, "public", safeRel);
+    if (fs.existsSync(pubPath) && fs.statSync(pubPath).isFile()) {
+      serveVaultFile(pubPath);
+      return;
+    }
+  }
+
   // 3. Problem Management Engine (PME) UI & Live Local API (/pme, /docs, /js/consoleApp.js, /api/ops/*)
   if (req.method === "GET" && (pathname === "/pme" || pathname === "/pme/")) {
     serveStaticFile(res, path.join(PME_ROOT, "public", "index.html"));
@@ -694,10 +940,11 @@ const server = http.createServer(async (req, res) => {
     if (!adaptedReq.headers["x-admin-key"] && process.env.MARKETING_ADMIN_API_KEY) {
       adaptedReq.headers["x-admin-key"] = process.env.MARKETING_ADMIN_API_KEY;
     }
+    const localVerifyAuth = async () => ({ authorized: true, actor: "local-owner" });
     if (pathname.startsWith("/api/queue")) {
-      await mktRuntime.handleCreativeQueueApi(adaptedReq, adaptedRes, { store: mktRuntime.store });
+      await mktRuntime.handleCreativeQueueApi(adaptedReq, adaptedRes, { store: mktRuntime.store, verifyAuth: localVerifyAuth });
     } else if (pathname.startsWith("/api/crm")) {
-      await mktRuntime.handleCreatorCrmApi(adaptedReq, adaptedRes, { store: mktRuntime.store });
+      await mktRuntime.handleCreatorCrmApi(adaptedReq, adaptedRes, { store: mktRuntime.store, verifyAuth: localVerifyAuth });
     } else if (pathname === "/api/events") {
       await mktRuntime.handleIngestEvent(adaptedReq, adaptedRes, { store: mktRuntime.store });
     } else {
@@ -730,6 +977,32 @@ const server = http.createServer(async (req, res) => {
     const ok = startSubprocess("Provision / Sync 6 Dedicated QA Accounts", ["tests/setup_qa_accounts.mjs", "--apply"]);
     res.writeHead(ok ? 202 : 409, { "Content-Type": "application/json; charset=utf-8" });
     res.end(JSON.stringify({ ok, busy: !ok }));
+    return;
+  }
+  if (req.method === "POST" && pathname === "/api/hub/sync-staging") {
+    const body = await readRequestBody(req);
+    const allowedGroups = new Set(["pricing", "themes", "courses", "lessons", "vocabulary", "phonology", "ownerProfile"]);
+    const rawCols = Array.isArray(body?.collections) ? body.collections : ["pricing", "themes", "courses", "lessons", "vocabulary", "phonology", "ownerProfile"];
+    const safeCols = rawCols.filter((c) => allowedGroups.has(String(c)));
+    if (!safeCols.length) {
+      res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ ok: false, error: "Select at least one data subset to sync." }));
+      return;
+    }
+    const args = [
+      "scripts/sync_live_to_staging.mjs",
+      `--collections=${safeCols.join(",")}`,
+      `--lessons-limit=${body?.lessonsLimit === "all" ? "all" : Math.max(1, Number(body?.lessonsLimit) || 50)}`,
+      `--vocab-limit=${body?.vocabLimit === "all" ? "all" : Math.max(1, Number(body?.vocabLimit) || 250)}`,
+      `--phonology-limit=${body?.phonologyLimit === "all" ? "all" : Math.max(1, Number(body?.phonologyLimit) || 250)}`
+    ];
+    if (body?.reset === true) args.push("--reset");
+    const label = body?.reset
+      ? `Reset & Sync Live → Staging (${safeCols.join(", ")})`
+      : `Sync Live → Staging DB (${safeCols.join(", ")})`;
+    const ok = startSubprocess(label, args);
+    res.writeHead(ok ? 202 : 409, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ ok, busy: !ok, collections: safeCols }));
     return;
   }
   if (req.method === "POST" && pathname === "/api/hub/ask") {

@@ -1,0 +1,646 @@
+{
+  "lessonId": "lib_mexico_monarchs_c1",
+  "isPublicLibrary": true,
+  "storySlug": "mexico_monarchs",
+  "region": "Mexico & Latin America",
+  "countryTag": "Mexico · Latin America",
+  "heroImageUrl": "/assets/cdn/library/covers/mexico_monarchs.webp",
+  "TITLE": "Monarch Butterflies Surge in Mexico",
+  "CEFR_LEVEL": "C1",
+  "THEME": "Wildlife & Migration Comeback",
+  "learningPointName": "Mixed Conditionals",
+  "learningPointProfile": "grammar_conditional",
+  "sourceMode": "library",
+  "sourceTitle": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+  "citations": [
+    {
+      "title": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Conservation teams from WWF Mexico and local mountain communities recently celebrated a remarkable sixty-four percent rebound in monarch butterflies overwintering in the high fir and pine forests of central Mexico. Had local forest patrols not intensified their vigilance against illegal logging over recent years, these iconic colonies would not have survived the onslaught of habitat degradation. This thriving sanctuary now spans nearly three hectares, representing the largest recorded area since two thousand and eighteen.",
+    "The dazzling insects arrive after completing an arduous migration spanning thousands of kilometers across Canada and the United States. If these fragile travellers were not inherently resilient, they could never endure such extreme climatic variations and topographical hazards. Had scientists not meticulously tracked their autumnal flight paths, we would lack the crucial data needed to orchestrate targeted international protection agreements today.",
+    "Local indigenous communities play an indispensable role in safeguarding this fragile ecosystem from encroaching agricultural pressures. If community-led reforestation initiatives had not prioritised native pine saplings, the microclimate required by the roosting butterflies would have deteriorated irreparably. Environmentalists remain optimistic that continued transnational cooperation will ensure these magnificent winged creatures continue their miraculous journey for generations to come."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's advanced British English lesson exploring the stunning monarch butterfly conservation success in Mexico. We will master mixed conditionals while uncovering how communities secured this sixty-four percent population rebound.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mexico_monarchs.webp"
+  },
+  "formSection": {
+    "profile": "grammar_conditional",
+    "headline": "Mastering Mixed Conditionals",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Past Condition, Present Result",
+        "formula": "If + Past Perfect, would + base verb",
+        "chips": [
+          {
+            "text": "If",
+            "role": "conj"
+          },
+          {
+            "text": "had protected",
+            "role": "verb"
+          },
+          {
+            "text": "would survive",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "If local patrols had guarded the trees, the butterflies would thrive today."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Present Condition, Past Result",
+        "formula": "If + Past Simple, would have + past participle",
+        "chips": [
+          {
+            "text": "If",
+            "role": "conj"
+          },
+          {
+            "text": "were",
+            "role": "verb"
+          },
+          {
+            "text": "would have survived",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "If the species were weak, it would have perished years ago."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_conditional",
+    "stops": [
+      {
+        "label": "Hypothetical Past Action",
+        "tense": "Past Perfect",
+        "sentence": "If local forest patrols had not intensified their vigilance...",
+        "note": "Looking back at a past action that did not happen."
+      },
+      {
+        "label": "Present Consequence",
+        "tense": "Modal + Base Verb",
+        "sentence": "...these iconic colonies would not have survived.",
+        "note": "Showing the current result happening right now in the present."
+      },
+      {
+        "label": "Current State Fact",
+        "tense": "Past Simple",
+        "sentence": "If these fragile travellers were not inherently resilient...",
+        "note": "Describing an ongoing characteristic in the present."
+      }
+    ],
+    "registerVariants": [
+      "Had local patrols not intensified vigilance, butterflies would suffer.",
+      "Were the insects less resilient, they would have perished earlier.",
+      "Should conservation efforts fail, colonies would decline rapidly."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "If local patrols had not guarded the forest, the butterflies ",
+      "answer": "would not survive",
+      "after": " today.",
+      "choices": [
+        "would not survive",
+        "will not survive",
+        "would not have survived"
+      ],
+      "why": "This mixes a past condition (had not guarded) with a present result (would not survive today)."
+    },
+    {
+      "before": "If the butterflies were fragile, they ",
+      "answer": "would have perished",
+      "after": " during the severe storm last winter.",
+      "choices": [
+        "would perish",
+        "would have perished",
+        "will perish"
+      ],
+      "why": "This mixes a present state (were fragile) with a past result (would have perished last winter)."
+    },
+    {
+      "before": "Had scientists not tracked their flight paths, we ",
+      "answer": "would lack",
+      "after": " crucial data now.",
+      "choices": [
+        "would lack",
+        "would have lacked",
+        "will lack"
+      ],
+      "why": "Inverted past perfect condition (Had scientists not tracked) leading to a present consequence (would lack now)."
+    },
+    {
+      "before": "If local communities did not care deeply about nature, the sanctuary ",
+      "answer": "would have vanished",
+      "after": " years ago.",
+      "choices": [
+        "would vanish",
+        "would have vanished",
+        "will vanish"
+      ],
+      "why": "A general present condition (did not care) resulting in a past consequence (would have vanished years ago)."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "If rangers had planted saplings earlier, the canopy would be lush today.",
+      "zoneA": "Past action affecting the present",
+      "zoneB": "Present action affecting the past",
+      "answer": "A",
+      "why": "The past action of planting affects the present lushness."
+    },
+    {
+      "sentence": "If the insects were not resilient, they would have died last autumn.",
+      "zoneA": "Past action affecting the present",
+      "zoneB": "Present state affecting the past",
+      "answer": "B",
+      "why": "The ongoing present resilience explains survival in the past."
+    },
+    {
+      "sentence": "Had volunteers monitored logging strictly, the forest would thrive now.",
+      "zoneA": "Past intervention causing current thriving",
+      "zoneB": "Current intervention causing past thriving",
+      "answer": "A",
+      "why": "Past monitoring leads directly to current thriving."
+    },
+    {
+      "sentence": "If the species lacked endurance, it would have failed long ago.",
+      "zoneA": "Past trait causing present failure",
+      "zoneB": "Current general trait causing past failure",
+      "answer": "B",
+      "why": "The ongoing lack of endurance explains historical failure."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Use a mixed conditional starting with 'If'",
+      "before": [
+        "Because",
+        "patrols",
+        "protected",
+        "the",
+        "trees,",
+        "butterflies",
+        "survive",
+        "today"
+      ],
+      "after": [
+        "If",
+        "patrols",
+        "had",
+        "protected",
+        "the",
+        "trees,",
+        "butterflies",
+        "would",
+        "survive",
+        "today"
+      ],
+      "changed": [
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "cue": "Rewrite using inversion (Had...)",
+      "before": [
+        "If",
+        "scientists",
+        "had",
+        "tracked",
+        "them,",
+        "we",
+        "would",
+        "know",
+        "now"
+      ],
+      "after": [
+        "Had",
+        "scientists",
+        "tracked",
+        "them,",
+        "we",
+        "would",
+        "know",
+        "now"
+      ],
+      "changed": [
+        0,
+        2
+      ]
+    },
+    {
+      "cue": "Change to present state causing past result",
+      "before": [
+        "Because",
+        "they",
+        "are",
+        "tough,",
+        "they",
+        "survived",
+        "last",
+        "year"
+      ],
+      "after": [
+        "If",
+        "they",
+        "were",
+        "tough,",
+        "they",
+        "would",
+        "have",
+        "survived",
+        "last",
+        "year"
+      ],
+      "changed": [
+        0,
+        2,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What percentage rebound did monarch butterflies achieve in Mexico?",
+      "options": [
+        "Forty-six percent",
+        "Sixty-four percent",
+        "Eighty-two percent",
+        "Ninety-one percent"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 1,
+      "question": "Which organisations celebrated the butterfly population surge?",
+      "options": [
+        "WWF Mexico and local mountain communities",
+        "Global wildlife agencies and tourists",
+        "United Nations and commercial loggers",
+        "Canadian forestry and US police"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "Where do the monarch butterflies begin their long migration?",
+      "options": [
+        "Brazil and Argentina",
+        "Canada and the United States",
+        "Europe and North Africa",
+        "Australia and New Zealand"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 3,
+      "question": "What specific local action helped protect the butterflies' microclimate?",
+      "options": [
+        "Constructing high-altitude tourist resorts",
+        "Prioritising native pine sapling reforestation",
+        "Importing exotic foreign trees",
+        "Clearing underbrush for agriculture"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "If local communities had not protected the fir trees, the sanctuary ____ today.",
+      "options": [
+        "would not exist",
+        "will not exist",
+        "would not have existed"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Had scientists not analysed migration patterns, we _____ lack crucial data now",
+      "options": [
+        "would",
+        "will",
+        "would have"
+      ],
+      "answer": "would",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "If the butterflies were not resilient travellers, they _____ the journey last autumn.",
+      "options": [
+        "would survive",
+        "would have survived",
+        "will survive"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "If rangers did not patrol regularly, illegal loggers _____ destroyed the habitat years ago",
+      "options": [
+        "would",
+        "would have",
+        "will"
+      ],
+      "answer": "would have",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "If patrols had protected the forest, the butterflies ",
+      "answer": "would thrive",
+      "after": " today.",
+      "choices": [
+        "would thrive",
+        "will thrive",
+        "would have thrived"
+      ]
+    },
+    {
+      "before": "Had volunteers planted saplings years ago, the canopy ",
+      "answer": "would be",
+      "after": " dense now.",
+      "choices": [
+        "would be",
+        "will be",
+        "would have been"
+      ]
+    },
+    {
+      "before": "If the insects lacked resilience, they ",
+      "answer": "would have perished",
+      "after": " during the cold snap.",
+      "choices": [
+        "would perish",
+        "would have perished",
+        "will perish"
+      ]
+    },
+    {
+      "before": "If communities did not care, the colony ",
+      "answer": "would have vanished",
+      "after": " long ago.",
+      "choices": [
+        "would vanish",
+        "would have vanished",
+        "will vanish"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "If",
+        "rangers",
+        "had",
+        "guarded",
+        "the",
+        "trees,",
+        "butterflies",
+        "would",
+        "thrive",
+        "today"
+      ],
+      "hint": "Rearrange to form a mixed conditional sentence about forest protection."
+    },
+    {
+      "target": [
+        "Had",
+        "scientists",
+        "tracked",
+        "them,",
+        "we",
+        "would",
+        "know",
+        "now"
+      ],
+      "hint": "Invert the past condition to show a present consequence."
+    },
+    {
+      "target": [
+        "If",
+        "they",
+        "were",
+        "weak,",
+        "they",
+        "would",
+        "have",
+        "perished"
+      ],
+      "hint": "Form a conditional linking a present state to a past outcome."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Mixed conditionals can combine a past condition with a present result.",
+      "answer": true,
+      "explain": "Yes, this is the standard structure for connecting past actions to current outcomes."
+    },
+    {
+      "statement": "The monarch butterfly population decreased by sixty-four percent.",
+      "answer": false,
+      "explain": "The text states they experienced a sixty-four percent rebound or increase."
+    },
+    {
+      "statement": "Local mountain communities played an essential role in protecting the forest.",
+      "answer": true,
+      "explain": "Community-led reforestation and patrols were crucial to the conservation success."
+    },
+    {
+      "statement": "Monarch butterflies migrate only within central Mexico without crossing borders.",
+      "answer": false,
+      "explain": "They travel thousands of kilometers across Canada, the USA, and Mexico."
+    }
+  ],
+  "discussionQuestions": [
+    "How do local community efforts demonstrate the importance of grassroots conservation?",
+    "Why is transnational cooperation vital for protecting migratory species like monarchs?",
+    "In what ways can ecotourism support both wildlife preservation and local livelihoods?",
+    "How does understanding mixed conditionals help us discuss historical impacts on today's world?"
+  ],
+  "starterPhrases": [
+    "Had local communities not intervened, …",
+    "If the butterflies were less resilient, …",
+    "Given that conservation teams tracked their flight paths, …"
+  ],
+  "vocabulary": [
+    {
+      "word": "rebound",
+      "pos": "noun",
+      "ipa": "ˈriːbaʊnd",
+      "definition": "An increase or recovery after a decline or setback.",
+      "exampleSentence": "The conservation teams celebrated a massive _____ in monarch butterfly numbers.",
+      "originLanguage": "French",
+      "etymologyNote": "From re- (back) + bound (to leap)",
+      "components": {
+        "prefix": "re",
+        "root": "bound",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A recovery in activity or price.",
+          "example": "The economic rebound surprised analysts.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "vigilance",
+      "pos": "noun",
+      "ipa": "ˈvɪdʒɪləns",
+      "definition": "The action or state of keeping careful watch for possible danger or difficulties.",
+      "exampleSentence": "Enhanced _____ prevented illegal logging in the protected fir forests.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin vigilantia, from vigil (awake)",
+      "components": {
+        "prefix": null,
+        "root": "vigil",
+        "infix": null,
+        "suffix": "ance"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Careful attention and watchfulness.",
+          "example": "Constant vigilance is required.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "arduous",
+      "pos": "adjective",
+      "ipa": "ˈɑːdʒuəs",
+      "definition": "Involving or requiring strenuous effort; difficult and tiring.",
+      "exampleSentence": "The butterflies completed an _____ migration across the North American continent.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin arduus (steep, difficult)",
+      "components": {
+        "prefix": null,
+        "root": "arduu",
+        "infix": null,
+        "suffix": "ous"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Hard to accomplish or achieve.",
+          "example": "An arduous mountain climb.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resilient",
+      "pos": "adjective",
+      "ipa": "rɪˈzɪliənt",
+      "definition": "Able to withstand or recover quickly from difficult conditions.",
+      "exampleSentence": "These fragile travellers proved remarkably _____ against severe weather.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin resilire (to rebound, recoil)",
+      "components": {
+        "prefix": "re",
+        "root": "sil",
+        "infix": null,
+        "suffix": "ient"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Recovering readily from adversity.",
+          "example": "A resilient community rebuilding after a storm.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "indispensable",
+      "pos": "adjective",
+      "ipa": "ˌɪndɪˈspɛnsəbl",
+      "definition": "Absolute necessary; essential.",
+      "exampleSentence": "Local indigenous communities play an _____ role in safeguarding the ecosystem.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From in- (not) + dispensare (to dispense, manage)",
+      "components": {
+        "prefix": "in",
+        "root": "dispens",
+        "infix": null,
+        "suffix": "able"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "So important that it cannot be omitted.",
+          "example": "Water is indispensable for life.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "microclimate",
+      "pos": "noun",
+      "ipa": "ˈmaɪkrəʊˌklaɪmət",
+      "definition": "The climate of a very small or restricted area, especially when this differs from the surrounding area.",
+      "exampleSentence": "The dense pine canopy maintains the specific _____ needed by the roosting butterflies.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek mikros (small) + climate",
+      "components": {
+        "prefix": "micro",
+        "root": "climate",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Local atmospheric conditions distinct from the broader region.",
+          "example": "The valley has a unique microclimate for wine grapes.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

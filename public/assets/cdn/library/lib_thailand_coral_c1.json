@@ -1,0 +1,610 @@
+{
+  "lessonId": "lib_thailand_coral_c1",
+  "isPublicLibrary": true,
+  "storySlug": "thailand_coral",
+  "region": "Southeast Asia",
+  "countryTag": "Thailand · Southeast Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/thailand_coral.webp",
+  "TITLE": "Rescuing Koh Tao's Coral Reefs",
+  "CEFR_LEVEL": "C1",
+  "THEME": "Ocean Restoration & Community Science",
+  "learningPointName": "Reduced Relative Clauses",
+  "learningPointProfile": "grammar_clause",
+  "sourceMode": "library",
+  "sourceTitle": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+  "citations": [
+    {
+      "title": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Nestled in the azure waters of the Gulf of Thailand, the island of Koh Tao has become a beacon of marine conservation. Local dive schools, marine biologists, and Chulalongkorn University have joined forces to tackle the devastating impact of global warming on fragile underwater ecosystems. By deploying innovative 3D-printed artificial reef structures, teams provide a durable foundation where fragmented corals can thrive again. This collaborative enterprise, driven by passionate community scientists, has successfully planted more than 100,000 coral fragments across degraded sites, achieving remarkable survival rates exceeding eighty percent.",
+    "Beyond underwater replanting, scientists are actively future-proofing local biodiversity through cutting-edge biotechnology. Samples carefully collected from healthy colonies are safely preserved within a specialized cryobank, ensuring that unique genetic lineages remain protected against future marine heatwaves and environmental degradation. The cryogenic facility acts as a genetic library, safeguarding the evolutionary history of the reef for generations to come.",
+    "Such proactive conservation models demonstrate how grassroots activism combined with academic research can reverse ecological decline. Visitors witnessing these thriving nurseries often remark on the sheer resilience of nature when given targeted human support. Ultimately, these integrated restoration efforts offer an inspiring blueprint for protecting tropical marine habitats worldwide against escalating climatic pressures."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's advanced lesson on marine conservation in Thailand. Let us explore how cutting-edge science and reduced relative clauses intersect.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/thailand_coral.webp"
+  },
+  "formSection": {
+    "profile": "grammar_clause",
+    "headline": "Reduced Relative Clauses",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Active Reduction (Present Participle)",
+        "formula": "Noun + Present Participle (-ing)",
+        "chips": [
+          {
+            "text": "Teams",
+            "role": "subj"
+          },
+          {
+            "text": "planting",
+            "role": "verb"
+          },
+          {
+            "text": "corals",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Teams planting corals achieved success.",
+          "Scientists studying reefs observed growth."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Passive Reduction (Past Participle)",
+        "formula": "Noun + Past Participle (-ed/-en)",
+        "chips": [
+          {
+            "text": "Corals",
+            "role": "subj"
+          },
+          {
+            "text": "frozen",
+            "role": "verb"
+          },
+          {
+            "text": "safely",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Samples frozen safely remain viable.",
+          "Structures deployed recently look natural."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_clause",
+    "stops": [
+      {
+        "label": "Full Clause",
+        "tense": "Present",
+        "sentence": "The corals which are planted by divers grow rapidly.",
+        "note": "We use relative pronouns like which or who for clarity."
+      },
+      {
+        "label": "Reduced Active",
+        "tense": "Present",
+        "sentence": "The corals planting new roots grow rapidly.",
+        "note": "We drop the relative pronoun and auxiliary verb for active verbs."
+      },
+      {
+        "label": "Reduced Passive",
+        "tense": "Past",
+        "sentence": "The corals frozen in the lab survive heatwaves.",
+        "note": "We keep only the past participle for passive meanings."
+      }
+    ],
+    "registerVariants": [
+      "The coral fragments which were planted yesterday are thriving.",
+      "The coral fragments planted yesterday are thriving.",
+      "Planted yesterday, the coral fragments are thriving."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The corals ",
+      "answer": "planted",
+      "after": " by biologists show high survival rates.",
+      "choices": [
+        "planting",
+        "planted",
+        "plant"
+      ],
+      "why": "We use the past participle for a passive meaning equivalent to which were planted."
+    },
+    {
+      "before": "Divers ",
+      "answer": "working",
+      "after": " on the reef noted steady recovery.",
+      "choices": [
+        "worked",
+        "working",
+        "work"
+      ],
+      "why": "We use the present participle for an active meaning equivalent to who are working."
+    },
+    {
+      "before": "Structures ",
+      "answer": "printed",
+      "after": " in 3D provide stable foundations.",
+      "choices": [
+        "printing",
+        "printed",
+        "print"
+      ],
+      "why": "The passive participle indicates the structures were manufactured by someone."
+    },
+    {
+      "before": "Biologists ",
+      "answer": "studying",
+      "after": " coral genetics published their findings.",
+      "choices": [
+        "studied",
+        "studying",
+        "study"
+      ],
+      "why": "The active participle shows the biologists are performing the action."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Corals growing rapidly transform the seabed.",
+      "zoneA": "Active ongoing action",
+      "zoneB": "Completed passive action",
+      "answer": "A",
+      "why": "The present participle indicates an ongoing active process."
+    },
+    {
+      "sentence": "Samples frozen securely remain viable.",
+      "zoneA": "Active ongoing action",
+      "zoneB": "Completed passive action",
+      "answer": "B",
+      "why": "The past participle shows the samples have undergone a passive process."
+    },
+    {
+      "sentence": "Teams monitoring temperatures recorded spikes.",
+      "zoneA": "Active ongoing action",
+      "zoneB": "Completed passive action",
+      "answer": "A",
+      "why": "The active participle indicates the teams are performing the monitoring."
+    },
+    {
+      "sentence": "Reefs damaged by storms require restoration.",
+      "zoneA": "Active ongoing action",
+      "zoneB": "Completed passive action",
+      "answer": "B",
+      "why": "The past participle indicates damage suffered from an outside agent."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Reduce the relative clause in: The scientists who are studying corals discovered new traits.",
+      "before": [
+        "The",
+        "scientists",
+        "who",
+        "are",
+        "studying",
+        "corals"
+      ],
+      "after": [
+        "The",
+        "scientists",
+        "studying",
+        "corals"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Reduce the relative clause in: The fragments which were planted yesterday are growing.",
+      "before": [
+        "The",
+        "fragments",
+        "which",
+        "were",
+        "planted",
+        "yesterday"
+      ],
+      "after": [
+        "The",
+        "fragments",
+        "planted",
+        "yesterday"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Reduce the relative clause in: The facility that is storing genetic samples is secure.",
+      "before": [
+        "The",
+        "facility",
+        "that",
+        "is",
+        "storing",
+        "genetic"
+      ],
+      "after": [
+        "The",
+        "facility",
+        "storing",
+        "genetic"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What primary method do conservationists use on Koh Tao to restore degraded coral sites?",
+      "options": [
+        "Planting coral fragments on 3D-printed artificial reefs",
+        "Relocating fish species from deep ocean trenches",
+        "Constructing large seawalls around the island",
+        "Treating ocean water with chemical neutralisers"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What is the purpose of the coral cryobank mentioned in the text?",
+      "options": [
+        "To freeze and preserve genetic samples for future biodiversity protection",
+        "To create ice sculptures for tourist attractions",
+        "To cool down ocean temperatures during heatwaves",
+        "To store food supplies for marine researchers"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 3,
+      "question": "What survival rate have the planted coral fragments achieved?",
+      "options": [
+        "Below fifty percent",
+        "Exactly twenty percent",
+        "Above eighty percent",
+        "Precisely one hundred percent"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 4,
+      "question": "Who collaborated with local dive schools and marine biologists on Koh Tao?",
+      "options": [
+        "Chulalongkorn University",
+        "The Royal Navy",
+        "International shipping corporations",
+        "Commercial fishing syndicates"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct reduced relative clause for: 'The corals which were planted by divers...'",
+      "options": [
+        "The corals planting by divers",
+        "The corals planted by divers",
+        "The corals plant by divers"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The biologists ",
+      "options": [
+        "studying",
+        "studied",
+        "study"
+      ],
+      "answer": "studying",
+      "after": " the reef noted rapid recovery."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence correctly uses a reduced relative clause?",
+      "options": [
+        "Structures deploy recently look natural.",
+        "Structures deploying recently look natural.",
+        "Structures deployed recently look natural."
+      ],
+      "correct": 2
+    },
+    {
+      "kind": "dropdown",
+      "before": "Samples ",
+      "options": [
+        "freezing",
+        "frozen",
+        "freeze"
+      ],
+      "answer": "frozen",
+      "after": " securely remain viable."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The coral fragments ",
+      "answer": "planted",
+      "after": " by experts are thriving.",
+      "choices": [
+        "planting",
+        "planted",
+        "plant"
+      ]
+    },
+    {
+      "before": "Biologists ",
+      "answer": "working",
+      "after": " underwater recorded great data.",
+      "choices": [
+        "worked",
+        "working",
+        "work"
+      ]
+    },
+    {
+      "before": "Reefs ",
+      "answer": "damaged",
+      "after": " by storms need protection.",
+      "choices": [
+        "damaging",
+        "damaged",
+        "damage"
+      ]
+    },
+    {
+      "before": "Teams ",
+      "answer": "monitoring",
+      "after": " temperatures published reports.",
+      "choices": [
+        "monitored",
+        "monitoring",
+        "monitor"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Corals",
+        "planted",
+        "by",
+        "biologists",
+        "thrive"
+      ],
+      "hint": "Rearrange the words into a correct sentence with a reduced relative clause."
+    },
+    {
+      "target": [
+        "Divers",
+        "working",
+        "underwater",
+        "saved",
+        "reefs"
+      ],
+      "hint": "Put the active participle clause sentence in order."
+    },
+    {
+      "target": [
+        "Samples",
+        "frozen",
+        "securely",
+        "remain",
+        "viable"
+      ],
+      "hint": "Order the passive reduction sentence correctly."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Reduced relative clauses make advanced academic writing more concise.",
+      "answer": true,
+      "explain": "Dropping relative pronouns and auxiliary verbs streamlines complex sentences."
+    },
+    {
+      "statement": "Active reduced clauses use past participles (-ed).",
+      "answer": false,
+      "explain": "Active reduced clauses use present participles (-ing), while passive ones use past participles."
+    },
+    {
+      "statement": "Koh Tao's restoration project involves planting thousands of coral fragments.",
+      "answer": true,
+      "explain": "The text confirms that more than 100,000 coral fragments have been planted."
+    },
+    {
+      "statement": "The cryobank freezes genetic samples to protect reef biodiversity.",
+      "answer": true,
+      "explain": "The cryogenic facility preserves unique genetic lineages for future generations."
+    }
+  ],
+  "discussionQuestions": [
+    "How can community science empower local populations to tackle global environmental challenges?",
+    "What are the main advantages of using 3D-printed structures in marine restoration?",
+    "Why is genetic preservation in cryobanks essential for combating climate change impacts on oceans?",
+    "In what ways can advanced grammar structures like reduced relative clauses improve professional reports?"
+  ],
+  "starterPhrases": [
+    "From my perspective, community science …",
+    "It is evident that 3D-printed reefs …",
+    "One major advantage of cryobanks is …"
+  ],
+  "vocabulary": [
+    {
+      "word": "beacon",
+      "pos": "noun",
+      "ipa": "biːkən",
+      "definition": "A fire or light set up on a high position as a warning, signal, or marker.",
+      "exampleSentence": "Koh Tao has become a _____ of marine conservation.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from Old English béacen, meaning sign or portent.",
+      "components": {
+        "prefix": null,
+        "root": "beacon",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A guiding or warning light or symbol.",
+          "example": "The lighthouse served as a beacon for ships.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "fragile",
+      "pos": "adjective",
+      "ipa": "frædʒaɪl",
+      "definition": "Easily broken or damaged.",
+      "exampleSentence": "Global warming poses severe threats to _____ underwater ecosystems.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin fragilis, from frangere meaning to break.",
+      "components": {
+        "prefix": null,
+        "root": "frag",
+        "infix": null,
+        "suffix": "ile"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Easily broken or delicate.",
+          "example": "Handle the fragile glassware with extreme care.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "durable",
+      "pos": "adjective",
+      "ipa": "djʊərəbəl",
+      "definition": "Able to withstand wear, pressure, or damage; hard-wearing.",
+      "exampleSentence": "Teams provide a _____ foundation where corals can thrive.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin durabilis, from durare meaning to last.",
+      "components": {
+        "prefix": null,
+        "root": "dur",
+        "infix": null,
+        "suffix": "able"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Sturdy and long-lasting.",
+          "example": "They bought durable boots for the mountain hike.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "biodiversity",
+      "pos": "noun",
+      "ipa": "baɪəʊdaɪˈvɜːsɪti",
+      "definition": "The variety of plant and animal life in a particular habitat or in the world as a whole.",
+      "exampleSentence": "Cryobanks help protect reef _____ for future generations.",
+      "originLanguage": "Greek/Latin",
+      "etymologyNote": "Combination of bio- (life) and diversity.",
+      "components": {
+        "prefix": "bio",
+        "root": "divers",
+        "infix": null,
+        "suffix": "ity"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Biological variety in an environment.",
+          "example": "Protecting rainforests preserves vital biodiversity.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "safeguarding",
+      "pos": "verb",
+      "ipa": "seɪfɡɑːdɪŋ",
+      "definition": "Protecting from harm or damage.",
+      "exampleSentence": "The cryogenic facility acts as a genetic library, _____ evolutionary history.",
+      "originLanguage": "Old English/French",
+      "etymologyNote": "Compound of safe and guard.",
+      "components": {
+        "prefix": "safe",
+        "root": "guard",
+        "infix": null,
+        "suffix": "ing"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "Protecting something from potential loss.",
+          "example": "New regulations aim at safeguarding public health.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resilience",
+      "pos": "noun",
+      "ipa": "rɪˈzɪliəns",
+      "definition": "The capacity to recover quickly from difficulties; toughness.",
+      "exampleSentence": "Visitors often remark on the sheer _____ of nature.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin resilire meaning to rebound or recoil.",
+      "components": {
+        "prefix": "re",
+        "root": "sil",
+        "infix": null,
+        "suffix": "ence"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Ability to bounce back from adversity.",
+          "example": "The community showed remarkable resilience after the flood.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

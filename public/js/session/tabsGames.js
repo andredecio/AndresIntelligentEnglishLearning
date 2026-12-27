@@ -3,9 +3,9 @@
 // Lantern Lexicon Canvas, Constellation Wordsearch, Illuminated Crossword, Starlight Cipher)
 // & Stage 4 Expansion (Luminous Question Wheel, Opt-In AI Chat, Opt-In Acoustic Voice Quiz)
 
-import { soundEngine } from "../soundEngine.js?v=perf13";
+import { soundEngine } from "../soundEngine.js?v=perf16";
 import { seededShuffle, hashSeed } from "./roomSync.js";
-import { esc, normalizeBlankSplit } from "./tabsCore.js?v=vocab39";
+import { esc, normalizeBlankSplit, buildInflectedForms } from "./tabsCore.js?v=vocab43";
 import { functions, storage } from "../../firebase-services.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { ref, uploadBytes } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
@@ -455,6 +455,7 @@ export function createGameRenderers(ctx) {
               }
               return;
             } else if (placed.length === cleanTarget.length) {
+              recordScore("j_unscramble", idx % items.length, false, items.length);
               soundEngine.playGentleMiss();
             } else soundEngine.playTap();
             draw();
@@ -495,10 +496,15 @@ export function createGameRenderers(ctx) {
       let templateHtml = esc(fullText);
       vocab.forEach((v) => {
         if (!v?.word) return;
-        const safe = v.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const wLower = String(v.word).trim().toLowerCase();
+        const safe = wLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         const exactRe = new RegExp(`\\b(${safe})\\b`, "i");
-        const inflectRe = new RegExp(`\\b(${safe}[a-z]{0,4})\\b`, "i");
-        const match = templateHtml.match(exactRe) || templateHtml.match(inflectRe);
+        // Only allow standard English inflections for content words (>= 4 chars, non-pronouns)
+        const forms = buildInflectedForms(wLower).filter((f) => f !== wLower);
+        const inflectRe = forms.length
+          ? new RegExp(`\\b(${forms.map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "i")
+          : null;
+        const match = templateHtml.match(exactRe) || (inflectRe ? templateHtml.match(inflectRe) : null);
         if (match) {
           const slotIdx = answers.length;
           answers.push(match[1].toLowerCase());
@@ -553,6 +559,7 @@ export function createGameRenderers(ctx) {
               }
               draw();
             } else {
+              recordScore("k_gap_text", activeSlot, false, answers.length);
               soundEngine.playGentleMiss(); b.classList.add("gentle-sway");
             }
           };
@@ -1097,6 +1104,10 @@ export function createGameRenderers(ctx) {
           soundEngine.ensureContext();
           const remaining = ws.placed.find((p) => !found.has(p.word));
           if (!remaining) return;
+          const rIdx = ws.placed.indexOf(remaining);
+          if (rIdx >= 0) {
+            recordScore("p_wordsearch", rIdx, false, ws.placed.length, null, { hintUsed: true });
+          }
           const startKey = remaining.coords[0];
           const [r, c] = startKey.split("-").map(Number);
           selected = [{ r, c, k: startKey, ch: ws.grid[r][c] }];
@@ -1497,6 +1508,7 @@ export function createGameRenderers(ctx) {
               finishExerciseWithReplay();
             }
           } else {
+            recordScore("r_cipher", wordIdx % pool.length, false, pool.length);
             soundEngine.playGentleMiss();
           }
         } catch (err) {

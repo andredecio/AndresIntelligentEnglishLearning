@@ -1,0 +1,667 @@
+{
+  "lessonId": "lib_japan_wooden_sat_b2",
+  "isPublicLibrary": true,
+  "storySlug": "japan_wooden_sat",
+  "region": "Japan & East Asia",
+  "countryTag": "Japan · Space Innovation",
+  "heroImageUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp",
+  "TITLE": "LignoSat: Earth's First Wooden Satellite",
+  "CEFR_LEVEL": "B2",
+  "THEME": "Sustainable Space Technology",
+  "learningPointName": "Purpose Clauses (so that / in order to)",
+  "learningPointProfile": "grammar_clause",
+  "sourceMode": "library",
+  "sourceTitle": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+  "citations": [
+    {
+      "title": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Innovators at Kyoto University and Sumitomo Forestry have recently developed LignoSat, which is the world's first wooden satellite, designed carefully in order to tackle the growing problem of space debris. Crafted from durable Japanese honoki magnolia wood using traditional interlocking joinery, this remarkable device requires zero metal screws or glue. The creators selected this specific timber so that it could withstand harsh cosmic conditions while maintaining structural integrity during its journey in orbit.",
+    "When traditional metallic spacecraft complete their operational missions and re-enter Earth's atmosphere, they often leave behind aluminium particles and hazardous debris that linger high in the sky. In contrast, wooden satellites burn cleanly upon re-entry, vaporising completely without polluting the upper layers of our atmosphere. Engineers monitor environmental impacts closely in order to ensure that future space exploration remains sustainable and respects our delicate planetary boundaries.",
+    "The successful launch of this pioneering project marks a brilliant milestone where ancient craftsmanship meets modern aerospace engineering. By replacing polluting metals with renewable natural materials, researchers hope that humanity can continue exploring the cosmos responsibly. Space agencies worldwide are watching keenly so they can learn valuable lessons from Japan's ingenious wooden satellite triumph."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's brilliant lesson on sustainable space technology! Let us explore how Japanese engineers built a wooden satellite to protect Earth's atmosphere.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp"
+  },
+  "formSection": {
+    "profile": "grammar_clause",
+    "headline": "Purpose Clauses (so that / in order to)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Infinitive of Purpose",
+        "formula": "Subject + Verb + Object + in order to + Base Verb",
+        "chips": [
+          {
+            "text": "Engineers",
+            "role": "subj"
+          },
+          {
+            "text": "built",
+            "role": "verb"
+          },
+          {
+            "text": "LignoSat",
+            "role": "obj"
+          },
+          {
+            "text": "in order to",
+            "role": "marker"
+          },
+          {
+            "text": "protect",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Researchers used wood in order to prevent metal pollution.",
+          "They tested the timber in order to check its durability."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Clause of Purpose with Modal",
+        "formula": "Subject + Verb + so that + Subject + can / could / will + Base Verb",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "used wood",
+            "role": "verb"
+          },
+          {
+            "text": "so that",
+            "role": "marker"
+          },
+          {
+            "text": "it",
+            "role": "subj"
+          },
+          {
+            "text": "would burn",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Scientists designed LignoSat so that it would burn cleanly.",
+          "We innovate responsibly so that future generations thrive."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_clause",
+    "stops": [
+      {
+        "label": "Action",
+        "tense": "Past Simple",
+        "sentence": "Engineers built a wooden satellite.",
+        "note": "This is what the people did first."
+      },
+      {
+        "label": "Purpose Marker",
+        "tense": "Infinitive Marker",
+        "sentence": "Engineers built a wooden satellite in order to...",
+        "note": "This shows the reason behind their action."
+      },
+      {
+        "label": "Goal",
+        "tense": "Base Verb",
+        "sentence": "Engineers built a wooden satellite in order to reduce space junk.",
+        "note": "This tells us the final outcome they wanted."
+      }
+    ],
+    "registerVariants": [
+      "We design satellites so that they protect the atmosphere.",
+      "We design satellites in order to protect the atmosphere.",
+      "We design satellites to protect the atmosphere."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Scientists selected durable honoki wood ",
+      "answer": "in order to",
+      "after": " withstand harsh cosmic conditions.",
+      "choices": [
+        "in order to",
+        "because",
+        "although"
+      ],
+      "why": "We use 'in order to' followed by a base verb to express the purpose of an action."
+    },
+    {
+      "before": "They tested the timber carefully ",
+      "answer": "so that",
+      "after": " it could survive the rocket launch.",
+      "choices": [
+        "so that",
+        "despite",
+        "while"
+      ],
+      "why": "We use 'so that' followed by a subject and modal verb to explain the goal."
+    },
+    {
+      "before": "Engineers avoided metal screws ",
+      "answer": "in order to",
+      "after": " prevent metallic dust in orbit.",
+      "choices": [
+        "in order to",
+        "however",
+        "unless"
+      ],
+      "why": "The infinitive structure 'in order to' correctly introduces the deliberate objective."
+    },
+    {
+      "before": "Researchers shared their data ",
+      "answer": "so that",
+      "after": " global teams could learn from it.",
+      "choices": [
+        "so that",
+        "whereas",
+        "during"
+      ],
+      "why": "'So that' connects the action with the resulting possibility using the modal verb 'could'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "They launched LignoSat in order to test biodegradable materials in space.",
+      "zoneA": "The Action Done",
+      "zoneB": "The Ultimate Purpose",
+      "answer": "B",
+      "why": "The phrase after 'in order to' explains the reason why they launched it."
+    },
+    {
+      "sentence": "Engineers crafted traditional joints so that no metal screws were required.",
+      "zoneA": "The Action Done",
+      "zoneB": "The Ultimate Purpose",
+      "answer": "B",
+      "why": "The clause beginning with 'so that' outlines the intended outcome of using traditional joints."
+    },
+    {
+      "sentence": "Kyoto University researchers built the world's first wooden satellite.",
+      "zoneA": "The Main Action",
+      "zoneB": "The Purpose Clause",
+      "answer": "A",
+      "why": "This statement describes the core historical achievement without stating a future goal."
+    },
+    {
+      "sentence": "Satellites burn cleanly upon re-entry so that they leave zero metallic dust.",
+      "zoneA": "The Main Action",
+      "zoneB": "The Ultimate Purpose",
+      "answer": "B",
+      "why": "The 'so that' clause explains the environmental benefit of burning cleanly."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Use 'in order to'",
+      "before": [
+        "They",
+        "built",
+        "the",
+        "satellite",
+        "so",
+        "that",
+        "it",
+        "would",
+        "reduce",
+        "debris."
+      ],
+      "after": [
+        "They",
+        "built",
+        "the",
+        "satellite",
+        "in",
+        "order",
+        "to",
+        "reduce",
+        "debris."
+      ],
+      "changed": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "cue": "Use 'so that'",
+      "before": [
+        "Researchers",
+        "tested",
+        "wood",
+        "in",
+        "order",
+        "to",
+        "check",
+        "its",
+        "strength."
+      ],
+      "after": [
+        "Researchers",
+        "tested",
+        "wood",
+        "so",
+        "that",
+        "they",
+        "could",
+        "check",
+        "its",
+        "strength."
+      ],
+      "changed": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "cue": "Use 'in order to'",
+      "before": [
+        "Experts",
+        "collaborated",
+        "closely",
+        "so",
+        "that",
+        "they",
+        "might",
+        "improve",
+        "sustainability."
+      ],
+      "after": [
+        "Experts",
+        "collaborated",
+        "closely",
+        "in",
+        "order",
+        "to",
+        "improve",
+        "sustainability."
+      ],
+      "changed": [
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What primary material was used to build LignoSat?",
+      "options": [
+        "Japanese honoki magnolia wood",
+        "Recycled aerospace aluminium",
+        "Carbon fibre composite",
+        "Compressed bamboo polymers"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Why did engineers avoid using metal screws and glue?",
+      "options": [
+        "To make the satellite heavier",
+        "To prevent metallic dust during atmospheric re-entry",
+        "To reduce manufacturing costs",
+        "To make it look traditional"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Which institutions collaborated to build LignoSat?",
+      "options": [
+        "Kyoto University and Sumitomo Forestry",
+        "Tokyo Institute of Technology and NASA",
+        "Oxford University and ESA",
+        "Kyoto University and SpaceX"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 3,
+      "question": "What happens to wooden satellites when they finish their mission?",
+      "options": [
+        "They drift permanently into deep space",
+        "They crash safely into ocean waters intact",
+        "They burn cleanly upon re-entering Earth's atmosphere",
+        "They break into sharp metal shards"
+      ],
+      "correct": 2
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct phrase to complete the purpose clause: 'Engineers selected timber _____ it could withstand space conditions.'",
+      "options": [
+        "so that",
+        "in order to",
+        "because of"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Scientists used traditional joinery ",
+      "options": [
+        "in order to",
+        "so that",
+        "although"
+      ],
+      "answer": "in order to",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Select the grammatically correct sentence.",
+      "options": [
+        "They launched the rocket so that explore the stars.",
+        "They launched the rocket in order to explore the stars.",
+        "They launched the rocket in order exploring the stars."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The team innovated carefully ",
+      "options": [
+        "so that",
+        "in order to",
+        "despite"
+      ],
+      "answer": "so that",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Engineers built LignoSat ",
+      "answer": "in order to",
+      "after": " reduce space debris.",
+      "choices": [
+        "in order to",
+        "because",
+        "while"
+      ]
+    },
+    {
+      "before": "They tested the magnolia wood ",
+      "answer": "so that",
+      "after": " it could survive orbit.",
+      "choices": [
+        "so that",
+        "however",
+        "unless"
+      ]
+    },
+    {
+      "before": "The team avoided metal screws ",
+      "answer": "in order to",
+      "after": " prevent atmospheric pollution.",
+      "choices": [
+        "in order to",
+        "even though",
+        "since"
+      ]
+    },
+    {
+      "before": "Researchers shared their findings ",
+      "answer": "so that",
+      "after": " global colleagues could benefit.",
+      "choices": [
+        "so that",
+        "despite",
+        "whereas"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Engineers",
+        "built",
+        "LignoSat",
+        "in",
+        "order",
+        "to",
+        "reduce",
+        "debris"
+      ],
+      "hint": "Unscramble the sentence using 'in order to'."
+    },
+    {
+      "target": [
+        "They",
+        "used",
+        "wood",
+        "so",
+        "that",
+        "it",
+        "would",
+        "burn",
+        "cleanly"
+      ],
+      "hint": "Unscramble the sentence using 'so that'."
+    },
+    {
+      "target": [
+        "Scientists",
+        "tested",
+        "timber",
+        "in",
+        "order",
+        "to",
+        "ensure",
+        "durability"
+      ],
+      "hint": "Unscramble the sentence explaining the test purpose."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "LignoSat is constructed using traditional Japanese interlocking joinery with zero metal screws.",
+      "answer": true,
+      "explain": "The verified text confirms that LignoSat was crafted using traditional joinery with zero screws or glue."
+    },
+    {
+      "statement": "Traditional metallic satellites leave behind harmless water vapour when re-entering Earth's atmosphere.",
+      "answer": false,
+      "explain": "Traditional satellites leave behind aluminium particles and hazardous metallic dust high in the sky."
+    },
+    {
+      "statement": "Kyoto University and Sumitomo Forestry engineers partnered on the LignoSat project.",
+      "answer": true,
+      "explain": "The story explicitly states that engineers at Kyoto University and Sumitomo Forestry built LignoSat."
+    },
+    {
+      "statement": "Wooden satellites fail immediately because space is too humid.",
+      "answer": false,
+      "explain": "Honoki magnolia wood successfully withstands harsh cosmic conditions and maintains structural integrity."
+    }
+  ],
+  "discussionQuestions": [
+    "How does replacing metal satellites with wooden ones help protect Earth's environment?",
+    "Why is international collaboration important when developing new sustainable technologies?",
+    "What other industries could benefit from using traditional craftsmanship instead of modern glues and metals?",
+    "Do you think space agencies will fully adopt biodegradable satellites in the near future? Why?"
+  ],
+  "starterPhrases": [
+    "I believe that wooden satellites are important because …",
+    "From my perspective, traditional joinery helps by …",
+    "One major advantage of sustainable space technology is …"
+  ],
+  "vocabulary": [
+    {
+      "word": "satellite",
+      "pos": "noun",
+      "ipa": "ˈsætəlaɪt",
+      "definition": "An artificial object placed in orbit around the Earth or another planet.",
+      "exampleSentence": "Engineers built a wooden _____ to explore space safely.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from Latin satellites, meaning attendant or guard.",
+      "components": {
+        "prefix": null,
+        "root": "satell",
+        "infix": null,
+        "suffix": "ite"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An artificial body placed in orbit.",
+          "example": "The satellite transmitted signals back to Earth.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "biodegradable",
+      "pos": "adjective",
+      "ipa": "ˌbaɪəʊdɪˈɡreɪdəbl",
+      "definition": "Capable of being decomposed by bacteria or other living organisms.",
+      "exampleSentence": "LignoSat is a _____ satellite made from natural wood.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Combined from Greek bios (life) and Latin degradare.",
+      "components": {
+        "prefix": "bio",
+        "root": "degrade",
+        "infix": null,
+        "suffix": "able"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Able to decay naturally without harming nature.",
+          "example": "We should always choose biodegradable packaging.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "timber",
+      "pos": "noun",
+      "ipa": "ˈtɪmbə",
+      "definition": "Wood prepared for use in building and carpentry.",
+      "exampleSentence": "The creators selected special Japanese _____ for the spacecraft.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English timbor, meaning building material.",
+      "components": {
+        "prefix": null,
+        "root": "timb",
+        "infix": null,
+        "suffix": "er"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Wood suitable for building.",
+          "example": "They used high-quality timber to construct the frame.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "atmosphere",
+      "pos": "noun",
+      "ipa": "ˈætməsfɪə",
+      "definition": "The envelope of gases surrounding the Earth or another planet.",
+      "exampleSentence": "Wooden satellites burn cleanly when re-entering Earth's _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Coined from Greek atmos (vapour) and sphaira (sphere).",
+      "components": {
+        "prefix": "atmos",
+        "root": "sphere",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The layers of gases surrounding a planet.",
+          "example": "Pollution can damage the upper atmosphere.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "craftsmanship",
+      "pos": "noun",
+      "ipa": "ˈkrɑːftsmənʃɪp",
+      "definition": "The skill with which something is made.",
+      "exampleSentence": "Ancient Japanese _____ was vital for building the satellite.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English craft combined with man and suffix -ship.",
+      "components": {
+        "prefix": null,
+        "root": "craft",
+        "infix": "s",
+        "suffix": "ship"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Great skill in making things by hand.",
+          "example": "The table showed incredible craftsmanship.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sustainable",
+      "pos": "adjective",
+      "ipa": "səˈsteɪnəbl",
+      "definition": "Able to be maintained at a certain rate or level without depleting natural resources.",
+      "exampleSentence": "Engineers strive to make space exploration more _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin sustinere (to hold up or support).",
+      "components": {
+        "prefix": "sus",
+        "root": "tain",
+        "infix": null,
+        "suffix": "able"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Conserving ecological balance by avoiding depletion.",
+          "example": "Wind energy is a sustainable power source.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

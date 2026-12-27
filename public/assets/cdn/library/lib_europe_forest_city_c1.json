@@ -1,0 +1,623 @@
+{
+  "lessonId": "lib_europe_forest_city_c1",
+  "isPublicLibrary": true,
+  "storySlug": "europe_forest_city",
+  "region": "Europe",
+  "countryTag": "Sweden & EU · Europe",
+  "heroImageUrl": "/assets/cdn/library/covers/europe_forest_city.webp",
+  "TITLE": "Växjö and Europe's Urban Forests",
+  "CEFR_LEVEL": "C1",
+  "THEME": "Urban Forests & Community Living",
+  "learningPointName": "Complex Noun Phrases",
+  "learningPointProfile": "grammar_noun",
+  "sourceMode": "library",
+  "sourceTitle": "European Forest Institute & Tree Cities of Europe Report",
+  "citations": [
+    {
+      "title": "European Forest Institute & Tree Cities of Europe Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Named European Forest City, the Swedish municipality of Växjö masterfully weaves green woodland paths directly through its residential neighbourhoods, offering residents an immersive daily connection to nature. This remarkable urban integration demonstrates how forward-thinking municipalities can harmonise concrete infrastructure with indigenous flora, creating resilient ecosystems that thrive amid modern density. By prioritizing ecological corridors, city planners ensure that native biodiversity flourishes right on people's doorsteps.",
+    "Across the continent, proactive citizens in Portugal, Italy, and Croatia are driving grassroots transformation by turning barren urban lots into thriving community orchards and flourishing gardens. These citizen-built spaces serve multiple vital functions: dense urban trees cool hot asphalt streets during scorching summer months, sophisticated foliage canopies effectively clean particulate-laden city air, and shared gardening projects successfully bring neighbours of every generation together. Such collaborative green initiatives foster profound social cohesion and civic pride.",
+    "Ultimately, these interconnected green spaces represent a paradigm shift in European urban planning, proving that sustainable habitats require active community stewardship. When local populations participate directly in ecological restoration, cities become significantly more liveable and resilient against climate pressures. The ongoing expansion of these verdant sanctuaries confirms that urban forestry is no longer merely aesthetic, but an essential component of modern civic survival."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to our advanced C1 lesson on urban forestry and complex noun phrases! Let us explore how communities across Europe are transforming concrete cities into flourishing green sanctuaries.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/europe_forest_city.webp"
+  },
+  "formSection": {
+    "profile": "grammar_noun",
+    "headline": "Complex Noun Phrases in Environmental Discourse",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pre-modified Noun Structure",
+        "formula": "Determiner + Adjective/Participle Modifiers + Head Noun",
+        "chips": [
+          {
+            "text": "proactive",
+            "role": "subj"
+          },
+          {
+            "text": "citizens",
+            "role": "verb"
+          },
+          {
+            "text": "driving",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "proactive citizens in Portugal",
+          "sophisticated foliage canopies"
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Post-modified Noun Structure",
+        "formula": "Head Noun + Prepositional Phrase / Relative Clause",
+        "chips": [
+          {
+            "text": "networks",
+            "role": "subj"
+          },
+          {
+            "text": "of",
+            "role": "aux"
+          },
+          {
+            "text": "green spaces",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "networks of green spaces across Europe",
+          "sanctuaries that foster social cohesion"
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_noun",
+    "stops": [
+      {
+        "label": "Pre-modification",
+        "tense": "Present",
+        "sentence": "Dense urban trees cool hot asphalt streets during summer.",
+        "note": "Modifiers come before the main noun to describe it quickly."
+      },
+      {
+        "label": "Post-modification",
+        "tense": "Present",
+        "sentence": "The transformation of barren urban lots inspires residents.",
+        "note": "Phrases come after the main noun to add extra detail."
+      },
+      {
+        "label": "Complex Embedding",
+        "tense": "Present",
+        "sentence": "Grassroots initiatives driven by citizens transform neighbourhoods.",
+        "note": "Participle clauses embedded right inside the noun phrase make sentences advanced."
+      }
+    ],
+    "registerVariants": [
+      "The city council implemented green corridors.",
+      "An extensive network of interconnected woodland paths was established.",
+      "Through grassroots participation, urban forestry flourished."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Växjö features an extensive network ",
+      "answer": "of",
+      "after": " green woodland paths.",
+      "choices": [
+        "of",
+        "from",
+        "with"
+      ],
+      "why": "The preposition 'of' correctly links the head noun 'network' to its modifying phrase."
+    },
+    {
+      "before": "Citizens are turning empty city lots into thriving community ",
+      "answer": "orchards",
+      "after": ".",
+      "choices": [
+        "orchards",
+        "orchard",
+        "orcharding"
+      ],
+      "why": "The plural noun 'orchards' is required as the head of the compound noun phrase."
+    },
+    {
+      "before": "Urban trees successfully cool hot streets during scorching ",
+      "answer": "summer",
+      "after": " months.",
+      "choices": [
+        "summer",
+        "summery",
+        "summers"
+      ],
+      "why": "The noun adjunct 'summer' modifies 'months' in this complex noun phrase."
+    },
+    {
+      "before": "Such collaborative green initiatives foster profound social ",
+      "answer": "cohesion",
+      "after": ".",
+      "choices": [
+        "cohesion",
+        "cohesive",
+        "cohesively"
+      ],
+      "why": "The noun 'cohesion' acts as the head of the noun phrase following the adjective 'social'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Urban forests cool hot streets in summer.",
+      "zoneA": "Temperature Reduction",
+      "zoneB": "Noise Pollution",
+      "answer": "A",
+      "why": "Trees provide shade and transpiration, directly lowering urban temperatures."
+    },
+    {
+      "sentence": "Citizens turn empty lots into community orchards.",
+      "zoneA": "Grassroots Action",
+      "zoneB": "Corporate Development",
+      "answer": "A",
+      "why": "Local residents driving transformation represent grassroots community action."
+    },
+    {
+      "sentence": "Green corridors clean city air effectively.",
+      "zoneA": "Air Purification",
+      "zoneB": "Water Filtration",
+      "answer": "A",
+      "why": "Foliage captures airborne particulate matter, improving air quality."
+    },
+    {
+      "sentence": "Shared gardening projects bring neighbours together.",
+      "zoneA": "Social Isolation",
+      "zoneB": "Community Cohesion",
+      "answer": "B",
+      "why": "Collaborative gardening fosters strong social bonds and community spirit."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change pre-modification to a relative clause",
+      "before": [
+        "The",
+        "dense",
+        "urban",
+        "trees",
+        "cool",
+        "streets"
+      ],
+      "after": [
+        "The",
+        "trees",
+        "that",
+        "are",
+        "dense",
+        "and",
+        "urban",
+        "cool",
+        "streets"
+      ],
+      "changed": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Convert noun phrase to possessive structure",
+      "before": [
+        "The",
+        "city",
+        "plans",
+        "focus",
+        "on",
+        "ecology"
+      ],
+      "after": [
+        "The",
+        "plans",
+        "of",
+        "the",
+        "city",
+        "focus",
+        "on",
+        "ecology"
+      ],
+      "changed": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "cue": "Incorporate a participle modifier",
+      "before": [
+        "Gardens",
+        "which",
+        "citizens",
+        "built",
+        "thrive"
+      ],
+      "after": [
+        "Citizen-built",
+        "gardens",
+        "thrive"
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What recognition has the municipality of Växjö received?",
+      "options": [
+        "Named European Forest City",
+        "Awarded Cleanest Capital in Europe",
+        "Recognised as Europe's Smartest Tech Hub",
+        "Voted Best Industrial Zone"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "How are citizens in Portugal, Italy, and Croatia transforming empty lots?",
+      "options": [
+        "Into parking structures",
+        "Into community orchards and gardens",
+        "Into commercial shopping centres",
+        "Into high-rise residential towers"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What is one direct climatic benefit of urban trees during summer?",
+      "options": [
+        "They generate heavy snowfall",
+        "They cool hot asphalt streets",
+        "They accelerate windstorms",
+        "They increase humidity to uncomfortable levels"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 3,
+      "question": "What do these interconnected green spaces ultimately represent in urban planning?",
+      "options": [
+        "A temporary aesthetic trend",
+        "A paradigm shift requiring active stewardship",
+        "An unnecessary financial burden",
+        "A replacement for public transportation"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which complex noun phrase correctly describes trees that grow inside a city?",
+      "options": [
+        "Urban forestry ecosystems",
+        "Forest urban systems",
+        "Trees of urbanism"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The initiative fostered profound social ",
+      "options": [
+        "cohesion",
+        "cohesive",
+        "coherency"
+      ],
+      "answer": "cohesion",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Identify the proper pre-modified structure for green paths in neighbourhoods.",
+      "options": [
+        "Neighbourhood green paths",
+        "Green paths of neighbourhood",
+        "Paths green in neighbourhood"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Växjö integrates nature through an extensive network ",
+      "options": [
+        "of",
+        "with",
+        "by"
+      ],
+      "answer": "of",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Växjö weaves green woodland paths ",
+      "answer": "directly",
+      "after": " through residential neighbourhoods.",
+      "choices": [
+        "directly",
+        "direct",
+        "direction"
+      ]
+    },
+    {
+      "before": "Proactive citizens are turning barren lots ",
+      "answer": "into",
+      "after": " thriving community orchards.",
+      "choices": [
+        "into",
+        "onto",
+        "to"
+      ]
+    },
+    {
+      "before": "Sophisticated foliage canopies effectively clean ",
+      "answer": "particulate",
+      "after": "-laden city air.",
+      "choices": [
+        "particulate",
+        "particle",
+        "particles"
+      ]
+    },
+    {
+      "before": "Collaborative green initiatives foster profound ",
+      "answer": "social",
+      "after": " cohesion.",
+      "choices": [
+        "social",
+        "society",
+        "sociably"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Växjö",
+        "weaves",
+        "green",
+        "paths",
+        "through",
+        "neighbourhoods"
+      ],
+      "hint": "Rearrange to describe Växjö's woodland integration."
+    },
+    {
+      "target": [
+        "Urban",
+        "trees",
+        "cool",
+        "hot",
+        "summer",
+        "streets"
+      ],
+      "hint": "Put the words in order to explain temperature regulation."
+    },
+    {
+      "target": [
+        "Citizens",
+        "transform",
+        "empty",
+        "lots",
+        "into",
+        "orchards"
+      ],
+      "hint": "Unscramble the sentence about grassroots greening."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Växjö has been formally named a European Forest City.",
+      "answer": true,
+      "explain": "The text explicitly confirms Växjö holds the title of European Forest City."
+    },
+    {
+      "statement": "Urban trees increase temperatures on asphalt streets during summer.",
+      "answer": false,
+      "explain": "Urban trees actually cool hot streets during scorching summer months."
+    },
+    {
+      "statement": "Grassroots urban greening projects occur solely in Sweden.",
+      "answer": false,
+      "explain": "Citizens across Portugal, Italy, and Croatia are also driving these transformations."
+    },
+    {
+      "statement": "Active community stewardship is presented as essential for sustainable urban habitats.",
+      "answer": true,
+      "explain": "The passage highlights that sustainable habitats require active community participation and stewardship."
+    }
+  ],
+  "discussionQuestions": [
+    "How might your own neighbourhood benefit from integrating more woodland paths?",
+    "What role should local governments versus private citizens play in urban greening?",
+    "In what ways do green spaces impact community mental health and social cohesion?",
+    "How can cities balance rapid urban density with the preservation of natural ecosystems?"
+  ],
+  "starterPhrases": [
+    "From my perspective, integrating green spaces …",
+    "One compelling argument for community orchards is …",
+    "It strikes me that urban forestry represents …"
+  ],
+  "vocabulary": [
+    {
+      "word": "municipality",
+      "pos": "noun",
+      "ipa": "mjuːˌnɪsɪˈpælɪti",
+      "definition": "A city or town that has corporate status and local government.",
+      "exampleSentence": "The Swedish _____ of Växjö weaves green woodland paths through neighbourhoods.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from Latin 'municipalis', relating to a free town.",
+      "components": {
+        "prefix": null,
+        "root": "municipal",
+        "infix": null,
+        "suffix": "ity"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A city or town with its own local government.",
+          "example": "The local municipality approved the park project.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "harmonise",
+      "pos": "verb",
+      "ipa": "ˈhɑːmənaɪz",
+      "definition": "To make consistent or compatible; to bring into harmony.",
+      "exampleSentence": "Municipalities can _____ concrete infrastructure with indigenous flora.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek 'harmonia', meaning agreement or musical accord.",
+      "components": {
+        "prefix": null,
+        "root": "harmony",
+        "infix": null,
+        "suffix": "ize"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To produce a pleasing combination of elements.",
+          "example": "Designs should harmonise with the natural landscape.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "biodiversity",
+      "pos": "noun",
+      "ipa": "ˌbaɪəʊdaɪˈvɜːsɪti",
+      "definition": "The variety of plant and animal life in a particular habitat.",
+      "exampleSentence": "Ecological corridors ensure that native _____ flourishes on people's doorsteps.",
+      "originLanguage": "Greek/Latin",
+      "etymologyNote": "Combination of Greek 'bios' (life) and Latin 'diversitas'.",
+      "components": {
+        "prefix": "bio",
+        "root": "diverse",
+        "infix": null,
+        "suffix": "ity"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Biological variety across ecosystems.",
+          "example": "Protecting biodiversity is vital for planetary health.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "grassroots",
+      "pos": "adjective",
+      "ipa": "ˈɡrɑːsruːts",
+      "definition": "Involving ordinary people in a political or social movement.",
+      "exampleSentence": "Citizens are driving _____ transformation by turning empty lots into orchards.",
+      "originLanguage": "English",
+      "etymologyNote": "Originated in American politics referring to the roots of grass.",
+      "components": {
+        "prefix": null,
+        "root": "grass root",
+        "infix": null,
+        "suffix": "s"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Originating from everyday citizens rather than leaders.",
+          "example": "A grassroots campaign saved the local woodland.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "cohesion",
+      "pos": "noun",
+      "ipa": "kəʊˈhiːʒən",
+      "definition": "The action or fact of forming a united whole; unity.",
+      "exampleSentence": "Collaborative green initiatives foster profound social _____ and civic pride.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin 'cohaesio', from 'cohaerere' (stick together).",
+      "components": {
+        "prefix": "co",
+        "root": "haer",
+        "infix": null,
+        "suffix": "sion"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Sticking together or forming a cohesive union.",
+          "example": "Community gardens build strong social cohesion.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "stewardship",
+      "pos": "noun",
+      "ipa": "ˈstjuːədʃɪp",
+      "definition": "The careful and responsible management of something entrusted to one's care.",
+      "exampleSentence": "Sustainable habitats require active community _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English 'stigweard' (house-guardian).",
+      "components": {
+        "prefix": null,
+        "root": "steward",
+        "infix": null,
+        "suffix": "ship"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Responsible oversight and protection of natural resources.",
+          "example": "Environmental stewardship ensures forests survive for future generations.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

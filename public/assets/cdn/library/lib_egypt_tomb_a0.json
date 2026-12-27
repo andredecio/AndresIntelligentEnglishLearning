@@ -1,0 +1,478 @@
+{
+  "lessonId": "lib_egypt_tomb_a0",
+  "isPublicLibrary": true,
+  "storySlug": "egypt_tomb",
+  "region": "Middle East & North Africa",
+  "countryTag": "Egypt · Ancient Origins",
+  "heroImageUrl": "/assets/cdn/library/covers/egypt_tomb.webp",
+  "TITLE": "The Lost Tomb in Egypt",
+  "CEFR_LEVEL": "A0",
+  "THEME": "Archaeology & Ancient History",
+  "learningPointName": "Was / Were (Simple Past)",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Luxor Western Wadis Archaeological Discovery Report",
+  "citations": [
+    {
+      "title": "Luxor Western Wadis Archaeological Discovery Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "The old tomb was in Egypt. Many people were happy to see it.",
+    "A king was inside the room. Gold stars were on the wall."
+  ],
+  "enabledTabs": [
+    "first",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Let us learn English with a real story from Egypt today.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/egypt_tomb.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Was / Were (Simple Past)",
+    "views": []
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "was",
+        "tense": "past",
+        "sentence": "The tomb was old.",
+        "note": "Use was for one thing."
+      },
+      {
+        "label": "were",
+        "tense": "past",
+        "sentence": "The people were happy.",
+        "note": "Use were for many things or people."
+      },
+      {
+        "label": "past",
+        "tense": "past",
+        "sentence": "It happened before.",
+        "note": "Talk about yesterday or last year."
+      }
+    ],
+    "registerVariants": [
+      "The room was dark.",
+      "The stones were heavy.",
+      "The gold was bright."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The old tomb",
+      "answer": "was",
+      "after": "in Egypt.",
+      "choices": [
+        "was",
+        "were",
+        "is"
+      ],
+      "why": "Tomb is singular, so we use was."
+    },
+    {
+      "before": "Many people",
+      "answer": "were",
+      "after": "very happy.",
+      "choices": [
+        "was",
+        "were",
+        "is"
+      ],
+      "why": "People is plural, so we use were."
+    },
+    {
+      "before": "A king",
+      "answer": "was",
+      "after": "inside the room.",
+      "choices": [
+        "was",
+        "were",
+        "are"
+      ],
+      "why": "King is singular, so we use was."
+    },
+    {
+      "before": "Gold stars",
+      "answer": "were",
+      "after": "on the wall.",
+      "choices": [
+        "was",
+        "were",
+        "is"
+      ],
+      "why": "Stars is plural, so we use were."
+    }
+  ],
+  "practiceMeaningCards": [],
+  "transforms": [
+    {
+      "cue": "Change to plural subject",
+      "before": [
+        "The",
+        "tomb",
+        "was",
+        "old"
+      ],
+      "after": [
+        "The",
+        "tombs",
+        "were",
+        "old"
+      ],
+      "changed": [
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "Change to singular subject",
+      "before": [
+        "People",
+        "were",
+        "happy"
+      ],
+      "after": [
+        "Person",
+        "was",
+        "happy"
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where was the old tomb?",
+      "options": [
+        "Egypt",
+        "London",
+        "Paris",
+        "Tokyo"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "How did the people feel?",
+      "options": [
+        "Sad",
+        "Happy",
+        "Angry",
+        "Tired"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Who was inside the room?",
+      "options": [
+        "A king",
+        "A dog",
+        "A cat",
+        "A bird"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What was on the wall?",
+      "options": [
+        "Gold stars",
+        "Red apples",
+        "Green trees",
+        "Blue water"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct word: The cat ___ sleeping.",
+      "options": [
+        "was",
+        "were",
+        "are"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The dogs",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ],
+      "answer": "were",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct word: You ___ very kind.",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The book",
+      "options": [
+        "was",
+        "were",
+        "are"
+      ],
+      "answer": "was",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The day",
+      "answer": "was",
+      "after": "sunny.",
+      "choices": [
+        "was",
+        "were",
+        "are"
+      ]
+    },
+    {
+      "before": "The kids",
+      "answer": "were",
+      "after": "loud.",
+      "choices": [
+        "was",
+        "were",
+        "is"
+      ]
+    },
+    {
+      "before": "It",
+      "answer": "was",
+      "after": "cold.",
+      "choices": [
+        "was",
+        "were",
+        "are"
+      ]
+    },
+    {
+      "before": "They",
+      "answer": "were",
+      "after": "ready.",
+      "choices": [
+        "was",
+        "were",
+        "is"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "The",
+        "tomb",
+        "was",
+        "old"
+      ],
+      "hint": "Put the words in order."
+    },
+    {
+      "target": [
+        "People",
+        "were",
+        "very",
+        "happy"
+      ],
+      "hint": "Put the words in order."
+    },
+    {
+      "target": [
+        "Gold",
+        "stars",
+        "were",
+        "there"
+      ],
+      "hint": "Put the words in order."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The tomb was in Egypt.",
+      "answer": true,
+      "explain": "The text says the tomb was in Egypt."
+    },
+    {
+      "statement": "The people were sad.",
+      "answer": false,
+      "explain": "The text says the people were happy."
+    },
+    {
+      "statement": "A king was inside the room.",
+      "answer": true,
+      "explain": "The text says a king was inside the room."
+    },
+    {
+      "statement": "Blue stars were on the wall.",
+      "answer": false,
+      "explain": "The text says gold stars were on the wall."
+    }
+  ],
+  "discussionQuestions": [
+    "Do you like old history?",
+    "Have you seen gold before?",
+    "What is your favourite colour?",
+    "Do you like old stories?"
+  ],
+  "starterPhrases": [
+    "I like …",
+    "It was …",
+    "They were …"
+  ],
+  "vocabulary": [
+    {
+      "word": "tomb",
+      "pos": "noun",
+      "ipa": "tu:m",
+      "definition": "A place where a dead person is buried.",
+      "exampleSentence": "The old _____ was in Egypt.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek tymbos meaning burial mound.",
+      "components": {
+        "prefix": null,
+        "root": "tomb",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A large grave.",
+          "example": "The tomb is very old.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "king",
+      "pos": "noun",
+      "ipa": "kɪŋ",
+      "definition": "A man who rules a country.",
+      "exampleSentence": "A _____ was inside the room.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English cyning.",
+      "components": {
+        "prefix": null,
+        "root": "king",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A male ruler.",
+          "example": "The king wore a crown.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "gold",
+      "pos": "noun",
+      "ipa": "ɡəʊld",
+      "definition": "A precious yellow metal.",
+      "exampleSentence": "_____ stars were on the wall.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English gold.",
+      "components": {
+        "prefix": null,
+        "root": "gold",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Yellow precious metal.",
+          "example": "She has a gold ring.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "room",
+      "pos": "noun",
+      "ipa": "ru:m",
+      "definition": "A part of a building with walls.",
+      "exampleSentence": "A king was inside the _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English rum meaning space.",
+      "components": {
+        "prefix": null,
+        "root": "room",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An indoor space.",
+          "example": "This room is big.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "wall",
+      "pos": "noun",
+      "ipa": "wɔ:l",
+      "definition": "The side of a room or building.",
+      "exampleSentence": "Gold stars were on the _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Latin vallum.",
+      "components": {
+        "prefix": null,
+        "root": "wall",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Vertical structure.",
+          "example": "Paint the wall white.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

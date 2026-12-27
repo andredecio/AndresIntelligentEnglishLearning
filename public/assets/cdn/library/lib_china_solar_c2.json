@@ -1,0 +1,623 @@
+{
+  "lessonId": "lib_china_solar_c2",
+  "isPublicLibrary": true,
+  "storySlug": "china_solar",
+  "region": "China",
+  "countryTag": "China · East Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/china_solar.webp",
+  "TITLE": "China's Great Solar Wall Turns the Desert Green",
+  "CEFR_LEVEL": "C2",
+  "THEME": "Clean Energy & Desert Greening",
+  "learningPointName": "Nominalisation & Academic Hedging",
+  "learningPointProfile": "grammar_style",
+  "sourceMode": "library",
+  "sourceTitle": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+  "citations": [
+    {
+      "title": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Across the unforgiving expanses of Qinghai's Talatan plateau and Inner Mongolia's Kubuqi desert, a monumental ecological transformation is quietly unfolding. Vast rows of photovoltaic panels now stretch toward the horizon, serving the dual purpose of generating clean electricity and reshaping local microclimates. By casting dense shadows over the scorching sand, these installations substantially mitigate wind speeds and curtail surface evaporation. Consequently, vegetation proliferation has surged by up to eighty percent in designated ecological parks, turning once barren tracts into verdant pastures.",
+    "This remarkable reclamation of land demonstrates how deliberate engineering can foster unexpected agricultural synergy. Local herders now routinely guide thousands of sheep to graze safely beneath the elevated solar arrays, finding ample forage where soil moisture is successfully preserved. Observers suggest that such integrated paradigms may potentially offer viable models for global arid land management, illustrating that renewable energy infrastructure can concurrently restore depleted ecosystems.",
+    "Academic evaluations of these solar initiatives increasingly highlight the correlation between panel deployment and biodiversity revival. It appears that the moderated thermal conditions create micro-habitats conducive to indigenous flora and fauna. While researchers caution that comprehensive longitudinal studies remain essential, preliminary findings ostensibly indicate that large-scale solar arrays could fundamentally alter our approach to desertification control and sustainable pastoralism."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's advanced mastery session exploring ecological revitalisation and academic style. Let us examine how nominalisation and hedging elevate professional discourse.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/china_solar.webp"
+  },
+  "formSection": {
+    "profile": "grammar_style",
+    "headline": "Nominalisation & Academic Hedging",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Nominalised Structure",
+        "formula": "Nominalised Subject + Verbs of Degree + Noun Phrase",
+        "chips": [
+          {
+            "text": "Vegetation proliferation",
+            "role": "subj"
+          },
+          {
+            "text": "has surged by",
+            "role": "verb"
+          },
+          {
+            "text": "eighty percent",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Vegetation proliferation has surged by up to eighty percent.",
+          "Panel deployment facilitates biodiversity revival."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Hedging Structure",
+        "formula": "Modal/Adverbial Hedge + Epistemic Verb + That-Clause",
+        "chips": [
+          {
+            "text": "It appears that",
+            "role": "subj"
+          },
+          {
+            "text": "moderated conditions",
+            "role": "aux"
+          },
+          {
+            "text": "create micro-habitats",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "It appears that moderated conditions create micro-habitats.",
+          "Researchers ostensibly indicate that arrays could alter control."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_style",
+    "stops": [
+      {
+        "label": "Nominalisation",
+        "tense": "Present Perfect",
+        "sentence": "Vegetation proliferation has surged across the parks.",
+        "note": "Turning action verbs into nouns makes sentences sound formal."
+      },
+      {
+        "label": "Epistemic Hedging",
+        "tense": "Present Simple",
+        "sentence": "It appears that solar arrays create micro-habitats.",
+        "note": "Using cautious phrases prevents absolute claims in research."
+      },
+      {
+        "label": "Adverbial Softening",
+        "tense": "Modal Continuous",
+        "sentence": "Findings ostensibly indicate positive ecological shifts.",
+        "note": "Using adverbs like ostensibly protects your argument from being proven wrong."
+      }
+    ],
+    "registerVariants": [
+      "Grass is growing a lot better because of the solar panels.",
+      "Vegetation proliferation has surged significantly following panel deployment.",
+      "It would appear that the installation of solar arrays facilitates notable flora regeneration."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The rapid _____ of grass across the desert indicates successful land restoration.",
+      "answer": "proliferation",
+      "after": ".",
+      "choices": [
+        "proliferation",
+        "proliferate",
+        "proliferating"
+      ],
+      "why": "We need the noun form (nominalisation) as the head of the subject noun phrase."
+    },
+    {
+      "before": "Researchers _____ suggest that these arrays mitigate surface evaporation.",
+      "answer": "ostensibly",
+      "after": ".",
+      "choices": [
+        "ostensibly",
+        "ostensible",
+        "ostensibility"
+      ],
+      "why": "We require an adverb to modify the epistemic verb suggest."
+    },
+    {
+      "before": "Successful land _____ requires careful planning and continuous monitoring.",
+      "answer": "reclamation",
+      "after": ".",
+      "choices": [
+        "reclamation",
+        "reclaim",
+        "reclaiming"
+      ],
+      "why": "The noun form reclamation is required after the adjective successful."
+    },
+    {
+      "before": "It _____ that elevated solar arrays create favourable micro-climates.",
+      "answer": "appears",
+      "after": ".",
+      "choices": [
+        "appears",
+        "appearing",
+        "appear"
+      ],
+      "why": "The impersonal hedge formula takes the singular third-person verb appears."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Vegetation proliferation has surged by up to eighty percent.",
+      "zoneA": "Nominalised academic style",
+      "zoneB": "Casual spoken chat",
+      "answer": "A",
+      "why": "The heavy nominalisation and precise percentage place this firmly in formal academic register."
+    },
+    {
+      "sentence": "Grass is growing way better because the panels give shade.",
+      "zoneA": "Nominalised academic style",
+      "zoneB": "Casual spoken chat",
+      "answer": "B",
+      "why": "Informal vocabulary and loose syntax indicate casual conversation."
+    },
+    {
+      "sentence": "It appears that moderated thermal conditions foster micro-habitats.",
+      "zoneA": "Academic hedging",
+      "zoneB": "Dogmatic assertion",
+      "answer": "A",
+      "why": "The epistemic hedge 'It appears that' demonstrates academic caution."
+    },
+    {
+      "sentence": "Solar panels definitely fix deserts instantly without any doubt.",
+      "zoneA": "Academic hedging",
+      "zoneB": "Dogmatic assertion",
+      "answer": "B",
+      "why": "Absolute certainty without hedging lacks academic nuance."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Transform the sentence using nominalisation of the verb proliferate.",
+      "before": [
+        "Grass",
+        "has",
+        "proliferated",
+        "rapidly",
+        "across",
+        "the",
+        "park"
+      ],
+      "after": [
+        "Vegetation",
+        "proliferation",
+        "has",
+        "surged",
+        "across",
+        "the",
+        "park"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Transform the sentence to use an epistemic hedge with appear.",
+      "after": [
+        "It",
+        "appears",
+        "that",
+        "panels",
+        "create",
+        "favourable",
+        "micro-habitats"
+      ],
+      "before": [
+        "Panels",
+        "definitely",
+        "create",
+        "favourable",
+        "micro-habitats"
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    },
+    {
+      "cue": "Transform the verb reclaim into its nominalised equivalent.",
+      "before": [
+        "They",
+        "successfully",
+        "reclaimed",
+        "the",
+        "barren",
+        "land"
+      ],
+      "after": [
+        "Land",
+        "reclamation",
+        "was",
+        "successfully",
+        "achieved",
+        "here"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        5
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What dual purpose do the solar panels serve in Talatan and Kubuqi?",
+      "options": [
+        "Generating clean electricity and shading desert sand",
+        "Producing water and filtering heavy winds",
+        "Providing housing and generating geothermal power",
+        "Reflecting sunlight away from the earth completely"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "By what percentage has grass coverage surged in designated parks?",
+      "options": [
+        "Up to twenty percent",
+        "Up to fifty percent",
+        "Up to eighty percent",
+        "Up to one hundred percent"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 2,
+      "question": "Who safely grazes their animals underneath the elevated solar arrays?",
+      "options": [
+        "Local herders with thousands of sheep",
+        "Nomadic camel riders",
+        "Government agricultural inspectors",
+        "Foreign wildlife researchers"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 3,
+      "question": "What do academic evaluations highlight regarding panel deployment?",
+      "options": [
+        "A negative impact on local sandstorms",
+        "The correlation between panel deployment and biodiversity revival",
+        "An immediate drop in regional electricity consumption",
+        "The destruction of indigenous flora"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which academic feature is best exemplified by the phrase 'It appears that'?",
+      "options": [
+        "Nominalisation",
+        "Epistemic Hedging",
+        "Passive Voice inversion"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The rapid _____ of vegetation was noted by all researchers.",
+      "options": [
+        "proliferation",
+        "proliferate",
+        "proliferating"
+      ],
+      "answer": "proliferation",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "What is the primary stylistic function of nominalisation in academic writing?",
+      "options": [
+        "To make sentences maximally informal and conversational",
+        "To condense actions into noun phrases for formal objectivity",
+        "To ensure all verbs are written in the continuous tense"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Findings _____ indicate that solar arrays aid ecological recovery.",
+      "options": [
+        "ostensibly",
+        "ostensible",
+        "ostensibility"
+      ],
+      "answer": "ostensibly",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Grass growth _____ surged across the desert parks.",
+      "answer": "has",
+      "after": "surged across the desert parks.",
+      "choices": [
+        "has",
+        "have",
+        "is"
+      ]
+    },
+    {
+      "before": "It appears _____ solar panels create micro-habitats.",
+      "answer": "that",
+      "after": "solar panels create micro-habitats.",
+      "choices": [
+        "that",
+        "what",
+        "which"
+      ]
+    },
+    {
+      "before": "Land reclamation _____ successfully carried out.",
+      "answer": "was",
+      "after": "successfully carried out.",
+      "choices": [
+        "was",
+        "were",
+        "is being"
+      ]
+    },
+    {
+      "before": "Such integrated paradigms _____ offer viable models.",
+      "answer": "may",
+      "after": "offer viable models.",
+      "choices": [
+        "may",
+        "must",
+        "did"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Vegetation",
+        "proliferation",
+        "has",
+        "surged",
+        "significantly"
+      ],
+      "hint": "Unscramble the nominalised subject sentence."
+    },
+    {
+      "target": [
+        "It",
+        "appears",
+        "that",
+        "panels",
+        "foster",
+        "micro-habitats"
+      ],
+      "hint": "Unscramble the hedged academic assertion."
+    },
+    {
+      "target": [
+        "Researchers",
+        "ostensibly",
+        "indicate",
+        "biodiversity",
+        "revival"
+      ],
+      "hint": "Unscramble the cautious research finding."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Nominalisation involves turning verbs or adjectives into nouns to elevate academic register.",
+      "answer": true,
+      "explain": "Nominalisation turns action verbs into noun phrases, increasing information density and formal objectivity."
+    },
+    {
+      "statement": "Epistemic hedging is used to make absolute, unchallengeable claims in scientific writing.",
+      "answer": false,
+      "explain": "Hedging is specifically used to soften claims and express cautious probability rather than absolute certainty."
+    },
+    {
+      "statement": "Local herders safely graze thousands of sheep beneath the elevated solar arrays.",
+      "answer": true,
+      "explain": "The text confirms that herders graze thousands of sheep under the panels where moisture is preserved."
+    },
+    {
+      "statement": "Grass coverage decreased by eighty percent following the installation of solar panels.",
+      "answer": true,
+      "explain": "The text explicitly states that grass coverage has surged by up to eighty percent, not decreased."
+    }
+  ],
+  "discussionQuestions": [
+    "How does nominalisation change the tone of professional writing compared to active verb phrasing?",
+    "In what ways can renewable energy infrastructure dual-purpose land for both power and agriculture?",
+    "Why is epistemic hedging considered essential in scientific reporting and academic discourse?",
+    "What global implications do desert solar projects hold for arid regions worldwide?"
+  ],
+  "starterPhrases": [
+    "Vegetation proliferation illustrates …",
+    "It appears that solar arrays …",
+    "Regarding land reclamation, data indicates …"
+  ],
+  "vocabulary": [
+    {
+      "word": "proliferation",
+      "pos": "noun",
+      "ipa": "prəʊˌlɪfəˈreɪʃn",
+      "definition": "Rapid increase in the number or amount of something.",
+      "exampleSentence": "Vegetation _____ has surged in the ecological park.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin proles (offspring) and ferre (to bear).",
+      "components": {
+        "prefix": "pro-",
+        "root": "lifer",
+        "infix": null,
+        "suffix": "-ation"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Rapid increase in number or scale.",
+          "example": "The proliferation of digital devices transformed modern education.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "ostensibly",
+      "pos": "adverb",
+      "ipa": "ɒˈstensəbli",
+      "definition": "Stated or appearing to be true, but perhaps not actually so.",
+      "exampleSentence": "The project _____ aims to generate power, but it also restores land.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from ostendere, meaning to show or exhibit.",
+      "components": {
+        "prefix": "ob-",
+        "root": "stend",
+        "infix": null,
+        "suffix": "-ibly"
+      },
+      "allMeanings": [
+        {
+          "pos": "adverb",
+          "definition": "Apparently or purportedly, though possibly otherwise.",
+          "example": "He came ostensibly to help, but mostly just observed.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "reclamation",
+      "pos": "noun",
+      "ipa": "ˌrekləˈmeɪʃn",
+      "definition": "The act of returning land to a previous good state.",
+      "exampleSentence": "Successful land _____ turned the desert green.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From reclamare, meaning to claim back.",
+      "components": {
+        "prefix": "re-",
+        "root": "clam",
+        "infix": null,
+        "suffix": "-ation"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Restoration of land to cultivation or usable condition.",
+          "example": "Desert reclamation projects require careful water management.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "microclimate",
+      "pos": "noun",
+      "ipa": "ˈmaɪkrəʊklaɪmət",
+      "definition": "The climate of a very small or restricted area, differing from surrounding areas.",
+      "exampleSentence": "Solar panels create a shaded _____ beneath their structure.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Combined from Greek mikros (small) and klima (climate).",
+      "components": {
+        "prefix": "micro-",
+        "root": "climate",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Local atmospheric conditions distinct from the broader region.",
+          "example": "The courtyard had its own warm microclimate.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "mitigate",
+      "pos": "verb",
+      "ipa": "ˈmɪtɪɡeɪt",
+      "definition": "Make less severe, serious, or painful.",
+      "exampleSentence": "The panels _____ wind speeds and surface evaporation.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From mitis (soft, mild) and agere (to drive or do).",
+      "components": {
+        "prefix": null,
+        "root": "miti",
+        "infix": null,
+        "suffix": "-gate"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To lessen the severity of something.",
+          "example": "Trees help mitigate soil erosion.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "paradigm",
+      "pos": "noun",
+      "ipa": "ˈpærədaɪm",
+      "definition": "A typical example or pattern of something; a model.",
+      "exampleSentence": "Integrated energy parks represent a new _____ for land use.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From paradeigma, meaning pattern or model.",
+      "components": {
+        "prefix": "para-",
+        "root": "deiknymi",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A standard, perspective, or set of ideas.",
+          "example": "A paradigm shift in renewable energy research.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

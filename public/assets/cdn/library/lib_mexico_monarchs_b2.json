@@ -1,0 +1,643 @@
+{
+  "lessonId": "lib_mexico_monarchs_b2",
+  "isPublicLibrary": true,
+  "storySlug": "mexico_monarchs",
+  "region": "Mexico & Latin America",
+  "countryTag": "Mexico · Latin America",
+  "heroImageUrl": "/assets/cdn/library/covers/mexico_monarchs.webp",
+  "TITLE": "Monarch Butterfly Surge in Mexico",
+  "CEFR_LEVEL": "B2",
+  "THEME": "Wildlife & Migration Comeback",
+  "learningPointName": "Contrast Linkers (Although / Despite)",
+  "learningPointProfile": "grammar_clause",
+  "sourceMode": "library",
+  "sourceTitle": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+  "citations": [
+    {
+      "title": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Conservation teams from WWF Mexico and local mountain communities recently celebrated a remarkable rebound in monarch butterflies overwintering in the high fir and pine forests of central Mexico. Although the delicate insects face immense environmental hurdles during their journey, colonies expanded impressively to 2.93 hectares across the region.",
+    "This incredible population surge represents the largest area recorded since 2018, bringing profound joy to scientists and local guardians alike. Despite facing illegal logging threats and severe weather events, the resilient butterflies managed to complete their epic multi-generational migration covering thousands of kilometres from Canada and the United States.",
+    "Specialists emphasize that continuous community collaboration and habitat preservation remain vital for safeguarding this natural phenomenon. By protecting their precious winter sanctuaries, local residents ensure that future generations can witness this breathtaking wildlife spectacle returning year after year to enrich our living planet."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's B2 upper-intermediate lesson exploring the wonderful comeback of monarch butterflies in Mexico! We will also examine how to use contrast linkers like although and despite with absolute precision.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mexico_monarchs.webp"
+  },
+  "formSection": {
+    "profile": "grammar_clause",
+    "headline": "Contrast Linkers (Although / Despite)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Although + Clause",
+        "formula": "Although + subject + verb, main clause",
+        "chips": [
+          {
+            "text": "Although",
+            "role": "link"
+          },
+          {
+            "text": "they",
+            "role": "subj"
+          },
+          {
+            "text": "traveled",
+            "role": "verb"
+          },
+          {
+            "text": "far,",
+            "role": "adv"
+          },
+          {
+            "text": "they",
+            "role": "subj"
+          },
+          {
+            "text": "survived.",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Although the insects faced harsh weather, they arrived safely.",
+          "Although the journey was long, the butterflies persevered."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Despite + Noun / Gerund",
+        "formula": "Despite + noun phrase / -ing form, main clause",
+        "chips": [
+          {
+            "text": "Despite",
+            "role": "link"
+          },
+          {
+            "text": "severe",
+            "role": "adj"
+          },
+          {
+            "text": "storms,",
+            "role": "noun"
+          },
+          {
+            "text": "colonies",
+            "role": "subj"
+          },
+          {
+            "text": "grew.",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Despite heavy rain, the butterflies reached Mexico.",
+          "Despite facing obstacles, the conservation teams succeeded."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_clause",
+    "stops": [
+      {
+        "label": "Although Rule",
+        "tense": "Present / Past",
+        "sentence": "Although the weather was cold, the butterflies flew.",
+        "note": "Use 'although' before a full sentence containing a subject and a verb."
+      },
+      {
+        "label": "Despite Rule",
+        "tense": "Present / Past",
+        "sentence": "Despite the cold weather, the butterflies flew.",
+        "note": "Use 'despite' before a single noun phrase or an -ing verb form, not a full sentence."
+      },
+      {
+        "label": "In Spite Of Rule",
+        "tense": "Present / Past",
+        "sentence": "In spite of the cold weather, they flew.",
+        "note": "This means exactly the same as 'despite' and is followed by a noun."
+      }
+    ],
+    "registerVariants": [
+      "Although the forest is protected, illegal logging remains a concern.",
+      "Despite forest protection efforts, challenges still exist.",
+      "In spite of ongoing threats, the butterfly population surged."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "_____ the severe weather conditions, the butterflies completed their migration.",
+      "answer": "Despite",
+      "after": "",
+      "choices": [
+        "Although",
+        "Despite",
+        "Even"
+      ],
+      "why": "We use 'despite' before a noun phrase ('the severe weather conditions')."
+    },
+    {
+      "before": "_____ it rained heavily, the conservationists continued their vital fieldwork.",
+      "answer": "Although",
+      "after": "",
+      "choices": [
+        "Despite",
+        "Although",
+        "In spite of"
+      ],
+      "why": "We use 'although' before a full clause with a subject ('it') and verb ('rained')."
+    },
+    {
+      "before": "_____ facing numerous environmental threats, the colonies expanded significantly this year.",
+      "answer": "Despite",
+      "after": "",
+      "choices": [
+        "Although",
+        "Despite",
+        "Even"
+      ],
+      "why": "We use 'despite' before a gerund phrase ('facing numerous environmental threats')."
+    },
+    {
+      "before": "_____ the journey covered thousands of kilometres, the tiny insects arrived safely.",
+      "answer": "Although",
+      "after": "",
+      "choices": [
+        "Despite",
+        "Although",
+        "In spite of"
+      ],
+      "why": "We use 'although' because a subject ('the journey') and verb ('covered') follow."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Although the forest was dense, they found the butterflies.",
+      "zoneA": "Full clause follows",
+      "zoneB": "Single noun follows",
+      "answer": "A",
+      "why": "'Although' connects to a full clause (the forest was dense)."
+    },
+    {
+      "sentence": "Despite heavy rain, the team counted the colonies.",
+      "zoneA": "Full clause follows",
+      "zoneB": "Single noun follows",
+      "answer": "B",
+      "why": "'Despite' connects directly to a noun phrase (heavy rain)."
+    },
+    {
+      "sentence": "Although costs were high, the project continued.",
+      "zoneA": "Full clause follows",
+      "zoneB": "Single noun follows",
+      "answer": "A",
+      "why": "'Although' is followed by a subject and verb (costs were high)."
+    },
+    {
+      "sentence": "Despite the long distance, they migrated successfully.",
+      "zoneA": "Full clause follows",
+      "zoneB": "Single noun follows",
+      "answer": "B",
+      "why": "'Despite' is followed by a noun phrase (the long distance)."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change Although to Despite",
+      "before": [
+        "Although",
+        "the",
+        "weather",
+        "was",
+        "bad,",
+        "they",
+        "flew."
+      ],
+      "after": [
+        "Despite",
+        "the",
+        "bad",
+        "weather,",
+        "they",
+        "flew."
+      ],
+      "changed": [
+        0,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "cue": "Change Despite to Although",
+      "before": [
+        "Despite",
+        "his",
+        "fatigue,",
+        "he",
+        "continued",
+        "working."
+      ],
+      "after": [
+        "Although",
+        "he",
+        "was",
+        "fatigued,",
+        "he",
+        "continued",
+        "working."
+      ],
+      "changed": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "Change Although to Despite",
+      "before": [
+        "Although",
+        "they",
+        "faced",
+        "dangers,",
+        "they",
+        "survived."
+      ],
+      "after": [
+        "Despite",
+        "facing",
+        "dangers,",
+        "they",
+        "survived."
+      ],
+      "changed": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What percentage did the monarch butterfly population surge by in Mexico?",
+      "options": [
+        "46%",
+        "54%",
+        "64%",
+        "74%"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 1,
+      "question": "Which organizations celebrated the recent butterfly population rebound?",
+      "options": [
+        "WWF Mexico and local mountain communities",
+        "Global Fishing Watch and tourists",
+        "NASA and local schools",
+        "Canadian forestry ministries only"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What was the total area covered by the monarch butterfly colonies in hectares?",
+      "options": [
+        "1.45 hectares",
+        "2.93 hectares",
+        "4.12 hectares",
+        "5.80 hectares"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "From which countries do the butterflies migrate to reach central Mexico?",
+      "options": [
+        "Brazil and Argentina",
+        "Canada and the United States",
+        "Spain and France",
+        "China and Japan"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct linker: _____ the storm, the migration continued.",
+      "options": [
+        "Although",
+        "Despite",
+        "Even"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "_____ it was freezing cold, the butterflies survived.",
+      "options": [
+        "Although",
+        "Despite",
+        "In spite of"
+      ],
+      "answer": "Although",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct linker: _____ having little food, they completed the trip.",
+      "options": [
+        "Although",
+        "Despite",
+        "However"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "_____ the high altitude, the researchers climbed the mountain.",
+      "options": [
+        "Although",
+        "Despite",
+        "Even though"
+      ],
+      "answer": "Despite",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "_____ the heavy snow, they walked through the forest.",
+      "answer": "Despite",
+      "after": "",
+      "choices": [
+        "Although",
+        "Despite",
+        "Even"
+      ]
+    },
+    {
+      "before": "_____ the climb was steep, everyone reached the summit.",
+      "answer": "Although",
+      "after": "",
+      "choices": [
+        "Despite",
+        "Although",
+        "In spite of"
+      ]
+    },
+    {
+      "before": "_____ facing many dangers, the species thrives today.",
+      "answer": "Despite",
+      "after": "",
+      "choices": [
+        "Although",
+        "Despite",
+        "While"
+      ]
+    },
+    {
+      "before": "_____ they were exhausted, the team finished the census.",
+      "answer": "Although",
+      "after": "",
+      "choices": [
+        "Despite",
+        "Although",
+        "During"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Despite",
+        "the",
+        "cold",
+        "weather",
+        "they",
+        "flew"
+      ],
+      "hint": "Start with 'Despite'"
+    },
+    {
+      "target": [
+        "Although",
+        "it",
+        "rained",
+        "the",
+        "butterflies",
+        "arrived"
+      ],
+      "hint": "Start with 'Although'"
+    },
+    {
+      "target": [
+        "Colonies",
+        "expanded",
+        "across",
+        "the",
+        "region"
+      ],
+      "hint": "Start with 'Colonies'"
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The monarch butterfly population in Mexico decreased by 64%.",
+      "answer": false,
+      "explain": "The population actually surged and rebounded by 64%, rather than decreasing."
+    },
+    {
+      "statement": "WWF Mexico and local communities celebrated the population increase.",
+      "answer": true,
+      "explain": "Conservation teams from WWF Mexico and mountain communities celebrated the rebound."
+    },
+    {
+      "statement": "The butterflies overwinter in central Mexico's fir and pine forests.",
+      "answer": true,
+      "explain": "The text confirms they overwinter in the high fir and pine forests of central Mexico."
+    },
+    {
+      "statement": "The butterfly colonies covered an area smaller than any record since 2018.",
+      "answer": false,
+      "explain": "It was the largest area recorded since 2018, spanning 2.93 hectares."
+    }
+  ],
+  "discussionQuestions": [
+    "Why do you think protecting migratory wildlife requires international cooperation?",
+    "How can local mountain communities benefit from ecotourism around monarch sanctuaries?",
+    "What are some practical ways individuals can support declining pollinator populations?",
+    "How does habitat loss impact long-distance animal migrations globally?"
+  ],
+  "starterPhrases": [
+    "I believe that international cooperation is essential because…",
+    "From my perspective, local communities benefit when…",
+    "One effective way to support pollinators is by…"
+  ],
+  "vocabulary": [
+    {
+      "word": "rebound",
+      "pos": "noun",
+      "ipa": "ˈriːbaʊnd",
+      "definition": "An increase in value or activity after a previous decline.",
+      "exampleSentence": "Scientists celebrated a remarkable _____ in butterfly numbers _____.",
+      "originLanguage": "French",
+      "etymologyNote": "From re- (again) + bound (to spring forward).",
+      "components": {
+        "prefix": "re",
+        "root": "bound",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A recovery or bounce back.",
+          "example": "The economic rebound surprised analysts.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "overwinter",
+      "pos": "verb",
+      "ipa": "ˌəʊvəˈwɪntə",
+      "definition": "To spend the winter season in a particular place.",
+      "exampleSentence": "The butterflies _____ in the warm mountain forests _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from over- (throughout) + winter.",
+      "components": {
+        "prefix": "over",
+        "root": "winter",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To survive or pass the winter months.",
+          "example": "Many birds overwinter in southern wetlands.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "colony",
+      "pos": "noun",
+      "ipa": "ˈkɒləni",
+      "definition": "A group of animals of the same type living together in one place.",
+      "exampleSentence": "A large _____ of insects gathered on the pine tree _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin colonia, meaning a landed estate or settlement.",
+      "components": {
+        "prefix": null,
+        "root": "colony",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A community of animals or plants living closely together.",
+          "example": "A penguin colony thrives on the icy shore.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resilient",
+      "pos": "adjective",
+      "ipa": "rɪˈzɪliənt",
+      "definition": "Able to withstand or recover quickly from difficult conditions.",
+      "exampleSentence": "These _____ butterflies survived harsh weather and long travel _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin resilire, meaning to leap back or recoil.",
+      "components": {
+        "prefix": "re",
+        "root": "silire",
+        "infix": null,
+        "suffix": "ent"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Tough and quick to recover from setbacks.",
+          "example": "She proved resilient in the face of adversity.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sanctuary",
+      "pos": "noun",
+      "ipa": "ˈsæŋktʃuəri",
+      "definition": "A place of safety or protection for wildlife.",
+      "exampleSentence": "The forest acts as a secure _____ for migrating species _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin sanctus, meaning holy.",
+      "components": {
+        "prefix": null,
+        "root": "sanct",
+        "infix": null,
+        "suffix": "uary"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A nature reserve or protected refuge.",
+          "example": "Birds found a safe sanctuary in the wetlands.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "spectacle",
+      "pos": "noun",
+      "ipa": "ˈspektəkəl",
+      "definition": "A visually striking performance or display.",
+      "exampleSentence": "The mass migration is a breathtaking natural _____ to watch _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin spectare, meaning to look at.",
+      "components": {
+        "prefix": null,
+        "root": "spect",
+        "infix": null,
+        "suffix": "acle"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An impressive public show or scene.",
+          "example": "The sunset over the mountains was a magnificent spectacle.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

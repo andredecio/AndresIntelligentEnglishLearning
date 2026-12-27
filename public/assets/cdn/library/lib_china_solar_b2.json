@@ -1,0 +1,619 @@
+{
+  "lessonId": "lib_china_solar_b2",
+  "isPublicLibrary": true,
+  "storySlug": "china_solar",
+  "region": "China",
+  "countryTag": "China · East Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/china_solar.webp",
+  "TITLE": "China's Great Solar Wall Turns the Desert Green",
+  "CEFR_LEVEL": "B2",
+  "THEME": "Clean Energy & Desert Greening",
+  "learningPointName": "Passive Voice in Science",
+  "learningPointProfile": "grammar_voice",
+  "sourceMode": "library",
+  "sourceTitle": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+  "citations": [
+    {
+      "title": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Across Qinghai's Talatan plateau and Inner Mongolia's Kubuqi desert in China, vast rows of blue solar panels generate clean electricity while shading the hot desert sand. Because strong winds and blazing sunshine are blocked by these tilting structures, soil moisture is preserved and evaporation is reduced significantly. Consequently, lush grass coverage has surged up to eighty percent in several eco parks, successfully transforming once barren land into productive pasture.",
+    "Remarkable ecological changes are observed every season across these dynamic renewable energy zones. Thousands of sheep are safely grazed underneath the panels by local herders who benefit directly from the microclimate. While the sheep are fed on sweet pasture protected from harsh weather, renewable power is continuously supplied to millions of urban homes hundreds of kilometres away.",
+    "Scientific research shows that delicate ecosystems are revived when clean energy infrastructure is carefully combined with traditional pastoral practices. Dust storms are prevented effectively by the anchored vegetation roots, proving that large-scale industrial engineering and fragile natural environments can thrive in remarkable harmony."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's interactive lesson exploring China's inspiring solar deserts! Let's discover how passive voice describes scientific processes.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/china_solar.webp"
+  },
+  "formSection": {
+    "profile": "grammar_voice",
+    "headline": "Passive Voice in Science",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Passive Pattern",
+        "formula": "Object + appropriate tense of 'be' + past participle (+ by agent)",
+        "chips": [
+          {
+            "text": "Soil moisture",
+            "role": "subj"
+          },
+          {
+            "text": "is",
+            "role": "verb"
+          },
+          {
+            "text": "preserved",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Soil moisture is preserved by the solar panels.",
+          "Thousands of sheep are grazed underneath."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative & Question Passive",
+        "formula": "Object + 'be' + not + past participle",
+        "chips": [
+          {
+            "text": "Dust storms",
+            "role": "subj"
+          },
+          {
+            "text": "are not",
+            "role": "aux"
+          },
+          {
+            "text": "prevented",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Dust storms are not permitted to damage the crops.",
+          "Are thousands of sheep grazed here?"
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_voice",
+    "stops": [
+      {
+        "label": "Focus on the Action",
+        "tense": "Present Simple Passive",
+        "sentence": "Clean electricity is generated daily.",
+        "note": "We use the passive when the process or result is more important than who does it."
+      },
+      {
+        "label": "Emphasising the Process",
+        "tense": "Present Continuous Passive",
+        "sentence": "Barren land is being transformed into green pasture.",
+        "note": "We focus on an ongoing change happening right now across the landscape."
+      },
+      {
+        "label": "Highlighting Past Results",
+        "tense": "Past Simple Passive",
+        "sentence": "Harsh winds were blocked by the panels.",
+        "note": "We describe completed actions in past scientific observations."
+      }
+    ],
+    "registerVariants": [
+      "Solar panels shade the sand. (Active - everyday speech)",
+      "The hot sand is shaded by solar panels. (Passive - formal scientific report)",
+      "Electricity is generated efficiently across the plateau. (Passive - academic standard)"
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Clean electricity ",
+      "answer": "is generated",
+      "after": " by vast rows of blue solar panels.",
+      "choices": [
+        "is generated",
+        "generates",
+        "generated"
+      ],
+      "why": "We use the present simple passive ('is generated') to describe regular scientific facts."
+    },
+    {
+      "before": "Soil moisture ",
+      "answer": "is preserved",
+      "after": " because the panels reduce harsh evaporation.",
+      "choices": [
+        "preserves",
+        "is preserved",
+        "preserving"
+      ],
+      "why": "The subject receives the action, requiring the passive form 'is preserved'."
+    },
+    {
+      "before": "Thousands of sheep ",
+      "answer": "are grazed",
+      "after": " underneath the solar panels by local herders.",
+      "choices": [
+        "graze",
+        "are grazed",
+        "grazing"
+      ],
+      "why": "Local herders perform the action upon the sheep, so the plural passive 'are grazed' is correct."
+    },
+    {
+      "before": "Dust storms ",
+      "answer": "are prevented",
+      "after": " effectively by the newly anchored vegetation roots.",
+      "choices": [
+        "prevent",
+        "are prevented",
+        "preventing"
+      ],
+      "why": "The plural subject 'Dust storms' undergoes the action, needing 'are prevented'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Solar panels shade the desert sand.",
+      "zoneA": "Active (focuses on the panels)",
+      "zoneB": "Passive (focuses on the sand)",
+      "answer": "A",
+      "why": "The sentence begins with the doer ('Solar panels'), making it active."
+    },
+    {
+      "sentence": "The hot desert sand is shaded by solar panels.",
+      "zoneA": "Active (focuses on the panels)",
+      "zoneB": "Passive (focuses on the sand)",
+      "answer": "B",
+      "why": "The sentence begins with the receiver ('The hot desert sand'), making it passive."
+    },
+    {
+      "sentence": "Herders graze thousands of sheep underneath.",
+      "zoneA": "Active (focuses on the herders)",
+      "zoneB": "Passive (focuses on the sheep)",
+      "answer": "A",
+      "why": "The active subject is the herders performing the action."
+    },
+    {
+      "sentence": "Thousands of sheep are grazed underneath.",
+      "zoneA": "Active (focuses on the herders)",
+      "zoneB": "Passive (focuses on the sheep)",
+      "answer": "B",
+      "why": "The passive subject is the sheep receiving the action."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Transform to passive",
+      "before": [
+        "Solar",
+        "panels",
+        "generate",
+        "clean",
+        "electricity."
+      ],
+      "after": [
+        "Clean",
+        "electricity",
+        "is",
+        "generated",
+        "by",
+        "solar",
+        "panels."
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Transform to passive",
+      "before": [
+        "The",
+        "structures",
+        "block",
+        "strong",
+        "winds."
+      ],
+      "after": [
+        "Strong",
+        "winds",
+        "are",
+        "blocked",
+        "by",
+        "the",
+        "structures."
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Transform to passive",
+      "before": [
+        "Vegetation",
+        "roots",
+        "prevent",
+        "dust",
+        "storms."
+      ],
+      "after": [
+        "Dust",
+        "storms",
+        "sre",
+        "prevented",
+        "by",
+        "vegetation",
+        "roots."
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What primary function do the blue solar panels serve in the desert besides generating electricity?",
+      "options": [
+        "They shade the hot sand and reduce evaporation",
+        "They attract heavy monsoon rainfall",
+        "They heat up the ground for reptiles",
+        "They act as physical fences against wild animals"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "How much has grass coverage surged in several eco parks according to the text?",
+      "options": [
+        "Up to twenty percent",
+        "Up to fifty percent",
+        "Up to eighty percent",
+        "Up to one hundred percent"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 2,
+      "question": "Who safely grazes thousands of sheep underneath the solar structures?",
+      "options": [
+        "Foreign tourists",
+        "Local herders",
+        "Government scientists",
+        "Industrial engineers"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 3,
+      "question": "What ecological benefit is provided by the anchored vegetation roots?",
+      "options": [
+        "They create underground water streams",
+        "They prevent dust storms effectively",
+        "They generate extra wind power",
+        "They warm the winter air"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence correctly uses the passive voice in a scientific context?",
+      "options": [
+        "Clean energy produces the solar panels.",
+        "Clean electricity is generated by the solar panels.",
+        "Clean electricity generating by solar panels."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Soil moisture ",
+      "options": [
+        "is preserved",
+        "preserves",
+        "preserving"
+      ],
+      "answer": "is preserved",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Why is the passive voice frequently chosen in scientific reports about this desert project?",
+      "options": [
+        "To confuse readers with difficult grammar rules",
+        "To focus on the environmental processes and results rather than the doer",
+        "To make sentences shorter and less formal"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Thousands of sheep ",
+      "options": [
+        "graze",
+        "are grazed",
+        "grazing"
+      ],
+      "answer": "are grazed",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The solar wall ",
+      "answer": "transforms",
+      "after": " the barren desert into green pasture.",
+      "choices": [
+        "transforms",
+        "is transformed",
+        "transforming"
+      ]
+    },
+    {
+      "before": "The barren desert ",
+      "answer": "is transformed",
+      "after": " into green pasture by the solar wall.",
+      "choices": [
+        "transforms",
+        "is transformed",
+        "transforming"
+      ]
+    },
+    {
+      "before": "Local herders ",
+      "answer": "graze",
+      "after": " thousands of sheep safely underneath.",
+      "choices": [
+        "graze",
+        "are grazed",
+        "grazing"
+      ]
+    },
+    {
+      "before": "Thousands of sheep ",
+      "answer": "are grazed",
+      "after": " safely underneath by local herders.",
+      "choices": [
+        "graze",
+        "are grazed",
+        "grazing"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Clean",
+        "electricity",
+        "is",
+        "generated",
+        "by",
+        "panels"
+      ],
+      "hint": "Unscramble the passive sentence about electricity."
+    },
+    {
+      "target": [
+        "Soil",
+        "moisture",
+        "is",
+        "preserved",
+        "very",
+        "effectively"
+      ],
+      "hint": "Unscramble the passive sentence about soil moisture."
+    },
+    {
+      "target": [
+        "Thousands",
+        "of",
+        "sheep",
+        "are",
+        "grazed",
+        "safely"
+      ],
+      "hint": "Unscramble the passive sentence about the sheep."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The solar panels in Qinghai and Inner Mongolia help shade hot desert sand and reduce water evaporation.",
+      "answer": true,
+      "explain": "The text explicitly states that panels shade the hot sand, reducing wind and water evaporation."
+    },
+    {
+      "statement": "Grass coverage in several eco parks has decreased to zero percent.",
+      "answer": false,
+      "explain": "Grass coverage has actually surged up to eighty percent in several eco parks."
+    },
+    {
+      "statement": "Local herders are able to safely graze thousands of sheep underneath the solar panels.",
+      "answer": true,
+      "explain": "The passage confirms that local herders safely graze thousands of sheep underneath."
+    },
+    {
+      "statement": "Scientific research shows that industrial engineering and natural environments cannot coexist.",
+      "answer": false,
+      "explain": "The text proves they can thrive in remarkable harmony when combined carefully."
+    }
+  ],
+  "discussionQuestions": [
+    "How can large-scale renewable energy projects help restore damaged ecosystems in your country?",
+    "Why is the passive voice considered standard and appropriate for scientific and environmental reports?",
+    "What are the economic benefits of combining solar farming with traditional sheep grazing?",
+    "In what other challenging landscapes could green engineering projects be successfully applied?"
+  ],
+  "starterPhrases": [
+    "In my opinion, combining solar power with agriculture …",
+    "The passive voice helps scientific writing focus on …",
+    "A remarkable benefit of this desert project is …"
+  ],
+  "vocabulary": [
+    {
+      "word": "plateau",
+      "pos": "noun",
+      "ipa": "ˈplætəʊ",
+      "definition": "An area of fairly level high ground.",
+      "exampleSentence": "Across Qinghai's Talatan _____ clean electricity is generated.",
+      "originLanguage": "French",
+      "etymologyNote": "Derived from Old French platel, meaning a small flat piece.",
+      "components": {
+        "prefix": null,
+        "root": "plat",
+        "infix": null,
+        "suffix": "eau"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An area of high, flat land.",
+          "example": "The train crossed a high mountain plateau.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "evaporation",
+      "pos": "noun",
+      "ipa": "ɪˌvæpəˈreɪʃn",
+      "definition": "The process of turning from liquid into vapour.",
+      "exampleSentence": "The panels reduce wind and water _____ in the desert.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin evaporare, meaning to disperse in vapour.",
+      "components": {
+        "prefix": "e",
+        "root": "vapor",
+        "infix": null,
+        "suffix": "ation"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The conversion of a liquid into a gas.",
+          "example": "Sunlight speeds up the evaporation of water.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "pasture",
+      "pos": "noun",
+      "ipa": "ˈpɑːstʃə",
+      "definition": "Land covered with grass and other low plants suitable for grazing animals.",
+      "exampleSentence": "Barren land was successfully turned into green _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin pascere, meaning to graze or feed.",
+      "components": {
+        "prefix": null,
+        "root": "past",
+        "infix": null,
+        "suffix": "ure"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Grassland suitable for feeding livestock.",
+          "example": "The sheep grazed peacefully in the lush pasture.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "microclimate",
+      "pos": "noun",
+      "ipa": "ˈmaɪkrəʊklaɪmət",
+      "definition": "The climate of a very small or restricted area, especially when this differs from the surrounding climate.",
+      "exampleSentence": "Local herders benefit directly from the pleasant _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Combined from Greek mikros (small) and English climate.",
+      "components": {
+        "prefix": "micro",
+        "root": "climate",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A local atmospheric zone distinct from the area around it.",
+          "example": "Trees create a cooler microclimate in the garden.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "infrastructure",
+      "pos": "noun",
+      "ipa": "ˈɪnfrəstrʌktʃə",
+      "definition": "The basic physical and organisational structures and facilities needed for the operation of a society or enterprise.",
+      "exampleSentence": "Clean energy _____ is combined with traditional pastoral practices.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin infra (below) and structura (building).",
+      "components": {
+        "prefix": "infra",
+        "root": "struct",
+        "infix": null,
+        "suffix": "ure"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The foundational structures of a system or facility.",
+          "example": "Solar farms represent vital green infrastructure.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "ecosystem",
+      "pos": "noun",
+      "ipa": "ˈiːkəʊsɪstəm",
+      "definition": "A biological community of interacting organisms and their physical environment.",
+      "exampleSentence": "Delicate _____ are revived when clean energy is introduced.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from Greek oikos (house) and English system.",
+      "components": {
+        "prefix": "eco",
+        "root": "system",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A community of living organisms interacting with each other.",
+          "example": "Desert ecosystems benefit from shade and moisture.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

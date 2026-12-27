@@ -13,7 +13,7 @@ let lastContext = { screen: "hub" };
 
 async function loadGuideModule() {
   if (!guideModulePromise) {
-    guideModulePromise = import("./StudioGuide.js?v=avatar18");
+    guideModulePromise = import("./StudioGuide.js?v=avatar19");
   }
   return guideModulePromise;
 }

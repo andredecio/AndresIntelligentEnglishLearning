@@ -64,7 +64,7 @@ export function renderReleaseDashboardHtml({
   unifiedHub = false,
   pmeAvailable = false,
   marketingAvailable = false,
-  previewUrl = "https://enduring-victor-460703-a2--v1-preview-u2wu2zph.web.app"
+  previewUrl = "https://ai-learning-staging-edu.web.app"
 } = {}) {
   const latest = runs[0] || null;
   const isGo = latest ? latest.failedCount === 0 : null;
@@ -307,6 +307,7 @@ export function renderReleaseDashboardHtml({
     .hub-tab-btn.active-testing { background: rgba(56, 189, 248, 0.22); border-color: var(--blue); color: #fff; box-shadow: 0 0 18px rgba(56, 189, 248, 0.25); }
     .hub-tab-btn.active-pme { background: rgba(45, 212, 191, 0.22); border-color: var(--turq); color: #fff; box-shadow: 0 0 18px rgba(45, 212, 191, 0.25); }
     .hub-tab-btn.active-marketing { background: rgba(251, 146, 60, 0.22); border-color: var(--orange); color: #fff; box-shadow: 0 0 18px rgba(251, 146, 60, 0.25); }
+    .hub-tab-btn.active-vault { background: rgba(250, 204, 21, 0.22); border-color: var(--yellow); color: #fff; box-shadow: 0 0 18px rgba(250, 204, 21, 0.25); }
     .embedded-pane {
       width: 100%; height: calc(100dvh - 175px); min-height: 640px;
       border: 1px solid var(--border); border-radius: 18px; background: #060b19;
@@ -340,9 +341,10 @@ export function renderReleaseDashboardHtml({
         <button id="tabTestingBtn" type="button" class="hub-tab-btn active-testing" data-hub-view="testing" title="Pre-flight automated testing for AI Learning: billing profit margins, Classroom sync, CEFR Intake Grouping, YouTube sync, and 3-viewport mobile visuals">✦ AI Learning &amp; Release Testing</button>
         ${pmeAvailable ? `<button id="tabPmeBtn" type="button" class="hub-tab-btn" data-hub-view="pme" title="Problem Management Engine (PME) — Single Point of Reference (SPOR) for live incident DamageScores, Circuit Breakers, Cost Watchdog, Backup SLA, and 1-Click Rollbacks">🛡️ Problem Management (<abbr title="Problem Management Engine — your isolated uptime & incident-response hub">PME</abbr>)</button>` : ""}
         ${marketingAvailable ? `<button id="tabMktBtn" type="button" class="hub-tab-btn" data-hub-view="marketing" title="Marketing Engine — 100% human-gated multilingual Creative Queue, Twin Lead Funnels, UTM/Referral Attribution, and 30-Creator Affiliate CRM">📣 Marketing Engine</button>` : ""}
+        <button id="tabVaultBtn" type="button" class="hub-tab-btn" data-hub-view="vault" style="border-color:rgba(250,204,21,0.45);" title="Founder Vault — your permanent private dashboard for all 6 Promo Videos, Creative Playbook, 3/6-Month Runway Model, Investor Report, CEFR Matrix, and your Human Pre-Prod MOT Checklist">🗂️ Founder Vault</button>
         <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
-          <a id="hubSignInPreviewLink" class="link-pill" style="border-color:rgba(56,189,248,0.6);color:#e0f2fe;" href="${escHtml(previewUrl)}/index.html" target="_blank" rel="noopener" title="Open the isolated v1-preview staging website — safe for testing without affecting paying users">AI Learning Sign-In (Preview) ↗</a>
-          <a id="hubSignInLiveLink" class="link-pill" style="border-color:rgba(45,212,191,0.55);color:#ccfbf1;" href="https://enduring-victor-460703-a2.web.app/index.html" target="_blank" rel="noopener" title="Open the live production customer-facing website">AI Learning Sign-In (Live) ↗</a>
+          <a id="hubSignInStagingLink" class="link-pill" style="border-color:rgba(251,146,60,0.65);color:#fed7aa;" href="https://ai-learning-staging-edu.web.app/index.html" target="_blank" rel="noopener" title="Open the completely isolated Staging website & Test Database (ai-learning-staging-edu) — zero risk to live paying users">AI Learning Staging (Test DB) ↗</a>
+          <a id="hubSignInLiveLink" class="link-pill" style="border-color:rgba(45,212,191,0.55);color:#ccfbf1;" href="https://ailearningeducation.com/index.html" target="_blank" rel="noopener" title="Open the live production customer-facing website (ailearningeducation.com)">AI Learning Sign-In (Live) ↗</a>
         </div>
       </nav>
     ` : ""}
@@ -361,10 +363,10 @@ export function renderReleaseDashboardHtml({
         `}
       </div>
       <div class="links-row">
-        ${unifiedHub ? "" : `<a class="link-pill" href="${escHtml(previewUrl)}/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Preview) ↗</a><a class="link-pill" href="https://enduring-victor-460703-a2.web.app/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Live) ↗</a>`}
-        <a class="link-pill" href="${escHtml(previewUrl)}/AdminSystem.html" target="_blank" rel="noopener" title="Open the Teacher Launch Hub on Preview">Teacher Studio ↗</a>
-        <a class="link-pill" href="${escHtml(previewUrl)}/level-test" target="_blank" rel="noopener" title="Open the $0.00 A0–C2 CEFR English Placement Diagnostic on Preview">Level Check ↗</a>
-        <a class="link-pill" href="${escHtml(previewUrl)}/session/fzmsp6PgyQSkomeBFsOX?v=3" target="_blank" rel="noopener" title="Open the captioned Gibbons YouTube Live Synced Clips lesson on Preview">YouTube Sync Test ↗</a>
+        ${unifiedHub ? "" : `<a class="link-pill" href="${escHtml(previewUrl)}/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Preview) ↗</a><a class="link-pill" href="https://ailearningeducation.com/index.html" target="_blank" rel="noopener">AI Learning Sign-In (Live) ↗</a>`}
+        <a class="link-pill" href="${escHtml(previewUrl)}/AdminSystem.html" target="_blank" rel="noopener" title="Open the Teacher Launch Hub on Isolated Staging">Teacher Studio (Staging) ↗</a>
+        <a class="link-pill" href="${escHtml(previewUrl)}/level-test" target="_blank" rel="noopener" title="Open the A0–C2 CEFR English Placement Diagnostic on Isolated Staging">Level Check (Staging) ↗</a>
+        <a class="link-pill" href="${escHtml(previewUrl)}/session/fzmsp6PgyQSkomeBFsOX?v=3" target="_blank" rel="noopener" title="Open a sample interactive lesson on Isolated Staging">Sample Lesson (Staging) ↗</a>
       </div>
     </section>
 
@@ -388,6 +390,47 @@ export function renderReleaseDashboardHtml({
       </div>
 
       <aside class="side-stack">
+        <div id="stagingSyncPanel" class="panel" style="border-color:rgba(251,146,60,0.38);">
+          <div class="panel-head">
+            <h2 class="panel-title" title="One-way sanitized snapshot from Live Production (read-only) into your isolated Staging Database (ai-learning-staging-edu). Pick only the exact data subsets you want.">Isolated Staging <abbr title="Database — completely separate Firestore instance in project ai-learning-staging-edu">DB</abbr> Sync</h2>
+            <span class="chip" style="border-color:rgba(251,146,60,0.5);color:#fed7aa;">Live → Staging</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
+            <div class="sub">Choose which subsets to copy from Live (read-only) into <code>ai-learning-staging-edu</code>. Customer <abbr title="Personally Identifiable Information — private user emails, wallets, and payment records">PII</abbr> is never copied.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="stg-col" value="pricing" checked /> Pricing &amp; Margins</label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="stg-col" value="themes" checked /> Themes &amp; Learning Points</label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="stg-col" value="courses" checked /> Courses</label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="stg-col" value="lessons" checked /> Lessons</label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="stg-col" value="vocabulary" checked /> Vocabulary Sample</label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="stg-col" value="phonology" checked /> Syllables &amp; Phonemes</label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;grid-column:1 / -1;"><input type="checkbox" class="stg-col" value="ownerProfile" checked /> Founder Test Wallet ($100 staging credit)</label>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:2px;">
+              <label class="sub" style="display:inline-flex;align-items:center;gap:5px;">Lessons:
+                <select id="stgLessonsLimit" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:3px 7px;font-size:12px;">
+                  <option value="20">20</option>
+                  <option value="50" selected>50</option>
+                  <option value="all">All</option>
+                </select>
+              </label>
+              <label class="sub" style="display:inline-flex;align-items:center;gap:5px;">Vocab:
+                <select id="stgVocabLimit" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:3px 7px;font-size:12px;">
+                  <option value="100">100</option>
+                  <option value="250" selected>250</option>
+                  <option value="1000">1,000</option>
+                  <option value="all">All (16k+)</option>
+                </select>
+              </label>
+              <label class="sub" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="Wipe selected collections on Staging before copying fresh records from Live"><input id="stgResetFirst" type="checkbox" /> Reset first</label>
+            </div>
+            ${interactive ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <button id="btnSyncStaging" type="button" class="btn btn-orange" style="padding:7px 14px;font-size:12.5px;">⟳ Sync Selected to Staging DB</button>
+              <a class="btn" style="padding:7px 12px;font-size:12.5px;" href="https://ai-learning-staging-edu.web.app/index.html" target="_blank" rel="noopener">Open Staging App ↗</a>
+            </div>` : ""}
+          </div>
+        </div>
+
         <div id="pmePanel" class="panel">
           <div class="panel-head">
             <h2 class="panel-title" title="Problem Management Engine — monitors uptime, prioritizes incidents by DamageScore, and blocks unsafe releases">Problem Management Engine (<abbr title="Problem Management Engine — isolated reliability & incident hub">PME</abbr>)</h2>
@@ -421,6 +464,9 @@ export function renderReleaseDashboardHtml({
       </section>
       <section id="hubMarketingView" class="hidden">
         <iframe id="marketingFrame" class="embedded-pane" title="Marketing Engine Console"></iframe>
+      </section>
+      <section id="hubVaultView" class="hidden">
+        <iframe id="vaultFrame" class="embedded-pane" title="Founder Vault — Promo Videos, Playbook, Runway Model & Human Pre-Prod MOT"></iframe>
       </section>
     ` : ""}
   </div>
@@ -611,7 +657,7 @@ export function renderReleaseDashboardHtml({
 
     if (STATE.interactive) {
       let pollTimer = null;
-      const buttons = ["btnTier0", "btnTier1", "btnTier2", "btnQaSeed"].map((id) => document.getElementById(id)).filter(Boolean);
+      const buttons = ["btnTier0", "btnTier1", "btnTier2", "btnQaSeed", "btnSyncStaging"].map((id) => document.getElementById(id)).filter(Boolean);
       const setBusy = (busy) => buttons.forEach((b) => { b.disabled = busy; });
 
       async function refreshState() {
@@ -671,6 +717,32 @@ export function renderReleaseDashboardHtml({
       document.getElementById("btnTier1")?.addEventListener("click", () => triggerAction("/api/hub/run?tier=1", "Preview Test Drive (Tier 1)"));
       document.getElementById("btnTier2")?.addEventListener("click", () => triggerAction("/api/hub/run?tier=2", "Full Pre-Prod MOT (Tier 2)"));
       document.getElementById("btnQaSeed")?.addEventListener("click", () => triggerAction("/api/hub/seed-qa", "Sync 6 Dedicated QA Accounts"));
+      document.getElementById("btnSyncStaging")?.addEventListener("click", async () => {
+        const collections = [...document.querySelectorAll(".stg-col:checked")].map((el) => el.value);
+        if (!collections.length) {
+          alert("Please tick at least one subset to sync into Staging.");
+          return;
+        }
+        const reset = Boolean(document.getElementById("stgResetFirst")?.checked);
+        const lessonsLimit = document.getElementById("stgLessonsLimit")?.value || "50";
+        const vocabLimit = document.getElementById("stgVocabLimit")?.value || "250";
+        if (reset && !window.confirm("Clear selected collections on STAGING (ai-learning-staging-edu) and re-copy from Live? Live production is never modified.")) return;
+        setBusy(true);
+        const panel = document.getElementById("liveRunnerPanel");
+        panel.classList.remove("hidden");
+        document.getElementById("liveRunnerTitle").textContent = "Sync Live → Staging DB";
+        document.getElementById("liveRunnerChip").className = "chip chip-run";
+        document.getElementById("liveRunnerChip").textContent = "STARTING…";
+        document.getElementById("liveLogBox").textContent = "Starting selective Live -> Staging sync (" + collections.join(", ") + ")...\\n";
+        await fetch("/api/hub/sync-staging", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ collections, lessonsLimit, vocabLimit, phonologyLimit: vocabLimit === "all" ? "all" : "250", reset })
+        });
+        if (pollTimer) clearInterval(pollTimer);
+        pollTimer = setInterval(pollJob, 900);
+        pollJob();
+      });
       pollJob();
 
       // Unified 1-Bookmark Tab Switcher (Testing <-> PME <-> Marketing)
@@ -678,8 +750,10 @@ export function renderReleaseDashboardHtml({
         const testingView = document.getElementById("hubTestingView");
         const pmeView = document.getElementById("hubPmeView");
         const mktView = document.getElementById("hubMarketingView");
+        const vaultView = document.getElementById("hubVaultView");
         const pmeFrame = document.getElementById("pmeFrame");
         const mktFrame = document.getElementById("marketingFrame");
+        const vaultFrame = document.getElementById("vaultFrame");
         const tabs = [...document.querySelectorAll("[data-hub-view]")];
 
         const switchHubView = (view) => {
@@ -687,10 +761,12 @@ export function renderReleaseDashboardHtml({
           testingView?.classList.toggle("hidden", view !== "testing");
           pmeView?.classList.toggle("hidden", view !== "pme");
           mktView?.classList.toggle("hidden", view !== "marketing");
+          vaultView?.classList.toggle("hidden", view !== "vault");
           if (view === "pme" && pmeFrame && !pmeFrame.src) pmeFrame.src = "/pme";
           if (view === "marketing" && mktFrame && !mktFrame.src) mktFrame.src = "/marketing";
+          if (view === "vault" && vaultFrame && !vaultFrame.src) vaultFrame.src = "/vault";
           tabs.forEach((b) => {
-            b.classList.remove("active-testing", "active-pme", "active-marketing");
+            b.classList.remove("active-testing", "active-pme", "active-marketing", "active-vault");
             if (b.dataset.hubView === view) b.classList.add("active-" + view);
           });
         };

@@ -22,7 +22,7 @@ const PME_GATEKEEPER = path.join(PME_ROOT, "cli", "release-gatekeeper.mjs");
 
 function parseArgs(argv) {
   let tier = 0;
-  let previewUrl = "https://enduring-victor-460703-a2--v1-preview-u2wu2zph.web.app";
+  let previewUrl = "https://ai-learning-staging-edu.web.app";
   let reportDir = path.join(ROOT, ".local-secrets", "release-reports");
   let skipVisual = false;
   for (const a of argv) {
@@ -114,6 +114,7 @@ async function main() {
     // --- TIER 0: Automated Fast Gate ($0.00 AI Cost) ---
     { id: "T0-STATIC", name: "Static Quality, Syntax, Zero-Blur, Zero-CDN & Secret Gates", domain: "security", tier: 0, cmd: process.execPath, args: ["--test", "tests/regression/static_release_gates.test.mjs"] },
     { id: "T0-BILLING", name: "Billing, Margin, Stripe Contracts & Zero-Unbilled-AI Audit", domain: "billing", tier: 0, cmd: process.execPath, args: ["--test", "tests/regression/billing_transactions.test.mjs"] },
+    { id: "T0-MULTITIER", name: "Multi-Tier Top-Up Ladder, FIFO Bucket, 5-Referral Master Creator & Clean Exports", domain: "billing", tier: 0, cmd: process.execPath, args: ["--test", "tests/regression/multi_tier_topup_exports.test.mjs"] },
     { id: "T0-UNIT", name: "Wave 1 Core Unit Suite (A1-A9, Referrals, Exports, Closure)", domain: "core_unit", tier: 0, cmd: process.execPath, args: ["--test", "tests/wave1_unit.test.mjs"] },
     { id: "T0-CHALLENGER", name: "Wave 1 Adversarial Challenger Probes (Anti-Abuse & Math)", domain: "billing", tier: 0, cmd: process.execPath, args: ["--test", "tests/regression/wave1_challenger.test.mjs"] },
     { id: "T0-PEDAGOGY", name: "Word-Clearing 3-Sentence Checker, Puzzles & GDPR Closure", domain: "pedagogy", tier: 0, cmd: process.execPath, args: ["--test", "tests/regression/word_clearing_and_puzzles.test.mjs"] },

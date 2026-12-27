@@ -1,0 +1,603 @@
+{
+  "lessonId": "lib_china_solar_a2",
+  "isPublicLibrary": true,
+  "storySlug": "china_solar",
+  "region": "China",
+  "countryTag": "China · East Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/china_solar.webp",
+  "TITLE": "China's Great Solar Wall Turns the Desert Green",
+  "CEFR_LEVEL": "A2",
+  "THEME": "Clean Energy & Desert Greening",
+  "learningPointName": "Comparatives & Because",
+  "learningPointProfile": "grammar_clause",
+  "sourceMode": "library",
+  "sourceTitle": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+  "citations": [
+    {
+      "title": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Across the dry land of China, people built a great solar wall to make clean power. Huge rows of blue solar panels cover the hot sand. These panels are taller than normal fences, and they make wonderful shade. Because the panels stop strong wind and sun, the earth stays cooler and keeps more water. Now, grass grows better under the metal tables, turning dusty dirt into bright green pasture.",
+    "This smart design helps local herders feed their sheep safely every day. The animals eat the fresh green grass happily while the shiny panels make electricity for nearby towns. Nature is greener now because people worked together to protect the land. Clean energy is better for our world, and this amazing project proves that deserts can bloom."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello and welcome! Let us explore how solar panels turn hot sandy deserts into green pastures.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/china_solar.webp"
+  },
+  "formSection": {
+    "profile": "grammar_clause",
+    "headline": "Comparatives & Because",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Comparative Pattern",
+        "formula": "Subject + verb + adjective-er / more + adjective + than + noun",
+        "chips": [
+          {
+            "text": "Grass",
+            "role": "subj"
+          },
+          {
+            "text": "grows",
+            "role": "verb"
+          },
+          {
+            "text": "better",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "The solar panels are taller than fences.",
+          "Clean energy is better for our world."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Cause with Because",
+        "formula": "Main clause + because + cause clause",
+        "chips": [
+          {
+            "text": "Grass",
+            "role": "subj"
+          },
+          {
+            "text": "grows",
+            "role": "verb"
+          },
+          {
+            "text": "because",
+            "role": "aux"
+          }
+        ],
+        "examples": [
+          "The earth stays cooler because the panels make shade.",
+          "Nature is greener now because people protect the land."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_clause",
+    "stops": [
+      {
+        "label": "Comparative Size",
+        "tense": "Present Simple",
+        "sentence": "These panels are taller than normal fences.",
+        "note": "We use -er and than to show one thing is bigger or more than another."
+      },
+      {
+        "label": "Cause and Effect",
+        "tense": "Present Simple",
+        "sentence": "Grass grows better because the panels make shade.",
+        "note": "We use because to explain the reason why something happens."
+      },
+      {
+        "label": "Result State",
+        "tense": "Present Simple",
+        "sentence": "Nature is greener now.",
+        "note": "We describe a new positive state of the land."
+      }
+    ],
+    "registerVariants": [
+      "The solar panels make the desert cooler than before.",
+      "Grass grows better because the shade keeps water in the soil.",
+      "Local herders feed thousands of sheep under the panels."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The solar wall is ",
+      "answer": "taller",
+      "after": " than the old fence.",
+      "choices": [
+        "taller",
+        "tall",
+        "tallest"
+      ],
+      "why": "We use -er with than to compare two physical things."
+    },
+    {
+      "before": "Grass grows better ",
+      "answer": "because",
+      "after": " the panels block the hot sun.",
+      "choices": [
+        "because",
+        "but",
+        "so"
+      ],
+      "why": "We use because to give the reason for plant growth."
+    },
+    {
+      "before": "Clean energy is ",
+      "answer": "better",
+      "after": " for our world today.",
+      "choices": [
+        "better",
+        "good",
+        "best"
+      ],
+      "why": "Better is the correct irregular comparative form of good."
+    },
+    {
+      "before": "The land is greener ",
+      "answer": "because",
+      "after": " the soil keeps more water.",
+      "choices": [
+        "because",
+        "than",
+        "and"
+      ],
+      "why": "We use because to introduce the cause of the green land."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "The solar panels are taller than normal fences.",
+      "zoneA": "Comparing two objects with -er and than",
+      "zoneB": "Explaining a past action",
+      "answer": "A",
+      "why": "The sentence compares the height of panels and fences."
+    },
+    {
+      "sentence": "Grass grows better because the panels make shade.",
+      "zoneA": "Stating a rule",
+      "zoneB": "Explaining a reason with because",
+      "answer": "B",
+      "why": "The word because introduces the reason for better grass growth."
+    },
+    {
+      "sentence": "Clean energy is better for our earth.",
+      "zoneA": "Making a comparative quality statement",
+      "zoneB": "Describing a future event",
+      "answer": "A",
+      "why": "It uses better to show superior quality for the earth."
+    },
+    {
+      "sentence": "The sand is cooler because the sun is blocked.",
+      "zoneA": "Asking a question",
+      "zoneB": "Showing a cause and effect relationship",
+      "answer": "B",
+      "why": "It explains why the sand temperature drops."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to comparative using taller",
+      "before": [
+        "The",
+        "solar",
+        "panels",
+        "are",
+        "high"
+      ],
+      "after": [
+        "The",
+        "solar",
+        "panels",
+        "are",
+        "taller"
+      ],
+      "changed": [
+        4
+      ]
+    },
+    {
+      "cue": "Add because clause for reason",
+      "before": [
+        "Grass",
+        "grows",
+        "well",
+        "here"
+      ],
+      "after": [
+        "Grass",
+        "grows",
+        "better",
+        "because"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Change good to comparative better",
+      "before": [
+        "This",
+        "clean",
+        "power",
+        "is",
+        "good"
+      ],
+      "after": [
+        "This",
+        "clean",
+        "power",
+        "is",
+        "better"
+      ],
+      "changed": [
+        4
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What colour are the large solar panels in the desert?",
+      "options": [
+        "Blue",
+        "Red",
+        "Yellow",
+        "Green"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Why does grass grow better under the solar panels?",
+      "options": [
+        "Because the panels make shade and save water",
+        "Because people paint the sand green",
+        "Because it rains every single day",
+        "Because sheep carry seeds"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "Who safely grazes their animals under the panels?",
+      "options": [
+        "Local herders",
+        "Busy doctors",
+        "City drivers",
+        "Fishermen"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What do the solar panels create for nearby towns?",
+      "options": [
+        "Clean electricity",
+        "Plastic toys",
+        "Cold water",
+        "Paper books"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct comparative sentence:",
+      "options": [
+        "The solar wall is taller than the fence.",
+        "The solar wall is taller than the fence.",
+        "The solar wall is more tall than the fence."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The earth stays cool ",
+      "options": [
+        "because",
+        "than",
+        "but"
+      ],
+      "answer": "because",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which word correctly completes: 'Clean energy is _____ for our world.'?",
+      "options": [
+        "good",
+        "better",
+        "bestest"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The panels are bigger ",
+      "options": [
+        "than",
+        "because",
+        "then"
+      ],
+      "answer": "than",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The panels are ",
+      "answer": "taller",
+      "after": " than fences.",
+      "choices": [
+        "taller",
+        "tall",
+        "tallest"
+      ]
+    },
+    {
+      "before": "Grass grows well ",
+      "answer": "because",
+      "after": " of the shade.",
+      "choices": [
+        "because",
+        "than",
+        "so"
+      ]
+    },
+    {
+      "before": "Solar energy is ",
+      "answer": "better",
+      "after": " for nature.",
+      "choices": [
+        "better",
+        "good",
+        "well"
+      ]
+    },
+    {
+      "before": "The sand is cooler ",
+      "answer": "because",
+      "after": " the sun is blocked.",
+      "choices": [
+        "because",
+        "and",
+        "or"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Panels",
+        "make",
+        "shade",
+        "for",
+        "sand"
+      ],
+      "hint": "Put the words in order to show what the panels do."
+    },
+    {
+      "target": [
+        "Grass",
+        "grows",
+        "better",
+        "underneath"
+      ],
+      "hint": "Unscramble to explain plant growth location."
+    },
+    {
+      "target": [
+        "Herders",
+        "feed",
+        "sheep",
+        "safely"
+      ],
+      "hint": "Arrange the words to describe the animal farmers."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The solar panels help grass grow by giving shade.",
+      "answer": true,
+      "explain": "Shade stops water from evaporating so grass can grow."
+    },
+    {
+      "statement": "Local herders cannot keep sheep near the solar panels.",
+      "answer": false,
+      "explain": "Herders safely graze thousands of sheep underneath the panels."
+    },
+    {
+      "statement": "The project turns a hot desert into green pasture.",
+      "answer": true,
+      "explain": "Grass coverage has surged up to 80% in these parks."
+    },
+    {
+      "statement": "The solar panels make dirty smoke instead of electricity.",
+      "answer": false,
+      "explain": "The panels generate clean electricity for homes and towns."
+    }
+  ],
+  "discussionQuestions": [
+    "Why are trees and plants important in hot desert areas?",
+    "How do solar panels help both electricity production and nature?",
+    "Would you like to visit a large solar farm? Why?",
+    "What other clean energy sources do you know?"
+  ],
+  "starterPhrases": [
+    "I think solar panels are …",
+    "Animals like sheep can …",
+    "Clean energy helps our world because …"
+  ],
+  "vocabulary": [
+    {
+      "word": "desert",
+      "pos": "noun",
+      "ipa": "dezət",
+      "definition": "A large dry area of land with very little rain and few plants.",
+      "exampleSentence": "The hot _____ has very little water.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin desertum meaning left abandoned.",
+      "components": {
+        "prefix": null,
+        "root": "desert",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A dry, barren area of land.",
+          "example": "Camels walk across the desert.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "panel",
+      "pos": "noun",
+      "ipa": "panl",
+      "definition": "A flat, rectangular piece of material used in construction or technology.",
+      "exampleSentence": "Blue solar _____ capture light from the sun.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin pannus meaning piece of cloth.",
+      "components": {
+        "prefix": null,
+        "root": "panel",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A flat section of a surface.",
+          "example": "Solar panels generate electricity.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "shade",
+      "pos": "noun",
+      "ipa": "ʃeɪd",
+      "definition": "A dark place out of the direct light of the sun.",
+      "exampleSentence": "The tall panels make cool _____ on the sand.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English sceadu meaning darkness or shadow.",
+      "components": {
+        "prefix": null,
+        "root": "shade",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Protection from direct sunlight.",
+          "example": "We sat in the shade of a tree.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "pasture",
+      "pos": "noun",
+      "ipa": "pɑːstʃə",
+      "definition": "Land covered with grass where animals can eat.",
+      "exampleSentence": "Sheep eat fresh green grass in the _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin pascere meaning to graze.",
+      "components": {
+        "prefix": null,
+        "root": "pastur",
+        "infix": null,
+        "suffix": "e"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Grassland for farm animals.",
+          "example": "Cows walk in the green pasture.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "herder",
+      "pos": "noun",
+      "ipa": "hɜːdə",
+      "definition": "A person who looks after a group of animals like sheep or goats.",
+      "exampleSentence": "The local _____ watches his sheep eat grass.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English hierde meaning keeper of a herd.",
+      "components": {
+        "prefix": null,
+        "root": "herd",
+        "infix": null,
+        "suffix": "er"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Someone who manages livestock.",
+          "example": "The herder brought the sheep home.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "energy",
+      "pos": "noun",
+      "ipa": "enədʒi",
+      "definition": "Power used to provide light, heat, or work machines.",
+      "exampleSentence": "Clean _____ comes from the sun and wind.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek energeia meaning activity or operation.",
+      "components": {
+        "prefix": null,
+        "root": "energ",
+        "infix": null,
+        "suffix": "y"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Power derived from physical or chemical resources.",
+          "example": "Solar energy powers many homes.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

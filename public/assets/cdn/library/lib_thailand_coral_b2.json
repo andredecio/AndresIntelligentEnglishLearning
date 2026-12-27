@@ -1,0 +1,639 @@
+{
+  "lessonId": "lib_thailand_coral_b2",
+  "isPublicLibrary": true,
+  "storySlug": "thailand_coral",
+  "region": "Southeast Asia",
+  "countryTag": "Thailand · Southeast Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/thailand_coral.webp",
+  "TITLE": "Saving Koh Tao's Reefs with Corals and Cryobanks",
+  "CEFR_LEVEL": "B2",
+  "THEME": "Ocean Restoration & Community Science",
+  "learningPointName": "Passive Voice with Modals",
+  "learningPointProfile": "grammar_voice",
+  "sourceMode": "library",
+  "sourceTitle": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+  "citations": [
+    {
+      "title": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Off the stunning shores of Thailand, vibrant marine ecosystems are facing unprecedented environmental pressures. On the popular island of Koh Tao, local dive schools, passionate marine biologists, and Chulalongkorn University have joined forces to protect fragile underwater habitats. Through coordinated community science initiatives, more than 100,000 coral fragments have been successfully planted across degraded seabeds. To ensure high survival rates, which currently remain well above 80 percent, innovative restoration methods must be employed by conservationists every single day.",
+    "Among these cutting-edge techniques, specially designed 3D-printed artificial reef structures are deployed to provide stable foundations for new marine growth. Furthermore, a pioneering coral cryobank has been established to preserve invaluable genetic samples at extremely low temperatures. By freezing these vital materials, reef biodiversity can be safeguarded for future generations against unexpected climate disasters. Experts believe that critical species must be protected before rising ocean temperatures cause irreversible damage to tropical marine life.",
+    "Local volunteers and visiting divers play an indispensable role in monitoring the health of these newly restored areas. Regular underwater surveys allow scientists to gather crucial data regarding coral resilience and fish population recovery. Ultimately, this inspiring project demonstrates how community dedication and advanced scientific research can be combined effectively. Future restoration goals can be achieved if education and hands-on conservation efforts continue to expand across the region."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's interactive English lesson exploring marine conservation in Thailand. You will master the passive voice with modals while discovering how local communities save coral reefs.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/thailand_coral.webp"
+  },
+  "formSection": {
+    "profile": "grammar_voice",
+    "headline": "Passive Voice with Modals",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pattern (Modal + be + past participle)",
+        "formula": "Subject + modal + be + past participle (+ by agent)",
+        "chips": [
+          {
+            "text": "Coral biodiversity",
+            "role": "subj"
+          },
+          {
+            "text": "must",
+            "role": "aux"
+          },
+          {
+            "text": "be",
+            "role": "verb"
+          },
+          {
+            "text": "safeguarded",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Reefs must be protected by local divers.",
+          "New corals can be planted across degraded seabeds."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative & Question Variations",
+        "formula": "Subject + modal + not + be + past participle",
+        "chips": [
+          {
+            "text": "Fragile habitats",
+            "role": "subj"
+          },
+          {
+            "text": "should not",
+            "role": "aux"
+          },
+          {
+            "text": "be",
+            "role": "verb"
+          },
+          {
+            "text": "ignored",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Genetic samples should not be left unprotected.",
+          "Can damaged ecosystems be restored successfully?"
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_voice",
+    "stops": [
+      {
+        "label": "Possibility",
+        "tense": "Present/Future",
+        "sentence": "Corals can be planted to restore damaged seabeds.",
+        "note": "Use can be plus a past participle when something is possible."
+      },
+      {
+        "label": "Necessity",
+        "tense": "Present/Future",
+        "sentence": "Genetic samples must be frozen in the cryobank.",
+        "note": "Use must be plus a past participle when something is strictly necessary."
+      },
+      {
+        "label": "Advice",
+        "tense": "Present/Future",
+        "sentence": "Marine life should be monitored by expert biologists.",
+        "note": "Use should be plus a past participle to give good advice or recommendations."
+      }
+    ],
+    "registerVariants": [
+      "Formal: Critical reef species must be protected against rising temperatures.",
+      "Neutral: Coral fragments can be planted by trained volunteers.",
+      "Informal: Damaged reefs can be fixed with 3D-printed structures."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Fragile coral habitats ",
+      "answer": "must be protected",
+      "after": " from rising ocean temperatures.",
+      "choices": [
+        "must be protected",
+        "must protect",
+        "protected must be"
+      ],
+      "why": "We use modal 'must' plus 'be' and past participle 'protected' for necessity in the passive voice."
+    },
+    {
+      "before": "Invaluable genetic samples ",
+      "answer": "can be frozen",
+      "after": " inside the specialized cryobank.",
+      "choices": [
+        "can frozen",
+        "can be frozen",
+        "be can frozen"
+      ],
+      "why": "Modal 'can' combines with 'be' and past participle 'frozen' to express capability in passive form."
+    },
+    {
+      "before": "New artificial reefs ",
+      "answer": "should be deployed",
+      "after": " to support marine biodiversity.",
+      "choices": [
+        "should deploy",
+        "should be deployed",
+        "deployed should be"
+      ],
+      "why": "Advice or recommendations in passive voice take 'should be' plus the past participle."
+    },
+    {
+      "before": "Damaged seabeds ",
+      "answer": "might be restored",
+      "after": " if community efforts succeed.",
+      "choices": [
+        "might be restored",
+        "might restored",
+        "restored might be"
+      ],
+      "why": "Uncertain future possibility uses 'might be' followed by the past participle verb."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Coral fragments must be planted carefully.",
+      "zoneA": "Strict necessity",
+      "zoneB": "Optional choice",
+      "answer": "A",
+      "why": "'Must be' expresses a strict requirement or absolute necessity."
+    },
+    {
+      "sentence": "Damaged reefs can be repaired by volunteers.",
+      "zoneA": "Inability",
+      "zoneB": "Capability / Possibility",
+      "answer": "B",
+      "why": "'Can be' indicates that something is possible or within our capability."
+    },
+    {
+      "sentence": "Marine habitats should be monitored regularly.",
+      "zoneA": "Good recommendation",
+      "zoneB": "Strict prohibition",
+      "answer": "A",
+      "why": "'Should be' is used to offer a strong recommendation or helpful advice."
+    },
+    {
+      "sentence": "Genetic samples might be damaged if left out.",
+      "zoneA": "Absolute certainty",
+      "zoneB": "Possible risk",
+      "answer": "B",
+      "why": "'Might be' expresses a possibility or potential risk."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to passive voice with modal",
+      "before": [
+        "Divers",
+        "can",
+        "plant",
+        "coral",
+        "fragments"
+      ],
+      "after": [
+        "Coral",
+        "fragments",
+        "can",
+        "be",
+        "planted",
+        "by",
+        "divers"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "cue": "Transform using necessity modal",
+      "before": [
+        "Scientists",
+        "must",
+        "freeze",
+        "genetic",
+        "samples"
+      ],
+      "after": [
+        "Genetic",
+        "samples",
+        "must",
+        "be",
+        "frozen",
+        "by",
+        "scientists"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "cue": "Transform using recommendation modal",
+      "before": [
+        "Volunteers",
+        "should",
+        "monitor",
+        "coral",
+        "health"
+      ],
+      "after": [
+        "Coral",
+        "health",
+        "should",
+        "be",
+        "monitored",
+        "by",
+        "volunteers"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where is the coral restoration project taking place?",
+      "options": [
+        "On the Thai island of Koh Tao",
+        "Near the coast of Northern Japan",
+        "In a European inland lake",
+        "Along the shores of California"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "How many coral fragments have been planted by the teams?",
+      "options": [
+        "Around 1,000 fragments",
+        "More than 100,000 fragments",
+        "Exactly 500 fragments",
+        "Roughly 10,000 fragments"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What is the purpose of the coral cryobank?",
+      "options": [
+        "To freeze genetic samples and protect biodiversity",
+        "To heat water for tropical fish breeding",
+        "To manufacture 3D-printed plastic decorations",
+        "To generate electricity for local dive shops"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 3,
+      "question": "What survival rate have the planted coral fragments achieved?",
+      "options": [
+        "Below 30 percent",
+        "Around 50 percent",
+        "Well above 80 percent",
+        "Exactly 100 percent"
+      ],
+      "correct": 2
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct passive modal form: 'New artificial reefs _____ to support marine growth.'",
+      "options": [
+        "must deploy",
+        "must be deployed",
+        "deployed must be"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Fragile ecosystems ",
+      "options": [
+        "should be protected",
+        "should protect",
+        "protected should"
+      ],
+      "answer": "should be protected",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Identify the correct sentence structure for future possibility in the passive voice:",
+      "options": [
+        "Reefs might restore by teams.",
+        "Reefs might be restored by teams.",
+        "Teams might restored reefs."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Genetic samples ",
+      "options": [
+        "can be frozen",
+        "can freeze",
+        "be frozen can"
+      ],
+      "answer": "can be frozen",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Biologists can plant corals. -> Corals ",
+      "answer": "can be planted",
+      "after": " by biologists.",
+      "choices": [
+        "can plant",
+        "can be planted",
+        "be planted can"
+      ]
+    },
+    {
+      "before": "Teams must protect reefs. -> Reefs ",
+      "answer": "must be protected",
+      "after": " by teams.",
+      "choices": [
+        "must protect",
+        "must be protected",
+        "protected must be"
+      ]
+    },
+    {
+      "before": "Divers should monitor health. -> Health ",
+      "answer": "should be monitored",
+      "after": " by divers.",
+      "choices": [
+        "should monitor",
+        "should be monitored",
+        "monitored should be"
+      ]
+    },
+    {
+      "before": "Experts might save species. -> Species ",
+      "answer": "might be saved",
+      "after": " by experts.",
+      "choices": [
+        "might save",
+        "might be saved",
+        "saved might be"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Coral",
+        "fragments",
+        "must",
+        "be",
+        "planted"
+      ],
+      "hint": "Rearrange to form a passive sentence with modal 'must'."
+    },
+    {
+      "target": [
+        "Genetic",
+        "samples",
+        "can",
+        "be",
+        "frozen"
+      ],
+      "hint": "Order the words to express ability in the passive voice."
+    },
+    {
+      "target": [
+        "Habitats",
+        "should",
+        "be",
+        "monitored",
+        "carefully"
+      ],
+      "hint": "Form a recommendation using modal 'should' in passive voice."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The coral restoration project is located on the Thai island of Koh Tao.",
+      "answer": true,
+      "explain": "The text confirms that the project takes place on the island of Koh Tao in Thailand."
+    },
+    {
+      "statement": "The survival rate of the planted coral fragments is below 50 percent.",
+      "answer": false,
+      "explain": "The survival rates actually remain well above 80 percent."
+    },
+    {
+      "statement": "A coral cryobank is used to freeze genetic samples for future biodiversity protection.",
+      "answer": true,
+      "explain": "The passage highlights the coral cryobank preserving invaluable genetic samples at low temperatures."
+    },
+    {
+      "statement": "Local dive schools and universities are not involved in the conservation work.",
+      "answer": false,
+      "explain": "Local dive schools, marine biologists, and Chulalongkorn University are actively involved."
+    }
+  ],
+  "discussionQuestions": [
+    "Why is community involvement crucial for successful marine conservation projects?",
+    "How can artificial reefs and cryobanks help combat the effects of climate change?",
+    "What role do you think ordinary citizens can play in protecting local ecosystems?",
+    "Are there any similar environmental restoration projects in your own country?"
+  ],
+  "starterPhrases": [
+    "I believe that community involvement …",
+    "One major benefit of cryobanks is …",
+    "In my opinion, protecting coral reefs …"
+  ],
+  "vocabulary": [
+    {
+      "word": "ecosystem",
+      "pos": "noun",
+      "ipa": "iːkəʊsɪstəm",
+      "definition": "A biological community of interacting organisms and their physical environment.",
+      "exampleSentence": "Vibrant marine _____ are facing unprecedented environmental pressures.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from Greek oikos (house) and English system.",
+      "components": {
+        "prefix": "eco",
+        "root": "system",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A community of living organisms interacting with each other and their environment.",
+          "example": "The coral reef ecosystem supports thousands of tropical fish.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "fragment",
+      "pos": "noun",
+      "ipa": "fræɡmənt",
+      "definition": "A small part broken off or detached from something larger.",
+      "exampleSentence": "More than 100,000 coral _____ have been successfully planted.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin fragmentum, meaning a piece broken off.",
+      "components": {
+        "prefix": null,
+        "root": "frag",
+        "infix": null,
+        "suffix": "ment"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A small piece or part of a larger object.",
+          "example": "She picked up a small fragment of seashell.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "biodiversity",
+      "pos": "noun",
+      "ipa": "baɪəʊdaɪˈvɜːsɪti",
+      "definition": "The variety of plant and animal life in a particular habitat or world.",
+      "exampleSentence": "Reef _____ can be safeguarded for future generations.",
+      "originLanguage": "Greek/Latin",
+      "etymologyNote": "Blend of biological and diversity.",
+      "components": {
+        "prefix": "bio",
+        "root": "diverse",
+        "infix": null,
+        "suffix": "ity"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The existence of many different kinds of plants and animals in an environment.",
+          "example": "Protecting forests maintains high biodiversity.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "cryobank",
+      "pos": "noun",
+      "ipa": "kraɪəʊbæŋk",
+      "definition": "A facility where genetic material is stored at very low temperatures.",
+      "exampleSentence": "A pioneering coral _____ has been established to preserve genetic samples.",
+      "originLanguage": "Greek/German",
+      "etymologyNote": "Combination of Greek kryos (frost/cold) and bank.",
+      "components": {
+        "prefix": "cryo",
+        "root": "bank",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A repository for preserving biological samples through freezing.",
+          "example": "The cryobank holds endangered species DNA safely.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resilience",
+      "pos": "noun",
+      "ipa": "rɪˈzɪliəns",
+      "definition": "The capacity to recover quickly from difficulties or toughness.",
+      "exampleSentence": "Surveys allow scientists to gather data regarding coral _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin resilire, meaning to recoil or rebound.",
+      "components": {
+        "prefix": "re",
+        "root": "sil",
+        "infix": null,
+        "suffix": "ence"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The ability to bounce back after a setback.",
+          "example": "The community showed great resilience after the storm.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "conservation",
+      "pos": "noun",
+      "ipa": "kɒnsəˈveɪʃən",
+      "definition": "The preservation, protection, or restoration of the natural environment.",
+      "exampleSentence": "Hands-on _____ efforts continue to expand across the region.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin conservatio, meaning keeping or guarding.",
+      "components": {
+        "prefix": "con",
+        "root": "serv",
+        "infix": null,
+        "suffix": "ation"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Protection of natural resources and wildlife.",
+          "example": "Marine conservation is vital for ocean health.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

@@ -25,7 +25,7 @@ export const MIN_WALLET_CONVERT_USD = 1.0;
 export const MIN_STRIPE_PAYOUT_USD = 25.0;
 export const MIN_WISE_PAYOUT_USD = 50.0;
 export const GIVE_GET_CREDIT_USD = 3.0;
-export const DEFAULT_MIN_HMC_INVITED_USERS = 10;
+export const DEFAULT_MIN_HMC_INVITED_USERS = 5;
 
 export const ADVOCATE_TIERS = new Set(["standard_10_1", "high_master_50"]);
 
@@ -136,18 +136,75 @@ async function matureDueLedgerEntries(uid, nowMs = Date.now()) {
 }
 
 /**
- * Counts qualified referred users (completed top-up or active usage) for HMC eligibility.
+ * Counts unique qualified referred users who joined and completed a settled top-up
+ * of ANY amount (even $1.00) for Master Content Creator (50% Tier-1) eligibility.
+ * Deduplicates Stripe card fingerprints & blocks self-referrals so 1 card cannot fake 5 signups.
  */
-async function countQualifiedReferrals(referrerUid, limitCheck = 50) {
-  const snap = await db.collection("users").where("referredBy", "==", referrerUid).limit(limitCheck).get();
+export async function countQualifiedReferrals(referrerUid, limitCheck = 100) {
+  const [referrerSnap, snap] = await Promise.all([
+    db.collection("users").doc(referrerUid).get(),
+    db.collection("users").where("referredBy", "==", referrerUid).limit(limitCheck).get()
+  ]);
+  const referrer = referrerSnap.exists ? referrerSnap.data() || {} : {};
+  const seenCardFps = new Set();
+  const seenEmailHashes = new Set();
+  if (referrer.cardFingerprint) seenCardFps.add(String(referrer.cardFingerprint));
+  if (referrer.emailHash) seenEmailHashes.add(String(referrer.emailHash));
+
   let count = 0;
   for (const docSnap of snap.docs) {
+    if (docSnap.id === referrerUid) continue;
     const u = docSnap.data() || {};
-    if (!u.isDisposableEmail && (u.lastTopUpAt || u.welcomeBonusGranted || Number(u.lessonsCreatedCount || 0) > 0 || u.qualifiedReferral)) {
-      count++;
-    }
+    if (u.isDisposableEmail) continue;
+    const hasSettledPurchase = Boolean(u.lastTopUpAt || u.qualifiedReferral || Number(u.totalTopUpCount || 0) > 0);
+    if (!hasSettledPurchase) continue;
+    if (u.emailHash && seenEmailHashes.has(String(u.emailHash))) continue;
+    if (u.cardFingerprint && seenCardFps.has(String(u.cardFingerprint))) continue;
+    if (u.emailHash) seenEmailHashes.add(String(u.emailHash));
+    if (u.cardFingerprint) seenCardFps.add(String(u.cardFingerprint));
+    count++;
   }
   return count;
+}
+
+/**
+ * Automatically tracks paid referrals on ANY settled Stripe top-up (even $1.00).
+ * Updates inviter's paidReferralCount and automatically promotes to Master Content Creator
+ * ("high_master_50": 50% Tier-1 + 1% Tier-2 net profit share) upon reaching 5 unique paid referrals.
+ */
+export async function syncInviterMasterCreatorProgress(inviteeUid, settledTopUpUsd) {
+  if (!inviteeUid || Number(settledTopUpUsd) < 1) return { updated: false };
+  const inviteeRef = db.collection("users").doc(inviteeUid);
+  const inviteeSnap = await inviteeRef.get();
+  if (!inviteeSnap.exists) return { updated: false };
+  const invitee = inviteeSnap.data() || {};
+  if (!invitee.qualifiedReferral && !invitee.isDisposableEmail) {
+    await inviteeRef.set({ qualifiedReferral: true, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+  }
+  const inviterUid = invitee.referredBy ? String(invitee.referredBy).trim() : null;
+  if (!inviterUid || inviterUid === inviteeUid) return { updated: false };
+
+  const inviterRef = db.collection("users").doc(inviterUid);
+  const inviterSnap = await inviterRef.get();
+  if (!inviterSnap.exists) return { updated: false };
+  const inviter = inviterSnap.data() || {};
+
+  const paidCount = await countQualifiedReferrals(inviterUid);
+  const promotedNow =
+    paidCount >= DEFAULT_MIN_HMC_INVITED_USERS &&
+    normalizeAdvocateTier(inviter.advocateTier) !== "high_master_50";
+
+  const patch = {
+    paidReferralCount: paidCount,
+    masterCreatorQualified: paidCount >= DEFAULT_MIN_HMC_INVITED_USERS,
+    updatedAt: FieldValue.serverTimestamp()
+  };
+  if (promotedNow) {
+    patch.advocateTier = "high_master_50";
+    patch.advocateTierUpdatedAt = FieldValue.serverTimestamp();
+  }
+  await inviterRef.set(patch, { merge: true });
+  return { updated: true, inviterUid, paidReferralCount: paidCount, promotedNow };
 }
 
 /**
@@ -314,6 +371,7 @@ export async function grantGive3Get3OnFirstTopUp(inviteeUid, settledTopUpUsd) {
       currentBalance: invNewBal,
       promoCreditBalanceUsd: invPromo,
       give3Get3Granted: true,
+      welcomeBonusGranted: true,
       qualifiedReferral: true,
       updatedAt: FieldValue.serverTimestamp()
     });
@@ -624,9 +682,13 @@ export const createConnectOnboardingLink = regionalFunctions.https.onCall(async 
     await userRef.set({ stripeConnectAccountId: accountId, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
   }
 
+  const defaultOrigin =
+    process.env.GCLOUD_PROJECT === "ai-learning-staging-edu"
+      ? "https://ai-learning-staging-edu.web.app"
+      : "https://ailearningeducation.com";
   const origin = typeof data?.origin === "string" && data.origin.startsWith("https://")
     ? data.origin
-    : "https://enduring-victor-460703-a2.web.app";
+    : defaultOrigin;
 
   const link = await stripe.accounts.createLink({
     account: accountId,

@@ -1,0 +1,633 @@
+{
+  "lessonId": "lib_egypt_tomb_c2",
+  "isPublicLibrary": true,
+  "storySlug": "egypt_tomb",
+  "region": "Middle East & North Africa",
+  "countryTag": "Egypt · Ancient Origins",
+  "heroImageUrl": "/assets/cdn/library/covers/egypt_tomb.webp",
+  "TITLE": "Unearthing the Lost Tomb of Pharaoh Thutmose II",
+  "CEFR_LEVEL": "C2",
+  "THEME": "Archaeology & Ancient History",
+  "learningPointName": "Distancing & Academic Reporting Verbs",
+  "learningPointProfile": "grammar_style",
+  "sourceMode": "library",
+  "sourceTitle": "Luxor Western Wadis Archaeological Discovery Report",
+  "citations": [
+    {
+      "title": "Luxor Western Wadis Archaeological Discovery Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Archaeologists operating within the arid expanse of the Western Wadis near Luxor have recently divulged a monumental discovery, unearthing the long-lost royal sepulchre of Eighteenth-Dynasty Pharaoh Thutmose II. It is widely purported that this subterranean marvel represents the very first royal burial site from that illustrious dynasty to be brought to light since the historic excavation of Tutankhamun nearly a century ago. Experts are said to have meticulously examined the structural integrity of the limestone chambers before announcing their breathtaking findings to the global scholarly community.",
+    "Researchers have identified the inner sanctum primarily through its exquisite ceiling, which is adorned with rare deep cobalt-blue pigment overlaid with shimmering golden stars and sacred inscriptions drawn directly from the ancient Amduat. Scholars maintain that these unique decorative motifs align perfectly with early New Kingdom funerary art traditions. It is understood that further excavations will shed unprecedented light on the royal mortuary practices of the era, offering historians invaluable clues regarding elite burial customs that were previously thought to be lost to the sands of time."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's advanced exploration of academic discourse and archaeological triumph in Egypt. Let us master distancing structures and reporting verbs used by elite researchers.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/egypt_tomb.webp"
+  },
+  "formSection": {
+    "profile": "grammar_style",
+    "headline": "Distancing & Academic Reporting Verbs",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Impersonal Passive Pattern",
+        "formula": "It + passive reporting verb + that-clause",
+        "chips": [
+          {
+            "text": "It",
+            "role": "subj"
+          },
+          {
+            "text": "is purported",
+            "role": "verb"
+          },
+          {
+            "text": "that the tomb is authentic",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "It is widely purported that the site dates back to the Eighteenth Dynasty.",
+          "It is understood that further analysis will commence shortly."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Subject Raising Pattern",
+        "formula": "Subject + passive reporting verb + to-infinitive",
+        "chips": [
+          {
+            "text": "Experts",
+            "role": "subj"
+          },
+          {
+            "text": "are said",
+            "role": "verb"
+          },
+          {
+            "text": "to have examined the chamber",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Experts are said to have discovered rare blue pigments.",
+          "Scholars are believed to have deciphered the sacred inscriptions."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_style",
+    "stops": [
+      {
+        "label": "Impersonal Reporting",
+        "tense": "Present Simple",
+        "sentence": "It is purported that the tomb belongs to Thutmose II.",
+        "note": "We use this when we want to share news without naming a specific person who said it."
+      },
+      {
+        "label": "Subject Raising",
+        "tense": "Present Simple",
+        "sentence": "Researchers are said to have found the hidden chamber.",
+        "note": "We put the researchers at the front to make them the main focus of our sentence."
+      },
+      {
+        "label": "Cautious Claim",
+        "tense": "Present Simple",
+        "sentence": "It is understood that the artefacts are extremely fragile.",
+        "note": "We use this pattern to present facts cautiously and professionally in academic writing."
+      }
+    ],
+    "registerVariants": [
+      "People reckon they found an old tomb.",
+      "It is reported that an ancient tomb has been uncovered.",
+      "Researchers are understood to have located the royal sepulchre."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "_____ widely purported that the discovery will rewrite ancient history.",
+      "answer": "It is",
+      "after": "",
+      "choices": [
+        "It is",
+        "They are",
+        "There is"
+      ],
+      "why": "We use 'It is' to form the standard impersonal passive reporting structure."
+    },
+    {
+      "before": "Experts _____ said to have examined the celestial ceiling.",
+      "answer": "are",
+      "after": "",
+      "choices": [
+        "is",
+        "are",
+        "be"
+      ],
+      "why": "The plural subject 'Experts' requires the plural auxiliary verb 'are'."
+    },
+    {
+      "before": "It _____ understood that further excavations will take place next month.",
+      "answer": "is",
+      "after": "",
+      "choices": [
+        "is",
+        "are",
+        "was being"
+      ],
+      "why": "The singular dummy subject 'It' takes the singular present form 'is'."
+    },
+    {
+      "before": "Scholars are believed _____ uncovered a unique burial chamber.",
+      "answer": "to have",
+      "after": "",
+      "choices": [
+        "to have",
+        "having",
+        "that they"
+      ],
+      "why": "Subject raising with a past action requires the perfect to-infinitive 'to have'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "It is claimed that the tomb is royal.",
+      "zoneA": "Shared carefully without naming the source",
+      "zoneB": "Spoken by one exact person",
+      "answer": "A",
+      "why": "Impersonal reporting distances the speaker from direct ownership of the claim."
+    },
+    {
+      "sentence": "The team is said to have found gold.",
+      "zoneA": "Direct quotation from a diary",
+      "zoneB": "Subject raising to highlight researchers",
+      "answer": "B",
+      "why": "The subject 'team' is raised before the passive verb."
+    },
+    {
+      "sentence": "It is understood that work is ongoing.",
+      "zoneA": "Formal academic distancing",
+      "zoneB": "Informal casual gossip",
+      "answer": "A",
+      "why": "This structure is typical of formal journalistic and academic registers."
+    },
+    {
+      "sentence": "Experts are believed to be cautious.",
+      "zoneA": "An uncertain personal guess",
+      "zoneB": "A formal professional assessment",
+      "answer": "B",
+      "why": "Academic verbs lend objective authority to scholarly assessments."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Rewrite using an impersonal passive starting with 'It'.",
+      "before": [
+        "People",
+        "purport",
+        "that",
+        "the",
+        "tomb",
+        "is",
+        "ancient"
+      ],
+      "after": [
+        "It",
+        "is",
+        "purported",
+        "that",
+        "the",
+        "tomb",
+        "is",
+        "ancient"
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    },
+    {
+      "cue": "Rewrite using subject raising with 'are said'.",
+      "before": [
+        "People",
+        "say",
+        "that",
+        "researchers",
+        "found",
+        "gold"
+      ],
+      "after": [
+        "Researchers",
+        "are",
+        "said",
+        "to",
+        "have",
+        "found",
+        "gold"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "cue": "Rewrite using 'It is understood'.",
+      "before": [
+        "We",
+        "understand",
+        "that",
+        "the",
+        "ceiling",
+        "is",
+        "blue"
+      ],
+      "after": [
+        "It",
+        "is",
+        "understood",
+        "that",
+        "the",
+        "ceiling",
+        "is",
+        "blue"
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where was the long-lost royal tomb discovered?",
+      "options": [
+        "In the Western Wadis near Luxor",
+        "Beneath the Great Pyramid of Giza",
+        "Inside the Valley of the Queens",
+        "Near the modern capital of Cairo"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Which dynasty does Pharaoh Thutmose II belong to?",
+      "options": [
+        "Twelfth Dynasty",
+        "Eighteenth Dynasty",
+        "Twentieth Dynasty",
+        "Twenty-Fifth Dynasty"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What feature helped researchers identify the chamber?",
+      "options": [
+        "A large golden statue of a cat",
+        "A rare deep cobalt-blue ceiling with golden stars",
+        "An inscription naming Tutankhamun directly",
+        "A collection of intact glass vessels"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Where do the sacred inscriptions painted on the ceiling come from?",
+      "options": [
+        "The Book of the Dead",
+        "The Amduat",
+        "The Pyramid Texts",
+        "The Stele of Merneptah"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which structure correctly employs academic distancing for an unconfirmed claim?",
+      "options": [
+        "It is purported that the tomb dates to the New Kingdom.",
+        "They purposed that the tomb dates to the New Kingdom.",
+        "We are purporting that the tomb dates to the New Kingdom."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Researchers _____ said to have analysed the ceiling pigments.",
+      "options": [
+        "is",
+        "are",
+        "be"
+      ],
+      "answer": "are",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "What is the primary stylistic function of distancing verbs in academic writing?",
+      "options": [
+        "To make sentences as informal and conversational as possible.",
+        "To present findings objectively without overcommitting to unverified personal opinions.",
+        "To deliberately confuse readers with archaic terminology."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "It is understood _____ further chambers remain unexplored.",
+      "options": [
+        "that",
+        "to",
+        "which"
+      ],
+      "answer": "that",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "People say the tomb is ancient. -> It _____ said that the tomb is ancient.",
+      "answer": "is",
+      "after": "",
+      "choices": [
+        "is",
+        "was",
+        "has"
+      ]
+    },
+    {
+      "before": "They report that gold was found. -> It _____ reported that gold was found.",
+      "answer": "is",
+      "after": "",
+      "choices": [
+        "is",
+        "are",
+        "were"
+      ]
+    },
+    {
+      "before": "Experts believe the art is rare. -> The art _____ believed to be rare.",
+      "answer": "is",
+      "after": "",
+      "choices": [
+        "is",
+        "are",
+        "was"
+      ]
+    },
+    {
+      "before": "Scholars understand the site is old. -> It _____ understood that the site is old.",
+      "answer": "is",
+      "after": "",
+      "choices": [
+        "is",
+        "are",
+        "be"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "It",
+        "is",
+        "purported",
+        "that",
+        "the",
+        "tomb",
+        "is",
+        "royal"
+      ],
+      "hint": "Rearrange to form an impersonal distancing sentence."
+    },
+    {
+      "target": [
+        "Researchers",
+        "are",
+        "said",
+        "to",
+        "have",
+        "excavated",
+        "the",
+        "site"
+      ],
+      "hint": "Rearrange to form a subject-raising sentence."
+    },
+    {
+      "target": [
+        "It",
+        "is",
+        "understood",
+        "that",
+        "artefacts",
+        "need",
+        "care"
+      ],
+      "hint": "Rearrange to express cautious academic consensus."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Academic distancing verbs help writers report claims objectively without relying on direct personal assertions.",
+      "answer": true,
+      "explain": "Distancing allows researchers to attribute statements to general consensus or observations rather than personal opinion."
+    },
+    {
+      "statement": "Subject raising replaces the dummy 'it' with the real subject followed by a passive verb and a to-infinitive.",
+      "answer": true,
+      "explain": "In 'Experts are said to have found...', 'Experts' is raised to the subject position."
+    },
+    {
+      "statement": "The passive reporting structure 'It is purported' can only be used in the past tense.",
+      "answer": false,
+      "explain": "It is frequently used in the present tense to report current scholarly consensus."
+    },
+    {
+      "statement": "Impersonal reporting verbs are considered too informal for archaeological journals.",
+      "answer": false,
+      "explain": "They are a core stylistic feature of formal academic and scientific writing."
+    }
+  ],
+  "discussionQuestions": [
+    ",How do academic reporting verbs enhance the credibility of archaeological discoveries?",
+    "Why might researchers prefer impersonal reporting over direct personal statements when announcing findings?",
+    "What challenges do archaeologists face when preserving delicate ancient pigments like cobalt-blue?",
+    "How does uncovering a new royal tomb reshape our understanding of ancient Egyptian dynasties?"
+  ],
+  "starterPhrases": [
+    ",It is widely purported that …",
+    "Researchers are said to have …",
+    "It is understood that further …"
+  ],
+  "vocabulary": [
+    {
+      "word": "sepulchre",
+      "pos": "noun",
+      "ipa": "ˈsɛpəlkə",
+      "definition": "A small room or monument, cut in rock or built of stone, in which a dead person is laid or buried.",
+      "exampleSentence": "Archaeologists uncovered the royal _____ hidden deep within the limestone cliffs.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from Latin sepulchrum, from sepelire meaning 'to bury'.",
+      "components": {
+        "prefix": null,
+        "root": "sepelire",
+        "infix": null,
+        "suffix": "chre"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A tomb, grave, or burial vault.",
+          "example": "The ancient sepulchre contained priceless funerary offerings.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "purported",
+      "pos": "adjective",
+      "ipa": "pəˈpɔːtɪd",
+      "definition": "Appearing or stated to be true, though not necessarily so; reputed.",
+      "exampleSentence": "The _____ discovery of the pharaoh's tomb stunned the archaeological world.",
+      "originLanguage": "Old French",
+      "etymologyNote": "From Old French pourporter, meaning 'to convey' or 'declare'.",
+      "components": {
+        "prefix": "por",
+        "root": "portare",
+        "infix": null,
+        "suffix": "ed"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Alleged or claimed to be true.",
+          "example": "The purported evidence was examined by senior researchers.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "adorned",
+      "pos": "adjective",
+      "ipa": "əˈdɔːnd",
+      "definition": "Decorated or enhanced with attractive ornaments or artistic details.",
+      "exampleSentence": "The burial chamber was _____ with vibrant golden stars and sacred inscriptions.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin adornare, combining ad- ('to') and ornare ('to furnish').",
+      "components": {
+        "prefix": "ad",
+        "root": "ornare",
+        "infix": null,
+        "suffix": "ed"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Made more beautiful or attractive through decoration.",
+          "example": "An elaborately adorned ceiling greeted the excavators.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "pigment",
+      "pos": "noun",
+      "ipa": "ˈpɪɡmənt",
+      "definition": "The natural substance or colouring matter used to impart colour to materials.",
+      "exampleSentence": "Experts analysed the rare cobalt-blue _____ found on the tomb ceiling.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from Latin pigmentum, from pingere meaning 'to paint'.",
+      "components": {
+        "prefix": null,
+        "root": "pingere",
+        "infix": null,
+        "suffix": "ment"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A dry colouring substance, typically ground into powder.",
+          "example": "The ancient artist applied mineral pigment with meticulous care.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "mortuary",
+      "pos": "adjective",
+      "ipa": "ˈmɔːtjʊəri",
+      "definition": "Relating to burial or the burial of the dead.",
+      "exampleSentence": "Historians study royal _____ practices to understand ancient religious beliefs.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin mortuarium, derived from mortuus meaning 'dead'.",
+      "components": {
+        "prefix": null,
+        "root": "mors",
+        "infix": null,
+        "suffix": "uary"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Connected with death or burial rites.",
+          "example": "The mortuary temple was dedicated to the reigning pharaoh.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "artefact",
+      "pos": "noun",
+      "ipa": "ˈɑːtɪfækt",
+      "definition": "An object made by a human being, typically one of cultural or historical interest.",
+      "exampleSentence": "Every single _____ recovered from the site was catalogued with extreme precision.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Coined from Latin ars ('art') and factum ('something made').",
+      "components": {
+        "prefix": null,
+        "root": "ars",
+        "infix": null,
+        "suffix": "fact"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A historical object made or shaped by human workmanship.",
+          "example": "The museum displayed a rare gold artefact from the Eighteenth Dynasty.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

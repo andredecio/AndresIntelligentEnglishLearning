@@ -228,6 +228,10 @@ transition: all 0.2s ease;
       </div>
 
       <div class="flex items-center justify-end gap-2 flex-wrap">
+        <div id="studioUserIdPill" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/6 border border-slate-300/25 text-xs font-medium text-slate-200 max-w-[220px]" title="Signed-in account">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true" class="shrink-0 text-sky-300/90"><path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6.5 7a6.5 6.5 0 0 1 13 0 .75.75 0 0 1-.75.75h-11.5a.75.75 0 0 1-.75-.75Z"/></svg>
+          <span id="studioUserIdText" class="truncate"></span>
+        </div>
         <button id="studioWalletPill" type="button" title="Open Wallet, Top Up &amp; Currency Settings" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-600/30 hover:bg-blue-500/42 border border-blue-400/60 hover:border-blue-300/85 text-xs font-semibold text-blue-50 shadow-[0_0_16px_rgba(37,99,235,0.24)] transition cursor-pointer">
           <span>Wallet: <strong id="studioWalletAmount">$0.00 USD</strong></span>
           <span class="ml-1 px-2 py-0.5 rounded-full bg-blue-500/45 border border-blue-300/60 text-white text-[11px] font-bold">+ Top Up</span>
@@ -356,8 +360,7 @@ transition: all 0.2s ease;
               <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-200">CEFR Intake Groups</div>
               <div class="flex items-center gap-1.5">
                 <button id="assignIntakeLevelCheckBtn" type="button" class="px-2.5 py-1 rounded-full bg-teal-500/20 hover:bg-teal-500/35 border border-teal-400/45 text-[11px] font-semibold text-teal-100 transition disabled:opacity-45">✦ Assign Level Check</button>
-                <button id="copyIntakeLinkBtn" type="button" title="Copy tracked Intake Level Check link" class="hidden px-2 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-[11px] font-medium text-sky-200 transition">🔗 Link</button>
-                <a id="openIntakeClassroomLink" href="#" target="_blank" rel="noopener" data-classroom-open-link="1" title="Open Level Check assignment in Google Classroom" class="hidden px-2 py-1 rounded-full bg-emerald-500/18 hover:bg-emerald-500/30 border border-emerald-400/40 text-[11px] font-semibold text-emerald-200 no-underline transition">↗ GC</a>
+                <button id="copyIntakeLinkBtn" type="button" title="Copy tracked Intake Level Check link to share directly with students" class="hidden px-2 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-[11px] font-medium text-sky-200 transition">🔗 Link</button>
               </div>
             </div>
             <div id="courseCefrGroupChips" class="flex flex-wrap gap-1.5 text-[11px]"></div>
@@ -489,8 +492,9 @@ transition: all 0.2s ease;
 
               <div class="p-3 rounded-2xl bg-white/5 border border-white/12 space-y-2 shrink-0 flex flex-col">
                 <div data-ti18n="exportMaterials" class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Export Lesson Materials</div>
-                <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
-                  <button id="drawerExportPdfBtn" data-ti18n="pdfPack" type="button" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">PDF Pack</button>
+                <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
+                  <button id="drawerExportPdfBtn" data-ti18n="pdfPack" type="button" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">Magazine PDF</button>
+                  <button id="drawerExportEcoPdfBtn" type="button" title="Ink-saving printer-friendly worksheet PDF (white background, zero heavy dark fills)" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">Eco Print PDF</button>
                   <button id="drawerExportPptxBtn" data-ti18n="powerPoint" type="button" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">PowerPoint</button>
                   <button id="drawerExportSlidesBtn" data-ti18n="googleSlides" type="button" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">Google Slides</button>
                 </div>
@@ -540,27 +544,55 @@ transition: all 0.2s ease;
         <div>
           <div class="text-[11px] font-bold uppercase tracking-wider text-teal-300">✦ Differentiate by CEFR</div>
           <h3 id="cefrDiffSourceTitle" class="text-base font-semibold text-white mt-0.5">Source Lesson</h3>
-          <p class="text-xs text-slate-400 mt-1">Recalibrates the reading gradient, vocabulary &amp; exercises for each ticked CEFR band while reusing backdrops, YouTube clips &amp; cached art at $0.00.</p>
+          <p class="text-xs text-slate-400 mt-1">Recalibrates the reading gradient, vocabulary &amp; exercises for each ticked <abbr title="Common European Framework of Reference for Languages (A0–C2)" class="underline decoration-dotted underline-offset-2 cursor-help">CEFR</abbr> band while automatically reusing backdrops, YouTube clips &amp; artwork.</p>
         </div>
         <button id="cefrDiffCloseBtn" type="button" aria-label="Close" class="px-2.5 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs text-slate-300">✕</button>
       </div>
 
-      <div class="space-y-2">
-        <div class="text-xs font-semibold text-slate-200">Select target CEFR groups to generate:</div>
-        <div id="cefrDiffBandGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
-        <div id="cefrDiffCourseHint" class="text-[11px] text-teal-200/90"></div>
+      <div id="cefrDiffSetupPane" class="space-y-4">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-slate-200">Select target <abbr title="Common European Framework of Reference for Languages (A0–C2)" class="underline decoration-dotted underline-offset-2 cursor-help">CEFR</abbr> groups to generate:</div>
+          <div id="cefrDiffBandGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
+          <div id="cefrDiffCourseHint" class="text-[11px] text-teal-200/90"></div>
+        </div>
+
+        <label id="cefrDiffAttachRow" class="hidden flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none">
+          <input id="cefrDiffAttachChk" type="checkbox" checked class="h-4 w-4 rounded border-white/25 bg-slate-900 text-teal-400" />
+          <span id="cefrDiffAttachLabel">Auto-attach generated versions to active Intake Course</span>
+        </label>
+
+        <div id="cefrDiffProgress" class="hidden rounded-2xl border border-rose-400/40 bg-rose-950/45 px-3.5 py-2.5 text-xs text-rose-100"></div>
+
+        <div id="cefrDiffFooter" class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+          <button id="cefrDiffCancelBtn" type="button" class="frosted-pill px-4 py-2 rounded-full text-xs font-medium">Cancel</button>
+          <button id="cefrDiffRunBtn" type="button" class="luminous-btn px-5 py-2 rounded-full text-xs font-semibold">Generate Selected Levels</button>
+        </div>
       </div>
 
-      <label id="cefrDiffAttachRow" class="hidden flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none">
-        <input id="cefrDiffAttachChk" type="checkbox" checked class="h-4 w-4 rounded border-white/25 bg-slate-900 text-teal-400" />
-        <span id="cefrDiffAttachLabel">Auto-attach generated versions to active Intake Course</span>
-      </label>
+      <!-- Prestige Rotating Eye Astrolabe Theater (shown while generating CEFR versions) -->
+      <div id="cefrDiffTheater" class="hidden py-2">
+        <div class="lbm-theater">
+          <div class="lbm-disc-stage" aria-hidden="true">
+            <div class="lbm-disc-aura"></div>
+            <div class="lbm-disc-ring-outer"></div>
+            <div class="lbm-disc-ring-mid"></div>
+            <div id="cefrDiffMedallion" class="lbm-disc-medallion">
+              <img src="/assets/brand/eye-waiting-poster.webp" alt="" class="lbm-disc-eye" />
+            </div>
+          </div>
 
-      <div id="cefrDiffProgress" class="hidden rounded-2xl border border-sky-400/35 bg-sky-950/50 px-3.5 py-2.5 text-xs text-sky-100"></div>
+          <div class="lbm-busy-commentary">
+            <p id="cefrDiffTheaterTitle" class="text-base font-medium text-white tracking-wide" style="margin:0 0 4px;">Recalibrating Lesson…</p>
+            <p id="cefrDiffTheaterSub" class="text-xs text-sky-200/90" style="margin:0;">Adapting reading gradient, vocabulary &amp; exercises while reusing backdrops &amp; artwork…</p>
+          </div>
 
-      <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
-        <button id="cefrDiffCancelBtn" type="button" class="frosted-pill px-4 py-2 rounded-full text-xs font-medium">Cancel</button>
-        <button id="cefrDiffRunBtn" type="button" class="luminous-btn px-5 py-2 rounded-full text-xs font-semibold">Generate Selected Levels</button>
+          <div class="w-full max-w-sm">
+            <div class="lbm-upload-bar" style="width:100%; margin:0;"><div id="cefrDiffBarFill" class="lbm-upload-fill" style="width:8%;"></div></div>
+          </div>
+
+          <div id="cefrDiffStagePills" class="lbm-stage-list"></div>
+          <p class="text-[11px] text-slate-400 text-center" style="margin:0;">Please keep this window open — each calibrated level takes ~30–40 seconds.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -585,7 +617,7 @@ transition: all 0.2s ease;
       btnC.addEventListener("click", () => setTab("course"));
     })();
   </script>
-  <script type="module" src="js/ModuleContent_Studio.js?v=rework42"></script>
+  <script type="module" src="js/ModuleContent_Studio.js?v=rework49"></script>
   <script type="module">
     import { initAiLearningOpsBridge } from "./js/telemetryBridge.js";
     initAiLearningOpsBridge();

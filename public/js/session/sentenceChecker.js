@@ -242,8 +242,15 @@ export function sentenceContainsTargetWord(sentence, targetWord) {
   const w = String(targetWord || "").trim().toLowerCase();
   if (!s || !w) return false;
 
-  // Multi-word phrase check
-  if (w.includes(" ")) {
+  // Multi-word phrase, short <=2-letter word, or closed-class pronoun/function word: exact match only
+  // (prevents "us" matching "uses", "her" matching "here", "me" matching "meet", etc.)
+  const EXACT_ONLY_WORDS = new Set([
+    "a", "an", "the", "i", "me", "my", "mine", "you", "your", "yours",
+    "he", "him", "his", "she", "her", "hers", "it", "its",
+    "we", "us", "our", "ours", "they", "them", "their", "theirs",
+    "this", "that", "these", "those", "here", "there", "who", "whom", "whose"
+  ]);
+  if (w.includes(" ") || w.length <= 2 || EXACT_ONLY_WORDS.has(w)) {
     return new RegExp(`\\b${escRx(w)}\\b`, "i").test(s);
   }
 
@@ -296,8 +303,8 @@ export function checkWordClearingSentence(sentence, targetWord) {
   }
 
   const words = raw.split(/\s+/).filter(Boolean);
-  if (words.length < 4) {
-    issues.push("Write a complete sentence (at least 4 words).");
+  if (words.length < 2) {
+    issues.push("Write a complete sentence (at least 2 words).");
   }
 
   if (!/^[A-Z"“‘'(]/.test(raw) || (/^["“‘'(]/.test(raw) && !/^["“‘'(][A-Z]/.test(raw))) {
@@ -361,6 +368,16 @@ export function checkWordClearingSentence(sentence, targetWord) {
     const before = raw.slice(0, heSheBase.index);
     if (!AUX_BEFORE_SUBJECT.test(before) && !/^(does|did|can|could|will|would|should|may|might|must)\s+/i.test(before.trim())) {
       issues.push(`Check verb agreement after "${heSheBase[1]}" (e.g. "${heSheBase[1]} ${heSheBase[2]}s" or "${heSheBase[1]} has/does").`);
+    }
+  }
+  // Singular noun-phrase + bare present verb (e.g. "my friend like" -> "my friend likes")
+  const singNounBase = raw.match(/\b((?:my|your|his|her|our|their|the|a|an)\s+(?:friend|brother|sister|mother|father|parent|teacher|student|dog|cat|son|daughter|boss|doctor|man|woman|boy|girl|child|person|car|house|book|class|team|family|partner|colleague))\s+(like|love|hate|want|need|have|do|don't|go|work|play|live|eat|drink|read|write|speak|make|take|know|think|see|help|run|walk|look|come|give|say|tell|use|try|start|stop|open|close|watch|study|teach)\b/i);
+  if (singNounBase) {
+    const before = raw.slice(0, singNounBase.index);
+    if (!AUX_BEFORE_SUBJECT.test(before) && !/^(does|did|can|could|will|would|should|may|might|must|let|make|help|watch|see|hear)\s+/i.test(before.trim())) {
+      const verb = singNounBase[2].toLowerCase();
+      const fix = verb === "have" ? "has" : verb === "do" ? "does" : verb === "don't" ? "doesn't" : verb === "go" ? "goes" : verb === "study" ? "studies" : verb === "try" ? "tries" : `${verb}s`;
+      issues.push(`Check verb agreement: after "${singNounBase[1]}", use "${fix}" instead of "${singNounBase[2]}".`);
     }
   }
 

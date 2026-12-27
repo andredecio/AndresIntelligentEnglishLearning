@@ -1,0 +1,598 @@
+{
+  "lessonId": "lib_mexico_monarchs_a2",
+  "isPublicLibrary": true,
+  "storySlug": "mexico_monarchs",
+  "region": "Mexico & Latin America",
+  "countryTag": "Mexico · Latin America",
+  "heroImageUrl": "/assets/cdn/library/covers/mexico_monarchs.webp",
+  "TITLE": "Butterflies Return to Mexico",
+  "CEFR_LEVEL": "A2",
+  "THEME": "Wildlife & Migration Comeback",
+  "learningPointName": "Past Simple vs. Past Continuous",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+  "citations": [
+    {
+      "title": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Last winter, conservation teams in Mexico discovered wonderful news because monarch butterfly populations grew by sixty-four percent. While experts were counting the insects in the high fir forests, thousands of travellers arrived after flying thousands of kilometres from Canada and the United States. Local communities celebrated the huge rebound because the colonies covered nearly three hectares of land.",
+    "The brilliant orange butterflies needed peaceful forests to rest during the cold months. When the sun shone brightly on the trees, the tired insects woke up and flew around the green branches. People watched carefully while the wonderful creatures enjoyed the warm afternoon weather, hoping that next year would bring even more beautiful butterflies to the mountains."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello and welcome to our wonderful lesson about monarch butterflies in Mexico! Let us explore how to use the past simple and past continuous together.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mexico_monarchs.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Past Simple vs. Past Continuous",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pattern",
+        "formula": "Past Continuous (was/were + -ing) + when + Past Simple",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "were counting",
+            "role": "verb"
+          },
+          {
+            "text": "when sunshine arrived",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "They were counting butterflies when the sun shone."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative / Variation",
+        "formula": "Past Continuous (wasn't/weren't + -ing) + but + Past Simple",
+        "chips": [
+          {
+            "text": "It",
+            "role": "subj"
+          },
+          {
+            "text": "wasn't raining",
+            "role": "aux"
+          },
+          {
+            "text": "when they landed",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "It wasn't raining when the insects landed."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Action in Progress",
+        "tense": "Past Continuous",
+        "sentence": "Experts were counting butterflies.",
+        "note": "Use this for a longer action happening at a past moment."
+      },
+      {
+        "label": "Interrupting Action",
+        "tense": "Past Simple",
+        "sentence": "The sun suddenly shone.",
+        "note": "Use this for a short, finished action that happens in the middle."
+      },
+      {
+        "label": "Combined Action",
+        "tense": "Mixed",
+        "sentence": "They were working when the butterflies arrived.",
+        "note": "Use 'when' to connect the long action and the short action."
+      }
+    ],
+    "registerVariants": [
+      "They were counting butterflies when the sun shone.",
+      "While experts were working, thousands of insects arrived.",
+      "The butterflies rested while the cold wind blew."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The experts ",
+      "answer": "were counting",
+      "after": " butterflies when the sun shone.",
+      "choices": [
+        "were counting",
+        "counted",
+        "is counting"
+      ],
+      "why": "Use the past continuous 'were counting' for a long action in progress."
+    },
+    {
+      "before": "While they ",
+      "answer": "were working",
+      "after": ", thousands of insects arrived.",
+      "choices": [
+        "worked",
+        "were working",
+        "are working"
+      ],
+      "why": "Use past continuous 'were working' after 'while'."
+    },
+    {
+      "before": "The sun ",
+      "answer": "shone",
+      "after": " brightly when the butterflies woke up.",
+      "choices": [
+        "shone",
+        "was shining",
+        "shines"
+      ],
+      "why": "Use the simple past 'shone' for the single interrupting event."
+    },
+    {
+      "before": "It ",
+      "answer": "wasn't raining",
+      "after": " when the visitors reached the forest.",
+      "choices": [
+        "didn't rain",
+        "wasn't raining",
+        "isn't raining"
+      ],
+      "why": "Use 'wasn't raining' for a continuous state in the past."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "They were counting butterflies when the sun shone.",
+      "zoneA": "Long background action",
+      "zoneB": "Short interrupting action",
+      "answer": "A",
+      "why": "'were counting' describes the longer action."
+    },
+    {
+      "sentence": "The sun shone brightly.",
+      "zoneA": "Long background action",
+      "zoneB": "Short interrupting action",
+      "answer": "B",
+      "why": "'shone' describes a single finished event."
+    },
+    {
+      "sentence": "While scientists were watching, an insect landed.",
+      "zoneA": "Long background action",
+      "zoneB": "Short interrupting action",
+      "answer": "A",
+      "why": "'were watching' is the ongoing background activity."
+    },
+    {
+      "sentence": "An insect landed on the branch.",
+      "zoneA": "Long background action",
+      "zoneB": "Short interrupting action",
+      "answer": "B",
+      "why": "'landed' is the quick action that happened."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to Past Continuous background action",
+      "before": [
+        "Experts",
+        "counted",
+        "butterflies"
+      ],
+      "after": [
+        "Experts",
+        "were counting",
+        "butterflies"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change verb to past simple",
+      "before": [
+        "The",
+        "sun",
+        "is",
+        "shining"
+      ],
+      "after": [
+        "The",
+        "sun",
+        "shone",
+        ""
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Change to negative past continuous",
+      "before": [
+        "It",
+        "was",
+        "raining"
+      ],
+      "after": [
+        "It",
+        "wasn't",
+        "raining"
+      ],
+      "changed": [
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What percentage did the monarch butterfly population grow by?",
+      "options": [
+        "Sixty-four percent",
+        "Forty-six percent",
+        "Twenty percent",
+        "Eighty percent"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Where did the butterflies migrate from?",
+      "options": [
+        "Europe and Asia",
+        "Canada and the United States",
+        "South America",
+        "Africa"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What kind of trees grow in the high forests where they stayed?",
+      "options": [
+        "Palm and banana trees",
+        "Fir and pine forests",
+        "Apple and cherry trees",
+        "Bamboo forests"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "How did the local communities feel about the rebound?",
+      "options": [
+        "They celebrated",
+        "They were sad",
+        "They were angry",
+        "They ignored it"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct sentence structure combining past continuous and past simple:",
+      "options": [
+        "They were walking when it started to rain.",
+        "They walked when it was starting to rain.",
+        "They were walking when it was starting to rain."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The butterflies ",
+      "options": [
+        "were resting",
+        "rested",
+        "rests"
+      ],
+      "answer": "were resting",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence correctly uses 'while'?",
+      "options": [
+        "While the sun shone, the wind blew.",
+        "While experts were counting, an insect landed.",
+        "While the insect landed, scientists counted."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "A visitor arrived while we ",
+      "options": [
+        "watched",
+        "were watching",
+        "watch"
+      ],
+      "answer": "were watching",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "They ",
+      "answer": "were walking",
+      "after": " when they saw a butterfly.",
+      "choices": [
+        "walked",
+        "were walking",
+        "are walking"
+      ]
+    },
+    {
+      "before": "While the sun ",
+      "answer": "was shining",
+      "after": ", the insects flew.",
+      "choices": [
+        "shone",
+        "was shining",
+        "is shining"
+      ]
+    },
+    {
+      "before": "She ",
+      "answer": "took",
+      "after": " a photo while nobody was looking.",
+      "choices": [
+        "took",
+        "was taking",
+        "takes"
+      ]
+    },
+    {
+      "before": "The team ",
+      "answer": "was working",
+      "after": " when the news arrived.",
+      "choices": [
+        "worked",
+        "was working",
+        "is working"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "They",
+        "were",
+        "watching",
+        "when",
+        "it",
+        "rained"
+      ],
+      "hint": "Put the words in order to make a sentence."
+    },
+    {
+      "target": [
+        "While",
+        "she",
+        "was",
+        "working",
+        "they",
+        "arrived"
+      ],
+      "hint": "Rearrange the words correctly."
+    },
+    {
+      "target": [
+        "The",
+        "sun",
+        "shone",
+        "brightly",
+        "all",
+        "day"
+      ],
+      "hint": "Order the words for a simple past sentence."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Monarch butterfly populations in Mexico grew by 64 percent.",
+      "answer": true,
+      "explain": "The text confirms conservation teams recorded a 64 percent rebound."
+    },
+    {
+      "statement": "The butterflies migrated from Australia.",
+      "answer": false,
+      "explain": "They migrated from Canada and the United States."
+    },
+    {
+      "statement": "Past continuous describes a long background action in the past.",
+      "answer": true,
+      "explain": "Yes, we use past continuous for ongoing background actions."
+    },
+    {
+      "statement": "Local communities were sad about the butterfly rebound.",
+      "answer": false,
+      "explain": "Local communities and conservation teams celebrated the amazing news."
+    }
+  ],
+  "discussionQuestions": [
+    "Have you ever seen a monarch butterfly or another migrating animal?",
+    "Why is it important to protect forests where animals spend the winter?",
+    "How can people help local wildlife in their own towns?",
+    "What is your favourite insect or animal and why?"
+  ],
+  "starterPhrases": [
+    "I think monarch butterflies are …",
+    "When I saw the pictures, I felt …",
+    "Protecting nature is important because …"
+  ],
+  "vocabulary": [
+    {
+      "word": "rebound",
+      "pos": "noun",
+      "ipa": "riːbaʊnd",
+      "definition": "An increase or recovery after a decline or drop.",
+      "exampleSentence": "The forest saw a big _____ in butterfly numbers.",
+      "originLanguage": "French",
+      "etymologyNote": "From re- (back) + bound (to spring).",
+      "components": {
+        "prefix": "re",
+        "root": "bound",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A recovery in value, amount, or strength.",
+          "example": "There was a sharp rebound in tourism.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "colony",
+      "pos": "noun",
+      "ipa": "kɒləni",
+      "definition": "A group of animals or insects living together in one place.",
+      "exampleSentence": "A large _____ of butterflies rested on the trees.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin colonia, meaning settled land.",
+      "components": {
+        "prefix": null,
+        "root": "colony",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A community of animals or plants of one kind living close together.",
+          "example": "A bee colony works together.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "migrate",
+      "pos": "verb",
+      "ipa": "maɪɡreɪt",
+      "definition": "To move from one region or country to another according to the seasons.",
+      "exampleSentence": "These birds _____ south every single autumn.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin migrare, to move or depart.",
+      "components": {
+        "prefix": null,
+        "root": "migrate",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To travel from one place to live or breed in another.",
+          "example": "Monarchs migrate thousands of miles.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "forest",
+      "pos": "noun",
+      "ipa": "fɒrɪst",
+      "definition": "A large area covered chiefly with trees and undergrowth.",
+      "exampleSentence": "The tall pine _____ provided shelter for the insects.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Medieval Latin forestis, meaning open wood.",
+      "components": {
+        "prefix": null,
+        "root": "forest",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A large tract of land covered with trees.",
+          "example": "Animals live safely inside the forest.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "expert",
+      "pos": "noun",
+      "ipa": "ɛkspɜːt",
+      "definition": "A person who has comprehensive and authoritative knowledge of a skill.",
+      "exampleSentence": "An _____ checked the butterfly population numbers.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin expertus, meaning tried or proven.",
+      "components": {
+        "prefix": "ex",
+        "root": "pert",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Someone with special skill or knowledge in a subject.",
+          "example": "She is an expert in biology.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "peaceful",
+      "pos": "adjective",
+      "ipa": "piːsfʊl",
+      "definition": "Free from disturbance; tranquil and calm.",
+      "exampleSentence": "The butterflies needed a _____ place to rest.",
+      "originLanguage": "English",
+      "etymologyNote": "From peace + suffix -ful.",
+      "components": {
+        "prefix": null,
+        "root": "peace",
+        "infix": null,
+        "suffix": "ful"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Quiet and calm without noise or worry.",
+          "example": "They walked through the peaceful garden.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

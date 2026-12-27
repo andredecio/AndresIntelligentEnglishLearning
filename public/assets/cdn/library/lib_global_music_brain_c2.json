@@ -1,0 +1,625 @@
+{
+  "lessonId": "lib_global_music_brain_c2",
+  "isPublicLibrary": true,
+  "storySlug": "global_music_brain",
+  "region": "Global",
+  "countryTag": "Global · Community & Science",
+  "heroImageUrl": "/assets/cdn/library/covers/global_music_brain.webp",
+  "TITLE": "Symphonic Synapses: Choirs & Brain Rewiring",
+  "CEFR_LEVEL": "C2",
+  "THEME": "Music, Memory & Human Connection",
+  "learningPointName": "Negative Inversion & Rhetorical Balance",
+  "learningPointProfile": "grammar_style",
+  "sourceMode": "library",
+  "sourceTitle": "Neuroplasticity & Community Music Wellbeing Review",
+  "citations": [
+    {
+      "title": "Neuroplasticity & Community Music Wellbeing Review",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Rarely does a community endeavour spark such profound neurological rejuvenation as joining a local choir. Modern neuroscience reveals that when adults immerse themselves in collective singing, astonishing events transpire within their cranial vaults. Scans demonstrate that auditory processing, motor coordination, and deep linguistic networks light up simultaneously across both hemispheres of the brain, creating an intricate web of neural firing. Not only does this harmonious activity forge robust cognitive pathways, but it also cultivates a deep sense of belonging among participants.",
+    "Seldom do we witness an intervention that yields such transformative dividends well into later life. Adults embarking on musical journeys in their fifties, sixties, and beyond frequently report sharper focus, regulated breathing, and a profound mitigation of daily stress. Scarcely can one overstate the psychological potency of communal resonance, which dissolves feelings of isolation and binds neighbours together in a shared auditory tapestry. This physiological synchrony revitalises mental acuity while anchoring individuals firmly within a supportive social fabric.",
+    "Hardly is this phenomenon restricted to seasoned vocalists; absolute novices reap identical neurological rewards. By embracing collective song, elders and youngsters alike stimulate dormant neuroplasticity, proving that human brains retain their remarkable malleability across the entire lifespan. Never has the prescription for lifelong cognitive vitality been so melodious, accessible, and life-affirming."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's advanced C2 masterclass on musical neuroplasticity and stylistic inversion. Prepare to elevate your phrasing to publication-grade eloquence.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/global_music_brain.webp"
+  },
+  "formSection": {
+    "profile": "grammar_style",
+    "headline": "Negative Inversion & Rhetorical Balance",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Standard Order",
+        "formula": "Subject + Auxiliary + Verb",
+        "chips": [
+          {
+            "text": "We",
+            "role": "subj"
+          },
+          {
+            "text": "rarely",
+            "role": "adv"
+          },
+          {
+            "text": "witness",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "We rarely witness such profound neurological rejuvenation."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Inverted Form",
+        "formula": "Negative Adverb + Auxiliary + Subject + Verb",
+        "chips": [
+          {
+            "text": "Rarely",
+            "role": "adv"
+          },
+          {
+            "text": "do",
+            "role": "aux"
+          },
+          {
+            "text": "we",
+            "role": "subj"
+          },
+          {
+            "text": "witness",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Rarely do we witness such profound neurological rejuvenation."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_style",
+    "stops": [
+      {
+        "label": "Fronted Negative",
+        "tense": "Present",
+        "sentence": "Rarely does a community endeavour spark such joy.",
+        "note": "Puts a negative word first to make the sentence sound much more formal and dramatic."
+      },
+      {
+        "label": "Auxiliary Inversion",
+        "tense": "Past",
+        "sentence": "Seldom did they imagine the neurological benefits.",
+        "note": "Swaps the helper word and the subject right after starting with a negative idea."
+      },
+      {
+        "label": "Intensified Assertion",
+        "tense": "Present",
+        "sentence": "Scarcely can one overstate the potency of song.",
+        "note": "Uses 'can' before the person to emphasize how strong a statement is."
+      }
+    ],
+    "registerVariants": [
+      "We rarely see such powerful brain changes in ordinary life.",
+      "Rarely do we observe such transformative neuroplasticity in adults.",
+      "Seldom has academic literature documented a more robust cognitive enhancement."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Rarely ",
+      "answer": "does",
+      "after": " science uncover such profound neuroplasticity.",
+      "choices": [
+        "does",
+        "science does",
+        "did science"
+      ],
+      "why": "Present tense singular subject 'science' requires auxiliary 'does' in inversion."
+    },
+    {
+      "before": "Seldom ",
+      "answer": "did",
+      "after": " the choir realise the depth of their impact.",
+      "choices": [
+        "did",
+        "they did",
+        "does"
+      ],
+      "why": "Past time reference requires the auxiliary 'did'."
+    },
+    {
+      "before": "Scarcely ",
+      "answer": "can",
+      "after": " one overstate the benefits of communal singing.",
+      "choices": [
+        "can",
+        "one can",
+        "could one"
+      ],
+      "why": "Modal verb 'can' inverts directly before the subject 'one'."
+    },
+    {
+      "before": "Hardly ",
+      "answer": "had",
+      "after": " the melody begun when the brain networks ignited.",
+      "choices": [
+        "had",
+        "did have",
+        "has"
+      ],
+      "why": "Past perfect narrative requires 'had' for inversion."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Rarely do we witness such joy.",
+      "zoneA": "Formal rhetorical emphasis",
+      "zoneB": "Casual casual chat",
+      "answer": "A",
+      "why": "Inversion elevates register for formal, impactful prose."
+    },
+    {
+      "sentence": "We rarely witness such joy.",
+      "zoneA": "Standard neutral phrasing",
+      "zoneB": "Archaic poetry",
+      "answer": "A",
+      "why": "Standard word order is neutral and direct."
+    },
+    {
+      "sentence": "Seldom had she felt so connected.",
+      "zoneA": "Literary narrative style",
+      "zoneB": "Spoken grocery list",
+      "answer": "A",
+      "why": "Inverted past perfect creates a literary, reflective tone."
+    },
+    {
+      "sentence": "She seldom had felt connected.",
+      "zoneA": "Awkward mid-sentence adverb placement",
+      "zoneB": "Perfect native grammar",
+      "answer": "A",
+      "why": "Mid-position 'seldom' with 'had' sounds clunky compared to initial inversion."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Start with Rarely",
+      "before": [
+        "We",
+        "rarely",
+        "encounter",
+        "such",
+        "harmony"
+      ],
+      "after": [
+        "Rarely",
+        "do",
+        "we",
+        "encounter",
+        "such",
+        "harmony"
+      ],
+      "changed": [
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "Start with Seldom",
+      "before": [
+        "They",
+        "seldom",
+        "experienced",
+        "such",
+        "focus"
+      ],
+      "after": [
+        "Seldom",
+        "did",
+        "they",
+        "experience",
+        "such",
+        "focus"
+      ],
+      "changed": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Start with Scarcely",
+      "before": [
+        "We",
+        "can",
+        "scarcely",
+        "imagine",
+        "the",
+        "extent"
+      ],
+      "after": [
+        "Scarcely",
+        "can",
+        "we",
+        "imagine",
+        "the",
+        "extent"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Which brain regions light up during collective singing according to the text?",
+      "options": [
+        "Only auditory processing centers",
+        "Auditory, motor, and linguistic networks across both hemispheres",
+        "Solely the left frontal lobe",
+        "Visual and olfactory cortices exclusively"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What common outcome do adults in their fifties and sixties report after joining choirs?",
+      "options": [
+        "Increased physical height",
+        "Sharper focus, calmer breathing, and stronger friendships",
+        "Immediate professional vocal contracts",
+        "Complete memory loss of childhood"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 3,
+      "question": "How does community singing affect neuroplasticity across the lifespan?",
+      "options": [
+        "It halts brain development entirely",
+        "It stimulates dormant neuroplasticity at any age",
+        "It only benefits individuals under twenty",
+        "It permanently damages cognitive pathways"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 4,
+      "question": "What is the primary stylistic focus of the lesson's grammar component?",
+      "options": [
+        "Passive voice conversion",
+        "Negative Inversion and Rhetorical Balance",
+        "Conditional clause punctuation",
+        "Past participle agreement"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correctly inverted sentence:",
+      "options": [
+        "Rarely do we experience such profound cognitive renewal.",
+        "Rarely we do experience such profound cognitive renewal.",
+        "Rarely experience we such profound cognitive renewal."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Seldom ",
+      "options": [
+        "did",
+        "they did",
+        "had they"
+      ],
+      "answer": "did",
+      "after": " they anticipate such vibrant neighbourhood friendships."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Identify the primary benefit of negative inversion in advanced C2 writing:",
+      "options": [
+        "To confuse readers with complex syntax",
+        "To elevate rhetorical balance and stylistic register",
+        "To shorten sentence length for children's books"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Scarcely ",
+      "options": [
+        "had",
+        "did have",
+        "has"
+      ],
+      "answer": "had",
+      "after": " the choir begun singing when the room filled with warmth."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Standard: We rarely see such neural activity. -> Inverted: Rarely ",
+      "answer": "do",
+      "after": " we see such neural activity.",
+      "choices": [
+        "do",
+        "we do",
+        "did"
+      ]
+    },
+    {
+      "before": "Standard: They seldom experienced such calm. -> Inverted: Seldom ",
+      "answer": "did",
+      "after": " they experience such calm.",
+      "choices": [
+        "did",
+        "they did",
+        "does"
+      ]
+    },
+    {
+      "before": "Standard: One can scarcely overstate this. -> Inverted: Scarcely ",
+      "answer": "can",
+      "after": " one overstate this.",
+      "choices": [
+        "can",
+        "one can",
+        "could"
+      ]
+    },
+    {
+      "before": "Standard: We had hardly begun. -> Inverted: Hardly ",
+      "answer": "had",
+      "after": " we begun.",
+      "choices": [
+        "had",
+        "did",
+        "have"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Rarely",
+        "do",
+        "we",
+        "witness",
+        "such",
+        "musical",
+        "joy"
+      ],
+      "hint": "Form an inverted sentence about witnessing musical joy."
+    },
+    {
+      "target": [
+        "Seldom",
+        "did",
+        "they",
+        "imagine",
+        "the",
+        "neurological",
+        "benefits"
+      ],
+      "hint": "Form an inverted sentence about imagining benefits."
+    },
+    {
+      "target": [
+        "Scarcely",
+        "can",
+        "one",
+        "overstate",
+        "this",
+        "communal",
+        "potency"
+      ],
+      "hint": "Form an inverted sentence using overstate."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Negative inversion places a negative adverbial at the beginning of a clause, triggering auxiliary-subject inversion.",
+      "answer": true,
+      "explain": "Fronting negative adverbs like rarely or seldom requires placing the auxiliary verb before the subject for C2 rhetorical balance."
+    },
+    {
+      "statement": "Singing in community choirs only stimulates the left hemisphere of the brain.",
+      "answer": false,
+      "explain": "Neuroscience studies show networks light up simultaneously across BOTH sides of the brain."
+    },
+    {
+      "statement": "Adults starting musical journeys in their fifties and sixties experience tangible cognitive benefits.",
+      "answer": true,
+      "explain": "Research verified that older adults gain sharper focus, calmer breathing, and stronger connections."
+    },
+    {
+      "statement": "Inverted sentences are identical in tone and register to standard basic sentences.",
+      "answer": false,
+      "explain": "Inversion elevates stylistic register and provides rhetorical emphasis."
+    }
+  ],
+  "discussionQuestions": [
+    "How does communal music-making alter our perception of ageing and cognitive decline?",
+    "In what ways can negative inversion enhance the persuasive power of academic and literary essays?",
+    "Why do shared auditory experiences foster stronger neighbourhood bonds than solitary pastimes?",
+    "To what extent can lifelong neuroplasticity reshape our approach to adult education?"
+  ],
+  "starterPhrases": [
+    "Rarely do we encounter …",
+    "Seldom has academic research revealed …",
+    "Scarcely can one overstate the impact of …"
+  ],
+  "vocabulary": [
+    {
+      "word": "rejuvenation",
+      "pos": "noun",
+      "ipa": "rɪˌdʒuːvəˈneɪʃn",
+      "definition": "The action or process of giving new energy or vigour to something.",
+      "exampleSentence": "The choir provided a profound _____ for her mental well-being.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from re- (again) and juvenis (young).",
+      "components": {
+        "prefix": "re",
+        "root": "juven",
+        "infix": null,
+        "suffix": "ation"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The restoration of youthful vigour or appearance.",
+          "example": "Spiritual rejuvenation through song.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "hemispheres",
+      "pos": "noun",
+      "ipa": "ˈhɛmɪsfɪəz",
+      "definition": "The two halves of the brain, left and right.",
+      "exampleSentence": "Networks light up across both _____ simultaneously.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From hemi- (half) and sphaira (sphere).",
+      "components": {
+        "prefix": "hemi",
+        "root": "sphere",
+        "infix": null,
+        "suffix": "s"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Either half of a sphere or brain.",
+          "example": "Left and right brain hemispheres.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "mitigation",
+      "pos": "noun",
+      "ipa": "ˌmɪtɪˈɡeɪʃn",
+      "definition": "The reduction of the severity, seriousness, or painfulness of something.",
+      "exampleSentence": "Participants experienced a significant _____ of daily stress.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From mitigare (to soften or appease).",
+      "components": {
+        "prefix": null,
+        "root": "mitig",
+        "infix": null,
+        "suffix": "ation"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Making something less severe or painful.",
+          "example": "Mitigation of anxiety.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resonance",
+      "pos": "noun",
+      "ipa": "ˈrɛzənəns",
+      "definition": "The quality of a sound being deep, full, and reverberating.",
+      "exampleSentence": "The communal _____ filled the historic concert hall.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From resonare (to resound).",
+      "components": {
+        "prefix": null,
+        "root": "reson",
+        "infix": null,
+        "suffix": "ance"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Deep, full sound or evocative significance.",
+          "example": "Emotional resonance of the melody.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "malleability",
+      "pos": "noun",
+      "ipa": "ˌmæliəˈbɪləti",
+      "definition": "The ability of something to be reshaped or to adapt easily.",
+      "exampleSentence": "Neuroscience highlights the remarkable _____ of the adult brain.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From malleus (hammer), referring to metals beaten into shape.",
+      "components": {
+        "prefix": null,
+        "root": "malle",
+        "infix": null,
+        "suffix": "ability"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Capacity for adaptive change.",
+          "example": "Brain malleability through learning.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "melodious",
+      "pos": "adjective",
+      "ipa": "mɪˈləʊdiəs",
+      "definition": "Of, producing, or having a pleasant tune; tuneful.",
+      "exampleSentence": "The prescription for cognitive health was wonderfully _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From melodos (singing a melody).",
+      "components": {
+        "prefix": null,
+        "root": "melod",
+        "infix": null,
+        "suffix": "ious"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Pleasant sounding and musical.",
+          "example": "A melodious choir performance.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

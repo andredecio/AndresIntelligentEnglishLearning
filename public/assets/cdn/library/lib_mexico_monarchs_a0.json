@@ -1,0 +1,476 @@
+{
+  "lessonId": "lib_mexico_monarchs_a0",
+  "isPublicLibrary": true,
+  "storySlug": "mexico_monarchs",
+  "region": "Mexico & Latin America",
+  "countryTag": "Mexico · Latin America",
+  "heroImageUrl": "/assets/cdn/library/covers/mexico_monarchs.webp",
+  "TITLE": "Bright Orange Butterflies",
+  "CEFR_LEVEL": "A0",
+  "THEME": "Wildlife & Migration Comeback",
+  "learningPointName": "Simple Plurals & Colours",
+  "learningPointProfile": "grammar_noun",
+  "sourceMode": "library",
+  "sourceTitle": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+  "citations": [
+    {
+      "title": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Red and orange butterflies fly far to green trees in Mexico. Many happy people see the lovely insects in the forest.",
+    "Big groups of bright butterflies rest on tall plants today. The happy forest has lots of flying insects now."
+  ],
+  "enabledTabs": [
+    "first",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Welcome to our lovely lesson about bright butterflies in Mexico.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mexico_monarchs.webp"
+  },
+  "formSection": {
+    "profile": "grammar_noun",
+    "headline": "Simple Plurals & Colours",
+    "views": []
+  },
+  "meaningSection": {
+    "profile": "grammar_noun",
+    "stops": [
+      {
+        "label": "Singular Noun",
+        "tense": "Present",
+        "sentence": "One orange butterfly flies.",
+        "note": "We use singular words for just one thing."
+      },
+      {
+        "label": "Plural Noun",
+        "tense": "Present",
+        "sentence": "Many orange butterflies fly.",
+        "note": "We add s or ies to show more than one."
+      },
+      {
+        "label": "Colour Word",
+        "tense": "Present",
+        "sentence": "The green tree is tall.",
+        "note": "Colour words describe objects."
+      }
+    ],
+    "registerVariants": [
+      "Look at the orange butterfly.",
+      "See the bright butterflies flying.",
+      "The green forest looks very nice."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "One orange",
+      "answer": "butterfly",
+      "after": "flies.",
+      "choices": [
+        "butterfly",
+        "butterflies",
+        "trees"
+      ],
+      "why": "We use the singular form 'butterfly' after the number one."
+    },
+    {
+      "before": "Many green",
+      "answer": "trees",
+      "after": "grow.",
+      "choices": [
+        "tree",
+        "trees",
+        "butterfly"
+      ],
+      "why": "We use the plural form 'trees' after the word many."
+    },
+    {
+      "before": "The red",
+      "answer": "insect",
+      "after": "rests.",
+      "choices": [
+        "insect",
+        "insects",
+        "forests"
+      ],
+      "why": "We use the singular form 'insect' for a single item."
+    },
+    {
+      "before": "Two bright",
+      "answer": "plants",
+      "after": "stay.",
+      "choices": [
+        "plant",
+        "plants",
+        "butterfly"
+      ],
+      "why": "We use the plural form 'plants' for numbers greater than one."
+    }
+  ],
+  "practiceMeaningCards": [],
+  "transforms": [
+    {
+      "cue": "Make singular into plural",
+      "before": [
+        "One",
+        "orange",
+        "butterfly"
+      ],
+      "after": [
+        "Many",
+        "orange",
+        "butterflies"
+      ],
+      "changed": [
+        0,
+        2
+      ]
+    },
+    {
+      "cue": "Make green plant plural",
+      "before": [
+        "One",
+        "green",
+        "plant"
+      ],
+      "after": [
+        "Two",
+        "green",
+        "plants"
+      ],
+      "changed": [
+        0,
+        2
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What colour are the butterflies?",
+      "options": [
+        "Red and orange",
+        "Blue and white",
+        "Black and grey",
+        "Pink and purple"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Where do the butterflies fly to?",
+      "options": [
+        "Green trees in Mexico",
+        "Cold snow in Canada",
+        "Dry sand in Egypt",
+        "Wet mud in London"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "Who sees the lovely insects?",
+      "options": [
+        "Many happy people",
+        "Sad lonely robots",
+        "Sleepy small cats",
+        "Hungry wild dogs"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What is in the forest?",
+      "options": [
+        "Big groups of bright butterflies",
+        "Cars and buses",
+        "Tall glass buildings",
+        "Cold ice cream"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct plural word.",
+      "options": [
+        "butterfly",
+        "butterflies",
+        "butterflys"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Many green",
+      "options": [
+        "tree",
+        "trees",
+        "plant"
+      ],
+      "answer": "trees",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct colour word.",
+      "options": [
+        "insect",
+        "orange",
+        "people"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "One red",
+      "options": [
+        "insect",
+        "insects",
+        "trees"
+      ],
+      "answer": "insect",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "One orange",
+      "answer": "butterfly",
+      "after": "flies.",
+      "choices": [
+        "butterfly",
+        "butterflies",
+        "tree"
+      ]
+    },
+    {
+      "before": "Many green",
+      "answer": "trees",
+      "after": "grow.",
+      "choices": [
+        "tree",
+        "trees",
+        "plant"
+      ]
+    },
+    {
+      "before": "The bright",
+      "answer": "insect",
+      "after": "rests.",
+      "choices": [
+        "insect",
+        "insects",
+        "forest"
+      ]
+    },
+    {
+      "before": "Two tall",
+      "answer": "plants",
+      "after": "stay.",
+      "choices": [
+        "plant",
+        "plants",
+        "butterfly"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Orange",
+        "butterflies",
+        "fly",
+        "far"
+      ],
+      "hint": "Put the insect sentence in order."
+    },
+    {
+      "target": [
+        "Green",
+        "trees",
+        "look",
+        "nice"
+      ],
+      "hint": "Put the plant sentence in order."
+    },
+    {
+      "target": [
+        "Happy",
+        "people",
+        "see",
+        "insects"
+      ],
+      "hint": "Put the people sentence in order."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The butterflies are red and orange.",
+      "answer": true,
+      "explain": "The text states the butterflies are red and orange."
+    },
+    {
+      "statement": "The trees are blue.",
+      "answer": false,
+      "explain": "The text states the trees are green."
+    },
+    {
+      "statement": "People see the insects in Mexico.",
+      "answer": true,
+      "explain": "The text mentions happy people seeing insects in Mexico."
+    },
+    {
+      "statement": "There is only one butterfly.",
+      "answer": false,
+      "explain": "The text mentions big groups of butterflies."
+    }
+  ],
+  "discussionQuestions": [
+    "Do you like orange butterflies?",
+    "What colour is your favourite tree?",
+    "Do you see insects in your garden?",
+    "Are you happy today?"
+  ],
+  "starterPhrases": [
+    "I like …",
+    "The butterfly is …",
+    "I see …"
+  ],
+  "vocabulary": [
+    {
+      "word": "butterfly",
+      "pos": "noun",
+      "ipa": "bʌtəflaɪ",
+      "definition": "An insect with big coloured wings.",
+      "exampleSentence": "One orange _____ flies.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Comes from old words for butter and fly.",
+      "components": {
+        "prefix": null,
+        "root": "butterfly",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An insect with wings.",
+          "example": "A butterfly rests.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "forest",
+      "pos": "noun",
+      "ipa": "fɒrɪst",
+      "definition": "A large place with many green trees.",
+      "exampleSentence": "The green _____ is big.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Comes from Latin words for open woodland.",
+      "components": {
+        "prefix": null,
+        "root": "forest",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A large group of trees.",
+          "example": "Trees grow in the forest.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "insect",
+      "pos": "noun",
+      "ipa": "ɪnsɛkt",
+      "definition": "A small animal with six legs.",
+      "exampleSentence": "The red _____ rests.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Comes from Latin meaning cut into sections.",
+      "components": {
+        "prefix": null,
+        "root": "insect",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A small bug.",
+          "example": "An insect flies.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "people",
+      "pos": "noun",
+      "ipa": "piːpəl",
+      "definition": "Human beings.",
+      "exampleSentence": "Happy _____ see insects.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Comes from Latin populus meaning crowd.",
+      "components": {
+        "prefix": null,
+        "root": "people",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Persons.",
+          "example": "People look at trees.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "orange",
+      "pos": "noun",
+      "ipa": "ɒrɪndʒ",
+      "definition": "A bright colour between red and yellow.",
+      "exampleSentence": "The bright _____ butterfly flies.",
+      "originLanguage": "Arabic",
+      "etymologyNote": "Comes from Arabic naranj.",
+      "components": {
+        "prefix": null,
+        "root": "orange",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A bright colour.",
+          "example": "Orange is nice.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

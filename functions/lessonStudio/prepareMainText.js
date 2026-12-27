@@ -49,10 +49,10 @@ const VALID_PROFILES = new Set([
 function buildCefrCalibrationRule(cefrLevel) {
   const lvl = String(cefrLevel || "B1").toUpperCase();
   if (lvl === "A0") {
-    return "STRICT A0 ABSOLUTE BEGINNER CALIBRATION: Use ONLY Top 300-500 concrete, high-frequency everyday English words (zero abstract/idiomatic/out-of-reach words). Keep every sentence 4 to 7 words long, clear, and concrete.";
+    return "STRICT A0 ABSOLUTE BEGINNER CALIBRATION (ZERO GRAMMAR EXPLANATIONS): Explanations do NOT work with absolute beginners. NEVER write grammar rules, linguistic definitions, or meta-language (forbidden words: pronoun, object, subject, verb, noun, adjective, clause, syntax, tense, register, grammar, rule). Write ONLY concrete, real-life mini-stories or simple everyday dialogues using Top 300-500 everyday words, 3 to 7 words per sentence, naturally repeating the target structure through clear examples. NEVER include emojis, icons, or arrow symbols.";
   }
   if (lvl === "A1") {
-    return "STRICT A1 BEGINNER CALIBRATION: Use short, simple sentences and high-frequency everyday words only; avoid idioms and complex subordinate clauses.";
+    return "STRICT A1 BEGINNER CALIBRATION: Show the target structure through short, simple, everyday stories and concrete examples — NEVER write grammar lectures or technical terminology. Keep sentences short and clear using high-frequency everyday words only; avoid idioms and nested subordinate clauses.";
   }
   return `Calibrate vocabulary, sentence length, and tone naturally to CEFR ${lvl}.`;
 }
@@ -474,7 +474,7 @@ export const prepareMainText = regionalFunctions
       }
     }
 
-    // --- (B) DIRECT PASTE / TYPED TEXT ($0.00 AI COST) ---
+    // --- (B) DIRECT PASTE / TYPED TEXT ($0.00 AI COST UNLESS BEGINNER ADAPTATION IS CHECKED) ---
     if (sourceMode === "paste") {
       const paragraphs = splitParagraphs(rawText);
       if (!paragraphs.length || rawText.length < 40) {
@@ -483,16 +483,70 @@ export const prepareMainText = regionalFunctions
           "Please enter or paste at least 40 characters of lesson text."
         );
       }
-      return {
-        sourceMode: "paste",
-        titleSuggestion: `${theme || "Custom Lesson"}: ${learningPointName || "Reading Practice"}`.slice(0, 120),
-        paragraphs: paragraphs.slice(0, 8),
-        mainText: paragraphs.slice(0, 8).join("\n\n"),
-        videoClips: [],
-        youtubeVideoId: null,
-        citations: [],
-        billing: { customerChargeUsd: 0, rawGoogleCostUsd: 0 }
-      };
+      const adaptToCefr = Boolean(data?.adaptToCefr) && (cefrLevel === "A0" || cefrLevel === "A1");
+      if (!adaptToCefr) {
+        return {
+          sourceMode: "paste",
+          titleSuggestion: `${theme || "Custom Lesson"}: ${learningPointName || "Reading Practice"}`.slice(0, 120),
+          paragraphs: paragraphs.slice(0, 8),
+          mainText: paragraphs.slice(0, 8).join("\n\n"),
+          videoClips: [],
+          youtubeVideoId: null,
+          citations: [],
+          billing: { customerChargeUsd: 0, rawGoogleCostUsd: 0 }
+        };
+      }
+
+      // Optional beginner-friendly adaptation: turn pasted grammar notes/webpage into pure concrete A0/A1 story & examples
+      const pricing = await getPricing();
+      const est = estimateOperationCost({ flashInputTokens: 900, flashOutputTokens: 550 }, pricing);
+      const hold = await reserveCredit(uid, est.maxHoldUsd, {
+        operation: "prepare_main_text_paste_adapt",
+        cefrLevel,
+        theme: theme || "Custom Lesson"
+      });
+      try {
+        const adaptPrompt = `You are an expert English teacher writing for CEFR ${cefrLevel} beginners.
+A teacher pasted the reference notes below (which may contain grammar rules, webpage tables, or icons).
+Transform the core topic and examples into 3 to 4 ultra-clear, engaging CEFR ${cefrLevel} plain-English reading/dialogue paragraphs (~${cefrLevel === "A0" ? "70-115" : "110-165"} words total) for Theme "${theme || "Everyday Life"}" practicing "${learningPointName || "everyday English"}".
+${buildCefrCalibrationRule(cefrLevel)}
+${PLAIN_PROSE_RULE}
+
+TEACHER'S PASTED REFERENCE:
+${rawText.slice(0, 4000)}
+
+Return STRICT JSON:
+{
+  "titleSuggestion": string (short friendly title, max 80 chars, no grammar jargon if A0),
+  "paragraphs": [string, string, string, string] (3-4 clean plain-text paragraphs, zero emojis/icons/arrows, zero grammar explanations)
+}`;
+        const aiRes = await generateStructuredJson({
+          model: GEMINI_MODELS.FLASH_LITE,
+          prompt: adaptPrompt,
+          thinkingBudget: 0,
+          maxOutputTokens: 700,
+          temperature: 0.35
+        });
+        const adaptedParas = Array.isArray(aiRes.data?.paragraphs) && aiRes.data.paragraphs.length
+          ? aiRes.data.paragraphs.map((p) => String(p || "").trim()).filter(Boolean).slice(0, 6)
+          : paragraphs.slice(0, 8);
+        const billing = await reconcileUsage(uid, hold.holdId, {
+          aiCalls: [{ model: aiRes.model, usageMetadata: aiRes.usageMetadata }]
+        });
+        return {
+          sourceMode: "paste",
+          titleSuggestion: String(aiRes.data?.titleSuggestion || `${theme || "Everyday English"} Practice`).trim().slice(0, 120),
+          paragraphs: adaptedParas,
+          mainText: adaptedParas.join("\n\n"),
+          videoClips: [],
+          youtubeVideoId: null,
+          citations: [],
+          billing
+        };
+      } catch (err) {
+        await refundHold(uid, hold.holdId, err.message);
+        throw new functions.https.HttpsError("internal", `Failed to adapt pasted text for ${cefrLevel}: ${err.message}`);
+      }
     }
 
     // --- (A) LATEST ON THE INTERNET (GOOGLE SEARCH GROUNDING) ---

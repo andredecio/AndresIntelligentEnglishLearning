@@ -1,0 +1,595 @@
+{
+  "lessonId": "lib_mexico_monarchs_a1",
+  "isPublicLibrary": true,
+  "storySlug": "mexico_monarchs",
+  "region": "Mexico & Latin America",
+  "countryTag": "Mexico · Latin America",
+  "heroImageUrl": "/assets/cdn/library/covers/mexico_monarchs.webp",
+  "TITLE": "Butterflies Return to Mexico",
+  "CEFR_LEVEL": "A1",
+  "THEME": "Wildlife & Migration Comeback",
+  "learningPointName": "Past Simple Regular Verbs",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+  "citations": [
+    {
+      "title": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Last year, lovely monarch butterflies traveled long distances from Canada to Mexico. They arrived safely in green mountain forests and rested on tall trees during the cold winter months.",
+    "Happy local people and clever scientists watched the colorful insects closely. They counted the flying creatures and celebrated a wonderful population surge after a difficult period."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Let us explore how lovely monarch butterflies returned to the green forests of Mexico.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mexico_monarchs.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Past Simple Regular Verbs",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pattern",
+        "formula": "Subject + verb-ed",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "traveled",
+            "role": "verb"
+          },
+          {
+            "text": "far",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "They traveled.",
+          "We watched."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative / Variation",
+        "formula": "Subject + did not + verb",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "did not",
+            "role": "aux"
+          },
+          {
+            "text": "travel",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "They did not stay.",
+          "We did not wait."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Action start",
+        "tense": "Past Simple",
+        "sentence": "They traveled.",
+        "note": "Describes something that finished in the past."
+      },
+      {
+        "label": "Action middle",
+        "tense": "Past Simple",
+        "sentence": "They arrived.",
+        "note": "Shows an action completed yesterday or last year."
+      },
+      {
+        "label": "Action end",
+        "tense": "Past Simple",
+        "sentence": "They celebrated.",
+        "note": "Happened before now and is finished."
+      }
+    ],
+    "registerVariants": [
+      "The butterflies traveled to Mexico.",
+      "They arrived safely in the forest.",
+      "The local people celebrated the event."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The butterflies ",
+      "answer": "traveled",
+      "after": " to Mexico last year.",
+      "choices": [
+        "traveled",
+        "travel",
+        "travels"
+      ],
+      "why": "We use the past tense 'traveled' for actions that finished in the past."
+    },
+    {
+      "before": "They ",
+      "answer": "arrived",
+      "after": " safely in the forest.",
+      "choices": [
+        "arrive",
+        "arrived",
+        "arrives"
+      ],
+      "why": "The past form 'arrived' matches the past time context."
+    },
+    {
+      "before": "Scientists ",
+      "answer": "watched",
+      "after": " the insects closely.",
+      "choices": [
+        "watched",
+        "watch",
+        "watching"
+      ],
+      "why": "We use 'watched' because the action happened last year."
+    },
+    {
+      "before": "People ",
+      "answer": "celebrated",
+      "after": " the wonderful news.",
+      "choices": [
+        "celebrate",
+        "celebrated",
+        "celebrates"
+      ],
+      "why": "The past simple form 'celebrated' shows a completed past event."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "The butterflies traveled from Canada.",
+      "zoneA": "Finished past action",
+      "zoneB": "Happening right now",
+      "answer": "A",
+      "why": "The verb 'traveled' shows a completed action in the past."
+    },
+    {
+      "sentence": "They arrive in the forest every winter.",
+      "zoneA": "Finished past action",
+      "zoneB": "General routine",
+      "answer": "B",
+      "why": "The verb 'arrive' describes a regular routine."
+    },
+    {
+      "sentence": "Scientists counted the insects yesterday.",
+      "zoneA": "Finished past action",
+      "zoneB": "Future plan",
+      "answer": "A",
+      "why": "The past tense 'counted' refers to yesterday."
+    },
+    {
+      "sentence": "People celebrate every spring.",
+      "zoneA": "Finished past action",
+      "zoneB": "General routine",
+      "answer": "B",
+      "why": "The present tense 'celebrate' describes a recurring event."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to past simple",
+      "before": [
+        "They",
+        "travel",
+        "to",
+        "Mexico"
+      ],
+      "after": [
+        "They",
+        "traveled",
+        "to",
+        "Mexico"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change to past simple",
+      "before": [
+        "We",
+        "watch",
+        "the",
+        "butterflies"
+      ],
+      "after": [
+        "We",
+        "watched",
+        "the",
+        "butterflies"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change to past simple",
+      "before": [
+        "They",
+        "arrive",
+        "safely"
+      ],
+      "after": [
+        "They",
+        "arrived",
+        "safely"
+      ],
+      "changed": [
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where did the monarch butterflies travel from?",
+      "options": [
+        "Canada",
+        "Australia",
+        "Japan",
+        "England"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Where did the butterflies rest?",
+      "options": [
+        "In tall trees",
+        "On sandy beaches",
+        "In cold caves",
+        "On city streets"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "Who watched the insects closely?",
+      "options": [
+        "Scientists and local people",
+        "Only tourists",
+        "Bus drivers",
+        "Deep sea divers"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What happened to the butterfly population?",
+      "options": [
+        "It experienced a wonderful surge",
+        "It disappeared completely",
+        "It stayed very small",
+        "It moved to the desert"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence is in the past simple tense?",
+      "options": [
+        "They traveled to Mexico last year.",
+        "They travel to Mexico every year.",
+        "They are traveling to Mexico now."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The scientists _____ the butterflies yesterday.",
+      "options": [
+        "count",
+        "counted",
+        "counts"
+      ],
+      "answer": "counted",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct negative past form:",
+      "options": [
+        "They did not traveled.",
+        "They did not travel.",
+        "They not traveled."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Local people _____ the wonderful news.",
+      "options": [
+        "celebrated",
+        "celebrate",
+        "celebrating"
+      ],
+      "answer": "celebrated",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "She ",
+      "answer": "traveled",
+      "after": " far.",
+      "choices": [
+        "travel",
+        "traveled",
+        "travels"
+      ]
+    },
+    {
+      "before": "They ",
+      "answer": "arrived",
+      "after": " yesterday.",
+      "choices": [
+        "arrive",
+        "arrived",
+        "arrives"
+      ]
+    },
+    {
+      "before": "We ",
+      "answer": "watched",
+      "after": " the birds.",
+      "choices": [
+        "watch",
+        "watched",
+        "watching"
+      ]
+    },
+    {
+      "before": "He ",
+      "answer": "counted",
+      "after": " ten trees.",
+      "choices": [
+        "count",
+        "counted",
+        "counts"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "They",
+        "traveled",
+        "to",
+        "Mexico"
+      ],
+      "hint": "Put the past action in order."
+    },
+    {
+      "target": [
+        "Scientists",
+        "counted",
+        "the",
+        "insects"
+      ],
+      "hint": "Start with the scientists."
+    },
+    {
+      "target": [
+        "People",
+        "celebrated",
+        "the",
+        "return"
+      ],
+      "hint": "Describe the joyful reaction."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The butterflies traveled from Canada to Mexico.",
+      "answer": true,
+      "explain": "Yes, they migrated long distances from Canada and the United States."
+    },
+    {
+      "statement": "The butterflies rested in cold caves.",
+      "answer": false,
+      "explain": "They rested in high fir and pine forests."
+    },
+    {
+      "statement": "Local people and scientists watched the insects.",
+      "answer": true,
+      "explain": "Yes, communities and conservation teams observed the butterflies."
+    },
+    {
+      "statement": "The butterfly population decreased last year.",
+      "answer": false,
+      "explain": "No, the butterfly population experienced a surge of 64 percent."
+    }
+  ],
+  "discussionQuestions": [
+    "Have you ever seen a monarch butterfly?",
+    "Why do animals migrate to different places?",
+    "How can we protect forests in our local area?",
+    "What is your favorite animal in nature?"
+  ],
+  "starterPhrases": [
+    "I think butterflies are …",
+    "Animals travel because …",
+    "We can protect nature by …"
+  ],
+  "vocabulary": [
+    {
+      "word": "travel",
+      "pos": "verb",
+      "ipa": "ˈtrævəl",
+      "definition": "To go from one place to another over a long distance.",
+      "exampleSentence": "They _____ to Mexico every year.",
+      "originLanguage": "Old French",
+      "etymologyNote": "Derived from Old French travailler meaning to toil or journey.",
+      "components": {
+        "prefix": null,
+        "root": "travel",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To make a journey.",
+          "example": "We travel by train.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "arrive",
+      "pos": "verb",
+      "ipa": "əˈraɪv",
+      "definition": "To reach a place at the end of a journey.",
+      "exampleSentence": "The birds _____ safely in the trees.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin adripare meaning to come to shore.",
+      "components": {
+        "prefix": "ad",
+        "root": "ripa",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To reach a destination.",
+          "example": "They arrive at noon.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "forest",
+      "pos": "noun",
+      "ipa": "ˈfɒrɪst",
+      "definition": "A large area covered with trees and plants.",
+      "exampleSentence": "The green _____ is full of tall trees.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Medieval Latin forestis silva meaning open wood.",
+      "components": {
+        "prefix": null,
+        "root": "forest",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A wooded area.",
+          "example": "Animals live in the forest.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "winter",
+      "pos": "noun",
+      "ipa": "ˈwɪntə",
+      "definition": "The coldest season of the year.",
+      "exampleSentence": "They rested during the cold _____ months.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Germanic roots relating to wet and cold seasons.",
+      "components": {
+        "prefix": null,
+        "root": "winter",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The season after autumn.",
+          "example": "Winter brings cold weather.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "watch",
+      "pos": "verb",
+      "ipa": "wɒtʃ",
+      "definition": "To look at something carefully for a time.",
+      "exampleSentence": "Scientists _____ the insects closely.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English wæccan meaning to be awake or watchful.",
+      "components": {
+        "prefix": null,
+        "root": "watch",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To observe attentively.",
+          "example": "I watch the birds fly.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "celebrate",
+      "pos": "verb",
+      "ipa": "ˈsɛlɪbreɪt",
+      "definition": "To show happiness about a special event.",
+      "exampleSentence": "Local communities _____ the wonderful news.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin celebrare meaning to frequent or honour.",
+      "components": {
+        "prefix": null,
+        "root": "celebrate",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To mark a happy occasion.",
+          "example": "We celebrate our success.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

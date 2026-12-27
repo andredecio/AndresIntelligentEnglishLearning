@@ -1,0 +1,601 @@
+{
+  "lessonId": "lib_europe_forest_city_a1",
+  "isPublicLibrary": true,
+  "storySlug": "europe_forest_city",
+  "region": "Europe",
+  "countryTag": "Sweden & EU · Europe",
+  "heroImageUrl": "/assets/cdn/library/covers/europe_forest_city.webp",
+  "TITLE": "Green Cities Growing Now",
+  "CEFR_LEVEL": "A1",
+  "THEME": "Urban Forests & Community Living",
+  "learningPointName": "Present Continuous (Right Now)",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "European Forest Institute & Tree Cities of Europe Report",
+  "citations": [
+    {
+      "title": "European Forest Institute & Tree Cities of Europe Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Look at Växjö! People are planting lovely trees right now. Happy citizens are walking through green woodland paths today.",
+    "Children are playing near cool gardens now. Everyone is smiling because the fresh air is cleaning our city streets."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello friend! Let us explore how communities are growing green spaces together right now.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/europe_forest_city.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Present Continuous (Right Now)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Affirmative Pattern",
+        "formula": "Subject + am/is/are + verb-ing",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "are",
+            "role": "aux"
+          },
+          {
+            "text": "planting",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "They are planting trees.",
+          "She is walking now."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative Pattern",
+        "formula": "Subject + am/is/are + not + verb-ing",
+        "chips": [
+          {
+            "text": "We",
+            "role": "subj"
+          },
+          {
+            "text": "are not",
+            "role": "aux"
+          },
+          {
+            "text": "cutting",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "We are not cutting trees.",
+          "He is not sleeping."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Action Now",
+        "tense": "Present Continuous",
+        "sentence": "People are planting lovely trees right now.",
+        "note": "This means the action is happening at this exact moment."
+      },
+      {
+        "label": "Current State",
+        "tense": "Present Continuous",
+        "sentence": "Happy citizens are walking through paths today.",
+        "note": "We use this to talk about things happening around now."
+      },
+      {
+        "label": "Ongoing Change",
+        "tense": "Present Continuous",
+        "sentence": "Fresh air is cleaning our city streets.",
+        "note": "Shows a process happening right this minute."
+      }
+    ],
+    "registerVariants": [
+      "They are planting trees.",
+      "The kids are playing outside.",
+      "We are growing a garden."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Look, people ",
+      "answer": "are planting",
+      "after": " trees right now.",
+      "choices": [
+        "are planting",
+        "plant",
+        "planted"
+      ],
+      "why": "We use 'are planting' for an action happening right now."
+    },
+    {
+      "before": "She ",
+      "answer": "is walking",
+      "after": " through the woodland path.",
+      "choices": [
+        "is walking",
+        "walks",
+        "walked"
+      ],
+      "why": "Singular subject 'She' pairs with 'is walking'."
+    },
+    {
+      "before": "The children ",
+      "answer": "are playing",
+      "after": " in the garden.",
+      "choices": [
+        "is playing",
+        "are playing",
+        "play"
+      ],
+      "why": "Plural subject 'children' pairs with 'are playing'."
+    },
+    {
+      "before": "Right now, the fresh air ",
+      "answer": "is cleaning",
+      "after": " the street.",
+      "choices": [
+        "is cleaning",
+        "clean",
+        "cleaned"
+      ],
+      "why": "Singular subject 'air' pairs with 'is cleaning'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "People are planting trees right now.",
+      "zoneA": "Happening now",
+      "zoneB": "Happened yesterday",
+      "answer": "A",
+      "why": "The sentence describes an action happening at this very moment."
+    },
+    {
+      "sentence": "Citizens are walking through the green path.",
+      "zoneA": "Happening now",
+      "zoneB": "Always happens",
+      "answer": "A",
+      "why": "It shows an ongoing action right now."
+    },
+    {
+      "sentence": "Children are playing near cool gardens.",
+      "zoneA": "Happening now",
+      "zoneB": "Will happen next week",
+      "answer": "A",
+      "why": "It describes activities occurring at the present time."
+    },
+    {
+      "sentence": "The fresh air is cleaning our city.",
+      "zoneA": "Happening now",
+      "zoneB": "Finished last year",
+      "answer": "A",
+      "why": "It illustrates a continuous present action."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Make it negative",
+      "before": [
+        "People",
+        "are",
+        "planting",
+        "trees."
+      ],
+      "after": [
+        "People",
+        "are",
+        "not",
+        "planting",
+        "trees."
+      ],
+      "changed": [
+        2
+      ]
+    },
+    {
+      "cue": "Change to singular",
+      "before": [
+        "They",
+        "are",
+        "walking",
+        "now."
+      ],
+      "after": [
+        "He",
+        "is",
+        "walking",
+        "now."
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    },
+    {
+      "cue": "Make it a question",
+      "before": [
+        "You",
+        "are",
+        "gardening",
+        "today."
+      ],
+      "after": [
+        "Are",
+        "you",
+        "gardening",
+        "today?"
+      ],
+      "changed": [
+        0,
+        1,
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What are people doing right now in Växjö?",
+      "options": [
+        "Planting lovely trees",
+        "Driving fast cars",
+        "Building tall towers",
+        "Closing all parks"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Where are happy citizens walking?",
+      "options": [
+        "Through green woodland paths",
+        "Inside dark rooms",
+        "Across busy highways",
+        "Under the bridge"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "Who is playing near the cool gardens?",
+      "options": [
+        "Children",
+        "Only adults",
+        "Wild animals",
+        "No one"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "Why are people smiling in the text?",
+      "options": [
+        "Because fresh air is cleaning the city",
+        "Because it is raining hard",
+        "Because school is finished",
+        "Because they are sleeping"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct present continuous sentence:",
+      "options": [
+        "They are planting trees.",
+        "They plant trees yesterday.",
+        "They will plant trees."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Look! The dog ",
+      "options": [
+        "is running",
+        "run",
+        "ran"
+      ],
+      "answer": "is running",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence talks about right now?",
+      "options": [
+        "She walked home.",
+        "He is reading a book.",
+        "I ate an apple."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "We ",
+      "options": [
+        "are learning",
+        "is learning",
+        "learn"
+      ],
+      "answer": "are learning",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "She ",
+      "answer": "is",
+      "after": " walking in the park.",
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ]
+    },
+    {
+      "before": "They ",
+      "answer": "are",
+      "after": " planting flowers.",
+      "choices": [
+        "is",
+        "are",
+        "be"
+      ]
+    },
+    {
+      "before": "I ",
+      "answer": "am",
+      "after": " looking at the green trees.",
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ]
+    },
+    {
+      "before": "Look, he ",
+      "answer": "is",
+      "after": " smiling.",
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "People",
+        "are",
+        "planting",
+        "trees"
+      ],
+      "hint": "Put the words in order for an action happening now."
+    },
+    {
+      "target": [
+        "Children",
+        "are",
+        "playing",
+        "outside"
+      ],
+      "hint": "Order the words to show kids playing."
+    },
+    {
+      "target": [
+        "She",
+        "is",
+        "walking",
+        "today"
+      ],
+      "hint": "Order the words for a person walking."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "People are planting trees right now in Växjö.",
+      "answer": true,
+      "explain": "The text states that people are planting lovely trees right now."
+    },
+    {
+      "statement": "Citizens are walking through grey concrete tunnels.",
+      "answer": false,
+      "explain": "The text says they walk through green woodland paths."
+    },
+    {
+      "statement": "Children are playing near cool gardens.",
+      "answer": true,
+      "explain": "The story confirms children are playing near cool gardens."
+    },
+    {
+      "statement": "The air is dirty and making people sad.",
+      "answer": false,
+      "explain": "The fresh air is cleaning city streets and making everyone smile."
+    }
+  ],
+  "discussionQuestions": [
+    "What do you see in your local park?",
+    "Why are trees important for city streets?",
+    "How do you feel when you walk near green plants?",
+    "What can we plant in our neighborhood?"
+  ],
+  "starterPhrases": [
+    "Right now, I see …",
+    "Trees help our city by …",
+    "I like playing in …"
+  ],
+  "vocabulary": [
+    {
+      "word": "forest",
+      "pos": "noun",
+      "ipa": "ˈfɒrɪst",
+      "definition": "A large area covered chiefly with trees and undergrowth.",
+      "exampleSentence": "Växjö has a lovely _____ near the town.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from Late Latin forestis silva meaning open wood.",
+      "components": {
+        "prefix": null,
+        "root": "forest",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A large wooded area.",
+          "example": "Animals live in the forest.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "garden",
+      "pos": "noun",
+      "ipa": "ˈɡɑːdn",
+      "definition": "A piece of ground used for growing flowers, fruit, or vegetables.",
+      "exampleSentence": "Children are playing near the cool _____.",
+      "originLanguage": "Germanic",
+      "etymologyNote": "From Old English geard meaning enclosure.",
+      "components": {
+        "prefix": null,
+        "root": "garden",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An area of plants.",
+          "example": "We grow flowers in our garden.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "citizen",
+      "pos": "noun",
+      "ipa": "ˈsɪtɪzn",
+      "definition": "A legally recognized subject or national of a state or commonwealth.",
+      "exampleSentence": "Every _____ is helping to plant trees.",
+      "originLanguage": "Old French",
+      "etymologyNote": "From Anglo-Norman citezein.",
+      "components": {
+        "prefix": null,
+        "root": "citizen",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A member of a city or town.",
+          "example": "A citizen cares for the town.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "street",
+      "pos": "noun",
+      "ipa": "striːt",
+      "definition": "A public road in a city or town.",
+      "exampleSentence": "Fresh air is cleaning our city _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin stratavia meaning paved road.",
+      "components": {
+        "prefix": null,
+        "root": "street",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A road inside a town.",
+          "example": "Cars drive down the street.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "plant",
+      "pos": "verb",
+      "ipa": "plɑːnt",
+      "definition": "To place seed or a young plant in the ground so that it can grow.",
+      "exampleSentence": "People are going to _____ new trees.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin planta meaning sprout.",
+      "components": {
+        "prefix": null,
+        "root": "plant",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To put in soil to grow.",
+          "example": "They plant flowers in spring.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "walk",
+      "pos": "verb",
+      "ipa": "wɔːk",
+      "definition": "To move at a regular pace by lifting and setting down each foot.",
+      "exampleSentence": "Citizens are happy to _____ on paths.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English wealcan meaning to roll.",
+      "components": {
+        "prefix": null,
+        "root": "walk",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To move on foot.",
+          "example": "I walk to school every day.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

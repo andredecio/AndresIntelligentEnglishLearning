@@ -1,0 +1,607 @@
+{
+  "lessonId": "lib_mena_mangroves_b2",
+  "isPublicLibrary": true,
+  "storySlug": "mena_mangroves",
+  "region": "Middle East & North Africa",
+  "countryTag": "UAE · Middle East (MENA)",
+  "heroImageUrl": "/assets/cdn/library/covers/mena_mangroves.webp",
+  "TITLE": "Drones Restore UAE Mangroves",
+  "CEFR_LEVEL": "B2",
+  "THEME": "Marine Tech & Coastal Restoration",
+  "learningPointName": "Defining & Non-Defining Relative Clauses",
+  "learningPointProfile": "grammar_clause",
+  "sourceMode": "library",
+  "sourceTitle": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+  "citations": [
+    {
+      "title": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Along the glistening coast of Abu Dhabi, environmental engineers who are passionate about marine conservation have launched a remarkable initiative. The ambitious project, which aims to plant one hundred million mangroves, utilizes custom autonomous drones guided by satellite maps. These flying machines carefully scatter seeds across remote tidal mudflats where human workers could easily damage fragile ecosystems. By avoiding heavy footprints, the technology successfully protects delicate coastal habitats while significantly reducing overall operational costs.",
+    "The targeted species, known scientifically as Avicennia marina, thrives exceptionally well in harsh saline environments. As the young saplings take root, they accelerate the natural expansion of vital coastal forests that shelter diverse marine wildlife. Furthermore, these dense woodlands act as incredible carbon sinks which capture immense amounts of blue carbon from the atmosphere. Through this innovative blend of robotics and ecology, the region is securing a greener, more resilient future for generations to come."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's interactive lesson on cutting-edge marine conservation in the UAE. Discover how advanced technology and relative clauses help restore coastal ecosystems.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mena_mangroves.webp"
+  },
+  "formSection": {
+    "profile": "grammar_clause",
+    "headline": "Defining & Non-Defining Relative Clauses",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Defining Relative Clause",
+        "formula": "noun + who/which/that + verb phrase",
+        "chips": [
+          {
+            "text": "engineers",
+            "role": "subj"
+          },
+          {
+            "text": "who",
+            "role": "rel"
+          },
+          {
+            "text": "work",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Engineers who work locally plant trees."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Non-Defining Relative Clause",
+        "formula": "noun, + which/who, + extra information",
+        "chips": [
+          {
+            "text": "Abu Dhabi",
+            "role": "subj"
+          },
+          {
+            "text": ",",
+            "role": "punc"
+          },
+          {
+            "text": "which",
+            "role": "rel"
+          },
+          {
+            "text": "glows",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Abu Dhabi, which glows brightly, leads in tech."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_clause",
+    "stops": [
+      {
+        "label": "Identifying Information",
+        "tense": "Present Simple",
+        "sentence": "Engineers who build drones protect mudflats.",
+        "note": "We use defining clauses when we need the exact detail to know which noun we mean."
+      },
+      {
+        "label": "Extra Information",
+        "tense": "Present Simple",
+        "sentence": "The project, which costs very little, helps wildlife.",
+        "note": "We use commas for extra details that are not strictly necessary to identify the main noun."
+      },
+      {
+        "label": "Object Pronouns",
+        "tense": "Present Simple",
+        "sentence": "The seeds that drones scatter grow fast.",
+        "note": "We can use 'that' instead of 'which' in defining relative clauses."
+      }
+    ],
+    "registerVariants": [
+      "The drones that we deploy are fully autonomous.",
+      "The aerial vehicles, which utilize satellite data, operate efficiently.",
+      "Scientists who study wetlands praise this method."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The engineers ",
+      "answer": "who",
+      "after": " design the drones are brilliant.",
+      "choices": [
+        "who",
+        "which",
+        "whose"
+      ],
+      "why": "Use 'who' for people in a defining relative clause."
+    },
+    {
+      "before": "Abu Dhabi, ",
+      "answer": "which",
+      "after": " hosts the initiative, is growing fast.",
+      "choices": [
+        "who",
+        "which",
+        "that"
+      ],
+      "why": "Use 'which' for places/things in non-defining clauses with commas."
+    },
+    {
+      "before": "The seeds ",
+      "answer": "that",
+      "after": " fall into the mud take root quickly.",
+      "choices": [
+        "who",
+        "that",
+        "where"
+      ],
+      "why": "Use 'that' or 'which' for things in defining clauses."
+    },
+    {
+      "before": "The mangrove forest, ",
+      "answer": "which",
+      "after": " covers the shore, stores carbon.",
+      "choices": [
+        "who",
+        "which",
+        "whom"
+      ],
+      "why": "Non-defining clauses for things require 'which'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Engineers who design drones work hard.",
+      "zoneA": "Essential defining detail",
+      "zoneB": "Optional extra detail",
+      "answer": "A",
+      "why": "Without 'who design drones', we wouldn't know which engineers are meant."
+    },
+    {
+      "sentence": "The initiative, which started last year, is expanding.",
+      "zoneA": "Essential defining detail",
+      "zoneB": "Optional extra detail",
+      "answer": "B",
+      "why": "The main clause already identifies the initiative; the middle clause just adds bonus facts."
+    },
+    {
+      "sentence": "Mudflats where tides recede need protection.",
+      "zoneA": "Essential defining detail",
+      "zoneB": "Optional extra detail",
+      "answer": "A",
+      "why": "It defines exactly which mudflats need protection."
+    },
+    {
+      "sentence": "The drone, which flies autonomously, costs less.",
+      "zoneA": "Essential defining detail",
+      "zoneB": "Optional extra detail",
+      "answer": "B",
+      "why": "Surrounded by commas, this clause provides supplementary information."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Make it a defining relative clause using 'who'.",
+      "before": [
+        "The",
+        "engineers",
+        "create",
+        "drones"
+      ],
+      "after": [
+        "The",
+        "engineers",
+        "who",
+        "create",
+        "drones"
+      ],
+      "changed": [
+        2
+      ]
+    },
+    {
+      "cue": "Make it a non-defining clause using commas and 'which'.",
+      "before": [
+        "The",
+        "project",
+        "costs",
+        "less"
+      ],
+      "after": [
+        "The",
+        "project,",
+        "which",
+        "costs",
+        "less,"
+      ],
+      "changed": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "cue": "Change the defining pronoun to 'that'.",
+      "before": [
+        "Seeds",
+        "which",
+        "drop",
+        "grow"
+      ],
+      "after": [
+        "Seeds",
+        "that",
+        "drop",
+        "grow"
+      ],
+      "changed": [
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What is the primary goal of the Abu Dhabi initiative mentioned in the text?",
+      "options": [
+        "To plant one hundred million mangroves",
+        "To build a new coastal highway",
+        "To map the ocean floor with submarines",
+        "To harvest fish using automated nets"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Why do engineers use drones instead of human workers for planting?",
+      "options": [
+        "To protect fragile wetlands from heavy footsteps",
+        "Because humans refuse to work outdoors",
+        "To increase the cost of operations",
+        "Because drones can water the plants daily"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What specific plant species is targeted in this restoration project?",
+      "options": [
+        "Avicennia marina",
+        "Pinus sylvestris",
+        "Quercus robur",
+        "Salix babylonica"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "How do mature mangrove forests help combat climate change according to the text?",
+      "options": [
+        "By acting as carbon sinks that capture blue carbon",
+        "By cooling the air with built-in air conditioning",
+        "By reflecting sunlight back into space",
+        "By producing heavy rainfall in the desert"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct relative pronoun: The engineers _____ designed the drone are skilled.",
+      "options": [
+        "who",
+        "which",
+        "where"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Abu Dhabi, ",
+      "options": [
+        "who",
+        "which",
+        "that"
+      ],
+      "answer": "which",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Select the proper non-defining clause punctuation rule:",
+      "options": [
+        "Use commas around extra information clauses.",
+        "Never use commas with relative pronouns.",
+        "Always use exclamation marks."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The seeds ",
+      "options": [
+        "who",
+        "that",
+        "whom"
+      ],
+      "answer": "that",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The drone ",
+      "answer": "which",
+      "after": " scatters seeds is autonomous.",
+      "choices": [
+        "who",
+        "which",
+        "where"
+      ]
+    },
+    {
+      "before": "Scientists ",
+      "answer": "who",
+      "after": " study ecology love this project.",
+      "choices": [
+        "who",
+        "which",
+        "whose"
+      ]
+    },
+    {
+      "before": "The mudflat, ",
+      "answer": "which",
+      "after": " is remote, gets planted safely.",
+      "choices": [
+        "who",
+        "which",
+        "that"
+      ]
+    },
+    {
+      "before": "Forests ",
+      "answer": "that",
+      "after": " capture carbon are vital.",
+      "choices": [
+        "who",
+        "that",
+        "where"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Engineers",
+        "who",
+        "build",
+        "drones",
+        "innovate"
+      ],
+      "hint": "Put the defining relative clause sentence in order."
+    },
+    {
+      "target": [
+        "The",
+        "project,",
+        "which",
+        "costs",
+        "less,",
+        "succeeds"
+      ],
+      "hint": "Order the non-defining clause sentence."
+    },
+    {
+      "target": [
+        "Seeds",
+        "that",
+        "drones",
+        "scatter",
+        "grow"
+      ],
+      "hint": "Arrange the object relative clause sentence."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Defining relative clauses need commas around them.",
+      "answer": false,
+      "explain": "Defining clauses do not use commas because they provide essential identifying information."
+    },
+    {
+      "statement": "Non-defining relative clauses provide extra information and require commas.",
+      "answer": true,
+      "explain": "Correct! Non-defining clauses add supplementary details set off by commas."
+    },
+    {
+      "statement": "You can use 'who' for inanimate objects in standard English.",
+      "answer": false,
+      "explain": "'Who' is exclusively used for people; 'which' or 'that' is used for things."
+    },
+    {
+      "statement": "Autonomous drones help prevent heavy human footprints on fragile mudflats.",
+      "answer": true,
+      "explain": "Yes, flying machines protect sensitive wetland surfaces from physical damage."
+    }
+  ],
+  "discussionQuestions": [
+    "How might autonomous robotics change environmental conservation in your country?",
+    "What are the benefits of using non-defining relative clauses when writing formal reports?",
+    "Why is protecting coastal blue carbon important for global climate action?",
+    "In what other industries could autonomous drones replace manual labor safely?"
+  ],
+  "starterPhrases": [
+    "I believe that drones …",
+    "From my perspective, relative clauses …",
+    "Mangrove forests act as …"
+  ],
+  "vocabulary": [
+    {
+      "word": "autonomous",
+      "pos": "adjective",
+      "ipa": "ɔːˈtɒnəməs",
+      "definition": "Acting independently or having the freedom to govern itself without human control.",
+      "exampleSentence": "The _____ drone successfully navigated the tidal mudflats without a pilot.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from autos (self) and nomos (law).",
+      "components": {
+        "prefix": "auto",
+        "root": "nomos",
+        "infix": null,
+        "suffix": "ous"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Self-governing or operating independently.",
+          "example": "An autonomous vehicle drives itself.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "initiative",
+      "pos": "noun",
+      "ipa": "ɪˈnɪʃətɪv",
+      "definition": "A new plan or process designed to solve a particular problem or improve a situation.",
+      "exampleSentence": "The Abu Dhabi mangrove _____ aims to plant millions of trees.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From initium, meaning beginning.",
+      "components": {
+        "prefix": "in",
+        "root": "ire",
+        "infix": null,
+        "suffix": "ative"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The power or opportunity to act independently before others do.",
+          "example": "She took the initiative to organize the cleanup.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "ecosystem",
+      "pos": "noun",
+      "ipa": "ˈiːkəʊsɪstəm",
+      "definition": "A biological community of interacting organisms and their physical environment.",
+      "exampleSentence": "Protecting the fragile coastal _____ is vital for marine wildlife.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Combination of oikos (house/environment) and system.",
+      "components": {
+        "prefix": "eco",
+        "root": "system",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A network of living organisms interacting with each other and their surroundings.",
+          "example": "Wetlands form a rich ecosystem.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "saline",
+      "pos": "adjective",
+      "ipa": "ˈseɪlaɪn",
+      "definition": "Containing or tasting of salt; salty.",
+      "exampleSentence": "Avicennia marina thrives in harsh _____ coastal environments.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From sal, meaning salt.",
+      "components": {
+        "prefix": null,
+        "root": "sal",
+        "infix": null,
+        "suffix": "ine"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Consisting of or containing salt.",
+          "example": "A saline solution was used in the lab.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "habitat",
+      "pos": "noun",
+      "ipa": "ˈhæbɪtæt",
+      "definition": "The natural home or environment of an animal, plant, or other organism.",
+      "exampleSentence": "Mangrove forests provide a safe _____ for many marine species.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From habitare, meaning to inhabit or dwell.",
+      "components": {
+        "prefix": null,
+        "root": "habit",
+        "infix": null,
+        "suffix": "at"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The natural environment where an organism normally lives.",
+          "example": "Deforestation destroys animal habitat.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resilient",
+      "pos": "adjective",
+      "ipa": "rɪˈzɪliənt",
+      "definition": "Able to withstand or recover quickly from difficult conditions.",
+      "exampleSentence": "The restored coastline is now much more _____ against storms.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From resilire, meaning to recoil or rebound.",
+      "components": {
+        "prefix": "re",
+        "root": "salire",
+        "infix": null,
+        "suffix": "ent"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Able to bounce back after a setback.",
+          "example": "Children are often remarkably resilient.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}
