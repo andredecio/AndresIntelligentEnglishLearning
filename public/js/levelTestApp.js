@@ -16,10 +16,20 @@ import {
 import { initAiLearningOpsBridge, emitTelemetryEvent } from "./telemetryBridge.js";
 import { functions, observeAuthState, signInWithGoogle, signOutCurrentUser } from "../firebase-services.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
+import {
+  CEFR_CERTIFICATE_META,
+  buildCertificateData,
+  buildCertificateHtml,
+  downloadCertificatePng,
+  printOfficialCertificate
+} from "./cefrCertificate.js?v=cert3";
 
 initAiLearningOpsBridge();
 
 const CEFR_ABBR = `<abbr title="Common European Framework of Reference for Languages (A0 Absolute Beginner to C2 Mastery)" class="underline decoration-dotted underline-offset-2 cursor-help">CEFR</abbr>`;
+const PDF_ABBR = `<abbr title="Portable Document Format — crisp print-ready A4 landscape document" class="underline decoration-dotted underline-offset-2 cursor-help">PDF</abbr>`;
+const PNG_ABBR = `<abbr title="Portable Network Graphics — high-resolution 300 DPI shareable image" class="underline decoration-dotted underline-offset-2 cursor-help">PNG</abbr>`;
+const QR_ABBR = `<abbr title="Quick Response scannable verification &amp; placement link code" class="underline decoration-dotted underline-offset-2 cursor-help">QR</abbr>`;
 
 const LEVEL_DESCRIPTIONS = {
   A0: "Pre-Beginner Foundation — Start with everyday concrete words, pictures, and short step-by-step phrases.",
@@ -44,7 +54,9 @@ const state = {
   intakeCt: null,
   intakeStarted: false,
   intakeResult: null,
-  currentUser: null
+  currentUser: null,
+  previewCertBand: null,
+  recipientName: ""
 };
 
 function esc(str) {
@@ -102,6 +114,10 @@ function hydrateParams() {
   const params = new URLSearchParams(qs);
   state.intakeCt = (params.get("ct") || "").trim() || null;
   state.bypassEmail = shouldBypassEmailGate(qs) || Boolean(state.intakeCt);
+  const previewBand = (params.get("previewCert") || "").trim().toUpperCase();
+  state.previewCertBand = CEFR_CERTIFICATE_META[previewBand] ? previewBand : null;
+  const previewName = (params.get("name") || "").trim();
+  if (previewName) state.recipientName = previewName;
   const ref = extractReferrerFromSearch(qs);
   if (ref) {
     state.referrerId = ref;
@@ -369,11 +385,11 @@ function renderQuestion() {
   });
 }
 
-async function renderResult() {
+async function renderResult(overrideProfile = null) {
   const answeredQs = state.askedQuestions.filter((q) => q && state.answers[q.id] !== undefined);
-  const profile = scoreAdaptivePlacement(answeredQs, state.answers);
+  const profile = overrideProfile || scoreAdaptivePlacement(answeredQs, state.answers);
   const pctScore = profile.accuracyPct;
-  soundEngine.playRainbowBoom();
+  if (!overrideProfile) soundEngine.playRainbowBoom();
 
   const starterSlug = `starter_${profile.overall.toLowerCase()}`;
   const cleanProfile = {
@@ -442,7 +458,7 @@ async function renderResult() {
             ${intakeSyncStatus?.latecomerAssignmentsAdded ? `${intakeSyncStatus.latecomerAssignmentsAdded} tailored ${esc(profile.overall)} assignment${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "" : "s"} ${intakeSyncStatus.latecomerAssignmentsAdded === 1 ? "has" : "have"} already been unlocked in your Classroom feed.` : "Watch your Google Classroom feed for lessons tailored to your exact level."}
           </p>
           <p class="pt-2 border-t border-white/10 text-[11px] text-sky-200/90">
-            Want to build your own custom AI English lessons? Tap <strong>Wallet + Top Up</strong> in the top bar anytime ($10 min).
+            Want to build your own custom AI English lessons? Tap <strong>Wallet + Top Up</strong> in the top bar anytime (starting from $1).
           </p>
         `}
       </div>
@@ -482,12 +498,26 @@ async function renderResult() {
       </div>
     `;
 
+  const defaultRecipient =
+    state.recipientName ||
+    state.currentUser?.displayName ||
+    (state.email ? state.email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (m) => m.toUpperCase()) : "");
+
+  const certData = buildCertificateData({
+    recipientName: defaultRecipient,
+    profile: cleanProfile,
+    questionsAnswered: answeredQs.length || 12,
+    accuracyPct: pctScore,
+    referrerId: state.referrerId,
+    isPreview: Boolean(state.previewCertBand)
+  });
+
   root.innerHTML = `
-    <div class="max-w-2xl mx-auto space-y-5">
-      <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl text-center">
+    <div class="max-w-4xl mx-auto space-y-6">
+      <div class="lt-no-print glass-panel rounded-3xl overflow-hidden shadow-2xl text-center">
         <div class="drawer-stone-banner px-6 pt-7 pb-6">
           <img src="/assets/brand/eye-open.webp?v=eye5" alt="AI Learning" class="w-14 h-14 mx-auto rounded-2xl object-cover brand-eye-hero mb-3" />
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-200 mb-2">Your Calibrated Profile · ${answeredQs.length} Adaptive Steps</div>
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-200 mb-2">Your Calibrated Profile · ${answeredQs.length || 12} Adaptive Steps</div>
           <div class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-sky-400 via-teal-400 to-amber-300 px-8 py-3 text-4xl font-extrabold text-slate-950 shadow-xl">
             CEFR ${esc(profile.overall)}
           </div>
@@ -512,9 +542,82 @@ async function renderResult() {
         </div>
       </div>
 
-      ${bottomCardHtml}
+      <!-- Official Printable CEFR Certificate Studio ($0.00 AI cost, embossed AI Learning verification seal + QR) -->
+      <section class="glass-panel rounded-3xl border border-amber-300/35 p-5 sm:p-7 shadow-2xl space-y-5">
+        <div class="lt-no-print flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-amber-300/45 bg-amber-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-200">
+              <span>✦ Official ${CEFR_ABBR} Certificate · Free</span>
+            </div>
+            <h2 class="mt-2 text-lg sm:text-xl font-semibold text-white">Your Official AI Learning Education Certificate</h2>
+            <p class="mt-1 text-xs text-slate-300">
+              Stamped with our embossed verification seal, unique certificate ID, and scannable ${QR_ABBR} code — ready to print as A4 ${PDF_ABBR} or save as high-resolution ${PNG_ABBR}.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" id="ltPrintCertBtn"
+              class="luminous-btn rounded-full px-5 py-2.5 text-xs font-semibold cursor-pointer">
+              🖨️ Print / Save Official ${PDF_ABBR}
+            </button>
+            <button type="button" id="ltDownloadCertPngBtn"
+              class="frosted-pill rounded-full px-4 py-2.5 text-xs font-semibold text-amber-200 cursor-pointer">
+              ⬇️ Download ${PNG_ABBR}
+            </button>
+          </div>
+        </div>
+
+        <div class="lt-no-print flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/65 px-4 py-3">
+          <label for="ltCertNameInput" class="text-xs font-semibold text-slate-200 shrink-0">Name on Certificate:</label>
+          <input id="ltCertNameInput" type="text" maxlength="64" value="${esc(defaultRecipient)}" placeholder="Enter your full name for the certificate…"
+            class="flex-1 rounded-xl border border-slate-300/25 bg-slate-900/90 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-300 focus:outline-none" />
+          <span class="text-[11px] text-slate-400 shrink-0">ID: <code id="ltCertIdReadout" class="text-amber-200 font-semibold">${esc(certData.certId)}</code></span>
+        </div>
+
+        <div id="ltCertPreviewFrame" class="overflow-x-auto pb-1">
+          ${buildCertificateHtml(certData)}
+        </div>
+      </section>
+
+      <div class="lt-no-print">
+        ${bottomCardHtml}
+      </div>
     </div>
   `;
+
+  let activeCertData = certData;
+  const certNameInput = document.getElementById("ltCertNameInput");
+  const certPreviewFrame = document.getElementById("ltCertPreviewFrame");
+  const certIdReadout = document.getElementById("ltCertIdReadout");
+
+  certNameInput?.addEventListener("input", () => {
+    state.recipientName = certNameInput.value;
+    activeCertData = buildCertificateData({
+      recipientName: state.recipientName,
+      profile: cleanProfile,
+      questionsAnswered: answeredQs.length || 12,
+      accuracyPct: pctScore,
+      referrerId: state.referrerId,
+      isPreview: Boolean(state.previewCertBand)
+    });
+    if (certIdReadout) certIdReadout.textContent = activeCertData.certId;
+    if (certPreviewFrame) certPreviewFrame.innerHTML = buildCertificateHtml(activeCertData);
+  });
+
+  document.getElementById("ltPrintCertBtn")?.addEventListener("click", () => {
+    soundEngine.playTap();
+    printOfficialCertificate(activeCertData);
+  });
+
+  document.getElementById("ltDownloadCertPngBtn")?.addEventListener("click", async () => {
+    const btn = document.getElementById("ltDownloadCertPngBtn");
+    if (btn) btn.disabled = true;
+    try {
+      soundEngine.playTap();
+      await downloadCertificatePng(activeCertData);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
 
   window.initBrandEyeBlink?.();
 
@@ -575,7 +678,15 @@ async function boot() {
     const res = await fetch("/assets/cdn/placement_a0_c2.json?v=cat1");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.pack = await res.json();
-    if (state.intakeCt) {
+    if (state.previewCertBand) {
+      const band = state.previewCertBand;
+      const sampleIdx = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"].indexOf(band);
+      const nextBand = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"][Math.min(6, sampleIdx + 1)];
+      const sampleProfile = { overall: band, vocab: band, grammar: nextBand, readingListening: band, accuracyPct: 86 };
+      state.askedQuestions = [];
+      state.answers = {};
+      await renderResult(sampleProfile);
+    } else if (state.intakeCt) {
       renderIntakeSignInGate();
     } else if (state.bypassEmail) {
       startAdaptiveTest();

@@ -843,7 +843,7 @@ export const publishLessonToClassroom = regionalFunctions.https.onCall(async (da
     const useIndividualStudents = Boolean(effectiveTargetCefr && targeting.googleUserIds.length > 0);
     const cwBody = {
       title: lesson.TITLE || "Interactive ESL Lesson",
-      description: `Complete the interactive AI Learning activities for "${lesson.THEME || ""}"${lesson.learningPointName ? ` (${lesson.learningPointName})` : ""}, then submit your score at the top right.`,
+      description: `Complete the interactive AI Learning activities for "${lesson.THEME || ""}"${lesson.learningPointName ? ` (${lesson.learningPointName})` : ""}. Your score will be automatically registered with Google Classroom as you progress.`,
       workType: "ASSIGNMENT",
       state: "PUBLISHED",
       maxPoints: 100,

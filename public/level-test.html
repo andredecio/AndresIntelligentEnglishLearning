@@ -165,6 +165,13 @@
         animation: none !important;
       }
     }
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      body { background: #ffffff !important; color: #0f172a !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .mc-marble-bg, .mc-marble-veil, header, footer, .lt-no-print { display: none !important; }
+      #ltStage { padding: 0 !important; margin: 0 !important; }
+      #cefrCertPrintSheet { width: 297mm !important; max-width: none !important; height: 210mm !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; }
+    }
   </style>
 </head>
 <body class="min-h-[100dvh] text-slate-100 antialiased selection:bg-teal-400/30">
@@ -207,6 +214,6 @@
     </footer>
   </div>
 
-  <script type="module" src="/js/levelTestApp.js?v=cat5"></script>
+  <script type="module" src="/js/levelTestApp.js?v=cert3"></script>
 </body>
 </html>

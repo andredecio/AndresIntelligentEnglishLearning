@@ -1,16 +1,16 @@
 {
   "schemaVersion": "ops/v1",
   "tenantId": "ai-learning",
-  "version": "v1.1.0",
-  "gitTag": "v1.1.0",
-  "rollbackTag": "v1.0.1-pre-v1.1-live",
-  "deployedAt": "2026-12-27T08:30:00Z",
+  "version": "v1.1.1",
+  "gitTag": "v1.1.1",
+  "rollbackTag": "v1.1.0",
+  "deployedAt": "2026-12-27T09:46:00Z",
   "channel": "production",
   "changelog": [
-    "5-Tier Pay-As-You-Go Wallet ($1 Library Clone Pass, $3 Try-It, $5 +5%, $10 +$3/+15%, $25 +25% Power Studio) with floor-bracket mapping, strict purchase-order FIFO $1 Clone Pass bucket, Option B wholesome rounded local pricing, and instant cryptographic Stripe return-sync (confirmTopUpCheckoutSession)",
-    "Automatic 5-Referral Master Content Creator promotion (50% Tier-1 + 1% Tier-2 net profit share) with card-fingerprint/email anti-abuse deduplication and transparent payout FX disclosure",
-    "Wave 1 Global Free Lesson Library (63 complete A0-C2 lessons + 8 editorial WebP covers) with standalone public /library gallery, CEFR/Region/LP/Story filters, Play Free, and 1-click Clone & Own",
-    "Magazine-grade Printable PDF, Ink-Saving Eco Print PDF, PowerPoint-sanitized .pptx (OpenXML clean), and Google Slides exports — 100% free across all tiers with universal CEFR Level Check QR and teacher referral attribution",
-    "Google Classroom 90/10 grading refinement, Word-Clearing IPA British RP WaveNet audio JIT caching, and upgraded 12/12 Tier-1 MOT release verification suite"
+    "Official $0.00 Printable CEFR Certificate on /level-test with photorealistic 24K shiny gold-leaf outer margin, gold-trimmed embossed AI Learning Education verification seal, authentic founder handwritten signature, deterministic Verification ID, scannable self-hosted QR code, A4 Landscape PDF print, and 300-DPI PNG download",
+    "4-column horizontal Free Global Lesson Library (/library) with vivid solid CEFR Band + Label cover badges, 4px top level stripes, 24-card Load More pagination, and accent-neutral International English terminology worldwide",
+    "Traffic-light panel shading parity on the Individual Lesson Detail panel (emerald-green for Classroom-synced Courses, warm amber-gold for unsynced attached Courses)",
+    "Updated Google Classroom assignment instructions confirming automatic score registration (removing outdated top-right submit prompt)",
+    "Configurable Daily Auto-Lesson Pipeline locked at 2 global stories/day (14 CEFR A0-C2 lessons/day) with hard daily budget cap"
   ]
 }

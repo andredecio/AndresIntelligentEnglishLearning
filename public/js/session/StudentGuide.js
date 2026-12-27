@@ -73,7 +73,7 @@ const STUDENT_FAQ = {
     clipId: "faq_word_inspector",
     target: "stu_vocab_word",
     q: "How do I hear & clear any word?",
-    a: "Tap any highlighted vocabulary word — or double-click (or right-click) literally any English word anywhere on the screen — to open the Word Inspector with plain meanings, British audio, syllables, sounds, and optional 3-sentence practice."
+    a: "Tap any highlighted vocabulary word — or double-click (or right-click) literally any English word anywhere on the screen — to open the Word Inspector with plain meanings, studio English audio, syllables, sounds, and optional 3-sentence practice."
   },
   faq_classroom_submit: {
     clipId: "faq_classroom_submit",

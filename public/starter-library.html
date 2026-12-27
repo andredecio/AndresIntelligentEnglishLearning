@@ -111,6 +111,20 @@
     .seq-ribbon span:nth-child(2) { background: #2dd4bf; }
     .seq-ribbon span:nth-child(3) { background: #fb923c; }
     .seq-ribbon span:nth-child(4) { background: #facc15; }
+    .library-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .library-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .library-grid-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1280px) {
+      .library-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body class="min-h-[100dvh] text-slate-100 antialiased">
@@ -150,7 +164,7 @@
           </div>
           <h1 class="text-3xl sm:text-4xl font-light text-white tracking-tight">Explore Real-World English Lessons</h1>
           <p class="mt-2 text-sm sm:text-base text-slate-200/90 leading-relaxed">
-            Every lesson opens immediately on phone, tablet, or desktop with clickable vocabulary, British <abbr title="Received Pronunciation (standard British accent)" class="underline decoration-dotted underline-offset-2 cursor-help">RP</abbr> audio, comprehension, puzzles, and speaking prompts — no account required to play.
+            Every lesson opens immediately on phone, tablet, or desktop with clickable vocabulary, natural studio English audio, comprehension, puzzles, and speaking prompts — no account required to play.
           </p>
         </div>
 
@@ -210,10 +224,11 @@
         </div>
       </section>
 
-      <!-- Main Photo-Rich Lesson Grid -->
-      <div id="starterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Main Photo-Rich Lesson Grid (3-4 horizontal cards per row on desktop for rapid scaling) -->
+      <div id="starterGrid" class="library-grid-4">
         <div class="col-span-full text-sm text-slate-300 py-14 text-center">Loading curated global A0–C2 lessons…</div>
       </div>
+      <div id="libraryPagerBar" class="hidden mt-7 flex flex-wrap items-center justify-center gap-3"></div>
     </main>
 
     <footer class="border-t border-white/10 bg-[#070d1d]/85 px-4 py-4 text-center text-xs text-slate-400">
@@ -230,14 +245,14 @@
     initAiLearningOpsBridge();
     emitTelemetryEvent("showcase_opened", { surface: "starter_library" }).catch(() => {});
 
-    const BADGE_STYLE = {
-      A0: "border-sky-300/50 bg-sky-500/20 text-sky-100",
-      A1: "border-sky-400/50 bg-sky-500/25 text-sky-100",
-      A2: "border-teal-400/50 bg-teal-500/25 text-teal-100",
-      B1: "border-emerald-400/50 bg-emerald-500/25 text-emerald-100",
-      B2: "border-orange-400/50 bg-orange-500/25 text-orange-100",
-      C1: "border-amber-400/50 bg-amber-500/25 text-amber-100",
-      C2: "border-yellow-300/60 bg-yellow-400/25 text-yellow-100"
+    const CEFR_META = {
+      A0: { label: "Pre-Beginner", pillStyle: "background:#38bdf8;color:#060914;border-color:#bae6fd;", bar: "#38bdf8", softStyle: "background:rgba(56,189,248,0.18);color:#bae6fd;border-color:rgba(125,211,252,0.45);" },
+      A1: { label: "Beginner", pillStyle: "background:#0ea5e9;color:#ffffff;border-color:#7dd3fc;", bar: "#0ea5e9", softStyle: "background:rgba(14,165,233,0.22);color:#bae6fd;border-color:rgba(56,189,248,0.50);" },
+      A2: { label: "Elementary", pillStyle: "background:#2dd4bf;color:#060914;border-color:#99f6e4;", bar: "#2dd4bf", softStyle: "background:rgba(45,212,191,0.20);color:#99f6e4;border-color:rgba(45,212,191,0.50);" },
+      B1: { label: "Intermediate", pillStyle: "background:#34d399;color:#060914;border-color:#a7f3d0;", bar: "#34d399", softStyle: "background:rgba(52,211,153,0.20);color:#a7f3d0;border-color:rgba(52,211,153,0.50);" },
+      B2: { label: "Upper-Int", pillStyle: "background:#fb923c;color:#060914;border-color:#fed7aa;", bar: "#fb923c", softStyle: "background:rgba(251,146,60,0.22);color:#fed7aa;border-color:rgba(251,146,60,0.52);" },
+      C1: { label: "Advanced", pillStyle: "background:#f59e0b;color:#060914;border-color:#fde68a;", bar: "#f59e0b", softStyle: "background:rgba(245,158,11,0.22);color:#fde68a;border-color:rgba(245,158,11,0.55);" },
+      C2: { label: "Mastery", pillStyle: "background:#facc15;color:#060914;border-color:#fef9c3;", bar: "#facc15", softStyle: "background:rgba(250,204,21,0.24);color:#fef08a;border-color:rgba(250,204,21,0.60);" }
     };
 
     const CEFR_ORDER = { A0: 0, A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
@@ -252,7 +267,8 @@
       region: "ALL",
       lp: "ALL",
       story: "ALL",
-      query: ""
+      query: "",
+      visibleCount: 24
     };
 
     // Pre-apply ?level=B1 or ?region=China from CEFR results screen!
@@ -265,6 +281,7 @@
     const storySel = document.getElementById("storyFilter");
     const searchInput = document.getElementById("searchFilter");
     const grid = document.getElementById("starterGrid");
+    const pagerBar = document.getElementById("libraryPagerBar");
     const countLabel = document.getElementById("resultCountLabel");
     const totalPill = document.getElementById("totalLessonsPill");
 
@@ -296,6 +313,7 @@
       countLabel.textContent = `Showing ${filtered.length} of ${state.lessons.length} free lessons`;
 
       if (!filtered.length) {
+        pagerBar.classList.add("hidden");
         grid.innerHTML = `
           <div class="col-span-full rounded-3xl border border-white/12 bg-[#0b142c] py-12 px-6 text-center space-y-3">
             <div class="text-base font-semibold text-white">No lessons match that exact filter combination.</div>
@@ -317,43 +335,52 @@
         return;
       }
 
-      grid.innerHTML = filtered.map((l) => {
+      const slice = filtered.slice(0, state.visibleCount);
+      grid.innerHTML = slice.map((l) => {
         const lvl = String(l.CEFR_LEVEL || "B1").toUpperCase();
-        const badgeCls = BADGE_STYLE[lvl] || BADGE_STYLE.B1;
+        const cm = CEFR_META[lvl] || CEFR_META.B1;
         const cover = l.heroImageUrl || "/assets/evocation-teachers-default.webp";
         return `
-          <article class="glass-panel flex flex-col justify-between rounded-3xl overflow-hidden">
+          <article class="glass-panel flex flex-col justify-between rounded-2xl overflow-hidden">
             <div>
-              <div class="relative h-44 bg-slate-950 overflow-hidden">
+              <div style="height:4px;width:100%;background:${cm.bar};"></div>
+              <div class="relative h-36 bg-slate-950 overflow-hidden">
                 <img src="${esc(cover)}" alt="${esc(l.TITLE)}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0b1224] via-transparent to-black/35"></div>
-                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-bold bg-[#070d1d]/85 ${badgeCls}">CEFR ${esc(lvl)}</span>
-                  <span class="rounded-full bg-[#070d1d]/85 border border-white/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-200">${esc(l.countryTag || l.region || "Global")}</span>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b1224] via-black/15 to-black/45"></div>
+                <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5">
+                  <span style="${cm.pillStyle}" class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide shadow-lg">
+                    <span>CEFR ${esc(lvl)}</span>
+                    <span class="opacity-70">·</span>
+                    <span class="font-bold">${esc(cm.label)}</span>
+                  </span>
+                  <span class="rounded-full bg-[#070d1d]/90 border border-white/20 px-2 py-0.5 text-[10px] font-semibold text-slate-100 truncate max-w-[115px]">${esc(l.countryTag || l.region || "Global")}</span>
                 </div>
-                <div class="absolute bottom-2.5 left-3 right-3">
-                  <div class="text-[11px] font-medium text-sky-200/95 truncate">${esc(l.THEME)}</div>
+                <div class="absolute bottom-2 left-2.5 right-2.5">
+                  <div class="text-[10.5px] font-medium text-sky-200/95 truncate">${esc(l.THEME)}</div>
                 </div>
               </div>
-              <div class="p-5 pb-3">
-                <h2 class="text-base sm:text-lg font-semibold text-white leading-snug">${esc(l.TITLE)}</h2>
-                <div class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-teal-300">
-                  <abbr title="Learning Point — target grammar or language skill" class="underline decoration-dotted underline-offset-2 cursor-help text-slate-400 font-semibold">LP:</abbr>
-                  <span>${esc(l.learningPointName)}</span>
+              <div class="p-4 pb-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h2 class="text-sm sm:text-[15px] font-semibold text-white leading-snug line-clamp-2">${esc(l.TITLE)}</h2>
+                  <span style="${cm.softStyle}" class="shrink-0 mt-0.5 rounded-md border px-1.5 py-0.5 text-[10.5px] font-extrabold">${esc(lvl)}</span>
                 </div>
-                <p dir="ltr" class="mt-2.5 text-xs text-slate-300 leading-relaxed line-clamp-3">${esc(l.preview)}</p>
+                <div class="mt-1 inline-flex items-center gap-1 text-[11.5px] font-medium text-teal-300">
+                  <abbr title="Learning Point — target grammar or language skill" class="underline decoration-dotted underline-offset-2 cursor-help text-slate-400 font-semibold">LP:</abbr>
+                  <span class="truncate">${esc(l.learningPointName)}</span>
+                </div>
+                <p dir="ltr" class="mt-2 text-[11.5px] text-slate-300 leading-relaxed line-clamp-2">${esc(l.preview)}</p>
               </div>
             </div>
-            <div class="px-5 pb-5 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] text-slate-400">${Number(l.wordCount || 6)} target words</span>
-              <div class="flex items-center gap-2">
+            <div class="px-4 pb-4 pt-2.5 border-t border-white/10 flex items-center justify-between gap-1.5">
+              <span class="text-[10.5px] text-slate-400">${Number(l.wordCount || 6)} words</span>
+              <div class="flex items-center gap-1.5">
                 <a href="/ModuleContent.html?cloneLibrary=${encodeURIComponent(l.lessonId)}"
                   title="Clone & own this lesson in your Studio with free PDF, Eco PDF, PowerPoint & Google Slides exports plus your personal referral QR"
-                  class="frosted-pill rounded-full px-3 py-1.5 text-[11.5px] font-semibold">
-                  Clone &amp; Own
+                  class="frosted-pill rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap">
+                  Clone
                 </a>
                 <a href="/session/${encodeURIComponent(l.lessonId)}"
-                  class="luminous-btn rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold">
+                  class="luminous-btn rounded-full px-3 py-1 text-[11px] font-semibold whitespace-nowrap">
                   Play Free →
                 </a>
               </div>
@@ -361,6 +388,29 @@
           </article>
         `;
       }).join("");
+
+      if (filtered.length > slice.length) {
+        const remaining = filtered.length - slice.length;
+        pagerBar.classList.remove("hidden");
+        pagerBar.innerHTML = `
+          <button type="button" id="libLoadMoreBtn" class="luminous-btn rounded-full px-5 py-2 text-xs font-semibold cursor-pointer">
+            Load More Lessons (${Math.min(24, remaining)} of ${remaining} remaining)
+          </button>
+          <button type="button" id="libShowAllBtn" class="frosted-pill rounded-full px-4 py-2 text-xs font-semibold cursor-pointer">
+            Show All ${filtered.length}
+          </button>
+        `;
+        document.getElementById("libLoadMoreBtn")?.addEventListener("click", () => {
+          state.visibleCount += 24;
+          renderGrid();
+        });
+        document.getElementById("libShowAllBtn")?.addEventListener("click", () => {
+          state.visibleCount = filtered.length;
+          renderGrid();
+        });
+      } else {
+        pagerBar.classList.add("hidden");
+      }
     }
 
     async function load() {
@@ -446,13 +496,14 @@
     document.querySelectorAll("#cefrChipRow [data-cefr]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.cefr = btn.dataset.cefr;
+        state.visibleCount = 24;
         renderGrid();
       });
     });
-    regionSel.addEventListener("change", () => { state.region = regionSel.value; renderGrid(); });
-    lpSel.addEventListener("change", () => { state.lp = lpSel.value; renderGrid(); });
-    storySel.addEventListener("change", () => { state.story = storySel.value; renderGrid(); });
-    searchInput.addEventListener("input", () => { state.query = searchInput.value; renderGrid(); });
+    regionSel.addEventListener("change", () => { state.region = regionSel.value; state.visibleCount = 24; renderGrid(); });
+    lpSel.addEventListener("change", () => { state.lp = lpSel.value; state.visibleCount = 24; renderGrid(); });
+    storySel.addEventListener("change", () => { state.story = storySel.value; state.visibleCount = 24; renderGrid(); });
+    searchInput.addEventListener("input", () => { state.query = searchInput.value; state.visibleCount = 24; renderGrid(); });
 
     load();
   </script>

@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "storiesPerDay": 2,
+  "lessonsPerDay": 14,
+  "cefrLevels": ["A0", "A1", "A2", "B1", "B2", "C1", "C2"],
+  "regions": [
+    "Middle East & North Africa",
+    "Mexico & Latin America",
+    "Southeast Asia",
+    "East Asia",
+    "Europe",
+    "Africa",
+    "Global"
+  ],
+  "accentStyle": "international_neutral",
+  "maxDailyRawBudgetUsd": 0.30,
+  "autoDeployTarget": "staging",
+  "notes": "2 Global Stories/day x 7 CEFR levels (A0-C2) = 14 lessons/day (~420 lessons/mo at ~$4.20/mo raw AI cost). Editable anytime via Founder Config.",
+  "lastRunAt": null,
+  "totalStoriesGenerated": 8,
+  "totalLessonsGenerated": 56
+}

@@ -497,6 +497,21 @@ function emitWorkspaceGuideContext() {
   });
 }
 
+function updateLessonDrawerTint(lessonId = state.activeLessonId) {
+  const drawer = el("lessonDrawer");
+  if (!drawer) return;
+  const activeCourse = getActiveSavedCourse();
+  const isAttached =
+    Boolean(lessonId) &&
+    state.courseMode === "existing" &&
+    Boolean(activeCourse) &&
+    state.activeCourseLessonIds.includes(lessonId);
+  const isSynced = Boolean(activeCourse?.classroomCourseId);
+
+  drawer.classList.toggle("mc-drawer-state-green", isAttached && isSynced);
+  drawer.classList.toggle("mc-drawer-state-amber", isAttached && !isSynced);
+}
+
 function updateCoursePanelTint() {
   const courseCard = el("mcCourseCard");
   const activeCourse = getActiveSavedCourse();
@@ -510,6 +525,7 @@ function updateCoursePanelTint() {
     courseCard.classList.toggle("mc-course-state-green", isActive && isSynced);
   }
   el("lessonsClassroomSuffix")?.classList.toggle("hidden", !isSynced);
+  updateLessonDrawerTint();
   updateCourseClassroomIcon();
   emitWorkspaceGuideContext();
 }
@@ -1110,6 +1126,7 @@ function renderDrawerClassroomGate(lessonId) {
   const isAttached = state.courseMode === "existing" && Boolean(activeCourse) && state.activeCourseLessonIds.includes(lessonId);
 
   updateDrawerClassroomVisibility(lessonId);
+  updateLessonDrawerTint(lessonId);
 
   if (!isAttached) {
     if (syncBtn) {
