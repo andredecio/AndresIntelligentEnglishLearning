@@ -22,7 +22,7 @@ import {
   buildCertificateHtml,
   downloadCertificatePng,
   printOfficialCertificate
-} from "./cefrCertificate.js?v=cert3";
+} from "./cefrCertificate.js?v=cert4";
 
 initAiLearningOpsBridge();
 
