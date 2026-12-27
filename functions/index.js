@@ -38,6 +38,10 @@ export {
   createConnectOnboardingLink
 } from "./billing/referralFunctions.js";
 export {
+  sendCefrCertificateEmail,
+  handleCertificateUnsubscribe
+} from "./billing/certificateEmail.js";
+export {
   requestAccountClosure,
   cancelAccountClosure,
   processAccountClosures

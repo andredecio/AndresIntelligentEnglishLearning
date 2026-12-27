@@ -56,7 +56,9 @@ const state = {
   intakeResult: null,
   currentUser: null,
   previewCertBand: null,
-  recipientName: ""
+  recipientName: "",
+  certEmailSent: false,
+  certEmailSentTo: ""
 };
 
 function esc(str) {
@@ -212,61 +214,52 @@ function renderIntakeSignInGate() {
   });
 }
 
-function renderEmailGate() {
+function renderWelcomeStartCard() {
   const root = document.getElementById("ltStage");
   const refBanner = state.referrerId
     ? `<div class="mb-5 rounded-2xl border border-emerald-400/35 bg-emerald-950/75 px-4 py-3 text-sm text-emerald-100">
-         Invited by an <strong>AI Learning</strong> partner — finish your placement check to unlock your <strong>$3 Welcome Bonus</strong>!
+         Invited by an <strong>AI Learning</strong> partner — finish your free level check to claim your official ${CEFR_ABBR} certificate &amp; unlock your <strong>+$3 Welcome Bonus</strong> on your first $10 top-up!
        </div>`
     : "";
 
   root.innerHTML = `
     <div class="max-w-xl mx-auto">
       ${refBanner}
-      <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl">
-        <div class="drawer-stone-banner px-6 pt-7 pb-6 text-center">
+      <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl text-center">
+        <div class="drawer-stone-banner px-6 pt-7 pb-6">
           <img src="/assets/brand/eye-open.webp?v=eye5" alt="AI Learning" class="w-16 h-16 mx-auto rounded-2xl object-cover brand-eye-hero mb-4" />
           <div class="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-slate-950/60 px-3.5 py-1 text-xs font-semibold text-sky-200 mb-3">
             <span>Adaptive A0 – C2 Diagnostic</span>
             <span>·</span>
             <span>~2 Minutes</span>
+            <span>·</span>
+            <span>100% Free</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-light text-white tracking-tight">What's My English Level?</h1>
           <p class="mt-2 text-sm text-slate-200/90 leading-relaxed max-w-md mx-auto">
-            Smart questions adapt to every answer so you find your exact ${CEFR_ABBR} profile across Vocabulary, Grammar, and Reading without slogging through mismatched levels.
+            Smart questions adapt to every answer so you discover your exact ${CEFR_ABBR} profile across Vocabulary, Grammar, and Reading — and preview your official 24K gold-leaf certificate at the end.
           </p>
         </div>
 
-        <form id="ltEmailForm" class="p-6 sm:p-8 space-y-4">
-          <div>
-            <label for="ltEmailInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Email Address (for your ${CEFR_ABBR} report &amp; welcome bonus)</label>
-            <input id="ltEmailInput" type="email" required autocomplete="email" placeholder="you@example.com"
-              class="w-full rounded-2xl border border-slate-300/20 bg-slate-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
-          </div>
-          <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
-            <input id="ltConsentChk" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-white/25 bg-slate-950 text-teal-400" />
-            <span>Send me personalised ${CEFR_ABBR} study tips and starter lesson recommendations (optional; you can unsubscribe anytime).</span>
-          </label>
-          <button type="submit"
-            class="luminous-btn w-full rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide">
-            Begin Adaptive Level Check →
+        <div class="p-6 sm:p-8 space-y-4">
+          <button type="button" id="ltStartFreeCheckBtn"
+            class="luminous-btn w-full rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide cursor-pointer">
+            Begin Free Adaptive Level Check →
           </button>
-        </form>
+          <p class="text-xs text-slate-400">
+            No sign-up needed to start — enter your email at the end only if you'd like your official certificate sent to your inbox.
+          </p>
+        </div>
       </div>
     </div>
   `;
 
   window.initBrandEyeBlink?.();
 
-  document.getElementById("ltEmailForm").onsubmit = (e) => {
-    e.preventDefault();
-    const emailVal = (document.getElementById("ltEmailInput").value || "").trim();
-    if (!emailVal || !emailVal.includes("@")) return;
-    state.email = emailVal;
-    state.marketingConsent = !!document.getElementById("ltConsentChk").checked;
+  document.getElementById("ltStartFreeCheckBtn")?.addEventListener("click", () => {
     soundEngine.playTap();
     startAdaptiveTest();
-  };
+  });
 }
 
 function renderQuestion() {
@@ -551,10 +544,10 @@ async function renderResult(overrideProfile = null) {
             </div>
             <h2 class="mt-2 text-lg sm:text-xl font-semibold text-white">Your Official AI Learning Education Certificate</h2>
             <p class="mt-1 text-xs text-slate-300">
-              Stamped with our embossed verification seal, unique certificate ID, and scannable ${QR_ABBR} code — ready to print as A4 ${PDF_ABBR} or save as high-resolution ${PNG_ABBR}.
+              Preview your embossed certificate below. Would you like to receive your official copy by email, unlock A4 ${PDF_ABBR} &amp; ${PNG_ABBR} download, and learn more about our Free Library, $1–$3 top-ups, +$3 first-time bonus &amp; Master Content Creator profit-sharing? Enter your name &amp; email below — or sign up free anytime.
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div id="ltCertUnlockedActions" class="${state.certEmailSent ? "flex" : "hidden"} flex-wrap items-center gap-2.5 shrink-0">
             <button type="button" id="ltPrintCertBtn"
               class="luminous-btn rounded-full px-5 py-2.5 text-xs font-semibold cursor-pointer">
               🖨️ Print / Save Official ${PDF_ABBR}
@@ -566,12 +559,39 @@ async function renderResult(overrideProfile = null) {
           </div>
         </div>
 
-        <div class="lt-no-print flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/65 px-4 py-3">
-          <label for="ltCertNameInput" class="text-xs font-semibold text-slate-200 shrink-0">Name on Certificate:</label>
-          <input id="ltCertNameInput" type="text" maxlength="64" value="${esc(defaultRecipient)}" placeholder="Enter your full name for the certificate…"
-            class="flex-1 rounded-xl border border-slate-300/25 bg-slate-900/90 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-300 focus:outline-none" />
-          <span class="text-[11px] text-slate-400 shrink-0">ID: <code id="ltCertIdReadout" class="text-amber-200 font-semibold">${esc(certData.certId)}</code></span>
-        </div>
+        <form id="ltCertEmailUnlockForm" class="lt-no-print rounded-2xl border border-amber-300/25 bg-slate-950/70 p-4 space-y-3.5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label for="ltCertNameInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-300 mb-1">Full Name on Certificate</label>
+              <input id="ltCertNameInput" type="text" required maxlength="64" value="${esc(defaultRecipient)}" placeholder="Enter your full name for the certificate…"
+                class="w-full rounded-xl border border-slate-300/25 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-300 focus:outline-none" />
+            </div>
+            <div>
+              <label for="ltCertEmailInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-300 mb-1">Email Address (to receive your certificate &amp; unlock download)</label>
+              <input id="ltCertEmailInput" type="email" required autocomplete="email" maxlength="160" value="${esc(state.email || state.currentUser?.email || "")}" placeholder="you@example.com"
+                class="w-full rounded-xl border border-slate-300/25 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-teal-300 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none">
+              <input id="ltCertMarketingChk" type="checkbox" ${state.marketingConsent ? "checked" : ""} class="mt-0.5 h-4 w-4 rounded border-white/25 bg-slate-950 text-teal-400" />
+              <span>Send me free ${CEFR_ABBR} study tips, Free Library highlights &amp; welcome bonus offers (optional; unsubscribe anytime).</span>
+            </label>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-[11px] text-slate-400">ID: <code id="ltCertIdReadout" class="text-amber-200 font-semibold">${esc(certData.certId)}</code></span>
+              <button type="submit" id="ltSendCertEmailBtn"
+                class="luminous-btn rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide cursor-pointer whitespace-nowrap">
+                ${state.certEmailSent ? "✉️ Resend Certificate Email" : "✉️ Email Certificate &amp; Unlock Download →"}
+              </button>
+            </div>
+          </div>
+
+          <div id="ltCertEmailStatus" class="${state.certEmailSent ? "" : "hidden"} rounded-xl border border-emerald-400/35 bg-emerald-950/60 px-3.5 py-2 text-xs text-emerald-100">
+            ${state.certEmailSent ? `✓ Official certificate emailed to <strong>${esc(state.certEmailSentTo)}</strong> — Print ${PDF_ABBR} &amp; Download ${PNG_ABBR} are now unlocked!` : ""}
+          </div>
+          <div id="ltCertEmailError" class="hidden rounded-xl border border-rose-400/40 bg-rose-950/60 px-3.5 py-2 text-xs text-rose-200"></div>
+        </form>
 
         <div id="ltCertPreviewFrame" class="overflow-x-auto pb-1">
           ${buildCertificateHtml(certData)}
@@ -586,8 +606,15 @@ async function renderResult(overrideProfile = null) {
 
   let activeCertData = certData;
   const certNameInput = document.getElementById("ltCertNameInput");
+  const certEmailInput = document.getElementById("ltCertEmailInput");
+  const certMarketingChk = document.getElementById("ltCertMarketingChk");
   const certPreviewFrame = document.getElementById("ltCertPreviewFrame");
   const certIdReadout = document.getElementById("ltCertIdReadout");
+  const certEmailForm = document.getElementById("ltCertEmailUnlockForm");
+  const sendCertBtn = document.getElementById("ltSendCertEmailBtn");
+  const unlockedActions = document.getElementById("ltCertUnlockedActions");
+  const emailStatusEl = document.getElementById("ltCertEmailStatus");
+  const emailErrEl = document.getElementById("ltCertEmailError");
 
   certNameInput?.addEventListener("input", () => {
     state.recipientName = certNameInput.value;
@@ -601,6 +628,87 @@ async function renderResult(overrideProfile = null) {
     });
     if (certIdReadout) certIdReadout.textContent = activeCertData.certId;
     if (certPreviewFrame) certPreviewFrame.innerHTML = buildCertificateHtml(activeCertData);
+  });
+
+  certEmailForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (emailErrEl) emailErrEl.classList.add("hidden");
+    const nameVal = (certNameInput?.value || "").trim();
+    const emailVal = (certEmailInput?.value || "").trim().toLowerCase();
+    const consentVal = Boolean(certMarketingChk?.checked);
+
+    if (!nameVal) {
+      if (emailErrEl) {
+        emailErrEl.textContent = "Please enter the full name you would like printed on your certificate.";
+        emailErrEl.classList.remove("hidden");
+      }
+      certNameInput?.focus();
+      return;
+    }
+    if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+      if (emailErrEl) {
+        emailErrEl.textContent = "Please enter a valid email address so we can send your official certificate.";
+        emailErrEl.classList.remove("hidden");
+      }
+      certEmailInput?.focus();
+      return;
+    }
+
+    state.recipientName = nameVal;
+    state.email = emailVal;
+    state.marketingConsent = consentVal;
+    storePendingPlacement({
+      cefrProfile: cleanProfile,
+      referredBy: state.referrerId,
+      marketingConsent: consentVal,
+      email: emailVal
+    });
+
+    if (sendCertBtn) {
+      sendCertBtn.disabled = true;
+      sendCertBtn.textContent = "Sending Certificate…";
+    }
+
+    try {
+      const sendCertFn = httpsCallable(functions, "sendCefrCertificateEmail", { timeout: 30000 });
+      const res = await sendCertFn({
+        email: emailVal,
+        recipientName: nameVal,
+        cefrProfile: cleanProfile,
+        certId: activeCertData.certId,
+        referredBy: state.referrerId || null,
+        marketingConsent: consentVal,
+        origin: window.location.origin
+      });
+      const payload = res?.data || {};
+      state.certEmailSent = true;
+      state.certEmailSentTo = emailVal;
+
+      soundEngine.playRainbowBoom();
+      if (unlockedActions) {
+        unlockedActions.classList.remove("hidden");
+        unlockedActions.classList.add("flex");
+      }
+      if (emailStatusEl) {
+        emailStatusEl.innerHTML = payload.emailSent
+          ? `✓ Official certificate emailed to <strong>${esc(emailVal)}</strong> — Print ${PDF_ABBR} &amp; Download ${PNG_ABBR} are now unlocked!`
+          : `✓ Your certificate has been registered for <strong>${esc(emailVal)}</strong> — Print ${PDF_ABBR} &amp; Download ${PNG_ABBR} are now unlocked!`;
+        emailStatusEl.classList.remove("hidden");
+      }
+      if (sendCertBtn) {
+        sendCertBtn.disabled = false;
+        sendCertBtn.textContent = "✉️ Resend Certificate Email";
+      }
+    } catch (err) {
+      if (sendCertBtn) {
+        sendCertBtn.disabled = false;
+        sendCertBtn.textContent = state.certEmailSent ? "✉️ Resend Certificate Email" : "✉️ Email Certificate & Unlock Download →";
+      }
+      if (emailErrEl) {
+        emailErrEl.textContent = err?.message || "Could not send your certificate right now. Please check your connection and try again.";
+        emailErrEl.classList.remove("hidden");
+      }
+    }
   });
 
   document.getElementById("ltPrintCertBtn")?.addEventListener("click", () => {
@@ -691,7 +799,7 @@ async function boot() {
     } else if (state.bypassEmail) {
       startAdaptiveTest();
     } else {
-      renderEmailGate();
+      renderWelcomeStartCard();
     }
   } catch (err) {
     document.getElementById("ltStage").innerHTML = `

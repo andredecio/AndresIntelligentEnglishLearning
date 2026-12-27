@@ -2387,7 +2387,7 @@ el("cefrDiffRunBtn")?.addEventListener("click", async () => {
     state.activeLessonId = null;
 
     showToast(
-      `Created ${createdCount} differentiated CEFR lesson${createdCount === 1 ? "" : "s"} (${targets.join(", ")}) · ${formatMoneyFromUsd(totalCharged)} charged.`,
+      `Expanded into ${createdCount} CEFR lesson${createdCount === 1 ? "" : "s"} (${targets.join(", ")}) · ${formatMoneyFromUsd(totalCharged)} charged.`,
       false,
       7000
     );

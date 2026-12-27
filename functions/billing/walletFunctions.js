@@ -89,10 +89,40 @@ export const initializeUserProfile = regionalFunctions.https.onCall(async (data,
 
   if (!snap.exists) {
     let validReferrer = null;
+    let inheritedLeadCefr = null;
+    let matchedLeadRef = null;
+
     if (reqReferredBy) {
       const refSnap = await db.collection("users").doc(reqReferredBy).get();
       if (refSnap.exists) validReferrer = reqReferredBy;
     }
+
+    // Cross-device referral attribution safety net: if the user previously requested
+    // a CEFR certificate via an inviter's link/QR code, inherit their inviter & CEFR profile
+    // so 10% Tier-1 / 1% Tier-2 / 50% Master Content Creator net-profit sharing is NEVER lost.
+    if (emailHash) {
+      try {
+        const leadRef = db.collection("certificateLeads").doc(emailHash);
+        const leadSnap = await leadRef.get();
+        if (leadSnap.exists) {
+          matchedLeadRef = leadRef;
+          const leadData = leadSnap.data() || {};
+          if (leadData.cefrProfile?.overall) {
+            inheritedLeadCefr = leadData.cefrProfile;
+          }
+          if (!validReferrer) {
+            const leadRefUid = leadData.referredByUid || leadData.referredBy || null;
+            if (leadRefUid && leadRefUid !== uid && /^[A-Za-z0-9_-]{3,80}$/.test(leadRefUid)) {
+              const refSnap = await db.collection("users").doc(leadRefUid).get();
+              if (refSnap.exists) validReferrer = leadRefUid;
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("[initializeUserProfile] certificateLeads lookup warning:", err?.message || err);
+      }
+    }
+
     const initialDoc = {
       email,
       emailHash,
@@ -110,7 +140,7 @@ export const initializeUserProfile = regionalFunctions.https.onCall(async (data,
       country: reqCountry,
       role: reqRole,
       learnerGroup: reqGroup,
-      cefrProfile: null,
+      cefrProfile: inheritedLeadCefr,
       usesGoogleClassroom: Boolean(data?.usesGoogleClassroom),
       marketingConsent,
       marketingConsentAt: marketingConsent ? FieldValue.serverTimestamp() : null,
@@ -124,13 +154,21 @@ export const initializeUserProfile = regionalFunctions.https.onCall(async (data,
       updatedAt: FieldValue.serverTimestamp()
     };
     await userRef.set(initialDoc);
+    if (matchedLeadRef) {
+      await matchedLeadRef.set({
+        convertedUid: uid,
+        convertedAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp()
+      }, { merge: true }).catch(() => {});
+    }
     return {
       created: true,
       currentBalance: 0,
       currency: "USD",
       displayCurrency,
       autoTopUp: { ...DEFAULT_AUTO_TOPUP },
-      lessonsCreatedCount: 0
+      lessonsCreatedCount: 0,
+      referredBy: validReferrer
     };
   }
 

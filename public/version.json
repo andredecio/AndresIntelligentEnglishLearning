@@ -1,16 +1,16 @@
 {
   "schemaVersion": "ops/v1",
   "tenantId": "ai-learning",
-  "version": "v1.1.2",
-  "gitTag": "v1.1.2",
-  "rollbackTag": "v1.1.1",
-  "deployedAt": "2026-12-27T15:26:00Z",
+  "version": "v1.1.3",
+  "commitSha": "116cde5",
+  "gitTag": "v1.1.3",
+  "deployedAt": "2026-12-27T18:15:00Z",
   "channel": "production",
   "changelog": [
-    "Added prominent Free Lesson Library entry buttons across all 3 Teacher Studio surfaces: Launch Hub (AdminSystem.html), Courses & Lessons Workspace (ModuleContent.html), and Create New Lesson modal header (LessonBuilderModal.js)",
-    "Eliminated brief Sign-In card flash when navigating back to Hub while already signed in + fixed legacy .jpg marble references to .webp",
-    "Tightened responsive Free Library grid breakpoints (3 columns from 760px for split side-panels, 4 columns from 1080px on standard laptops/desktops)",
-    "Clarified new-user onboarding CTA on CEFR certificate results page to 'Save Profile & Sign Up Free →'",
-    "Upgraded Clear-Any-Word lookupWordClearing with 3-layer $0.00 IPA resolution (Free Dictionary + CMUdict/Datamuse 134k+ words + offline G2P fallback) and automatic healing so compounds/plurals like 'wetlands' always render full Syllables & Phonemes"
+    "Terminology polish: 'Expand Across Levels (CEFR)' and 'Word Mastery / Master' across Studio, Student App, Living Avatars & Online User Guide",
+    "Golden 'Free Lesson Library' pill on Launch Hub (AdminSystem.html)",
+    "Frictionless CEFR diagnostic funnel + Official 24K Certificate email capture with Smiling Literary Masters hero banner, Free Library, $1/$3 micro top-ups, +$3 first-$10 bonus, Master Content Creator (50%/10%/1%) profit-sharing & cross-device inviter attribution",
+    "Dual-layer Vocabulary Imagery: $0.00 real-photo Wikimedia fallback (strictly filtering out diagrams/drawings) cached permanently in wikiImageUrl while reserving imageUrl for bespoke Vertex/Gemini AI lesson artwork",
+    "Live automated Button-by-Button Video Tutorial Recorder & Founder Vault UAT/Tutorials console"
   ]
 }

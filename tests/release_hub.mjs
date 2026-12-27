@@ -845,6 +845,29 @@ const server = http.createServer(async (req, res) => {
     serveVaultFile(path.join(ROOT, "marketing", "FOUNDER_MANUAL_PREPROD_MOT.html"));
     return;
   }
+  if (req.method === "GET" && (pathname === "/vault/uat" || pathname === "/vault/uat.html")) {
+    serveVaultFile(path.join(ROOT, "marketing", "UAT_MASTER_SIGN_OFF.html"));
+    return;
+  }
+  if (req.method === "GET" && (pathname === "/vault/tutorials" || pathname === "/vault/tutorials/")) {
+    serveVaultFile(path.join(ROOT, "marketing", "tutorial-videos", "index.html"));
+    return;
+  }
+  if (req.method === "GET" && pathname.startsWith("/vault/tutorials/")) {
+    const base = path.basename(pathname);
+    serveVaultFile(path.join(ROOT, "marketing", "tutorial-videos", base));
+    return;
+  }
+  if (req.method === "GET" && pathname === "/api/uat-roster") {
+    const uatPath = path.join(ROOT, ".local-secrets", "uat-20-roster.json");
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+    if (fs.existsSync(uatPath)) {
+      res.end(fs.readFileSync(uatPath, "utf8"));
+    } else {
+      res.end(JSON.stringify({ ok: false, accounts: [], classroomRealAccounts: [] }));
+    }
+    return;
+  }
   if (req.method === "GET" && (pathname === "/vault/partner-pack" || pathname === "/vault/partner-pack.html")) {
     const packPath = path.join(ROOT, "marketing", "PARTNER_CONSULTATION_AND_MONITORING_PACK.md");
     const md = fs.existsSync(packPath) ? fs.readFileSync(packPath, "utf8") : "# Partner Consultation Pack\n\nNot found.";

@@ -137,7 +137,7 @@ const LOCAL_FAQ = {
     clipId: "faq_intake_cefr",
     target: "ws_intake_level_check",
     q: "How does CEFR Intake Grouping work?",
-    a: "Set a Course's CEFR to All to use it as a whole-year intake container. Click “✦ Assign Level Check” to post the Adaptive A0–C2 diagnostic — students auto-sort into live CEFR groups as they finish (with 1-click teacher override). Then open any lesson, click “✦ Differentiate by CEFR”, and publish: each CEFR version goes privately only to students in its matching CEFR band!"
+    a: "Set a Course's CEFR to All to use it as a whole-year intake container. Click “✦ Assign Level Check” to post the Adaptive A0–C2 diagnostic — students auto-sort into live CEFR groups as they finish (with 1-click teacher override). Then open any lesson, click “✦ Expand Across Levels (CEFR)”, and publish: each CEFR version goes privately only to students in its matching CEFR band!"
   }
 };
 
@@ -236,7 +236,7 @@ function buildRunningGuidance(ctx) {
         key: "workspace:drawer",
         clipId: "workspace_drawer",
         target: "ws_drawer_open",
-        text: "Lesson Detail view — launch “Open Student Lesson”, clone & customize with AI, differentiate by CEFR for mixed-level classes, export PDF/PowerPoint/Slides, or inspect Course-scoped student grades.",
+        text: "Lesson Detail view — launch “Open Student Lesson”, clone & customize with AI, expand across CEFR levels for mixed-level classes, export PDF/PowerPoint/Slides, or inspect Course-scoped student grades.",
         chips: ["intake_cefr", "student_grading", "classroom_sync"]
       };
     }

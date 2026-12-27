@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Master Business UAT Sign-Off Console (v1.1.2)</title>
+  <style>
+    :root {
+      --bg: #070b17;
+      --surface: #0e1529;
+      --elevated: #141f3a;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --teal: #2dd4bf;
+      --orange: #fb923c;
+      --yellow: #facc15;
+      --green: #34d399;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 6%, rgba(56, 189, 248, 0.14), transparent 34%),
+        radial-gradient(circle at 88% 8%, rgba(45, 212, 191, 0.12), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .shell { max-width: 1360px; margin: 0 auto; padding: 20px 18px 64px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .dots { display: inline-flex; gap: 6px; margin-bottom: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    h1 { margin: 0; font-size: 1.38rem; font-weight: 700; letter-spacing: -0.01em; }
+    .sub { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .progress-box { min-width: 270px; flex: 0 1 360px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 6px; }
+    .bar-bg { height: 11px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--teal), var(--orange), var(--yellow));
+      transition: width 220ms ease;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn.primary { background: rgba(45, 212, 191, 0.18); border-color: var(--teal); color: #ccfbf1; }
+    .btn.gold { background: rgba(250, 204, 21, 0.16); border-color: var(--yellow); color: #fef9c3; }
+    .btn.blue { background: rgba(56, 189, 248, 0.16); border-color: var(--blue); color: #e0f2fe; }
+    .btn.active-filter { border-color: var(--red); color: #fecaca; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .track-badge {
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      font-weight: 600;
+    }
+    .track-badge.complete { background: rgba(52, 211, 153, 0.2); color: #a7f3d0; }
+    .founder-alert {
+      border-color: rgba(250, 204, 21, 0.45);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.08), rgba(14, 21, 41, 0.96));
+    }
+    .founder-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(7, 11, 23, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      margin-top: 8px;
+    }
+    .founder-item.is-done { opacity: 0.68; border-color: rgba(52, 211, 153, 0.35); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+    th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    tr.row-pass { background: rgba(52, 211, 153, 0.07); }
+    tr.row-fail { background: rgba(248, 113, 113, 0.09); }
+    .chk-cell { width: 54px; text-align: center; }
+    .uat-chk {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+    .id-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .actor-tag {
+      display: inline-block;
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+    .note-input {
+      width: 100%;
+      min-width: 150px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      font-family: inherit;
+    }
+    .fail-btn {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      background: transparent;
+      color: #fca5a5;
+      cursor: pointer;
+    }
+    .fail-btn.is-fail { background: rgba(248, 113, 113, 0.22); color: #fff; font-weight: 700; }
+    .open-link {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.76rem;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .open-link:hover { text-decoration: underline; }
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .roster-card {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+    .roster-card code {
+      display: inline-block;
+      background: rgba(7, 11, 23, 0.8);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #bae6fd;
+      word-break: break-all;
+    }
+    .copy-mini {
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .copy-mini:hover { border-color: var(--teal); }
+    abbr[title] { text-decoration: underline dotted rgba(125, 211, 252, 0.65); text-underline-offset: 3px; cursor: help; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #111c36;
+      border: 1px solid var(--teal);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+    .signoff-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media print {
+      body { background: #fff; color: #0f172a; }
+      .toolbar, .open-link, .copy-mini, .fail-btn, #rosterSection { display: none !important; }
+      .card, .hero { background: #fff; border-color: #cbd5e1; break-inside: avoid; }
+      .sub, th { color: #475569; }
+      .note-input { border: 1px solid #cbd5e1; color: #0f172a; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <div class="dots" aria-hidden="true">
+          <span class="dot" style="background:var(--blue)"></span>
+          <span class="dot" style="background:var(--teal)"></span>
+          <span class="dot" style="background:var(--orange)"></span>
+          <span class="dot" style="background:var(--yellow)"></span>
+        </div>
+        <h1>Master Business <abbr title="User Acceptance Testing — formal line-by-line verification of every real-world business transaction signed off by the business owner">UAT</abbr> Sign-Off Console · v1.1.2</h1>
+        <p class="sub">Live Production: <strong>https://ailearningeducation.com</strong> · Business Owner: <strong>Andre Decio, <abbr title="Bachelor of Science with Honours">B.Sc. (Hons)</abbr></strong> · Every tick auto-saves locally</p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-meta">
+          <strong id="progressCount">0 / 48 Signed Off</strong>
+          <span id="progressPct" style="color:var(--teal);font-weight:700;">0%</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="progressBar"></div></div>
+        <div class="sub" id="failSummary" style="margin-top:5px;">0 failed · 48 remaining</div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button class="btn primary" id="toggleRosterBtn" type="button">20-User Live UAT Accounts &amp; Emails</button>
+      <button class="btn" data-filter="all" type="button">Show All (48)</button>
+      <button class="btn" data-filter="remaining" type="button">Remaining Only</button>
+      <button class="btn" data-filter="passed" type="button">Signed Off</button>
+      <button class="btn" data-filter="failed" type="button">Issues / Failed</button>
+      <a class="btn blue" href="https://ailearningeducation.com" target="_blank" rel="noopener">Open Live Site ↗</a>
+      <a class="btn gold" href="/vault/tutorials" target="_blank" rel="noopener">▶ Video Tutorials (Pilot) ↗</a>
+      <a class="btn gold" href="/marketing" target="_blank" rel="noopener">Open Contacts DB ↗</a>
+      <button class="btn" id="exportJsonBtn" type="button">Export Sign-Off JSON</button>
+      <button class="btn" id="printBtn" type="button">Print / Save PDF</button>
+    </div>
+
+    <!-- Dedicated Founder Commercial & Personal Follow-Up Actions -->
+    <section class="card founder-alert">
+      <h2>
+        <span>Founder Personal &amp; Commercial Action List</span>
+        <span class="track-badge" id="founderProgress">0 / 6 Done</span>
+      </h2>
+      <p class="sub">Human actions tracked alongside your live UAT walkthrough (auto-saved).</p>
+      <div id="founderTasksBox"></div>
+    </section>
+
+    <!-- 20-User Live UAT Dataset & Copyable Credentials (Loaded from local .local-secrets/uat-20-roster.json) -->
+    <section class="card" id="rosterSection" hidden>
+      <h2>
+        <span>20-User Live UAT Dataset (+ 4 Real Google Classroom Accounts)</span>
+        <span class="track-badge" id="rosterMetaBadge">Loading…</span>
+      </h2>
+      <p class="sub">
+        All 20 email aliases route straight into <strong>andredecio100@gmail.com</strong> automatically (zero fake inboxes to manage).
+        Accounts <strong>#1–#10</strong> are pre-registered in Live Auth so you can sign in immediately; accounts <strong>#11–#20</strong> are kept clean so you can test fresh Sign-Up, Level Check save, Referral joins, and first-time Stripe top-ups from scratch.
+        After UAT completes, run <code>node scripts/setup_uat_20_users.mjs --cleanup</code> to remove all 20 test accounts cleanly.
+      </p>
+      <div id="rosterContainer"></div>
+    </section>
+
+    <!-- Sequential 9-Track / 48-Transaction UAT Tables -->
+    <div id="tracksRoot"></div>
+
+    <!-- Formal Executive Sign-Off Block -->
+    <section class="card">
+      <h2>Final Commercial Launch Sign-Off</h2>
+      <div class="signoff-box">
+        <label class="sub">Signed Off By
+          <input id="signOffName" class="note-input" style="margin-top:4px;font-size:0.88rem;" value="Andre Decio, B.Sc. (Hons)" />
+        </label>
+        <label class="sub">Release Tag Verified
+          <input id="signOffTag" class="note-input" style="margin-top:4px;font-size:0.88rem;" value="v1.1.2 (Live Production)" />
+        </label>
+        <label class="sub">Sign-Off Date
+          <input id="signOffDate" class="note-input" style="margin-top:4px;font-size:0.88rem;" type="date" />
+        </label>
+      </div>
+      <label class="sub" style="display:block;margin-top:10px;">Executive Launch Verdict / Notes
+        <textarea id="signOffNotes" class="note-input" rows="2" style="margin-top:4px;" placeholder="Record any final launch notes or deferred follow-ups…"></textarea>
+      </label>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Saved</div>
+
+  <script>
+    const STORAGE_KEY = "aiLearning_master_uat_v112_state";
+    const FOUNDER_TASKS = [
+      {
+        id: "FA-01",
+        title: "Contact members of class ELS ONLINE 105B personally",
+        detail: "Craft a tailored, warm personal message addressing your ELS ONLINE 105B students directly (open Contacts DB filtered to ELS ONLINE 105B to see every member).",
+        url: "/marketing",
+        urlLabel: "Open Contacts DB (Filter: ELS ONLINE 105B) ↗"
+      },
+      {
+        id: "FA-02",
+        title: "Check Monday reply from Your Company Formations (Order 6307779)",
+        detail: "Complete ACSP Option 2 non-NFC visual verification & save Certificate of Incorporation, Companies House Number, and Authentication Code."
+      },
+      {
+        id: "FA-03",
+        title: "Open Wise Business (GBP + USD) & switch Google Cloud Billing from THB to UK GBP/USD",
+        detail: "Eliminates Thai FX fees and produces clean UK tax-deductible invoices under AI LEARNING EDUCATION LTD."
+      },
+      {
+        id: "FA-04",
+        title: "Activate Live Stripe UK & run live $1 + $10 card verification",
+        detail: "Connect Wise Business payout account, swap Live Stripe keys & webhook secret in functions/.env, and verify live receipt."
+      },
+      {
+        id: "FA-05",
+        title: "Personal outreach to Founding Circle Regional Partners",
+        detail: "Reach out to John Prasitsak, Jez Hawk, David McCredie, David Gordon, and John Maccabi (WeChat/Outlook fallback if Gmail is behind VPN in China).",
+        url: "/marketing",
+        urlLabel: "Open Contacts DB ↗"
+      },
+      {
+        id: "FA-06",
+        title: "Enable Daily Auto-Lessons (2 stories -> 14 CEFR lessons/day) & Daily Founder Briefing",
+        detail: "Click Enable on the Daily AI Learning Auto-Lesson & Founder Report card (3:00 AM Bangkok time) and verify next morning's briefing email."
+      }
+    ];
+
+    const TRACKS = [
+      {
+        id: "T1",
+        title: "Track 1 — Public Discovery, Free Library & CEFR Placement",
+        items: [
+          { id: "UAT-01", actor: "Public Visitor", action: "Open homepage, click blinking Eye, toggle globe language switcher (EN/TH/ZH/AR RTL), check Terms, Privacy & User Guide.", expected: "HTTPS loads cleanly with zero errors; blinking Eye & favicon stay synced; RTL works cleanly while English stays LTR; legal & guide links open.", url: "https://ailearningeducation.com" },
+          { id: "UAT-02", actor: "Public Visitor", action: "Open Free Global Library (/library) and filter by Country, CEFR (A0–C2), Learning Point & Story.", expected: "63+ lessons in clean 3–4 column desktop grid; distinct artwork & color-coded CEFR badges; accent-neutral International English wording; zero login wall.", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-03", actor: "Public Visitor", action: "Click 'Play Free →' on an A2 and a C1 library lesson without signing in.", expected: "Opens full 4-stage interactive lesson directly at $0.00 cost with zero sign-in prompt and clear studio audio.", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-04", actor: "Prospective Learner", action: "Open Level Check with referral (?ref=demo_teacher_uid) and complete the 2-minute adaptive placement test.", expected: "Partner welcome banner appears; calculates one headline CEFR band (A0–C2) plus granular Vocabulary, Grammar, and Reading & Context pillars.", url: "https://ailearningeducation.com/level-test?ref=demo_teacher_uid" },
+          { id: "UAT-05", actor: "Assessed Learner", action: "Edit learner name on results screen, preview Official CEFR Certificate, click Print/Save PDF and Download PNG.", expected: "24K gold-leaf border, gold-trimmed AI Learning Education seal, handwritten Andre Decio, B.Sc. (Hons) signature, unique ID & QR code; clean A4 PDF & 300-DPI PNG.", url: "https://ailearningeducation.com/level-test?previewCert=B2&name=Test%20Learner" },
+          { id: "UAT-06", actor: "New User (uat_11)", action: "Click 'Save Profile & Sign Up Free →' and register with fresh alias andredecio100+uat-new01@gmail.com (also verify Google Sign-In).", expected: "Account created cleanly; assessed CEFR band and partner ref code saved permanently to user profile without losing results.", url: "https://ailearningeducation.com/level-test?ref=demo_teacher_uid" }
+        ]
+      },
+      {
+        id: "T2",
+        title: "Track 2 — Commercial Wallet, Multi-Tier Stripe Top-Ups & Profitability Controls",
+        items: [
+          { id: "UAT-07", actor: "Signed-In Teacher", action: "Open top-right USD Wallet pill and inspect all 5 tiers ($1 / $3 / $5 / $10 / $25).", expected: "Shows exact USD balance, clear tier perks, and dynamic pricing from Pricing/CostAndProfit.", url: "https://ailearningeducation.com/AdminSystem.html" },
+          { id: "UAT-08", actor: "New Teacher (uat_12)", action: "Purchase $1 Clone Pass via Stripe Checkout and test library cloning + free exports.", expected: "Webhook credits $1.00 FIFO Clone Pass bucket only after settlement; allows library clones & exports while reserving full Studio AI creation for $3+.", url: "https://ailearningeducation.com/AdminSystem.html" },
+          { id: "UAT-09", actor: "New Teacher (uat_13)", action: "Complete first-time $10 Popular top-up via Stripe Checkout.", expected: "Credits $10.00 + one-off $3.00 Welcome Bonus ($13.00); opens cleanly on Top-Up Confirmation banner; never double-stacks Give-$3/Get-$3.", url: "https://ailearningeducation.com/AdminSystem.html" },
+          { id: "UAT-10", actor: "Teacher (uat_14)", action: "Complete $25 Power Studio (+25%) top-up and test custom floor bracket (e.g. $12 -> $10 bracket).", expected: "Exact bonus applied; Stripe card-fingerprint deduplication blocks bonus abuse across duplicate accounts.", url: "https://ailearningeducation.com/AdminSystem.html" },
+          { id: "UAT-11", actor: "Zero-Balance (uat_02) vs Funded", action: "Try generating an AI lesson on $0.00 wallet (uat_02), then run on funded wallet.", expected: "Fail-closed: $0.00 aborts BEFORE calling paid Google APIs ($0.00 spend) and offers inline Top-Up; funded wallet reconciles exact real usage + markup to billingLedger.", url: "https://ailearningeducation.com/AdminSystem.html" },
+          { id: "UAT-12", actor: "Funded Teacher", action: "Open Wallet Activity History and toggle 'Show itemized usage breakdown'.", expected: "Default shows clean plain-English account events; opt-in toggle reveals detailed itemized ledger entries.", url: "https://ailearningeducation.com/AdminSystem.html" },
+          { id: "UAT-13", actor: "Funded Teacher", action: "Check andredecio100@gmail.com inbox after settled top-up.", expected: "Branded receipt arrives from billing@ailearningeducation.com with Reply-To: support@ailearningeducation.com and accurate USD totals.", url: "https://mail.google.com" }
+        ]
+      },
+      {
+        id: "T3",
+        title: "Track 3 — Teacher Studio Authoring, Cloning, Courses & Exports",
+        items: [
+          { id: "UAT-14", actor: "Teacher (uat_01)", action: "Navigate Launch Hub -> Courses & Lessons -> back to Hub, and click Free Lesson Library on all 3 Studio surfaces.", expected: "Zero Sign-In card flash when returning to Hub; Free Library buttons work on Launch Hub, Courses Workspace, and Create New Lesson modal header.", url: "https://ailearningeducation.com/AdminSystem.html" },
+          { id: "UAT-15", actor: "Teacher (uat_01)", action: "Click 'Clone & Own' on a Free Library lesson and inspect it in your Lesson list.", expected: "Lesson clones into teacher portfolio with personal ownerUid and personal ?ref= QR attribution.", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-16", actor: "Teacher (uat_01)", action: "Create lessons across sources: Studio Topic, Pasted Text (with A0 beginner simplification), YouTube URL, Worksheet Image/PDF & Latest on the Internet.", expected: "Each compiles into a full 4-stage lesson with accurate Source pill, CEFR pill, reused global vocab media, and working Back button.", url: "https://ailearningeducation.com/AdminSystem.html" },
+          { id: "UAT-17", actor: "Teacher (uat_01)", action: "Click Differentiate on a B1 lesson to produce parallel A1 and C1 versions.", expected: "Generates parallel CEFR-calibrated lessons preserving the story while adapting vocabulary & exercises at minimal cost.", url: "https://ailearningeducation.com/ModuleContent.html" },
+          { id: "UAT-18", actor: "Teacher (uat_01)", action: "Create a Course, attach 2 lessons, detach 1 from an unsynced (Amber) course, and check Lesson Detail Drawer shading vs a synced (Green) course.", expected: "Amber course + drawer tint Amber with working Remove button; Green synced course + drawer tint Green with accidental-detach lock.", url: "https://ailearningeducation.com/ModuleContent.html" },
+          { id: "UAT-19", actor: "Non-Admin Teacher", action: "Sign in as standard teacher (uat_01 or lunatech001) and check visible lessons.", expected: "Sees ONLY their own lessons (ownerUid == uid); zero cross-teacher data leakage or publish permission errors.", url: "https://ailearningeducation.com/ModuleContent.html" },
+          { id: "UAT-20", actor: "Teacher (uat_01)", action: "Export teacher-owned lesson as Magazine PDF, Eco Print PDF, and PowerPoint .pptx (plus export a Free Library lesson).", expected: "Crisp PDFs; .pptx opens in Microsoft PowerPoint with ZERO repair warnings; teacher exports carry ?ref=<uid> QR while Free Library exports carry neutral /level-test QR.", url: "https://ailearningeducation.com/ModuleContent.html" },
+          { id: "UAT-21", actor: "Teacher (uat_01)", action: "Open Studio Living Avatar Guide (Clara/Oliver) and ask how to sync a course to Google Classroom.", expected: "Responds concisely, highlights the exact matching button with spotlight pointer, and links directly to User Guide.", url: "https://ailearningeducation.com/ModuleContent.html" }
+        ]
+      },
+      {
+        id: "T4",
+        title: "Track 4 — Student 4-Stage Learning Mastery & Clear-Any-Word",
+        items: [
+          { id: "UAT-22", actor: "Student (uat_07)", action: "Open a live lesson, play Stage 1 (Blue) narration, toggle Clara/Oliver host, and let audio finish.", expected: "Seamless 20s avatar loop with flush lip-sync, zero first-syllable clipping, Colour Boom on end, and accurate vocab highlighting (no 'her' in 'Here').", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-23", actor: "Student (uat_07)", action: "Tap a curated word AND double-click random/compound words (e.g. 'wetlands'), then drill down into a word inside its definition.", expected: "Word Inspector opens immediately with meaning, all common meanings, Origin, Syllables & Phonemes ('wet · lændz' -> /w/ /e/ /t/ & /l/ /æ/ /n/ /d/ /z/), studio & slow 0.58x audio; closing stops avatar immediately.", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-24", actor: "Student (uat_07)", action: "In Word Inspector 3-Sentence Practice, submit 1 invalid sentence (typo/missing word) then 3 valid distinct sentences.", expected: "Invalid sentence gets helpful $0.00 grammar/keyword feedback; 3 valid sentences pass and celebrate mastery.", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-25", actor: "Student A0 (uat_05) & B1", action: "Step through Stage 2 (Turquoise — Discover) using primary Next/Previous buttons on both a B1 and an A0 beginner lesson.", expected: "Steps cleanly through all sibling sub-pills before Stage 3; A0 shows pure Listen & Repeat board with zero grammar jargon.", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-26", actor: "Student A2 (uat_06)", action: "Complete Stage 3 (Orange — Practice & Games): Gap-Fill, Unscramble, True/False, Crossword, Wordsearch (+ Hint), Cipher.", expected: "Randomized choices (stable on retries), warm Concert-Hall orchestral chimes (velvety cello on gentle miss), 2.4s redraw-proof celebration glow.", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-27", actor: "Student B2 (uat_08)", action: "Complete Stage 4 (Yellow — Speak & Create) on a standard $0.00 lesson AND an opt-in Paid Lite AI lesson.", expected: "Standard lesson hides all paid AI mic/chat bars completely; opt-in lesson runs Voice Quiz & AI Chatbot cleanly within teacher's USD cap.", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-28", actor: "Student (uat_06)", action: "Open Student Guide, switch language (Thai / Arabic / Chinese / Spanish), tap FAQ chips, and open Word Inspector 3 times.", expected: "Instant language switch, $0.00 local FAQ chips, spoken 3-sentence intro caps after 2 opens, English exercises stay strictly LTR.", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-29", actor: "Mobile Student", action: "Test full lesson on smartphone in BOTH Portrait (390x844) and Landscape (844x390).", expected: "Smooth touch ergonomics, no footer overlap, Wordsearch drag does not hijack page scroll, smooth single-decoder video playback.", url: "https://ailearningeducation.com/library" }
+        ]
+      },
+      {
+        id: "T5",
+        title: "Track 5 — 90/10 Grading, Google Classroom Sync & Live Room Mode",
+        items: [
+          { id: "UAT-30", actor: "Student (uat_06)", action: "Test scoring edge cases: wrong True/False (0%), 2nd-try multi-choice (40%), and jumping ahead out of sequence (10% warning).", expected: "Calculates exact 90% Weighted Mastery (75% Core / 25% Games) + 10% Sequential Conformity with clear 10% jump-ahead notice.", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-31", actor: "Founder (andredecio100)", action: "Connect Google Classroom on ailearningeducation.com and publish a course & lesson assignment.", expected: "Zero OAuth origin_mismatch; Google Classroom assignment displays: 'Your score will be automatically registered with Google Classroom as you progress.'", url: "https://ailearningeducation.com/ModuleContent.html" },
+          { id: "UAT-32", actor: "Classroom Student (William / Luna)", action: "Open published assignment from Google Classroom and complete the lesson.", expected: "Calculated score registers automatically in Google Classroom gradebook with no manual Submit button needed.", url: "https://classroom.google.com" },
+          { id: "UAT-33", actor: "Founder (andredecio100)", action: "Test roster sync & click 'Push Pending Grades to Classroom' in Lesson Detail Drawer.", expected: "Any pending classroomSynced=false student scores push cleanly without duplicate grade entries.", url: "https://ailearningeducation.com/ModuleContent.html" },
+          { id: "UAT-34", actor: "Teacher & Student", action: "Launch Live Classroom Room Code mode and join on a mobile browser via room code.", expected: "Student phone joins the exact live lesson cleanly and stays in sync.", url: "https://ailearningeducation.com/ModuleContent.html" }
+        ]
+      },
+      {
+        id: "T6",
+        title: "Track 6 — Partner Referrals, Founding Circle & High Master Creator (HMC)",
+        items: [
+          { id: "UAT-35", actor: "Partner (uat_04) & Invitee (uat_15)", action: "Open uat_04's personal ?ref= link in a fresh browser, take Level Check, and sign up as andredecio100+uat-invitee1@gmail.com.", expected: "Partner banner displays; referredBy permanently locks to uat_04 on sign-up.", url: "https://ailearningeducation.com/level-test" },
+          { id: "UAT-36", actor: "Invitee (uat_15)", action: "Complete a settled paid Stripe top-up on the referred account.", expected: "Credits exact 10% Tier-1 net-profit share to uat_04 and 1% Tier-2 to upline uat_03 ONLY after payment settles ($0.00 on unpaid sign-ups).", url: "https://ailearningeducation.com/AdminSystem.html" },
+          { id: "UAT-37", actor: "Partner (uat_04) + Invitees uat_15..19", action: "Verify 5 unique paid referrals (distinct payment fingerprints) upgrading partner to HMC 50%.", expected: "Automatically promotes partner to Master Content Creator (50% Tier-1 + 1% Tier-2 net-profit share); duplicate card fingerprints are ignored.", url: "https://ailearningeducation.com/AdminSystem.html" },
+          { id: "UAT-38", actor: "Founder", action: "Inspect Attribution & Partner CRM tabs in local Central Command Hub.", expected: "Displays accurate leads, paid conversions, and settled USD net revenue per referral code.", url: "/marketing" }
+        ]
+      },
+      {
+        id: "T7",
+        title: "Track 7 — Automated Daily Content Pipeline & Founder Daily Briefing",
+        items: [
+          { id: "UAT-39", actor: "Founder / Automation", action: "Verify Daily Auto-Lesson pipeline (2 root stories/day -> 14 CEFR A0–C2 lessons/day).", expected: "Stays inside $0.30/day raw cap, uses accent-neutral International English, and adds fresh lessons cleanly into /library.", url: "https://ailearningeducation.com/library" },
+          { id: "UAT-40", actor: "Founder / Automation", action: "Inspect Daily Founder Report email in andredecio100@gmail.com + local archive in .local-secrets/daily-logs/.", expected: "Shows 6/6 Live & Staging health probes, 24h paid top-ups/net profit, auto-lessons created, and curated EdTech/Classroom/MENA news headlines.", url: "https://mail.google.com" },
+          { id: "UAT-41", actor: "Founder", action: "Enable scheduled automation (03:00 Asia/Bangkok) and verify next morning's automatic delivery.", expected: "Automation fires cleanly overnight without manual intervention.", url: "https://mail.google.com" }
+        ]
+      },
+      {
+        id: "T8",
+        title: "Track 8 — Marketing Engine, Contact Database & Human-Gated Outreach",
+        items: [
+          { id: "UAT-42", actor: "Founder", action: "Open Contacts DB (/marketing), verify A->Z sort, search 'John' & 'Jez' in 'Search by name…', filter by ELS ONLINE 105B, and open Card Deck Mode.", expected: "3,171 unique contacts sorted A->Z; 'Review Exported Contacts' button removed; merged FB+Email profiles intact; active filters highlight red.", url: "/marketing" },
+          { id: "UAT-43", actor: "Founder", action: "Open Creative Queue and review/approve a multilingual post draft.", expected: "All drafts arrive strictly Pending; zero auto-posting occurs without explicit human approval.", url: "/marketing" },
+          { id: "UAT-44", actor: "Founder", action: "Open Segmented Campaign, run Dry-Run Preview on a segment, tick Non-Solicitation guardrail, and click 'Send Test to Myself'.", expected: "Auto-selects country language pack, enforces 25->50->100/day drip cap, excludes No-Email/DNC/Replied contacts, delivers clean test email.", url: "/marketing" },
+          { id: "UAT-45", actor: "Founder", action: "Mark a disposable test record 'Do Not Contact' and try drafting/sending to it.", expected: "Hard suppression lock blocks all future drafts and campaign dispatches permanently.", url: "/marketing" }
+        ]
+      },
+      {
+        id: "T9",
+        title: "Track 9 — UK Statutory Compliance, GDPR & Rollback Governance",
+        items: [
+          { id: "UAT-46", actor: "Founder", action: "Review Terms, Privacy Policy & Online User Guide on Live Production (add UK Company Number once issued).", expected: "Shows AI Learning Education Ltd, 128 City Road, London, EC1V 2NX, support@ailearningeducation.com, and up-to-date v1.1.2 features.", url: "https://ailearningeducation.com/guide.html" },
+          { id: "UAT-47", actor: "Founder (uat_10)", action: "Verify GDPR Section 6D Account Closure rules (30-day grace, anonymous preservation of eternalised lessons, private draft deletion).", expected: "Matches Terms/Privacy disclosures and automated GDPR-1 gate cleanly.", url: "https://ailearningeducation.com/privacy.html" },
+          { id: "UAT-48", actor: "Founder", action: "Confirm Staging isolation (STAGING · ISOLATED DB badge), one-way sync, and GitHub rollback tags (v1.1.0, v1.1.1, v1.1.2) on Central Command Hub.", expected: "Live version.json reports v1.1.2; Staging stays 100% isolated from Live DB; instant rollback to v1.1.1 verified.", url: "https://ailearningeducation.com/version.json" }
+        ]
+      }
+    ];
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    const uatState = loadState();
+    uatState.items = uatState.items || {};
+    uatState.founder = uatState.founder || {};
+    uatState.signOff = uatState.signOff || {};
+    let activeFilter = "all";
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(uatState)); } catch (_) {}
+      updateProgress();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderFounderTasks() {
+      const box = document.getElementById("founderTasksBox");
+      let done = 0;
+      box.innerHTML = FOUNDER_TASKS.map((t) => {
+        const isDone = Boolean(uatState.founder[t.id]);
+        if (isDone) done++;
+        return `
+          <div class="founder-item ${isDone ? "is-done" : ""}">
+            <input type="checkbox" class="uat-chk" data-founder-id="${esc(t.id)}" ${isDone ? "checked" : ""} aria-label="Mark ${esc(t.title)} complete" />
+            <div style="flex:1">
+              <div style="font-weight:600;font-size:0.9rem;">${esc(t.title)}</div>
+              <div class="sub" style="margin-top:2px;">${esc(t.detail)}</div>
+              ${t.url ? `<a class="open-link" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.urlLabel || "Open ↗")}</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+      const badge = document.getElementById("founderProgress");
+      badge.textContent = `${done} / ${FOUNDER_TASKS.length} Done`;
+      badge.classList.toggle("complete", done === FOUNDER_TASKS.length);
+    }
+
+    function renderTracks() {
+      const root = document.getElementById("tracksRoot");
+      root.innerHTML = TRACKS.map((tr) => {
+        const visibleItems = tr.items.filter((it) => {
+          const st = uatState.items[it.id] || {};
+          if (activeFilter === "remaining") return !st.passed;
+          if (activeFilter === "passed") return Boolean(st.passed);
+          if (activeFilter === "failed") return Boolean(st.failed);
+          return true;
+        });
+        const passedInTrack = tr.items.filter((it) => uatState.items[it.id]?.passed).length;
+        if (visibleItems.length === 0) return "";
+        return `
+          <section class="card">
+            <h2>
+              <span>${esc(tr.title)}</span>
+              <span class="track-badge ${passedInTrack === tr.items.length ? "complete" : ""}">${passedInTrack} / ${tr.items.length} Passed</span>
+            </h2>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="chk-cell">Done</th>
+                    <th style="width:140px;">ID &amp; Actor</th>
+                    <th>Business Action / Transaction</th>
+                    <th>Expected Business Outcome</th>
+                    <th style="width:210px;">Notes &amp; Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${visibleItems.map((it) => {
+                    const st = uatState.items[it.id] || {};
+                    const rowCls = st.passed ? "row-pass" : st.failed ? "row-fail" : "";
+                    return `
+                      <tr class="${rowCls}">
+                        <td class="chk-cell">
+                          <input type="checkbox" class="uat-chk" data-uat-pass="${esc(it.id)}" ${st.passed ? "checked" : ""} aria-label="Sign off ${esc(it.id)}" />
+                        </td>
+                        <td>
+                          <div class="id-pill">${esc(it.id)}</div><br/>
+                          <span class="actor-tag">${esc(it.actor)}</span><br/>
+                          ${it.url ? `<a class="open-link" href="${esc(it.url)}" target="_blank" rel="noopener">Open Live ↗</a>` : ""}
+                        </td>
+                        <td>${esc(it.action)}</td>
+                        <td style="color:#cbd5e1;">${esc(it.expected)}</td>
+                        <td>
+                          <input class="note-input" data-uat-note="${esc(it.id)}" placeholder="Initials / date / notes…" value="${esc(st.note || "")}" />
+                          <button type="button" class="fail-btn ${st.failed ? "is-fail" : ""}" data-uat-fail="${esc(it.id)}">${st.failed ? "Flagged Issue" : "Flag Issue"}</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }).join("") || `<div class="card"><p class="sub">No transactions match the selected filter.</p></div>`;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const allItems = TRACKS.flatMap((t) => t.items);
+      const passed = allItems.filter((it) => uatState.items[it.id]?.passed).length;
+      const failed = allItems.filter((it) => uatState.items[it.id]?.failed).length;
+      const pct = Math.round((passed / allItems.length) * 100);
+      document.getElementById("progressCount").textContent = `${passed} / ${allItems.length} Signed Off`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("failSummary").textContent = `${failed} flagged issue(s) · ${allItems.length - passed} remaining`;
+    }
+
+    async function loadRoster() {
+      const box = document.getElementById("rosterContainer");
+      const meta = document.getElementById("rosterMetaBadge");
+      try {
+        const res = await fetch("/api/uat-roster");
+        const data = await res.json();
+        const accts = data.accounts || [];
+        const gc = data.classroomRealAccounts || [];
+        meta.textContent = `${accts.length} UAT Aliases + ${gc.length} Real Google Accounts`;
+        const renderGroup = (title, list) => `
+          <h3 style="margin:14px 0 6px;font-size:0.92rem;color:#7dd3fc;">${esc(title)}</h3>
+          <div class="roster-grid">
+            ${list.map((a) => `
+              <div class="roster-card">
+                <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">
+                  <strong>${esc(a.name)}</strong>
+                  <span class="actor-tag">${esc(a.provisioned ? "Ready to Sign In" : a.group || a.role)}</span>
+                </div>
+                <div style="margin-top:6px;">
+                  Email: <code>${esc(a.email)}</code>
+                  <button type="button" class="copy-mini" data-copy="${esc(a.email)}">Copy</button>
+                </div>
+                ${a.password ? `<div style="margin-top:4px;">Pass: <code>${esc(a.password)}</code><button type="button" class="copy-mini" data-copy="${esc(a.password)}">Copy</button></div>` : ""}
+                ${a.refLink ? `<div style="margin-top:4px;">Ref Link: <button type="button" class="copy-mini" data-copy="${esc(a.refLink)}">Copy ?ref= URL</button></div>` : ""}
+                <div class="sub" style="margin-top:4px;font-size:0.75rem;">${esc(a.purpose || "")}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        box.innerHTML =
+          renderGroup("A. Pre-Registered Live Email/Password Accounts (#1–#10 — Sign In Immediately)", accts.filter((a) => a.group === "Pre-Registered")) +
+          renderGroup("B. Fresh Unregistered Aliases (#11–#20 — Test Brand-New Sign-Up, Referrals & Top-Ups)", accts.filter((a) => a.group === "Fresh Sign-Up")) +
+          renderGroup("C. Real Google Classroom Accounts (4 Accounts — Classroom OAuth & Gradebook Sync)", gc);
+      } catch (err) {
+        meta.textContent = "Unavailable";
+        box.innerHTML = `<p class="sub">Could not load local UAT roster (${esc(err.message)}).</p>`;
+      }
+    }
+
+    document.addEventListener("change", (e) => {
+      const passId = e.target?.dataset?.uatPass;
+      if (passId) {
+        uatState.items[passId] = uatState.items[passId] || {};
+        uatState.items[passId].passed = e.target.checked;
+        if (e.target.checked) {
+          uatState.items[passId].failed = false;
+          uatState.items[passId].signedAt = new Date().toISOString();
+        }
+        saveState();
+        renderTracks();
+        showToast(e.target.checked ? `${passId} signed off` : `${passId} unchecked`);
+        return;
+      }
+      const fId = e.target?.dataset?.founderId;
+      if (fId) {
+        uatState.founder[fId] = e.target.checked;
+        saveState();
+        renderFounderTasks();
+        showToast(e.target.checked ? "Action marked complete" : "Action unchecked");
+      }
+    });
+
+    document.addEventListener("input", (e) => {
+      const noteId = e.target?.dataset?.uatNote;
+      if (noteId) {
+        uatState.items[noteId] = uatState.items[noteId] || {};
+        uatState.items[noteId].note = e.target.value;
+        saveState();
+      }
+      if (["signOffName", "signOffTag", "signOffDate", "signOffNotes"].includes(e.target?.id)) {
+        uatState.signOff[e.target.id] = e.target.value;
+        saveState();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      const failBtn = e.target.closest("[data-uat-fail]");
+      if (failBtn) {
+        const id = failBtn.dataset.uatFail;
+        uatState.items[id] = uatState.items[id] || {};
+        uatState.items[id].failed = !uatState.items[id].failed;
+        if (uatState.items[id].failed) uatState.items[id].passed = false;
+        saveState();
+        renderTracks();
+        return;
+      }
+      const filterBtn = e.target.closest("[data-filter]");
+      if (filterBtn) {
+        activeFilter = filterBtn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach((b) => {
+          b.classList.toggle("active-filter", b.dataset.filter === activeFilter && activeFilter !== "all");
+        });
+        renderTracks();
+        return;
+      }
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        navigator.clipboard?.writeText(copyBtn.dataset.copy).catch(() => {});
+        showToast("Copied to clipboard");
+      }
+    });
+
+    document.getElementById("toggleRosterBtn").addEventListener("click", () => {
+      const sec = document.getElementById("rosterSection");
+      sec.hidden = !sec.hidden;
+      if (!sec.hidden && !sec.dataset.loaded) {
+        sec.dataset.loaded = "1";
+        loadRoster();
+      }
+    });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), ...uatState }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `AI_Learning_UAT_v1.1.2_SignOff_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Exported UAT sign-off JSON");
+    });
+
+    // Hydrate sign-off inputs
+    document.getElementById("signOffDate").value = uatState.signOff.signOffDate || new Date().toISOString().slice(0, 10);
+    if (uatState.signOff.signOffName) document.getElementById("signOffName").value = uatState.signOff.signOffName;
+    if (uatState.signOff.signOffTag) document.getElementById("signOffTag").value = uatState.signOff.signOffTag;
+    if (uatState.signOff.signOffNotes) document.getElementById("signOffNotes").value = uatState.signOff.signOffNotes;
+
+    renderFounderTasks();
+    renderTracks();
+  </script>
+</body>
+</html>

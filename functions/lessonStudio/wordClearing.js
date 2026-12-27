@@ -444,7 +444,146 @@ async function resolveCachedSyllableTree(d = {}, word = "") {
   }
 }
 
-function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache", syllableTree = []) {
+const NON_VISUAL_FUNCTION_WORDS = new Set([
+  "a", "an", "the", "i", "you", "he", "she", "it", "we", "they", "me", "him", "her", "us", "them",
+  "my", "your", "his", "its", "our", "their", "mine", "yours", "hers", "ours", "theirs",
+  "this", "that", "these", "those", "am", "is", "are", "was", "were", "be", "been", "being",
+  "have", "has", "had", "do", "does", "did", "will", "would", "shall", "should", "can", "could", "may", "might", "must",
+  "and", "or", "but", "nor", "so", "yet", "for", "of", "in", "on", "at", "to", "from", "by", "with", "about", "into",
+  "through", "during", "before", "after", "above", "below", "between", "under", "over", "again", "further", "then", "once",
+  "here", "there", "when", "where", "why", "how", "all", "any", "both", "each", "few", "more", "most", "other", "some", "such",
+  "no", "not", "only", "own", "same", "than", "too", "very", "just", "because", "although", "however", "therefore", "while",
+  "if", "unless", "until", "since", "whether", "though", "also", "either", "neither", "yes", "please", "sorry", "thank"
+]);
+
+const ART_OR_DIAGRAM_WORDS = new Set([
+  "painting", "drawing", "sketch", "diagram", "illustration", "cartoon", "portrait",
+  "chart", "graph", "map", "poster", "comic", "mural", "fresco", "watercolor", "watercolour",
+  "blueprint", "schematic", "icon", "logo", "flag", "emblem", "symbol"
+]);
+
+const WIKI_BLOCKED_FILENAME_RE = /(\.svg$|flag_of_|coat_of_arms|map_of_|locator_map|blank_map|wiktionary|wiki-logo|commons-logo|question_book|ambox|padlock|edit-clear|stub|icon\.png$|symbol|diagram|chart|graph|schematic|profile\.png$|cross[_-]?section|anatomy|outline|vector|drawing|illustration|sketch|engraving|woodcut|etching|lithograph|painting|portrait_of_|statue_of_)/i;
+
+function isRealPhotoUrl(url, allowArt) {
+  if (!url || !/^https:\/\//i.test(url)) return false;
+  let fileName = "";
+  try { fileName = decodeURIComponent(new URL(url).pathname.split("/").pop() || ""); } catch (_) {}
+  if (!fileName) return false;
+  if (/\.svg$/i.test(fileName)) return false;
+  if (!allowArt) {
+    // Strictly prefer real photographic JPEGs over PNG diagrams/drawings
+    if (!/\.jpe?g$/i.test(fileName)) return false;
+    if (WIKI_BLOCKED_FILENAME_RE.test(fileName)) return false;
+  } else {
+    if (/(flag_of_|coat_of_arms|wiktionary|wiki-logo|commons-logo|question_book|ambox|padlock|edit-clear|stub)/i.test(fileName)) return false;
+  }
+  return true;
+}
+
+function upgradeWikimediaThumbTo640(rawUrl, origWidth = 640) {
+  let u = String(rawUrl || "").trim();
+  if (u.startsWith("//")) u = `https:${u}`;
+  if (!/^https:\/\//i.test(u)) return "";
+  if (origWidth >= 640 && /\/\d+px-/.test(u)) {
+    return u.replace(/\/\d+px-/, "/640px-");
+  }
+  return u;
+}
+
+async function fetchRealJpgFromMediaList(articleTitle, allowArt) {
+  if (!articleTitle) return null;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 2400);
+  try {
+    const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/media-list/${encodeURIComponent(articleTitle)}`, {
+      signal: ctrl.signal,
+      headers: {
+        "User-Agent": "AiLearningEducation/1.1 (https://ailearningeducation.com; support@ailearningeducation.com)"
+      }
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const items = Array.isArray(data?.items) ? data.items : [];
+    for (const item of items) {
+      if (item?.type !== "image") continue;
+      const srcset = Array.isArray(item.srcset) ? item.srcset : [];
+      const bestSrc = srcset[srcset.length - 1]?.src || srcset[0]?.src || "";
+      const fullUrl = upgradeWikimediaThumbTo640(bestSrc, 1000);
+      if (isRealPhotoUrl(fullUrl, allowArt)) {
+        return fullUrl;
+      }
+    }
+  } catch (_) {
+    // Non-fatal
+  } finally {
+    clearTimeout(timer);
+  }
+  return null;
+}
+
+/**
+ * Fetches a clean, open-license $0.00 Wikimedia/Wikipedia REAL PHOTOGRAPH for a concrete English word.
+ * Strictly prioritizes real JPEG photography and rejects diagrams/drawings/illustrations unless the word
+ * itself refers to art or diagrams (e.g. "painting", "drawing", "diagram").
+ * Stored ONLY in `wikiImageUrl` (secondary fallback) — NEVER overwriting primary Vertex/Gemini `imageUrl`.
+ */
+export async function fetchSafeWikipediaImage(word) {
+  const clean = normalizeWordClearingToken(word);
+  if (!clean || clean.length < 3 || NON_VISUAL_FUNCTION_WORDS.has(clean)) {
+    return null;
+  }
+  const allowArt = ART_OR_DIAGRAM_WORDS.has(clean);
+  const candidates = candidateStemLookups(clean).slice(0, 2);
+  for (const term of candidates) {
+    if (!term || term.length < 3 || NON_VISUAL_FUNCTION_WORDS.has(term)) continue;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2400);
+    try {
+      const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(term)}`, {
+        signal: ctrl.signal,
+        headers: {
+          "User-Agent": "AiLearningEducation/1.1 (https://ailearningeducation.com; support@ailearningeducation.com)"
+        }
+      });
+      if (!res.ok) continue;
+      const d = await res.json();
+      if (!d || d.type === "disambiguation" || d.type === "no-extract") continue;
+      const pageUrl = d.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(d.title || term)}`;
+      const pageTitle = String(d.title || term).slice(0, 80);
+
+      const rawThumb = d.thumbnail?.source || "";
+      const w = Number(d.thumbnail?.width || 0);
+      const h = Number(d.thumbnail?.height || 0);
+      const origW = Number(d.originalimage?.width || 0);
+
+      if (w >= 160 && h >= 120 && isRealPhotoUrl(rawThumb, allowArt)) {
+        return {
+          wikiImageUrl: upgradeWikimediaThumbTo640(rawThumb, origW),
+          wikiImagePageUrl: pageUrl,
+          wikiImageTitle: pageTitle
+        };
+      }
+
+      // If the lead thumbnail was a diagram/PNG/drawing (like Coastal_marsh_profile.png for "wetlands"),
+      // inspect the article's media-list for the first real JPEG photograph instead!
+      const mediaJpg = await fetchRealJpgFromMediaList(d.titles?.canonical || d.title || term, allowArt);
+      if (mediaJpg) {
+        return {
+          wikiImageUrl: mediaJpg,
+          wikiImagePageUrl: pageUrl,
+          wikiImageTitle: pageTitle
+        };
+      }
+    } catch (_) {
+      // Non-fatal fallback
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
+export function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache", syllableTree = []) {
   const def = d.definition || d.DEFINITION || d.DESCRIPTION || `Tap Audio to hear "${word}" and see its pronunciation below.`;
   const sentence = d.exampleSentence || d.sentence || "";
   const allMeanings = Array.isArray(d.allMeanings) && d.allMeanings.length
@@ -455,6 +594,12 @@ function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache", syl
   const cleanSylDisplay = syllableTree.length
     ? syllableTree.map((s) => s.ipa).join(" · ")
     : (d.syllables || "");
+
+  // Dual-layer image priority: ALWAYS prefer bespoke AI studio art (`IMAGEURL` / `imageUrl`),
+  // seamlessly falling back to the $0.00 Wikipedia/Wikimedia photo (`wikiImageUrl`) when AI art isn't built yet.
+  const primaryImageUrl = d.IMAGEURL || d.imageUrl || null;
+  const wikiImageUrl = d.wikiImageUrl || null;
+  const effectiveImageUrl = primaryImageUrl || wikiImageUrl || null;
 
   return {
     word,
@@ -471,7 +616,10 @@ function formatStoredWordClearing(word, d = {}, source = "vocabulary_cache", syl
       ? d.components
       : deriveHeuristicComponents(word),
     allMeanings,
-    imageUrl: d.IMAGEURL || d.imageUrl || null,
+    imageUrl: effectiveImageUrl,
+    primaryImageUrl,
+    wikiImageUrl,
+    imageSource: primaryImageUrl ? "ai_studio" : (wikiImageUrl ? "wikipedia" : null),
     audioUrl: d.audioUrl || d.AUDIOURL || d.ukAudioUrl || null,
     source
   };
@@ -620,9 +768,23 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
       existing.components
     );
     if (hasRich) {
-      const sylTree = await resolveCachedSyllableTree(existing, word);
+      let enrichedExisting = existing;
+      if (!existing.IMAGEURL && !existing.imageUrl && !existing.wikiImageUrl && !existing.wikiImageCheckedAt) {
+        const wikiImg = await fetchSafeWikipediaImage(word);
+        const wikiPatch = {
+          wikiImageCheckedAt: FieldValue.serverTimestamp(),
+          ...(wikiImg ? {
+            wikiImageUrl: wikiImg.wikiImageUrl,
+            wikiImagePageUrl: wikiImg.wikiImagePageUrl,
+            wikiImageTitle: wikiImg.wikiImageTitle
+          } : {})
+        };
+        await vocabSnap.ref.set(wikiPatch, { merge: true }).catch(() => {});
+        if (wikiImg) enrichedExisting = { ...existing, ...wikiImg };
+      }
+      const sylTree = await resolveCachedSyllableTree(enrichedExisting, word);
       return {
-        ...formatStoredWordClearing(word, existing, "global_vocabulary_cache", sylTree),
+        ...formatStoredWordClearing(word, enrichedExisting, "global_vocabulary_cache", sylTree),
         depth,
         aiUsed: false
       };
@@ -768,9 +930,23 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
 
     const sylTree = await resolveCachedSyllableTree(merged, word);
 
-    // Persist newly hydrated dictionary IPA/meanings (or heal an existing cached doc that lacked IPA) once for $0.00 future lookups
+    // Secondary $0.00 real-world Wikipedia photo fallback (stored strictly in `wikiImageUrl`,
+    // never overwriting primary Vertex/Gemini `imageUrl` so Lesson Vocabulary authoring still upgrades to bespoke AI art!).
+    let wikiImg = null;
+    const shouldCheckWiki = !merged.IMAGEURL && !merged.imageUrl && !merged.wikiImageUrl && !merged.wikiImageCheckedAt;
+    if (shouldCheckWiki) {
+      wikiImg = await fetchSafeWikipediaImage(word);
+      if (wikiImg) {
+        merged.wikiImageUrl = wikiImg.wikiImageUrl;
+        merged.wikiImagePageUrl = wikiImg.wikiImagePageUrl;
+        merged.wikiImageTitle = wikiImg.wikiImageTitle;
+      }
+    }
+
+    // Persist newly hydrated dictionary IPA/meanings/Wikipedia photo (or heal an existing cached doc that lacked IPA) once for $0.00 future lookups
     const shouldPersistCache = (dictHit && !vocabSnap.exists && (merged.ipa || merged.definition)) ||
-      (!hadCachedIpa && Boolean(merged.ipa) && sylTree.length > 0);
+      (!hadCachedIpa && Boolean(merged.ipa) && sylTree.length > 0) ||
+      Boolean(wikiImg);
     if (shouldPersistCache) {
       const sylIds = sylTree.map((s) => s.id).filter(Boolean);
       await vocabRef.set(
@@ -784,6 +960,12 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
           ...(Array.isArray(merged.allMeanings) && merged.allMeanings.length ? { allMeanings: merged.allMeanings } : {}),
           ...(merged.etymologyNote ? { etymologyNote: merged.etymologyNote } : {}),
           ...(merged.audioUrl ? { audioUrl: merged.audioUrl } : {}),
+          ...(wikiImg ? {
+            wikiImageUrl: wikiImg.wikiImageUrl,
+            wikiImagePageUrl: wikiImg.wikiImagePageUrl,
+            wikiImageTitle: wikiImg.wikiImageTitle
+          } : {}),
+          ...(shouldCheckWiki ? { wikiImageCheckedAt: FieldValue.serverTimestamp() } : {}),
           ...(sylIds.length ? { MODULEID_ARRAY: sylIds } : {}),
           dictionaryCachedAt: FieldValue.serverTimestamp(),
           updatedAt: FieldValue.serverTimestamp()
@@ -877,6 +1059,16 @@ Return STRICT JSON:
       updatedAt: FieldValue.serverTimestamp()
     };
     const mergedAi = { ...existing, ...patch };
+    if (!existing.IMAGEURL && !existing.imageUrl && !existing.wikiImageUrl && !existing.wikiImageCheckedAt) {
+      const wikiImg = await fetchSafeWikipediaImage(word);
+      patch.wikiImageCheckedAt = FieldValue.serverTimestamp();
+      if (wikiImg) {
+        patch.wikiImageUrl = wikiImg.wikiImageUrl;
+        patch.wikiImagePageUrl = wikiImg.wikiImagePageUrl;
+        patch.wikiImageTitle = wikiImg.wikiImageTitle;
+        mergedAi.wikiImageUrl = wikiImg.wikiImageUrl;
+      }
+    }
     const sylTree = await resolveCachedSyllableTree(mergedAi, word);
     const sylIds = sylTree.map((s) => s.id).filter(Boolean);
     if (sylIds.length) {

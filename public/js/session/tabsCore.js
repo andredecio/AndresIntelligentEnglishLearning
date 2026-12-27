@@ -1493,7 +1493,7 @@ export function createCoreRenderers(ctx) {
                 </p>
               `).join("")}
             </div>
-            <div class="text-xs text-slate-400 text-center pt-1">Tap any <span class="vocab-hit text-xs">highlighted word</span> (or double-click any word) to clear its meaning, syllables &amp; origin.</div>
+            <div class="text-xs text-slate-400 text-center pt-1">Tap any <span class="vocab-hit text-xs">highlighted word</span> (or double-click any word) to master its meaning, syllables &amp; origin.</div>
             ${(() => {
               const citeList = Array.isArray(payload.citations) ? payload.citations : [];
               const sUrl = payload.sourceUrl && /^https?:\/\//i.test(payload.sourceUrl) ? payload.sourceUrl : null;

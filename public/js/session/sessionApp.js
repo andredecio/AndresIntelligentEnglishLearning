@@ -1088,7 +1088,7 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
   const clean = normalizeClearWord(wordStr);
   if (!clean) return;
   if (pushTrail && popTrail.length >= MAX_WORD_CLEARING_DEPTH) {
-    showSessionToast(`Maximum word-clearing depth (${MAX_WORD_CLEARING_DEPTH}) reached. Tap Back in the breadcrumb bar to return.`);
+    showSessionToast(`Maximum word mastery depth (${MAX_WORD_CLEARING_DEPTH}) reached. Tap Back in the breadcrumb bar to return.`);
     return;
   }
   // Lock ONE consistent British voice for the entire Word Panel session (zero mid-word voice switching!)

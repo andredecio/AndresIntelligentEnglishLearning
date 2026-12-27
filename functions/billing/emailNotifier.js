@@ -27,7 +27,7 @@ function wrapEmailShell(title, bodyHtml) {
 </html>`;
 }
 
-export async function sendEmail({ to, subject, html }) {
+export async function sendEmail({ to, subject, html, from = DEFAULT_FROM, replyTo = DEFAULT_REPLY_TO }) {
   if (!to || !String(to).includes("@")) return { sent: false, reason: "missing_recipient" };
   const apiKey = process.env.RESEND_API_KEY || "";
   if (!apiKey) {
@@ -43,8 +43,8 @@ export async function sendEmail({ to, subject, html }) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        from: DEFAULT_FROM,
-        reply_to: DEFAULT_REPLY_TO,
+        from: from || DEFAULT_FROM,
+        reply_to: replyTo || DEFAULT_REPLY_TO,
         to: [to],
         subject,
         html

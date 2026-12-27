@@ -1926,16 +1926,16 @@ export class LessonBuilderModal {
 
         <!-- Opt-In Advanced AI Add-On (Defaults OFF) -->
         <div style="padding:14px; border-radius:16px; background:rgba(234,179,8,0.08); border:1px solid rgba(250,204,21,0.28); margin-bottom:16px; text-align:center;">
-          <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem;" title="Optional interactive AI suite: unlocks live Acoustic Voice Pronunciation Quiz, AI Conversation Partner, and AI sentence feedback inside Recursive Word-Clearing—strictly bounded by your Hard Lesson Spend Cap.">
+          <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem;" title="Optional interactive AI suite: unlocks live Acoustic Voice Pronunciation Quiz, AI Conversation Partner, and AI sentence feedback inside Interactive Word Mastery—strictly bounded by your Hard Lesson Spend Cap.">
             <input type="checkbox" id="lbmAdvAiToggle" ${s.advancedAiEnabled ? "checked" : ""} style="width:17px; height:17px; accent-color:#facc15;" />
             <span><strong>Experience Full AI Interactive Add-On — Extra Paid Service</strong></span>
-            <span title="Optional: adds Acoustic Voice Quiz, AI Chatbot, and live AI Word-Clearing sentence evaluation, capped by your Hard Lesson Spend Cap. Leave unchecked for standard lessons with unlimited student visits." style="display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:999px; background:rgba(250,204,21,0.20); border:1px solid rgba(250,204,21,0.55); color:#fef08a; font-size:0.72rem; font-weight:700;">?</span>
+            <span title="Optional: adds Acoustic Voice Quiz, AI Chatbot, and live AI Word Mastery sentence evaluation, capped by your Hard Lesson Spend Cap. Leave unchecked for standard lessons with unlimited student visits." style="display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:999px; background:rgba(250,204,21,0.20); border:1px solid rgba(250,204,21,0.55); color:#fef08a; font-size:0.72rem; font-weight:700;">?</span>
           </label>
           ${s.advancedAiEnabled ? `
             <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:0.8rem;">
               <label><input type="checkbox" id="lbmAcqToggle" ${s.acousticQuizEnabled ? "checked" : ""} /> Acoustic Voice Quiz (3 Qs ≤10s)</label>
               <label><input type="checkbox" id="lbmChatToggle" ${s.chatbotEnabled ? "checked" : ""} /> AI Chatbot (4 Turns)</label>
-              <label><input type="checkbox" id="lbmWcAiToggle" ${s.wordClearingAiEnabled ? "checked" : ""} /> AI Word-Clearing Tutor</label>
+              <label><input type="checkbox" id="lbmWcAiToggle" ${s.wordClearingAiEnabled ? "checked" : ""} /> AI Word Mastery Tutor</label>
             </div>
             <div style="margin-top:10px; font-size:0.78rem; color:#fde68a;">
               Hard Lesson Spend Cap: <strong id="lbmCapValue">${this._esc(formatMoneyFromUsd(s.maxBudgetUsd))}</strong>

@@ -69,6 +69,11 @@
         "region": "asia-east2"
       },
       {
+        "source": "/api/certificate-unsubscribe",
+        "function": "handleCertificateUnsubscribe",
+        "region": "asia-east2"
+      },
+      {
         "source": "/api/beacon-lesson-progress",
         "function": "beaconLessonProgress",
         "region": "asia-east2"
