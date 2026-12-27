@@ -1,0 +1,602 @@
+{
+  "lessonId": "lib_mena_mangroves_a1",
+  "isPublicLibrary": true,
+  "storySlug": "mena_mangroves",
+  "region": "Middle East & North Africa",
+  "countryTag": "UAE · Middle East (MENA)",
+  "heroImageUrl": "/assets/cdn/library/covers/mena_mangroves.webp",
+  "TITLE": "Drones Plant Mangroves in Abu Dhabi",
+  "CEFR_LEVEL": "A1",
+  "THEME": "Marine Tech & Coastal Restoration",
+  "learningPointName": "Can & Present Simple",
+  "learningPointProfile": "grammar_modal",
+  "sourceMode": "library",
+  "sourceTitle": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+  "citations": [
+    {
+      "title": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "In the United Arab Emirates, special drones fly over mudflats to plant mangrove seeds. Engineers use smart technology to restore coastal wetlands. The flying robots help save time and protect fragile soil from heavy footprints.",
+    "These green forests grow fast and store carbon safely. Animals find safe homes among the trees. The project brings new life to the ocean shore and helps nature thrive."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to our joyful lesson on smart drone technology in the UAE! Let us explore how tiny seeds and flying robots help nature grow.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mena_mangroves.webp"
+  },
+  "formSection": {
+    "profile": "grammar_modal",
+    "headline": "Can & Present Simple",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Ability (Can)",
+        "formula": "Subject + can + base verb",
+        "chips": [
+          {
+            "text": "Drones",
+            "role": "subj"
+          },
+          {
+            "text": "can",
+            "role": "aux"
+          },
+          {
+            "text": "plant",
+            "role": "verb"
+          },
+          {
+            "text": "seeds",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Drones can plant seeds.",
+          "Engineers can use maps."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Present Simple Facts",
+        "formula": "Subject + present verb",
+        "chips": [
+          {
+            "text": "The forest",
+            "role": "subj"
+          },
+          {
+            "text": "grows",
+            "role": "verb"
+          },
+          {
+            "text": "fast",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "The forest grows fast.",
+          "Animals live here."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_modal",
+    "stops": [
+      {
+        "label": "Expressing Ability",
+        "tense": "Modal Can",
+        "sentence": "Drones can plant seeds.",
+        "note": "Use 'can' to show what someone or something is able to do."
+      },
+      {
+        "label": "Stating Facts",
+        "tense": "Present Simple",
+        "sentence": "The forest grows fast.",
+        "note": "Use simple present verbs for general truths and habits."
+      },
+      {
+        "label": "Describing Actions",
+        "tense": "Present Simple",
+        "sentence": "Engineers protect wetlands.",
+        "note": "Describe regular professional actions using standard verb forms."
+      }
+    ],
+    "registerVariants": [
+      "Smart drones can plant mangrove seeds quickly.",
+      "Environmental engineers protect coastal wetlands every day.",
+      "The green forests grow fast along the shore."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Smart drones ",
+      "answer": "can",
+      "after": " plant seeds on mudflats.",
+      "choices": [
+        "can",
+        "cants",
+        "cans"
+      ],
+      "why": "Use 'can' followed by a base verb to talk about ability."
+    },
+    {
+      "before": "Engineers ",
+      "answer": "use",
+      "after": " technology to restore nature.",
+      "choices": [
+        "uses",
+        "use",
+        "using"
+      ],
+      "why": "Plural subject 'Engineers' takes the base verb 'use'."
+    },
+    {
+      "before": "The green forest ",
+      "answer": "grows",
+      "after": " fast along the coast.",
+      "choices": [
+        "grow",
+        "grows",
+        "growing"
+      ],
+      "why": "Singular subject 'forest' takes the present simple verb with an s."
+    },
+    {
+      "before": "Animals ",
+      "answer": "find",
+      "after": " safe homes in the trees.",
+      "choices": [
+        "find",
+        "finds",
+        "finding"
+      ],
+      "why": "Plural subject 'Animals' pairs with the base verb 'find'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Drones can plant seeds across remote mudflats.",
+      "zoneA": "Expressing ability",
+      "zoneB": "Past action",
+      "answer": "A",
+      "why": "The modal 'can' shows present ability."
+    },
+    {
+      "sentence": "The coastal forest grows fast.",
+      "zoneA": "Future plan",
+      "zoneB": "Present simple fact",
+      "answer": "B",
+      "why": "Present simple describes ongoing general facts."
+    },
+    {
+      "sentence": "Engineers protect fragile wetlands.",
+      "zoneA": "Present routine or fact",
+      "zoneB": "hypothetical wish",
+      "answer": "A",
+      "why": "This is a simple present statement of work."
+    },
+    {
+      "sentence": "Robots save time and protect soil.",
+      "zoneA": "Single past event",
+      "zoneB": "Present simple action",
+      "answer": "B",
+      "why": "Present simple verbs describe what the robots do regularly."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to ability with can",
+      "before": [
+        "Engineers",
+        "plant",
+        "seeds"
+      ],
+      "after": [
+        "Engineers",
+        "can",
+        "plant",
+        "seeds"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change subject to singular",
+      "before": [
+        "Drones",
+        "fly",
+        "over",
+        "mudflats"
+      ],
+      "after": [
+        "The",
+        "drone",
+        "flies",
+        "over",
+        "mudflats"
+      ],
+      "changed": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "Make the sentence negative for ability",
+      "before": [
+        "Drones",
+        "can",
+        "plant",
+        "trees"
+      ],
+      "after": [
+        "Drones",
+        "cannot",
+        "plant",
+        "trees"
+      ],
+      "changed": [
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What do the drones plant in the UAE?",
+      "options": [
+        "Mangrove seeds",
+        "Plastic flowers",
+        "Desert cactus",
+        "Tall grass"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Where do the flying robots work?",
+      "options": [
+        "On busy streets",
+        "On tidal mudflats",
+        "Inside tall buildings",
+        "On snowy mountains"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Why do engineers use drones instead of heavy footprints?",
+      "options": [
+        "To protect fragile wetlands",
+        "To make more noise",
+        "To dig deep holes",
+        "To water flowers"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What do animals find in the new mangrove forests?",
+      "options": [
+        "Safe homes",
+        "Loud machines",
+        "Dry deserts",
+        "Deep caves"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct sentence using 'can':",
+      "options": [
+        "Drones can plant seeds fast.",
+        "Drones cans plant seeds fast.",
+        "Drones can planting seeds fast."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The smart drone ",
+      "options": [
+        "fly",
+        "flies",
+        "flying"
+      ],
+      "answer": "flies",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Select the correct present simple sentence:",
+      "options": [
+        "The forest grow tall.",
+        "The forest grows tall.",
+        "The forest growing tall."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Engineers ",
+      "options": [
+        "protect",
+        "protects",
+        "protecting"
+      ],
+      "answer": "protect",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Drones ",
+      "answer": "can",
+      "after": " help the environment.",
+      "choices": [
+        "can",
+        "is",
+        "has"
+      ]
+    },
+    {
+      "before": "The technology ",
+      "answer": "restores",
+      "after": " coastal wetlands.",
+      "choices": [
+        "restore",
+        "restores",
+        "restoring"
+      ]
+    },
+    {
+      "before": "Mangrove trees ",
+      "answer": "store",
+      "after": " carbon safely.",
+      "choices": [
+        "store",
+        "stores",
+        "storing"
+      ]
+    },
+    {
+      "before": "Nature ",
+      "answer": "thrives",
+      "after": " near the ocean.",
+      "choices": [
+        "thrive",
+        "thrives",
+        "thriving"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Drones",
+        "can",
+        "plant",
+        "seeds"
+      ],
+      "hint": "Put the words in order to show ability."
+    },
+    {
+      "target": [
+        "The",
+        "forest",
+        "grows",
+        "fast"
+      ],
+      "hint": "Describe how the trees grow using present simple."
+    },
+    {
+      "target": [
+        "Engineers",
+        "protect",
+        "wetlands"
+      ],
+      "hint": "Unscramble the sentence about the workers."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Drones plant mangrove seeds in the UAE.",
+      "answer": true,
+      "explain": "The story confirms drones plant mangrove seeds across UAE mudflats."
+    },
+    {
+      "statement": "Heavy human footprints help protect the fragile soil.",
+      "answer": false,
+      "explain": "Drones are used specifically to protect fragile wetlands from heavy footprints."
+    },
+    {
+      "statement": "Mangrove forests store carbon safely.",
+      "answer": true,
+      "explain": "The text states that the forests store carbon safely."
+    },
+    {
+      "statement": "Animals have no place to live in the new forests.",
+      "answer": false,
+      "explain": "Animals find safe homes among the mangrove trees."
+    }
+  ],
+  "discussionQuestions": [
+    "What other things can robots do to help nature?",
+    "Why are trees important for animals near the ocean?",
+    "How does technology make planting seeds easier?",
+    "Would you like to build a flying drone?"
+  ],
+  "starterPhrases": [
+    "I think drones can …",
+    "Mangrove forests help animals by …",
+    "Smart technology is good because …"
+  ],
+  "vocabulary": [
+    {
+      "word": "drone",
+      "pos": "noun",
+      "ipa": "drəʊn",
+      "definition": "An aircraft that flies without a pilot on board.",
+      "exampleSentence": "The smart _____ flies over mudflats.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English dran, meaning male bee, due to the buzzing sound.",
+      "components": {
+        "prefix": null,
+        "root": "drone",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An unmanned flying vehicle.",
+          "example": "A drone carries seeds.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "seed",
+      "pos": "noun",
+      "ipa": "siːd",
+      "definition": "The small part of a plant that can grow into a new plant.",
+      "exampleSentence": "The engineers plant a mangrove _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English sēd, meaning that which is sown.",
+      "components": {
+        "prefix": null,
+        "root": "seed",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A fertilized plant ovule.",
+          "example": "The seed grows into a tree.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "forest",
+      "pos": "noun",
+      "ipa": "ˈfɒrɪst",
+      "definition": "A large area covered with trees and plants.",
+      "exampleSentence": "The new mangrove _____ grows fast.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Late Latin forestis silva, meaning open wood.",
+      "components": {
+        "prefix": null,
+        "root": "forest",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A dense growth of trees.",
+          "example": "Animals live in the forest.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "soil",
+      "pos": "noun",
+      "ipa": "sɔɪl",
+      "definition": "The top layer of earth where plants grow.",
+      "exampleSentence": "Drones protect the fragile _____ from heavy footprints.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin solum, meaning ground or floor.",
+      "components": {
+        "prefix": null,
+        "root": "soil",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Earth or dirt for planting.",
+          "example": "Roots grow in the soil.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "protect",
+      "pos": "verb",
+      "ipa": "prəˈtɛkt",
+      "definition": "To keep someone or something safe from harm.",
+      "exampleSentence": "Robots help _____ coastal wetlands.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin protegere, meaning to cover in front or shield.",
+      "components": {
+        "prefix": "pro",
+        "root": "tect",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To keep safe from danger.",
+          "example": "We protect nature.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "carbon",
+      "pos": "noun",
+      "ipa": "ˈkɑːbən",
+      "definition": "A chemical element stored naturally in trees and oceans.",
+      "exampleSentence": "Mangrove forests store _____ safely.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin carbo, meaning coal or charcoal.",
+      "components": {
+        "prefix": null,
+        "root": "carbon",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A natural element found in organic matter.",
+          "example": "Trees absorb carbon.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

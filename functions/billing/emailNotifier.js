@@ -2,7 +2,8 @@
 // Lightweight transactional email helper using Resend HTTP API (zero extra npm dependencies).
 // Gracefully logs & skips if RESEND_API_KEY is not yet configured (e.g., during initial Stripe Test Mode).
 
-const DEFAULT_FROM = process.env.EMAIL_FROM || "AI Learning <billing@ailearning.app>";
+const DEFAULT_FROM = process.env.EMAIL_FROM || "AI Learning <billing@ailearningeducation.com>";
+const DEFAULT_REPLY_TO = process.env.EMAIL_REPLY_TO || "support@ailearningeducation.com";
 
 function escHtml(str) {
   return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -19,7 +20,7 @@ function wrapEmailShell(title, bodyHtml) {
     <div style="font-size:14px;line-height:1.6;color:#cbd5e1;">${bodyHtml}</div>
     <hr style="border:none;border-top:1px solid rgba(148,163,184,0.16);margin:24px 0 14px;" />
     <div style="font-size:12px;color:#64748b;">
-      AI Learning · Prepaid Lesson Credits are closed-loop usage credits for lesson generation and AI tools.
+      AI Learning Education Ltd · <a href="https://ailearningeducation.com" style="color:#38bdf8;text-decoration:none;">ailearningeducation.com</a> · Prepaid Lesson Credits are closed-loop usage credits for lesson generation and AI tools. Questions? Reply to this email or write to <a href="mailto:support@ailearningeducation.com" style="color:#38bdf8;text-decoration:none;">support@ailearningeducation.com</a>.
     </div>
   </div>
 </body>
@@ -43,6 +44,7 @@ export async function sendEmail({ to, subject, html }) {
       },
       body: JSON.stringify({
         from: DEFAULT_FROM,
+        reply_to: DEFAULT_REPLY_TO,
         to: [to],
         subject,
         html

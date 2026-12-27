@@ -242,8 +242,15 @@ export function sentenceContainsTargetWord(sentence, targetWord) {
   const w = String(targetWord || "").trim().toLowerCase();
   if (!s || !w) return false;
 
-  // Multi-word phrase check
-  if (w.includes(" ")) {
+  // Multi-word phrase, short <=2-letter word, or closed-class pronoun/function word: exact match only
+  // (prevents "us" matching "uses", "her" matching "here", "me" matching "meet", etc.)
+  const EXACT_ONLY_WORDS = new Set([
+    "a", "an", "the", "i", "me", "my", "mine", "you", "your", "yours",
+    "he", "him", "his", "she", "her", "hers", "it", "its",
+    "we", "us", "our", "ours", "they", "them", "their", "theirs",
+    "this", "that", "these", "those", "here", "there", "who", "whom", "whose"
+  ]);
+  if (w.includes(" ") || w.length <= 2 || EXACT_ONLY_WORDS.has(w)) {
     return new RegExp(`\\b${escRx(w)}\\b`, "i").test(s);
   }
 

@@ -1,0 +1,668 @@
+{
+  "lessonId": "lib_europe_forest_city_b2",
+  "isPublicLibrary": true,
+  "storySlug": "europe_forest_city",
+  "region": "Europe",
+  "countryTag": "Sweden & EU · Europe",
+  "heroImageUrl": "/assets/cdn/library/covers/europe_forest_city.webp",
+  "TITLE": "Växjö and Europe's Citizen-Built Forests",
+  "CEFR_LEVEL": "B2",
+  "THEME": "Urban Forests & Community Living",
+  "learningPointName": "Second Conditional (Imagining Better Cities)",
+  "learningPointProfile": "grammar_conditional",
+  "sourceMode": "library",
+  "sourceTitle": "European Forest Institute & Tree Cities of Europe Report",
+  "citations": [
+    {
+      "title": "European Forest Institute & Tree Cities of Europe Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Växjö proudly stands as a shining example of ecological innovation, where lush woodland paths weave directly through vibrant residential neighbourhoods. If every metropolis adopted this green vision, urban citizens would enjoy much cleaner air and noticeably cooler summer streets. Local municipalities throughout Europe now encourage residents to transform neglected urban lots into thriving orchards.",
+    "Across Portugal, Italy, and Croatia, enthusiastic volunteers gather every weekend to plant resilient fruit trees and tend flourishing community gardens. If neighbours cultivated these green spaces together, local communities would become significantly stronger and far more connected across every generation. These grassroots initiatives prove that collective action truly transforms concrete jungles into sustainable natural habitats.",
+    "Urban trees provide vital shade and drastically reduce temperatures during intense summer heatwaves. If city planners designed more integrated woodland corridors, wildlife populations would easily thrive within populated environments. By bridging the gap between concrete infrastructure and natural forestry, modern European cities create enduring ecological sanctuaries for all citizens to cherish."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's interactive lesson exploring Europe's incredible citizen-built urban forests! Let us examine how reimagining our cities can create greener, healthier communities.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/europe_forest_city.webp"
+  },
+  "formSection": {
+    "profile": "grammar_conditional",
+    "headline": "Second Conditional (Imagining Better Cities)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pattern",
+        "formula": "If + past simple, would + base verb",
+        "chips": [
+          {
+            "text": "If",
+            "role": "conj"
+          },
+          {
+            "text": "every city",
+            "role": "subj"
+          },
+          {
+            "text": "adopted",
+            "role": "verb"
+          },
+          {
+            "text": "this vision",
+            "role": "obj"
+          },
+          {
+            "text": "citizens",
+            "role": "subj"
+          },
+          {
+            "text": "would",
+            "role": "aux"
+          },
+          {
+            "text": "benefit",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "If every metropolis adopted this green vision, citizens would enjoy cleaner air.",
+          "If neighbours cultivated these green spaces together, local communities would become stronger."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative / Variation",
+        "formula": "If + past simple, wouldn't + base verb",
+        "chips": [
+          {
+            "text": "If",
+            "role": "conj"
+          },
+          {
+            "text": "towns",
+            "role": "subj"
+          },
+          {
+            "text": "did not",
+            "role": "aux"
+          },
+          {
+            "text": "plant",
+            "role": "verb"
+          },
+          {
+            "text": "trees",
+            "role": "obj"
+          },
+          {
+            "text": "streets",
+            "role": "subj"
+          },
+          {
+            "text": "wouldn't",
+            "role": "aux"
+          },
+          {
+            "text": "cool",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "If towns did not plant trees, streets wouldn't cool down during summer.",
+          "If residents didn't help, orchards wouldn't thrive."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_conditional",
+    "stops": [
+      {
+        "label": "Imagined Condition",
+        "tense": "Past Simple",
+        "sentence": "If every metropolis adopted this green vision...",
+        "note": "We use a past tense verb here to talk about an imaginary or unlikely situation in the present or future."
+      },
+      {
+        "label": "Hypothetical Result",
+        "tense": "Would + Base Verb",
+        "sentence": "...citizens would enjoy much cleaner air.",
+        "note": "We use 'would' plus the main verb to show the imagined result of that unreal situation."
+      },
+      {
+        "label": "Reality Check",
+        "tense": "Present Fact",
+        "sentence": "Not all cities have adopted this yet.",
+        "note": "Remember that this grammar is for dreaming up better scenarios, not describing actual facts right now."
+      }
+    ],
+    "registerVariants": [
+      "If we planted more trees, the city would feel much cooler.",
+      "Should the council fund the project, residents would gladly participate.",
+      "Were every lot turned into a garden, urban life would improve."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "If local authorities ",
+      "answer": "planted",
+      "after": " more trees, summer temperatures would drop.",
+      "choices": [
+        "plant",
+        "planted",
+        "would plant"
+      ],
+      "why": "The second conditional uses the past simple ('planted') in the if-clause."
+    },
+    {
+      "before": "Residents would be happier if their streets ",
+      "answer": "featured",
+      "after": " lush woodland paths.",
+      "choices": [
+        "feature",
+        "featured",
+        "would feature"
+      ],
+      "why": "After 'if', we use the past simple tense ('featured') for imaginary scenarios."
+    },
+    {
+      "before": "If citizens didn't care for community gardens, they ",
+      "answer": "wouldn't",
+      "after": " thrive so well.",
+      "choices": [
+        "won't",
+        "wouldn't",
+        "haven't"
+      ],
+      "why": "The result clause requires 'would' or 'wouldn't' followed by a base verb."
+    },
+    {
+      "before": "What ",
+      "answer": "would",
+      "after": " you do if your neighbourhood built an orchard?",
+      "choices": [
+        "will",
+        "would",
+        "do"
+      ],
+      "why": "In second conditional questions, we use 'would' before the subject."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "If every city expanded its forest cover, summer heatwaves would become less severe.",
+      "zoneA": "An imagined future possibility",
+      "zoneB": "A guaranteed historical fact",
+      "answer": "A",
+      "why": "The sentence explores a hypothetical scenario using past tense and 'would'."
+    },
+    {
+      "sentence": "If we planted more trees, air quality would improve.",
+      "zoneA": "Describing our current reality where air is bad everywhere",
+      "zoneB": "Imagining an alternative reality with better air",
+      "answer": "B",
+      "why": "It imagines an unreal situation to picture a better outcome."
+    },
+    {
+      "sentence": "If neighbours cultivated the empty lot, it would turn into a lovely garden.",
+      "zoneA": "The lot is currently an empty space awaiting action",
+      "zoneB": "The lot has already been turned into a lush park",
+      "answer": "A",
+      "why": "The action of cultivating is hypothetical and has not happened yet."
+    },
+    {
+      "sentence": "If wildlife corridors connected our parks, animals would roam safely.",
+      "zoneA": "Animals are already roaming freely across all city streets",
+      "zoneB": "We are imagining how animals could benefit from connected parks",
+      "answer": "B",
+      "why": "It speculates about an improved urban ecosystem."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "We don't have enough trees, so the streets get very hot.",
+      "before": [
+        "If",
+        "we",
+        "had",
+        "more",
+        "trees",
+        "streets",
+        "would",
+        "stay",
+        "cool"
+      ],
+      "after": [
+        "If",
+        "we",
+        "had",
+        "more",
+        "trees,",
+        "streets",
+        "would",
+        "stay",
+        "cool."
+      ],
+      "changed": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "cue": "People don't plant orchards, so lots remain empty.",
+      "before": [
+        "If",
+        "people",
+        "planted",
+        "orchards",
+        "lots",
+        "would",
+        "thrive"
+      ],
+      "after": [
+        "If",
+        "people",
+        "planted",
+        "orchards,",
+        "lots",
+        "would",
+        "thrive."
+      ],
+      "changed": [
+        3,
+        4
+      ]
+    },
+    {
+      "cue": "Cities lack green paths, meaning air isn't as clean.",
+      "before": [
+        "If",
+        "cities",
+        "added",
+        "paths",
+        "air",
+        "would",
+        "cleaner"
+      ],
+      "after": [
+        "If",
+        "cities",
+        "added",
+        "paths,",
+        "air",
+        "would",
+        "cleaner."
+      ],
+      "changed": [
+        3,
+        4
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What is Växjö known for weaving directly through its neighbourhoods?",
+      "options": [
+        "Lush woodland paths",
+        "Busy industrial factories",
+        "High-speed motorways",
+        "Underground railway lines"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "Which countries are mentioned where volunteers turn empty lots into community orchards?",
+      "options": [
+        "France, Germany, and Spain",
+        "Portugal, Italy, and Croatia",
+        "Norway, Sweden, and Finland",
+        "Greece, Cyprus, and Malta"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 3,
+      "question": "What do urban trees do during hot summer days?",
+      "options": [
+        "Generate heavy traffic",
+        "Block mobile phone signals",
+        "Cool hot streets and clean air",
+        "Increase city noise levels"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 3,
+      "question": "How do these grassroots green initiatives affect local residents?",
+      "options": [
+        "They separate neighbours completely",
+        "They bring generations together",
+        "They force people to move away",
+        "They cause constant neighborhood disputes"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct second conditional sentence about urban forestry:",
+      "options": [
+        "If cities planted more trees, air quality would improve.",
+        "If cities plant more trees, air quality will improve.",
+        "If cities had planted trees, air quality would have improved."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "If neighbours transformed empty lots, cities ",
+      "options": [
+        "will be",
+        "would be",
+        "are"
+      ],
+      "answer": "would be",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Identify the correct negative second conditional structure:",
+      "options": [
+        "If we don't plant trees, streets won't cool.",
+        "If we didn't plant trees, streets wouldn't cool.",
+        "If we hadn't planted trees, streets wouldn't have cooled."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "What would happen if urban areas ",
+      "options": [
+        "expand",
+        "expanded",
+        "expanding"
+      ],
+      "answer": "expanded",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "If towns (add) ",
+      "answer": "added",
+      "after": " more green spaces, citizens would be happier.",
+      "choices": [
+        "add",
+        "added",
+        "would add"
+      ]
+    },
+    {
+      "before": "If residents cultivated orchards, neighbourhoods ",
+      "answer": "would",
+      "after": " become much greener.",
+      "choices": [
+        "will",
+        "would",
+        "can"
+      ]
+    },
+    {
+      "before": "If every street ",
+      "answer": "had",
+      "after": " woodland paths, summer heat would decrease.",
+      "choices": [
+        "has",
+        "had",
+        "would have"
+      ]
+    },
+    {
+      "before": "Citizens would enjoy cleaner air if cities ",
+      "answer": "invested",
+      "after": " in urban forests.",
+      "choices": [
+        "invest",
+        "invested",
+        "would invest"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "If",
+        "cities",
+        "planted",
+        "trees",
+        "air",
+        "would",
+        "clean"
+      ],
+      "hint": "Rearrange to make a second conditional statement about clean air."
+    },
+    {
+      "target": [
+        "Neighbours",
+        "would",
+        "connect",
+        "if",
+        "they",
+        "gardened"
+      ],
+      "hint": "Unscramble to show how community gardening unites people."
+    },
+    {
+      "target": [
+        "What",
+        "would",
+        "you",
+        "plant",
+        "in",
+        "your",
+        "street"
+      ],
+      "hint": "Form a second conditional question about greening your street."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Växjö features green woodland paths weaving through its residential areas.",
+      "answer": true,
+      "explain": "The text confirms that Växjö weaves green woodland paths directly through neighbourhoods."
+    },
+    {
+      "statement": "Urban trees make summer streets significantly hotter.",
+      "answer": false,
+      "explain": "Urban trees actually cool hot streets down during the summer."
+    },
+    {
+      "statement": "Volunteers in Portugal, Italy, and Croatia are turning empty lots into community orchards.",
+      "answer": true,
+      "explain": "The verified facts state citizens across these countries are building community orchards and gardens."
+    },
+    {
+      "statement": "Second conditional sentences describe guaranteed past historical events.",
+      "answer": false,
+      "explain": "Second conditionals are used for imagining unreal or hypothetical present or future situations."
+    }
+  ],
+  "discussionQuestions": [
+    "If your local neighbourhood had an empty urban lot, what would you plant there?",
+    "How would your daily life change if you walked through a woodland path on your way to work?",
+    "In what ways do community gardens bring people of different generations together?",
+    "If every city in your country doubled its tree cover, what benefits would citizens notice first?"
+  ],
+  "starterPhrases": [
+    "If my neighbourhood had an empty lot, I would …",
+    "Walking through a woodland path every day would make me feel …",
+    "Community gardens help bring generations together because …"
+  ],
+  "vocabulary": [
+    {
+      "word": "metropolis",
+      "pos": "noun",
+      "ipa": "mɪˈtrɒpəlɪs",
+      "definition": "A very large and busy city.",
+      "exampleSentence": "If every _____ adopted this green vision, citizens would enjoy cleaner air.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from meter (mother) and polis (city).",
+      "components": {
+        "prefix": null,
+        "root": "polis",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A large, bustling city or capital.",
+          "example": "London is a sprawling metropolis.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "orchard",
+      "pos": "noun",
+      "ipa": "ˈɔːtʃəd",
+      "definition": "A piece of land planted with fruit trees.",
+      "exampleSentence": "Citizens across Europe are turning empty city lots into a thriving community _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Combination of 'ort' (yard) and 'geard' (garden).",
+      "components": {
+        "prefix": null,
+        "root": "orchard",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An area of land dedicated to growing fruit trees.",
+          "example": "They picked fresh apples from the local orchard.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resilient",
+      "pos": "adjective",
+      "ipa": "rɪˈzɪliənt",
+      "definition": "Able to withstand or recover quickly from difficult conditions.",
+      "exampleSentence": "Volunteers gather every weekend to plant _____ fruit trees.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From resilire, meaning to recoil or rebound.",
+      "components": {
+        "prefix": "re",
+        "root": "sil",
+        "infix": null,
+        "suffix": "ent"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Strong and capable of bouncing back after setbacks.",
+          "example": "These resilient plants survive harsh winters easily.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "corridor",
+      "pos": "noun",
+      "ipa": "ˈkɒrɪdɔː",
+      "definition": "A long passage or strip of land connecting different areas.",
+      "exampleSentence": "If city planners designed more integrated woodland _____ wildlife would thrive.",
+      "originLanguage": "Italian",
+      "etymologyNote": "From corridoio, meaning running place.",
+      "components": {
+        "prefix": null,
+        "root": "corridor",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A passage linking rooms or a strip of protected land.",
+          "example": "Green corridors allow animals to move safely between parks.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sanctuary",
+      "pos": "noun",
+      "ipa": "ˈsæŋktʃuəri",
+      "definition": "A place of safety, refuge, or natural protection.",
+      "exampleSentence": "Modern European cities create enduring ecological _____ for all citizens.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From sanctus, meaning holy or sacred.",
+      "components": {
+        "prefix": null,
+        "root": "sanct",
+        "infix": null,
+        "suffix": "uary"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A nature reserve or safe haven.",
+          "example": "The forest serves as a peaceful wildlife sanctuary.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "grassroots",
+      "pos": "adjective",
+      "ipa": "ˈɡrɑːsruːts",
+      "definition": "Involving ordinary people in a local community rather than political leaders.",
+      "exampleSentence": "These _____ initiatives prove that collective action transforms concrete jungles.",
+      "originLanguage": "English",
+      "etymologyNote": "Referring to the roots of grass spreading across the ground level.",
+      "components": {
+        "prefix": null,
+        "root": "grassroot",
+        "infix": null,
+        "suffix": "s"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Originating from everyday citizens at a local level.",
+          "example": "A grassroots campaign successfully saved the local park.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

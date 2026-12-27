@@ -222,7 +222,15 @@ export const getWalletOverview = regionalFunctions.https.onCall(async (_data, co
     displayCurrency: u.displayCurrency || "USD",
     autoTopUp: { ...DEFAULT_AUTO_TOPUP, ...(u.autoTopUp || {}) },
     savedCardSummary: u.savedCardSummary || null,
-    minTopUpUsd: Number(pricing.minTopUpUsd ?? 10),
+    minTopUpUsd: 1,
+    fullStudioMinUsd: 3,
+    fullStudioUnlocked: Boolean(
+      u.fullStudioUnlocked === true ||
+      (!u.clonePassActive && (Number(u.currentBalance ?? 0) >= 3 || u.welcomeBonusGranted || Number(u.lessonsCreatedCount ?? 0) > 0))
+    ),
+    clonePassActive: Boolean(u.clonePassActive && !u.fullStudioUnlocked),
+    welcomeBonusAvailable: Boolean(!u.welcomeBonusGranted && !u.give3Get3Granted && !u.isDisposableEmail),
+    hasReferrer: Boolean(u.referredBy),
     stripeReady: Boolean(process.env.STRIPE_SECRET_KEY),
     exchangeRates: {
       baseCurrency: "USD",

@@ -1079,8 +1079,29 @@ class StudioSoundEngine {
     }
   }
 
+  sanitizeForSpeech(raw) {
+    let s = String(raw || "");
+    if (!s) return "";
+    s = s.replace(/\s*[\u2190-\u21FF\u2794-\u27BF\u2B00-\u2BFF]+\s*/g, ", ");
+    s = s.replace(
+      /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2500}-\u{25FF}\u{2B00}-\u{2BFF}\u{FE0E}\u{FE0F}\u{200D}\u{20E3}]/gu,
+      " "
+    );
+    try {
+      s = s.replace(/\p{Extended_Pictographic}/gu, " ");
+    } catch (_) {}
+    s = s.replace(/[•·▪▫◆◇●○✦✧★☆✓✔✕✖]/g, " ");
+    return s
+      .replace(/\s+([,.;:!?])/g, "$1")
+      .replace(/,\s*,+/g, ", ")
+      .replace(/^[\s,;]+/, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
   speak(text, { slow = false, rate = null, onEnd = null, stopExternal = true } = {}) {
-    if (!("speechSynthesis" in window) || !text) {
+    const spokenText = this.sanitizeForSpeech(text);
+    if (!("speechSynthesis" in window) || !spokenText) {
       if (onEnd) onEnd();
       return;
     }
@@ -1095,7 +1116,7 @@ class StudioSoundEngine {
       if (window.speechSynthesis.paused) {
         window.speechSynthesis.resume();
       }
-      const utter = new SpeechSynthesisUtterance(text);
+      const utter = new SpeechSynthesisUtterance(spokenText);
       const chosenVoice = this._pickSpeechVoice();
       if (chosenVoice) {
         utter.voice = chosenVoice;

@@ -1,0 +1,598 @@
+{
+  "lessonId": "lib_egypt_tomb_a1",
+  "isPublicLibrary": true,
+  "storySlug": "egypt_tomb",
+  "region": "Middle East & North Africa",
+  "countryTag": "Egypt · Ancient Origins",
+  "heroImageUrl": "/assets/cdn/library/covers/egypt_tomb.webp",
+  "TITLE": "The Lost Royal Tomb in Egypt",
+  "CEFR_LEVEL": "A1",
+  "THEME": "Archaeology & Ancient History",
+  "learningPointName": "Past Simple (Found / Saw / Made)",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Luxor Western Wadis Archaeological Discovery Report",
+  "citations": [
+    {
+      "title": "Luxor Western Wadis Archaeological Discovery Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Exciting news from Egypt! Happy archaeologists found a very old tomb near Luxor. They saw a dark blue ceiling with bright gold stars. This special room belonged to Pharaoh Thutmose II.",
+    "The team made a big discovery in the desert. They looked inside the quiet chamber and found amazing ancient gold art. People smiled because this wonderful royal secret was finally found."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Today we will read about a wonderful discovery in Egypt and learn how to use simple past tense verbs.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/egypt_tomb.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Past Simple (Found / Saw / Made)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Affirmative Form",
+        "formula": "Subject + Past Verb + Rest",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "found",
+            "role": "verb"
+          },
+          {
+            "text": "gold",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "They found a tomb.",
+          "She saw the stars.",
+          "He made a discovery."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative Form",
+        "formula": "Subject + did not + Base Verb",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "did not",
+            "role": "aux"
+          },
+          {
+            "text": "find",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "They did not see gold.",
+          "He did not make a mistake."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Past Action",
+        "tense": "Past Simple",
+        "sentence": "They found a tomb.",
+        "note": "We use this when an action happened and finished yesterday or long ago."
+      },
+      {
+        "label": "Past Sight",
+        "tense": "Past Simple",
+        "sentence": "They saw the stars.",
+        "note": "Use 'saw' for things we looked at in the past."
+      },
+      {
+        "label": "Past Creation",
+        "tense": "Past Simple",
+        "sentence": "They made a discovery.",
+        "note": "Use 'made' when something was built or created."
+      }
+    ],
+    "registerVariants": [
+      "The team found the ancient tomb.",
+      "Researchers discovered the royal chamber.",
+      "Experts uncovered the hidden gold."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The happy team ",
+      "answer": "found",
+      "after": " the hidden room.",
+      "choices": [
+        "find",
+        "found",
+        "finding"
+      ],
+      "why": "We use the past simple form 'found' for completed past actions."
+    },
+    {
+      "before": "They ",
+      "answer": "saw",
+      "after": " a blue ceiling.",
+      "choices": [
+        "see",
+        "saw",
+        "seen"
+      ],
+      "why": "The past tense of see is saw."
+    },
+    {
+      "before": "Workers ",
+      "answer": "made",
+      "after": " a great discovery.",
+      "choices": [
+        "make",
+        "making",
+        "made"
+      ],
+      "why": "We need the past simple verb 'made'."
+    },
+    {
+      "before": "The researchers ",
+      "answer": "looked",
+      "after": " inside the tomb.",
+      "choices": [
+        "look",
+        "looked",
+        "looking"
+      ],
+      "why": "Regular past simple verbs add -ed to show past time."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "They found an ancient tomb in Egypt.",
+      "zoneA": "Finished past action",
+      "zoneB": "Happening right now",
+      "answer": "A",
+      "why": "Finding the tomb happened and finished in the past."
+    },
+    {
+      "sentence": "The ceiling has gold stars painted on it.",
+      "zoneA": "A description of what is there",
+      "zoneB": "A future prediction",
+      "answer": "A",
+      "why": "This describes the permanent features of the tomb room."
+    },
+    {
+      "sentence": "Workers made a wonderful discovery yesterday.",
+      "zoneA": "Completed past event",
+      "zoneB": "Everyday habit",
+      "answer": "A",
+      "why": "The time word 'yesterday' shows a completed past event."
+    },
+    {
+      "sentence": "People smiled because of the great news.",
+      "zoneA": "A past reaction",
+      "zoneB": "An instruction",
+      "answer": "A",
+      "why": "Smiling was their emotional reaction to the news."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to past simple",
+      "before": [
+        "They",
+        "find",
+        "the",
+        "tomb"
+      ],
+      "after": [
+        "They",
+        "found",
+        "the",
+        "tomb"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change verb to past tense",
+      "before": [
+        "She",
+        "sees",
+        "the",
+        "stars"
+      ],
+      "after": [
+        "She",
+        "saw",
+        "the",
+        "stars"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Make the verb past tense",
+      "before": [
+        "We",
+        "make",
+        "history",
+        "today"
+      ],
+      "after": [
+        "We",
+        "made",
+        "history",
+        "today"
+      ],
+      "changed": [
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where did the archaeologists work?",
+      "options": [
+        "Near Luxor in Egypt",
+        "In London",
+        "Under the ocean",
+        "In a modern city"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What colour was the tomb ceiling?",
+      "options": [
+        "Bright red",
+        "Dark blue",
+        "Plain white",
+        "Bright green"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Whose tomb was found?",
+      "options": [
+        "Pharaoh Thutmose II",
+        "King Arthur",
+        "Queen Victoria",
+        "A modern farmer"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What was painted on the ceiling?",
+      "options": [
+        "Golden stars",
+        "Green trees",
+        "Running cats",
+        "Flying birds"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct past simple verb: Yesterday, they _____ a royal tomb.",
+      "options": [
+        "find",
+        "found",
+        "finding"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "She ",
+      "options": [
+        "see",
+        "saw",
+        "seen"
+      ],
+      "answer": "saw",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        "They maked a discovery.",
+        "They made a discovery.",
+        "They making a discovery."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "We ",
+      "options": [
+        "visit",
+        "visited",
+        "visiting"
+      ],
+      "answer": "visited",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Yesterday, they ",
+      "answer": "found",
+      "after": " gold.",
+      "choices": [
+        "find",
+        "found",
+        "finding"
+      ]
+    },
+    {
+      "before": "She ",
+      "answer": "saw",
+      "after": " the stars.",
+      "choices": [
+        "see",
+        "saw",
+        "seeing"
+      ]
+    },
+    {
+      "before": "They ",
+      "answer": "made",
+      "after": " history.",
+      "choices": [
+        "make",
+        "made",
+        "making"
+      ]
+    },
+    {
+      "before": "The team ",
+      "answer": "looked",
+      "after": " inside.",
+      "choices": [
+        "look",
+        "looked",
+        "looking"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "They",
+        "found",
+        "the",
+        "tomb"
+      ],
+      "hint": "Put the words in order to show a past discovery."
+    },
+    {
+      "target": [
+        "She",
+        "saw",
+        "gold",
+        "stars"
+      ],
+      "hint": "Arrange the words to describe what she looked at."
+    },
+    {
+      "target": [
+        "Workers",
+        "made",
+        "history",
+        "today"
+      ],
+      "hint": "Unscramble the sentence about the workers."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The tomb was found near Luxor.",
+      "answer": true,
+      "explain": "The text states archaeologists found the tomb near Luxor."
+    },
+    {
+      "statement": "The ceiling was painted green.",
+      "answer": false,
+      "explain": "The ceiling was dark blue with gold stars."
+    },
+    {
+      "statement": "Pharaoh Thutmose II owned the tomb.",
+      "answer": true,
+      "explain": "The room belonged to Pharaoh Thutmose II."
+    },
+    {
+      "statement": "The team found modern plastic art inside.",
+      "answer": false,
+      "explain": "They found ancient gold art inside the chamber."
+    }
+  ],
+  "discussionQuestions": [
+    "Have you ever seen an old object in a museum?",
+    "What would you like to find in an ancient tomb?",
+    "Why do people like looking for old treasures?",
+    "Would you like to visit Egypt one day?"
+  ],
+  "starterPhrases": [
+    "I would like to find …",
+    "Ancient tombs are very …",
+    "My favourite thing in Egypt is …"
+  ],
+  "vocabulary": [
+    {
+      "word": "tomb",
+      "pos": "noun",
+      "ipa": "tuːm",
+      "definition": "A large stone room or building where a dead person is buried.",
+      "exampleSentence": "The archaeologists found an old _____ in the desert.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek tymbos, meaning burial mound.",
+      "components": {
+        "prefix": null,
+        "root": "tomb",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A burial place.",
+          "example": "The king's tomb was hidden.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "ceiling",
+      "pos": "noun",
+      "ipa": "ˈsiːlɪŋ",
+      "definition": "The top surface of a room that you see when you look up.",
+      "exampleSentence": "The blue _____ had shiny gold stars painted on it.",
+      "originLanguage": "Old French",
+      "etymologyNote": "From French ceil, meaning canopy or ceiling.",
+      "components": {
+        "prefix": null,
+        "root": "ceil",
+        "infix": null,
+        "suffix": "ing"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The upper interior surface of a room.",
+          "example": "Look up at the painted ceiling.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "star",
+      "pos": "noun",
+      "ipa": "stɑː",
+      "definition": "A bright point of light in the night sky or a shape with points.",
+      "exampleSentence": "The gold _____ shone brightly on the blue ceiling.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English steorra.",
+      "components": {
+        "prefix": null,
+        "root": "star",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A luminous celestial body or painted symbol.",
+          "example": "I saw a star in the sky.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "desert",
+      "pos": "noun",
+      "ipa": "ˈdɛzət",
+      "definition": "A very dry, hot place with lots of sand.",
+      "exampleSentence": "The team made a big discovery in the hot _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin desertum, meaning left abandoned.",
+      "components": {
+        "prefix": null,
+        "root": "desert",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A dry, barren area of land.",
+          "example": "Camels live in the desert.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "room",
+      "pos": "noun",
+      "ipa": "ruːm",
+      "definition": "A part of a building with walls, a floor, and a ceiling.",
+      "exampleSentence": "They looked inside the quiet _____ and found gold.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English rūm, meaning space or chamber.",
+      "components": {
+        "prefix": null,
+        "root": "room",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A closed space inside a building.",
+          "example": "This room is very large.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "gold",
+      "pos": "noun",
+      "ipa": "ɡəʊld",
+      "definition": "A valuable yellow metal used for making expensive jewellery.",
+      "exampleSentence": "The ancient tomb was full of bright _____ art.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English gold.",
+      "components": {
+        "prefix": null,
+        "root": "gold",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A precious yellow metallic element.",
+          "example": "The ring is made of pure gold.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@
 
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
 import { functions, signInWithGoogle } from "../../firebase-services.js";
-import { soundEngine } from "../soundEngine.js?v=perf15";
+import { soundEngine } from "../soundEngine.js?v=perf16";
 import {
   STUDENT_TAB_PACKS,
   STUDENT_FAQ_PACKS,
@@ -758,15 +758,19 @@ class StudentGuideMedallion {
     window.addEventListener("aiLearning:avatarNudge", (ev) => {
       this.showNudge(ev?.detail, this.lastContext);
     });
-    // Global Single-Voice Audio Arbiter: whenever lesson/word audio starts, immediately yield Guide voice
-    window.addEventListener("aiLearning:stopGuideVoice", () => {
-      this._stopAudio({ clearQueue: false });
+    // Global Single-Voice Audio Arbiter: whenever lesson/word audio starts or Word Panel closes, immediately yield Guide voice
+    window.addEventListener("aiLearning:stopGuideVoice", (ev) => {
+      this._stopAudio({ clearQueue: true });
+      clearTimeout(this._nudgeIdleTimer);
+      if (this.isOpen && !this.busy && !this.listening) this._setVisualState("idle");
+      if (ev?.detail?.hidePointer) this._hidePointer();
     });
   }
 
   showNudge(detail, ctx) {
     const text = String(detail?.text || "").trim();
-    const targetKey = detail?.target || "stu_subtab_bar";
+    const targetKey = detail?.target === null ? null : (detail?.target || "stu_subtab_bar");
+    const isSilent = Boolean(detail?.silent);
     if (!text) return;
     this._nudgeActiveUntil = Date.now() + 5000;
     if (!this.isOpen) this.open(ctx || this.lastContext, { suppressIntro: true });
@@ -774,6 +778,12 @@ class StudentGuideMedallion {
     this._setRibbonText(text);
     if (targetKey && this._canPointTo(targetKey)) {
       requestAnimationFrame(() => this._pointToTarget(targetKey));
+    } else if (targetKey === null) {
+      this._hidePointer();
+    }
+    if (isSilent) {
+      if (this.isOpen && !this.busy && !this.listening) this._setVisualState("idle");
+      return;
     }
     if (this.voiceOn) {
       const nudgeSeq = ++this.audioPlaySeq;
@@ -781,9 +791,9 @@ class StudentGuideMedallion {
         if (nudgeSeq !== this.audioPlaySeq || !this.isOpen || !this.voiceOn) return;
         this._setVisualState("speaking");
         if (!detail?.alreadySpoken) {
-          const lang = this._langMode();
+          const lang = String(detail?.lang || this._langMode() || "en").toLowerCase().split("-")[0];
           if (lang && lang !== "en") {
-            this._speakNativeFallback(text, "nudge");
+            this._speakNativeFallback(text, "nudge", lang);
           } else if (typeof soundEngine?.speak === "function") {
             try {
               soundEngine.speak(text, {
@@ -1345,12 +1355,15 @@ class StudentGuideMedallion {
     }
   }
 
-  _speakNativeFallback(text, kind = "step_clip") {
-    if (!text || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  _speakNativeFallback(text, kind = "step_clip", overrideLang = null) {
+    const cleanSpoken = typeof soundEngine?.sanitizeForSpeech === "function"
+      ? soundEngine.sanitizeForSpeech(text)
+      : String(text || "").trim();
+    if (!cleanSpoken || typeof window === "undefined" || !("speechSynthesis" in window)) return;
     try {
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      const lang = this._langMode();
+      const utter = new SpeechSynthesisUtterance(cleanSpoken);
+      const lang = String(overrideLang || this._langMode() || "en").toLowerCase().split("-")[0];
       const loc = localeForGuideLang(lang);
       utter.lang = loc;
       const voices = window.speechSynthesis.getVoices() || [];

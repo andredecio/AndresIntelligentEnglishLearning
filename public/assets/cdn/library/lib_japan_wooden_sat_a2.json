@@ -1,0 +1,604 @@
+{
+  "lessonId": "lib_japan_wooden_sat_a2",
+  "isPublicLibrary": true,
+  "storySlug": "japan_wooden_sat",
+  "region": "Japan & East Asia",
+  "countryTag": "Japan · Space Innovation",
+  "heroImageUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp",
+  "TITLE": "LignoSat: The Wooden Satellite",
+  "CEFR_LEVEL": "A2",
+  "THEME": "Sustainable Space Technology",
+  "learningPointName": "Comparatives & Superlatives",
+  "learningPointProfile": "grammar_adjective",
+  "sourceMode": "library",
+  "sourceTitle": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+  "citations": [
+    {
+      "title": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Engineers in Japan built a clever wooden satellite called LignoSat to keep space clean. Traditional satellites use heavy metal, but this new design is greener because it uses durable magnolia wood. It is smaller than older metal machines, yet it is stronger than many people think. When the mission ends, LignoSat safely burns up in the sky without leaving harmful dust.",
+    "Smart builders used traditional wooden joints with zero glue or screws. This makes the satellite lighter and safer for Earth. Scientists believe wooden technology is the most exciting way to protect our atmosphere today. As space exploration grows, building cleaner tools is becoming more important for our future."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello brilliant learner! Let us explore how clever wooden satellites help keep outer space clean and safe.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp"
+  },
+  "formSection": {
+    "profile": "grammar_adjective",
+    "headline": "Comparatives & Superlatives",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Comparative Pattern",
+        "formula": "Subject + verb + adjective-er + than + noun",
+        "chips": [
+          {
+            "text": "Wood",
+            "role": "subj"
+          },
+          {
+            "text": "is",
+            "role": "verb"
+          },
+          {
+            "text": "lighter",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Wood is lighter than metal.",
+          "This satellite is greener than older models."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Superlative Pattern",
+        "formula": "Subject + verb + the + most/adjective-est + noun",
+        "chips": [
+          {
+            "text": "This",
+            "role": "subj"
+          },
+          {
+            "text": "is",
+            "role": "verb"
+          },
+          {
+            "text": "the best",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "This is the greenest satellite.",
+          "It is the most exciting technology."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_adjective",
+    "stops": [
+      {
+        "label": "Basic Adjective",
+        "tense": "Present",
+        "sentence": "The wooden satellite is small.",
+        "note": "We use a normal adjective to describe one single thing."
+      },
+      {
+        "label": "Comparative Adjective",
+        "tense": "Present",
+        "sentence": "Wood is lighter than metal.",
+        "note": "We add -er or use more to compare two different things."
+      },
+      {
+        "label": "Superlative Adjective",
+        "tense": "Present",
+        "sentence": "This is the greenest choice.",
+        "note": "We add -est or use most when comparing three or more things."
+      }
+    ],
+    "registerVariants": [
+      "Metal is heavy, but wood is lighter.",
+      "LignoSat is smaller than traditional satellites.",
+      "This is the most innovative project in space."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Wood is",
+      "answer": "lighter",
+      "after": "than metal in space.",
+      "choices": [
+        "lighter",
+        "light",
+        "lightest"
+      ],
+      "why": "We use the comparative form (-er) with 'than' to compare two materials."
+    },
+    {
+      "before": "This satellite is",
+      "answer": "greener",
+      "after": "than older metal machines.",
+      "choices": [
+        "green",
+        "greener",
+        "greenest"
+      ],
+      "why": "Comparing two items requires the comparative adjective ending in -er."
+    },
+    {
+      "before": "LignoSat is",
+      "answer": "smaller",
+      "after": "than standard weather satellites.",
+      "choices": [
+        "small",
+        "smaller",
+        "smallest"
+      ],
+      "why": "When comparing two specific objects, we use the comparative form."
+    },
+    {
+      "before": "Wooden technology is",
+      "answer": "the most",
+      "after": "exciting invention today.",
+      "choices": [
+        "more",
+        "the most",
+        "most"
+      ],
+      "why": "A superlative describing a top quality needs 'the most'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Wood is lighter than metal.",
+      "zoneA": "Compares two things",
+      "zoneB": "Describes one thing",
+      "answer": "A",
+      "why": "Comparatives show the difference between two nouns."
+    },
+    {
+      "sentence": "LignoSat is a small satellite.",
+      "zoneA": "Compares two things",
+      "zoneB": "Describes one thing",
+      "answer": "B",
+      "why": "A simple adjective describes a single object without comparing."
+    },
+    {
+      "sentence": "This is the greenest satellite.",
+      "zoneA": "Top rank in a group",
+      "zoneB": "Compares two things",
+      "answer": "A",
+      "why": "Superlatives identify the number one item in a group."
+    },
+    {
+      "sentence": "Metal heavy, wood is lighter.",
+      "zoneA": "Top rank in a group",
+      "zoneB": "Compares two things",
+      "answer": "B",
+      "why": "We contrast two different materials using comparative forms."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to comparative",
+      "before": [
+        "Metal",
+        "is",
+        "heavy",
+        "today"
+      ],
+      "after": [
+        "Wood",
+        "is",
+        "lighter",
+        "today"
+      ],
+      "changed": [
+        0,
+        2
+      ]
+    },
+    {
+      "cue": "Change to superlative",
+      "before": [
+        "This",
+        "is",
+        "a",
+        "green",
+        "satellite"
+      ],
+      "after": [
+        "This",
+        "is",
+        "the",
+        "greenest",
+        "satellite"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Change to comparative size",
+      "before": [
+        "It",
+        "is",
+        "small",
+        "now"
+      ],
+      "after": [
+        "It",
+        "is",
+        "smaller",
+        "now"
+      ],
+      "changed": [
+        2
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What is LignoSat made of?",
+      "options": [
+        "Magnolia wood",
+        "Strong steel",
+        "Heavy iron",
+        "Shiny plastic"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Why are wooden satellites better for the atmosphere?",
+      "options": [
+        "They float away",
+        "They burn cleanly",
+        "They grow plants",
+        "They stay forever"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What did engineers avoid using in LignoSat?",
+      "options": [
+        "Magnolia wood",
+        "Traditional joints",
+        "Screws or glue",
+        "Clever builders"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 2,
+      "question": "Where were the engineers from who built LignoSat?",
+      "options": [
+        "Kyoto University",
+        "London School",
+        "Paris Institute",
+        "New York Labs"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence uses the comparative correctly?",
+      "options": [
+        "Wood is lighter than metal.",
+        "Wood is light than metal.",
+        "Wood is lightest than metal."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "LignoSat is the",
+      "options": [
+        "greener",
+        "green",
+        "greenest"
+      ],
+      "answer": "greenest",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which word completes this: 'This satellite is _____ than the old one.'",
+      "options": [
+        "small",
+        "smaller",
+        "smallest"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Space innovation is",
+      "options": [
+        "the most",
+        "more",
+        "most"
+      ],
+      "answer": "the most",
+      "after": " exciting field today."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Wood is",
+      "answer": "lighter",
+      "after": "than metal.",
+      "choices": [
+        "lighter",
+        "light",
+        "lightest"
+      ]
+    },
+    {
+      "before": "This is",
+      "answer": "the",
+      "after": "greenest satellite.",
+      "choices": [
+        "a",
+        "the",
+        "an"
+      ]
+    },
+    {
+      "before": "LignoSat is",
+      "answer": "smaller",
+      "after": "than old machines.",
+      "choices": [
+        "small",
+        "smaller",
+        "smallest"
+      ]
+    },
+    {
+      "before": "It is",
+      "answer": "the most",
+      "after": "exciting project.",
+      "choices": [
+        "more",
+        "the most",
+        "most"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Wood",
+        "is",
+        "lighter",
+        "than",
+        "metal"
+      ],
+      "hint": "Order the comparative sentence."
+    },
+    {
+      "target": [
+        "This",
+        "is",
+        "the",
+        "greenest",
+        "satellite"
+      ],
+      "hint": "Order the superlative sentence."
+    },
+    {
+      "target": [
+        "LignoSat",
+        "burns",
+        "cleanly",
+        "in",
+        "space"
+      ],
+      "hint": "Order the fact sentence."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "LignoSat is built using metal screws.",
+      "answer": false,
+      "explain": "LignoSat uses zero screws or glue, relying on traditional joinery."
+    },
+    {
+      "statement": "Wooden satellites burn cleanly upon re-entering Earth's atmosphere.",
+      "answer": true,
+      "explain": "They burn cleanly instead of leaving metallic dust in the sky."
+    },
+    {
+      "statement": "Engineers from Kyoto University built the wooden satellite.",
+      "answer": true,
+      "explain": "Engineers at Kyoto University and Sumitomo Forestry built LignoSat."
+    },
+    {
+      "statement": "LignoSat is heavier than traditional metal satellites.",
+      "answer": false,
+      "explain": "Wood is lighter than metal, making the satellite lighter."
+    }
+  ],
+  "discussionQuestions": [
+    "Why do you think scientists want to use wood instead of metal in space?",
+    "What are the benefits of building things without glue or screws?",
+    "How can cleaner technology protect our planet and sky?",
+    "Would you like to work as an engineer building space tools? Why?"
+  ],
+  "starterPhrases": [
+    "I think wood is …",
+    "The wooden satellite is better because …",
+    "In my opinion, space technology should be …"
+  ],
+  "vocabulary": [
+    {
+      "word": "satellite",
+      "pos": "noun",
+      "ipa": "sat.əl.aɪt",
+      "definition": "An artificial object sent up into space to orbit the Earth.",
+      "exampleSentence": "The new _____ orbits our planet.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From satelles meaning attendant or guard.",
+      "components": {
+        "prefix": null,
+        "root": "satellite",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An object orbiting a planet.",
+          "example": "LignoSat is a wooden satellite.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "wooden",
+      "pos": "adjective",
+      "ipa": "wʊd.ən",
+      "definition": "Made or constructed of wood.",
+      "exampleSentence": "Engineers built a _____ satellite.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from wudu meaning tree or forest.",
+      "components": {
+        "prefix": null,
+        "root": "wood",
+        "infix": null,
+        "suffix": "en"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Made of wood.",
+          "example": "This wooden box is very strong.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "clever",
+      "pos": "adjective",
+      "ipa": "klɛv.ə",
+      "definition": "Quick to understand, learn, and devise new things.",
+      "exampleSentence": "The builders had a _____ idea.",
+      "originLanguage": "Middle English",
+      "etymologyNote": "Related to nimble or quick-handed.",
+      "components": {
+        "prefix": null,
+        "root": "clever",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Smart and inventive.",
+          "example": "It was a clever invention.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "durable",
+      "pos": "adjective",
+      "ipa": "djʊə.rə.bl̩",
+      "definition": "Able to resist wear or damage over time.",
+      "exampleSentence": "Magnolia wood is very _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From durare meaning to last.",
+      "components": {
+        "prefix": null,
+        "root": "dura",
+        "infix": null,
+        "suffix": "ble"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Long-lasting and tough.",
+          "example": "Durable materials last for many years.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "mission",
+      "pos": "noun",
+      "ipa": "mɪʃ.ən",
+      "definition": "An important assignment given to a person or group.",
+      "exampleSentence": "When the _____ ends, it returns.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From missio meaning sending.",
+      "components": {
+        "prefix": null,
+        "root": "miss",
+        "infix": null,
+        "suffix": "ion"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A special task or journey.",
+          "example": "The space mission was successful.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "cleanly",
+      "pos": "adverb",
+      "ipa": "kliːn.li",
+      "definition": "In a clean, neat, or pure manner without leaving mess.",
+      "exampleSentence": "It burns _____ in the sky.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From clǣne meaning free from dirt.",
+      "components": {
+        "prefix": null,
+        "root": "clean",
+        "infix": null,
+        "suffix": "ly"
+      },
+      "allMeanings": [
+        {
+          "pos": "adverb",
+          "definition": "Without leaving harmful residue.",
+          "example": "The gas burns cleanly.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

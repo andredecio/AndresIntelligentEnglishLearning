@@ -155,13 +155,16 @@ test("BIZ-4: Stripe 48h pre-charge email HMAC action tokens verify valid actions
 });
 
 test("BIZ-5: Stripe redirect origin & returnPath sanitizers block open-redirect attacks", () => {
+  assert.equal(sanitizeOrigin("https://ailearningeducation.com/AdminSystem.html"), "https://ailearningeducation.com");
+  assert.equal(sanitizeOrigin("https://www.ailearningeducation.com/AdminSystem.html"), "https://www.ailearningeducation.com");
+  assert.equal(sanitizeOrigin("https://ai-learning-staging-edu.web.app/AdminSystem.html"), "https://ai-learning-staging-edu.web.app");
   assert.equal(sanitizeOrigin("https://enduring-victor-460703-a2.web.app/foo"), "https://enduring-victor-460703-a2.web.app");
   assert.equal(
     sanitizeOrigin("https://enduring-victor-460703-a2--v1-preview-u2wu2zph.web.app"),
     "https://enduring-victor-460703-a2--v1-preview-u2wu2zph.web.app"
   );
-  assert.equal(sanitizeOrigin("https://evil-phishing.example.com"), "https://enduring-victor-460703-a2.web.app");
-  assert.equal(sanitizeOrigin("javascript:alert(1)"), "https://enduring-victor-460703-a2.web.app");
+  assert.equal(sanitizeOrigin("https://evil-phishing.example.com"), "https://ailearningeducation.com");
+  assert.equal(sanitizeOrigin("javascript:alert(1)"), "https://ailearningeducation.com");
 
   assert.equal(sanitizeReturnPath("/ModuleContent.html?lessonId=123"), "/ModuleContent.html");
   assert.equal(sanitizeReturnPath("//evil.com/steal"), "/AdminSystem.html");

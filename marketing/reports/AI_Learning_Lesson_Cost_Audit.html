@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Historical Lesson Cost Audit &amp; Library Economics</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #040914;
+      color: #f8fafc;
+      line-height: 1.55;
+      padding: 26px 22px 56px;
+      background-image: radial-gradient(80% 45% at 50% 0%, rgba(56, 189, 248, 0.14), rgba(4, 9, 20, 0.97) 72%);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .hero {
+      padding: 24px 28px; border-radius: 22px;
+      background: rgba(8, 17, 38, 0.94); border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .hero-left { display: flex; align-items: center; gap: 16px; }
+    .hero-left img { width: 54px; height: 54px; border-radius: 50%; filter: drop-shadow(0 0 14px rgba(45, 212, 191, 0.65)); }
+    .hero h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { font-size: 13.8px; color: #cbd5e1; margin-top: 3px; max-width: 720px; }
+    .spectrum { height: 4px; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8 0 25%, #2dd4bf 25% 50%, #fb923c 50% 75%, #facc15 75% 100%); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .kpi {
+      background: rgba(12, 23, 46, 0.92); border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 18px; padding: 18px 20px;
+    }
+    .kpi.c-blue { border-color: rgba(56, 189, 248, 0.45); }
+    .kpi.c-teal { border-color: rgba(45, 212, 191, 0.45); }
+    .kpi.c-orange { border-color: rgba(251, 146, 60, 0.45); }
+    .kpi.c-gold { border-color: rgba(250, 204, 21, 0.45); }
+    .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+    .kpi-val { font-size: 32px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12.5px; color: #cbd5e1; }
+    .panel {
+      background: rgba(8, 17, 38, 0.92); border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: 22px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .panel h2 { font-size: 19px; font-weight: 800; color: #fff; }
+    .panel .sub { font-size: 13.5px; color: #94a3b8; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    th {
+      text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #7dd3fc; padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    td { padding: 11px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); vertical-align: middle; }
+    tr.highlight td { background: rgba(45, 212, 191, 0.09); }
+    .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+    .good { color: #5eead4; }
+    .blue { color: #7dd3fc; }
+    .gold { color: #fde047; }
+    .orange { color: #fdba74; }
+    .bars { display: flex; flex-direction: column; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: 230px 1fr 120px; align-items: center; gap: 14px; font-size: 13.5px; }
+    .bar-track { height: 22px; background: rgba(148, 163, 184, 0.14); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .opt-card {
+      background: rgba(15, 26, 52, 0.90); border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .opt-card.rec { border-color: rgba(45, 212, 191, 0.65); box-shadow: 0 0 28px rgba(45, 212, 191, 0.14); }
+    .badge {
+      display: inline-block; width: fit-content; padding: 3px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .b-teal { background: rgba(45,212,191,0.18); border: 1px solid #2dd4bf; color: #5eead4; }
+    .b-blue { background: rgba(56,189,248,0.18); border: 1px solid #38bdf8; color: #7dd3fc; }
+    .b-gold { background: rgba(250,204,21,0.18); border: 1px solid #facc15; color: #fde047; }
+    .price-big { font-size: 28px; font-weight: 800; }
+    .opt-card ul { padding-left: 18px; color: #cbd5e1; font-size: 13.5px; display: flex; flex-direction: column; gap: 5px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
+      font-size: 12.8px; font-weight: 700; text-decoration: none; color: #fff;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22);
+    }
+    abbr { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+    @media (max-width: 720px) { .bar-row { grid-template-columns: 1fr; gap: 4px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-left">
+        <img src="/assets/brand/eye-open.webp" alt="AI Learning Eye" />
+        <div>
+          <h1>Historical Lesson Cost Audit &amp; Free Library Economics</h1>
+          <p>Empirical figures audited directly from your live Firestore <code>billingLedger</code> across all real lessons created so far — showing why <strong>Flagship + <abbr title="Common European Framework of Reference for Languages (A0–C2)">CEFR</abbr> Clone Differentiation</strong> slashes production cost by <strong>33×</strong>.</p>
+        </div>
+      </div>
+      <a class="btn" href="/vault">← Founder Vault</a>
+    </section>
+
+    <div class="spectrum"></div>
+
+    <section class="kpis">
+      <div class="kpi c-blue">
+        <div class="kpi-label">Brand-New Lesson (Raw Google)</div>
+        <div class="kpi-val blue">$0.235</div>
+        <div class="kpi-sub">Avg across <strong>24 real lessons</strong> (~8 THB each) · Customer pays $0.52 avg</div>
+      </div>
+      <div class="kpi c-teal">
+        <div class="kpi-label">Partial / CEFR Clone (Raw Google)</div>
+        <div class="kpi-val good">$0.007</div>
+        <div class="kpi-sub"><strong>33× cheaper</strong> — under 1 penny! Reuses cover art &amp; cached vocab</div>
+      </div>
+      <div class="kpi c-gold">
+        <div class="kpi-label">28-Lesson Pre-Launch Library</div>
+        <div class="kpi-val gold">~$2.15</div>
+        <div class="kpi-sub">7 Flagships + 21 CEFR Clones (~75 THB total) · $0.00 runtime forever</div>
+      </div>
+      <div class="kpi c-orange">
+        <div class="kpi-label">Global Cached Vocabulary Pool</div>
+        <div class="kpi-val orange">16,646</div>
+        <div class="kpi-sub">Shared British <abbr title="Received Pronunciation — standard British English accent">RP</abbr> audio, artwork &amp; meanings reused at $0.00</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>1. Visual Cost Comparison per Lesson (Actual Raw Google API Cost)</h2>
+      <p class="sub">Real audited averages from your live Firebase project — why cloning &amp; differentiating flagship stories is extraordinarily economical.</p>
+      <div class="bars">
+        <div class="bar-row">
+          <strong>Full AI Re-Compile Clone</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#fb923c,#f97316);"></div></div>
+          <span class="num orange">$0.254 / lesson</span>
+        </div>
+        <div class="bar-row">
+          <strong>Brand-New Lesson (24 runs)</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:92%;background:linear-gradient(90deg,#38bdf8,#0284c7);"></div></div>
+          <span class="num blue">$0.235 / lesson</span>
+        </div>
+        <div class="bar-row">
+          <strong>Latest News Search Fetch</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:14%;background:linear-gradient(90deg,#facc15,#eab308);"></div></div>
+          <span class="num gold">$0.036 / search</span>
+        </div>
+        <div class="bar-row">
+          <strong>Partial / CEFR-Differentiated Clone</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:3.5%;background:linear-gradient(90deg,#2dd4bf,#10b981);"></div></div>
+          <span class="num good">$0.007 / clone</span>
+        </div>
+        <div class="bar-row">
+          <strong>Direct Web Article Fetch</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:1.5%;background:linear-gradient(90deg,#34d399,#059669);"></div></div>
+          <span class="num good">$0.001 / article</span>
+        </div>
+        <div class="bar-row">
+          <strong>Tab-Only Clone &amp; Student Visits</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:0.5%;background:#5eead4;"></div></div>
+          <span class="num good">$0.000 forever</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Complete Audited Breakdown From Live <code>billingLedger</code></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Operation</th>
+            <th>Historical Runs</th>
+            <th>Avg Raw Google Cost (<abbr title="United States Dollars">USD</abbr>)</th>
+            <th>Avg Customer Price (<abbr title="United States Dollars">USD</abbr>)</th>
+            <th>Observed Raw Cost Range</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Brand-New Lesson</strong> (<code>compile_lesson_new</code>)</td>
+            <td class="num">24</td>
+            <td class="num blue">$0.2348</td>
+            <td class="num">$0.5200</td>
+            <td>$0.0786 – $0.5842 *(depends on brand-new uncached vocab art)*</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Partial / CEFR-Differentiated Clone</strong> (<code>compile_lesson_clone_partial</code>)</td>
+            <td class="num">3</td>
+            <td class="num good">$0.0071</td>
+            <td class="num">$0.0957</td>
+            <td>$0.0061 – $0.0086 *(reuses backdrop &amp; cached vocab!)*</td>
+          </tr>
+          <tr>
+            <td><strong>Full AI Re-Compile Clone</strong> (<code>compile_lesson_clone_full</code>)</td>
+            <td class="num">2</td>
+            <td class="num orange">$0.2537</td>
+            <td class="num">$0.7067</td>
+            <td>$0.2230 – $0.2844</td>
+          </tr>
+          <tr>
+            <td><strong>Latest News Search Fetch</strong> (<code>prepare_main_text_latest_news</code>)</td>
+            <td class="num">6</td>
+            <td class="num gold">$0.0361</td>
+            <td class="num">$0.0568</td>
+            <td>$0.0357 – $0.0362</td>
+          </tr>
+          <tr>
+            <td><strong>YouTube Multimodal Import</strong> (<code>prepare_main_text_youtube_multimodal</code>)</td>
+            <td class="num">3</td>
+            <td class="num">$0.0147</td>
+            <td class="num">$0.0245</td>
+            <td>$0.0031 – $0.0314</td>
+          </tr>
+          <tr>
+            <td><strong>Google Slides / File Upload Import</strong></td>
+            <td class="num">14</td>
+            <td class="num">$0.0127</td>
+            <td class="num">$0.0219</td>
+            <td>$0.0008 – $0.0400</td>
+          </tr>
+          <tr>
+            <td><strong>Direct Web Page Fetch</strong> (<code>prepare_main_text_webpage</code>)</td>
+            <td class="num">3</td>
+            <td class="num good">$0.0010</td>
+            <td class="num">$0.0018</td>
+            <td>$0.0008 – $0.0013</td>
+          </tr>
+          <tr>
+            <td><strong>Word-Clearing Lookup (Uncached)</strong></td>
+            <td class="num">3</td>
+            <td class="num good">$0.0010</td>
+            <td class="num">$0.0013</td>
+            <td>$0.0009 – $0.0012 *(cached words = $0.0000)*</td>
+          </tr>
+          <tr>
+            <td><strong>Voice Tutor / Studio Guide Turn</strong></td>
+            <td class="num">79</td>
+            <td class="num">$0.0052</td>
+            <td class="num">$0.0063</td>
+            <td>$0.0024 – $0.0073</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>3. Three Pre-Launch Image-Rich Free Library Options (Positive News, Archaeology &amp; Community)</h2>
+      <p class="sub">Organized by <strong><abbr title="Common European Framework of Reference for Languages">CEFR</abbr> Level (A0–C2)</strong> and <strong>Learning Point (<abbr title="Learning Point — the target grammar or language pattern taught">LP</abbr>)</strong> with editorial cover images, served statically at <strong>$0.00</strong> runtime cost forever.</p>
+      <div class="cards-3">
+        <article class="opt-card">
+          <span class="badge b-blue">Option A · All From Scratch</span>
+          <h3>28 Standalone Stories</h3>
+          <div class="price-big blue">~$6.60 <span style="font-size:14px;color:#94a3b8;font-weight:500;">(~225 THB)</span></div>
+          <ul>
+            <li>28 completely separate stories built from scratch (`28 × $0.235`).</li>
+            <li>28 unique cover images + full new vocab batches.</li>
+            <li>Highest upfront spend; doesn't leverage our 33× clone advantage.</li>
+          </ul>
+        </article>
+
+        <article class="opt-card rec">
+          <span class="badge b-teal">Option B · Recommended</span>
+          <h3>7 Flagships × 4 CEFR Levels = 28 Lessons</h3>
+          <div class="price-big good">~$2.15 <span style="font-size:14px;color:#94a3b8;font-weight:500;">(~75 THB total!)</span></div>
+          <ul>
+            <li><strong>7 inspiring themes:</strong> Ancient Archaeology, Coral Reef Revival, Lost Jungle Cities (LiDAR), Solar Villages, Music &amp; Brain, Community Gardens, Space Discovery.</li>
+            <li><strong>7 brand-new flagships</strong> (`$1.65`) + <strong>21 CEFR-differentiated clones</strong> (`~$0.50` incl. narration), reusing editorial covers &amp; cached vocab!</li>
+            <li>Every CEFR visitor immediately sees an abundant, image-rich gallery at launch.</li>
+          </ul>
+        </article>
+
+        <article class="opt-card">
+          <span class="badge b-gold">Option C · Lean + Weekly Drip</span>
+          <h3>14 Launch Lessons + Weekly News</h3>
+          <div class="price-big gold">~$1.85 <span style="font-size:14px;color:#94a3b8;font-weight:500;">+ ~$1/mo</span></div>
+          <ul>
+            <li><strong>7 inspiring themes × 2 levels</strong> ready before launch (`~$1.85`).</li>
+            <li><strong>Weekly <code>/schedule</code> scan ($0.00):</strong> polls Smithsonian Archaeology, Positive News &amp; ScienceDaily → emails you a 3-story shortlist.</li>
+            <li>Approve 1 story/week → auto-builds 4 CEFR levels for just <strong>~$0.25–$0.30/week</strong>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

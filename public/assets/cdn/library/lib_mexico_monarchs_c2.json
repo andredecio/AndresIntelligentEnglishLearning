@@ -1,0 +1,639 @@
+{
+  "lessonId": "lib_mexico_monarchs_c2",
+  "isPublicLibrary": true,
+  "storySlug": "mexico_monarchs",
+  "region": "Mexico & Latin America",
+  "countryTag": "Mexico · Latin America",
+  "heroImageUrl": "/assets/cdn/library/covers/mexico_monarchs.webp",
+  "TITLE": "The Monarch Butterfly Rebound",
+  "CEFR_LEVEL": "C2",
+  "THEME": "Wildlife & Migration Comeback",
+  "learningPointName": "Inversion for Dramatic Emphasis",
+  "learningPointProfile": "grammar_style",
+  "sourceMode": "library",
+  "sourceTitle": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+  "citations": [
+    {
+      "title": "WWF Mexico Monarch Sanctuary Seasonal Survey",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "High within the misty fir and pine sanctuaries of central Mexico, a breathtaking ecological resurgence has unfolded. Conservation teams from WWF Mexico, alongside dedicated local mountain communities, recently celebrated a remarkable sixty-four percent surge in monarch butterflies overwintering across the region. Having traversed thousands of kilometers from distant breeding grounds in Canada and the United States, these delicate insects blanketed local canopies, expanding their occupied colonies to a magnificent two point nine three hectares—the most sprawling expanse recorded since the year twenty eighteen.",
+    "Rarely do global environmental chronicles offer such unmitigated triumph over ecological degradation. Not only did these tenacious lepidopterans defy the odds of severe habitat fragmentation, but they also demonstrated the astonishing resilience of nature when paired with rigorous, community-led protection. Scarcely had the first wintry gusts swept through the high-altitude peaks when biologists noticed the unprecedented density of the roosting colonies, signaling a profound victory for international wildlife preservation efforts.",
+    "Nowhere is the interconnectedness of North American ecosystems more vividly manifested than in this epic, multi-generational migration. Seldom is conservation success achieved without the steadfast vigilance of indigenous guardians who patrol these sacred forests year-round. As these fragile yet robust creatures prepare to retrace their northward journey, they carry with them the renewed hope of scientists and naturalists worldwide who champion the enduring survival of this irreplaceable biological spectacle."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's C2 masterclass on wildlife conservation and advanced English style. Let us explore the remarkable monarch butterfly resurgence in Mexico while mastering inversion for dramatic literary emphasis.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mexico_monarchs.webp"
+  },
+  "formSection": {
+    "profile": "grammar_style",
+    "headline": "Inversion for Dramatic Emphasis",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Fronted Negative Adverbial",
+        "formula": "Negative Adverbial + Auxiliary + Subject + Main Verb",
+        "chips": [
+          {
+            "text": "Rarely",
+            "role": "adv"
+          },
+          {
+            "text": "do",
+            "role": "aux"
+          },
+          {
+            "text": "we",
+            "role": "subj"
+          },
+          {
+            "text": "witness",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Rarely do global environmental chronicles offer such triumph.",
+          "Scarcely had the gusts swept through when biologists noticed."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Restrictive Place & Frequency",
+        "formula": "Restrictive Adverb + Auxiliary + Subject + Verb",
+        "chips": [
+          {
+            "text": "Nowhere",
+            "role": "adv"
+          },
+          {
+            "text": "is",
+            "role": "aux"
+          },
+          {
+            "text": "the interconnectedness",
+            "role": "subj"
+          },
+          {
+            "text": "manifested",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Nowhere is this connectivity more vividly manifested.",
+          "Seldom is conservation success achieved without vigilance."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_style",
+    "stops": [
+      {
+        "label": "Initial Negative",
+        "tense": "Present Simple",
+        "sentence": "Rarely do global environmental chronicles offer such unmitigated triumph.",
+        "note": "We flip the subject and helping verb at the start to sound very formal and dramatic."
+      },
+      {
+        "label": "Past Action",
+        "tense": "Past Perfect",
+        "sentence": "Scarcely had the first wintry gusts swept through when biologists noticed.",
+        "note": "We use had before the subject when telling an earlier story in a fancy way."
+      },
+      {
+        "label": "Location Focus",
+        "tense": "Present Simple",
+        "sentence": "Nowhere is the interconnectedness of ecosystems more vividly manifested.",
+        "note": "We put a negative place word first to make our point sound much stronger."
+      }
+    ],
+    "registerVariants": [
+      "We rarely see such a triumph in environmental chronicles.",
+      "Rarely do we witness such an environmental triumph.",
+      "Such a triumphant ecological resurgence is exceedingly rare indeed."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Rarely ",
+      "answer": "do",
+      "after": " conservation teams witness such a massive surge in butterfly populations.",
+      "choices": [
+        "do",
+        "does",
+        "did"
+      ],
+      "why": "Conservation teams is plural and the sentence is in present simple, so we use do."
+    },
+    {
+      "before": "Scarcely ",
+      "answer": "had",
+      "after": " the migration begun when local communities mobilized their patrols.",
+      "choices": [
+        "had",
+        "has",
+        "did"
+      ],
+      "why": "The narrative requires the past perfect auxiliary had for an inverted past time clause."
+    },
+    {
+      "before": "Nowhere ",
+      "answer": "is",
+      "after": " this ecological resilience more evident than in the central Mexican fir forests.",
+      "choices": [
+        "is",
+        "are",
+        "be"
+      ],
+      "why": "The subject resilience is singular, requiring the inverted verb is."
+    },
+    {
+      "before": "Seldom ",
+      "answer": "is",
+      "after": " such a profound population rebound recorded without extensive community stewardship.",
+      "choices": [
+        "is",
+        "are",
+        "does"
+      ],
+      "why": "Population rebound is a singular noun phrase taking the singular verb is."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Rarely do we witness such an expansive biological recovery.",
+      "zoneA": "Standard order",
+      "zoneB": "Inverted emphasis",
+      "answer": "B",
+      "why": "Starting with rarely and inverting the auxiliary creates formal rhetorical punch."
+    },
+    {
+      "sentence": "The monarch butterflies arrived safely in the Mexican fir forests.",
+      "zoneA": "Standard order",
+      "zoneB": "Inverted emphasis",
+      "answer": "A",
+      "why": "This is a basic, non-inverted declarative sentence."
+    },
+    {
+      "sentence": "Scarcely had the colonies settled when conservationists began monitoring.",
+      "zoneA": "Inverted emphasis",
+      "zoneB": "Standard order",
+      "answer": "A",
+      "why": "The auxiliary had precedes the subject colonies following scarcely."
+    },
+    {
+      "sentence": "Local guardians protect the sacred pine habitats year-round.",
+      "zoneA": "Inverted emphasis",
+      "zoneB": "Standard order",
+      "answer": "B",
+      "why": "The sentence follows standard subject-verb word order."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Begin with Rarely",
+      "before": [
+        "We",
+        "rarely",
+        "see",
+        "such",
+        "large",
+        "butterfly",
+        "colonies"
+      ],
+      "after": [
+        "Rarely",
+        "do",
+        "we",
+        "see",
+        "such",
+        "large",
+        "butterfly",
+        "colonies"
+      ],
+      "changed": [
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "Begin with Scarcely",
+      "before": [
+        "They",
+        "had",
+        "hardly",
+        "arrived",
+        "when",
+        "counts",
+        "began"
+      ],
+      "after": [
+        "Scarcely",
+        "had",
+        "they",
+        "arrived",
+        "when",
+        "counts",
+        "began"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Begin with Nowhere",
+      "before": [
+        "This",
+        "migration",
+        "is",
+        "seen",
+        "more",
+        "clearly",
+        "anywhere"
+      ],
+      "after": [
+        "Nowhere",
+        "is",
+        "this",
+        "migration",
+        "seen",
+        "more",
+        "clearly"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What was the recorded area of the monarch butterfly colonies in central Mexico?",
+      "options": [
+        "1.15 hectares",
+        "2.93 hectares",
+        "4.50 hectares",
+        "6.40 hectares"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 1,
+      "question": "Which organizations and groups celebrated the population rebound?",
+      "options": [
+        "WWF Mexico and local mountain communities",
+        "International shipping companies and tourists",
+        "Government trade ministries exclusively",
+        "Agricultural corporations in Canada"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What stylistic device is prominent in the second paragraph of the text?",
+      "options": [
+        "Inversion for dramatic emphasis",
+        "First-person narrative stream of consciousness",
+        "Rhyming couplets",
+        "Technical medical jargon"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 3,
+      "question": "According to the passage, what role do indigenous guardians play?",
+      "options": [
+        "They harvest timber commercially",
+        "They patrol and protect the sacred forests year-round",
+        "They tag butterflies for aviation tracking",
+        "They manage butterfly tourism agencies"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correctly inverted sentence expressing extreme rarity.",
+      "options": [
+        "Rarely do we witness such an ecological resurgence.",
+        "Rarely we do witness such an ecological resurgence.",
+        "Rarely witness we such an ecological resurgence."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Seldom ",
+      "options": [
+        "is",
+        "are",
+        "be"
+      ],
+      "answer": "is",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Select the correct past perfect inversion with Scarcely.",
+      "options": [
+        "Scarcely had the butterflies arrived when observers counted them.",
+        "Scarcely the butterflies had arrived when observers counted them.",
+        "Scarcely had arrived the butterflies when observers counted them."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Nowhere ",
+      "options": [
+        "is",
+        "are",
+        "was"
+      ],
+      "answer": "is",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "We rarely encounter ",
+      "answer": "such",
+      "after": " a magnificent environmental rebound.",
+      "choices": [
+        "such",
+        "so",
+        "such that"
+      ]
+    },
+    {
+      "before": "Scarcely had they arrived ",
+      "answer": "when",
+      "after": " the conservation census began.",
+      "choices": [
+        "when",
+        "than",
+        "then"
+      ]
+    },
+    {
+      "before": "Nowhere is this resilience ",
+      "answer": "more",
+      "after": " vividly manifested.",
+      "choices": [
+        "more",
+        "most",
+        "much"
+      ]
+    },
+    {
+      "before": "Seldom ",
+      "answer": "is",
+      "after": " conservation success achieved without dedication.",
+      "choices": [
+        "is",
+        "does",
+        "has"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Rarely",
+        "do",
+        "we",
+        "see",
+        "such",
+        "growth"
+      ],
+      "hint": "Invert the subject and auxiliary for emphasis."
+    },
+    {
+      "target": [
+        "Scarcely",
+        "had",
+        "they",
+        "arrived",
+        "when",
+        "counts",
+        "started"
+      ],
+      "hint": "Use past perfect inversion with scarcely."
+    },
+    {
+      "target": [
+        "Nowhere",
+        "is",
+        "nature",
+        "more",
+        "resilient"
+      ],
+      "hint": "Start with a negative place adverb."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The monarch butterfly colonies in Mexico expanded to 2.93 hectares.",
+      "answer": true,
+      "explain": "The text confirms colonies expanded to a magnificent 2.93 hectares."
+    },
+    {
+      "statement": "Inversion requires placing the auxiliary verb after the main subject.",
+      "answer": false,
+      "explain": "Inversion places the auxiliary or modal verb before the subject."
+    },
+    {
+      "statement": "Indigenous guardians patrol the central Mexican fir forests year-round.",
+      "answer": true,
+      "explain": "The passage notes the steadfast vigilance of guardians patrolling sacred forests."
+    },
+    {
+      "statement": "Scarcely is followed by the conjunction than in formal English structures.",
+      "answer": false,
+      "explain": "Scarcely is paired with when or before, whereas no sooner is paired with than."
+    }
+  ],
+  "discussionQuestions": [
+    "How do international migrations connect distant ecosystems across continents?",
+    "Why is community-led conservation often more effective than top-down government mandates?",
+    "What role do rhetorical devices like inversion play in persuasive environmental writing?",
+    "In what ways can ecotourism support rather than harm overwintering insect sanctuaries?"
+  ],
+  "starterPhrases": [
+    "Rarely do we observe …",
+    "Scarcely had the migration begun when …",
+    "Nowhere is the importance of local stewardship more evident than in …"
+  ],
+  "vocabulary": [
+    {
+      "word": "resurgence",
+      "pos": "noun",
+      "ipa": "rɪˈsɜːdʒəns",
+      "definition": "An increase or revival of activity, popularity, or occurrence.",
+      "exampleSentence": "A remarkable ecological _____ unfolded in the fir forests.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from resurgere meaning to rise again.",
+      "components": {
+        "prefix": "re",
+        "root": "surg",
+        "infix": null,
+        "suffix": "ence"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An increase or revival after a period of little activity.",
+          "example": "There was a resurgence in butterfly populations.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "overwinter",
+      "pos": "verb",
+      "ipa": "ˌəʊvəˈwɪntə",
+      "definition": "To spend the winter season in a particular place or condition.",
+      "exampleSentence": "Monarch butterflies _____ in the high fir forests of Mexico.",
+      "originLanguage": "English",
+      "etymologyNote": "Formed from over- and winter.",
+      "components": {
+        "prefix": "over",
+        "root": "winter",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To pass the winter.",
+          "example": "Birds overwinter in warmer southern wetlands.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "traverse",
+      "pos": "verb",
+      "ipa": "trəˈvɜːs",
+      "definition": "To travel across or through an area.",
+      "exampleSentence": "The insects _____ thousands of kilometers from Canada.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From trans- across + vertere to turn.",
+      "components": {
+        "prefix": "trans",
+        "root": "vers",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To cross a surface or area.",
+          "example": "Hikers traverse the mountain ridge.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "tenacious",
+      "pos": "adjective",
+      "ipa": "tɪˈneɪʃəs",
+      "definition": "Tending to keep a firm hold of something; clinging persistently.",
+      "exampleSentence": "These _____ lepidopterans defied the odds of habitat loss.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From tenax meaning holding fast.",
+      "components": {
+        "prefix": null,
+        "root": "ten",
+        "infix": null,
+        "suffix": "acious"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Persistent and resolute.",
+          "example": "Her tenacious spirit led to scientific breakthrough.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "vigilance",
+      "pos": "noun",
+      "ipa": "ˈvɪdʒɪləns",
+      "definition": "The action or state of keeping careful watch for possible danger or difficulties.",
+      "exampleSentence": "Success is achieved through the steadfast _____ of local guardians.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From vigilantia meaning watchfulness.",
+      "components": {
+        "prefix": null,
+        "root": "vigil",
+        "infix": null,
+        "suffix": "ance"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Careful attention and watchfulness.",
+          "example": "Constant vigilance protected the nature reserve.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "manifest",
+      "pos": "verb",
+      "ipa": "ˈmanɪfɛst",
+      "definition": "To display or show a quality or feeling by one's acts or appearance.",
+      "exampleSentence": "Ecosystem connectivity is vividly _____ in this migration.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From manifestus meaning caught in the hand, palpable.",
+      "components": {
+        "prefix": null,
+        "root": "manifest",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To make clear or evident.",
+          "example": "Stress can manifest as physical fatigue.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

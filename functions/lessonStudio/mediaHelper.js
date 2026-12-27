@@ -58,12 +58,43 @@ export function pickRandomBritishFemaleVoice() {
 }
 
 /**
+ * Strips decorative emojis, pictographs (e.g. 👤 "bust in silhouette", 👨 "man", 👩 "woman"),
+ * arrows (e.g. → "right arrow"), bullets, and UI icons before sending text to TTS so speakers
+ * only read genuine prose — never Unicode icon names.
+ */
+export function sanitizeTextForTts(raw) {
+  let s = String(raw || "");
+  if (!s) return "";
+  // Replace inline arrows between words with a natural spoken pause (", ")
+  s = s.replace(/\s*[\u2190-\u21FF\u2794-\u27BF\u2B00-\u2BFF]+\s*/g, ", ");
+  // Strip emoji / pictographs, ZWJ sequences, variation selectors, keycaps, flags, dingbats, geometric shapes & misc symbols
+  s = s.replace(
+    /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2500}-\u{25FF}\u{2B00}-\u{2BFF}\u{FE0E}\u{FE0F}\u{200D}\u{20E3}]/gu,
+    " "
+  );
+  // Strip Extended_Pictographic catch-all (covers newer Unicode emoji blocks)
+  try {
+    s = s.replace(/\p{Extended_Pictographic}/gu, " ");
+  } catch (_) {}
+  // Strip decorative bullets / middle dots / sparkles
+  s = s.replace(/[•·▪▫◆◇●○✦✧★☆✓✔✕✖]/g, " ");
+  // Tidy leftover whitespace & redundant commas/punctuation
+  s = s
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/,\s*,+/g, ", ")
+    .replace(/^[\s,;]+/, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return s;
+}
+
+/**
  * Synthesizes studio-grade Chirp 3 HD MP3 audio in any supported locale (default en-GB)
  * and returns { buffer, charsCount } without uploading to Storage
  * (used for short ephemeral responses like Live Guide voice replies).
  */
 export async function synthesizeTtsBuffer(text, voiceName = "en-GB-Chirp3-HD-Kore", languageCode = null) {
-  const cleanText = String(text || "").trim();
+  const cleanText = sanitizeTextForTts(text);
   if (!cleanText) return { buffer: null, charsCount: 0 };
 
   const inferredLang = voiceName.match(/^([a-z]{2,3}-[A-Z0-9]{2,3})-/)?.[1] || "en-GB";
@@ -112,7 +143,7 @@ export async function synthesizeTtsBuffer(text, voiceName = "en-GB-Chirp3-HD-Kor
  * Returns { url, charsCount }.
  */
 export async function synthesizeAndUploadTts(text, storagePath, voiceName = null) {
-  const cleanText = String(text || "").trim();
+  const cleanText = sanitizeTextForTts(text);
   if (!cleanText) return { url: null, charsCount: 0 };
   const chosenVoice = voiceName || pickRandomBritishFemaleVoice();
 

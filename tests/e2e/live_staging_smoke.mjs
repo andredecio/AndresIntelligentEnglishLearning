@@ -177,22 +177,27 @@ test("LIVE-6: Headless Chrome CDP smoke check on live v1-preview session (consol
     await send("Page.enable");
     await send("Runtime.enable");
     await send("Page.navigate", { url: `${PREVIEW_ORIGIN}/session/an7TcijCJPlCtxQppdZ1?v=3` });
-    await new Promise((r) => setTimeout(r, 4500));
 
     const evalJs = async (expression) => {
       const r = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
       return r?.result?.value;
     };
 
-    const snap = await evalJs(`(() => {
-      const title = document.getElementById("lessonTitleHdr")?.textContent?.trim() || "";
-      const pctBtn = document.getElementById("submitGradeBtn");
-      const pctText = pctBtn && !pctBtn.classList.contains("hidden") ? pctBtn.textContent.trim() : "";
-      const nextRect = document.getElementById("nextTabBtn")?.getBoundingClientRect();
-      const bodyText = document.body.innerText || "";
-      const hasCdnText = /\\bCDN\\b/.test(bodyText);
-      return { title, pctText, nextX: nextRect ? Math.round(nextRect.x) : -1, nextW: nextRect ? Math.round(nextRect.width) : 0, hasCdnText };
-    })()`);
+    // Wait cleanly for async module boot + lesson payload hydration (up to 12s) instead of brittle fixed sleep
+    let snap = { title: "", pctText: "", nextX: -1, nextW: 0, hasCdnText: false };
+    for (let attempt = 0; attempt < 24; attempt++) {
+      await new Promise((r) => setTimeout(r, 500));
+      snap = await evalJs(`(() => {
+        const title = document.getElementById("lessonTitleHdr")?.textContent?.trim() || "";
+        const pctBtn = document.getElementById("submitGradeBtn");
+        const pctText = pctBtn && !pctBtn.classList.contains("hidden") ? pctBtn.textContent.trim() : "";
+        const nextRect = document.getElementById("nextTabBtn")?.getBoundingClientRect();
+        const bodyText = document.body.innerText || "";
+        const hasCdnText = /\\bCDN\\b/.test(bodyText);
+        return { title, pctText, nextX: nextRect ? Math.round(nextRect.x) : -1, nextW: nextRect ? Math.round(nextRect.width) : 0, hasCdnText };
+      })()`);
+      if (snap?.title && snap.title !== "Loading Lesson…" && snap.title !== "Loading Lesson...") break;
+    }
 
     assert.equal(snap.title, "The Argument Clinic", `Unexpected lesson title: ${snap.title}`);
     assert.match(snap.pctText, /\d+%\s*Complete/i, `Progress pill missing or wrong format: "${snap.pctText}"`);

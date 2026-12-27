@@ -26,10 +26,10 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
-import { LessonBuilderModal } from "./LessonBuilderModal.js?v=wallet28";
+import { LessonBuilderModal } from "./LessonBuilderModal.js?v=wallet30";
 import { soundEngine } from "./soundEngine.js?v=perf7";
 import { ensureFxRatesLoaded, formatMoneyFromUsd, setDisplayCurrencyLocal } from "./currencyHelper.js?v=wallet1";
-import { WalletModal } from "./WalletModal.js?v=wallet4";
+import { WalletModal } from "./WalletModal.js?v=tiers7";
 import { bindHelpMeButton, setGuideContext, resumeGuideIfOpen } from "./guideBridge.js?v=avatar13";
 
 const CLASSROOM_SCOPES =
@@ -659,7 +659,7 @@ function renderIntakeGroupsPanel() {
 
   const activeBands = CEFR_BANDS.filter((b) => summary.groups[b].length > 0);
   if (!activeBands.length && summary.unplaced.length === 0) {
-    chipsEl.innerHTML = `<span class="text-slate-400">Assign the $0.00 Level Check to auto-group students into A0–C2 bands.</span>`;
+    chipsEl.innerHTML = `<span class="text-slate-400">Assign the Adaptive Level Check to auto-group students into A0–C2 bands.</span>`;
     rosterEl.classList.add("hidden");
     state.selectedCefrGroupView = null;
     return;
@@ -1167,6 +1167,22 @@ function renderDrawerClassroomGate(lessonId) {
   }
 }
 
+function formatLessonSourceLabel(lesson) {
+  const mode = String(lesson?.sourceMode || "").trim().toLowerCase();
+  const clipCount = Array.isArray(lesson?.videoClips) ? lesson.videoClips.length : 0;
+  const map = {
+    youtube: clipCount > 0 ? `YouTube (${clipCount} ${clipCount === 1 ? "Clip" : "Clips"})` : "YouTube",
+    upload: "Uploaded File",
+    paste: "Pasted Text",
+    latest_news: "Latest on the Internet",
+    webpage: "Web Page",
+    url: "Web Page",
+    google_doc: "Google Doc",
+    google_slides: "Google Slides"
+  };
+  return `Source: ${map[mode] || "Studio"}`;
+}
+
 async function openLessonDrawer(lessonId) {
   const l = state.lessons.find((x) => x.id === lessonId);
   if (!l) return;
@@ -1175,7 +1191,7 @@ async function openLessonDrawer(lessonId) {
   renderLessonsList();
 
   el("drawerCefr").textContent = l.CEFR_LEVEL || "B1";
-  el("drawerSource").textContent = l.sourceMode === "youtube" ? `YouTube (${(l.videoClips || []).length} Clips)` : (l.sourceMode || "Studio");
+  el("drawerSource").textContent = formatLessonSourceLabel(l);
   el("drawerTitle").textContent = l.TITLE || "Untitled Lesson";
   el("drawerMeta").textContent = `${l.THEME || "Theme"} · ${l.learningPointName || "Learning Point"}`;
 
@@ -1260,7 +1276,23 @@ async function loadLessonSubmissions(lessonId) {
       return;
     }
 
-    box.innerHTML = snap.docs
+    const docs = snap.docs;
+    const pendingCount = useCourseScope && activeCourse?.classroomCourseId
+      ? docs.filter((d) => !(d.data()?.classroomSynced)).length
+      : 0;
+
+    const pendingBanner = pendingCount > 0
+      ? `
+        <div class="mb-2 p-2.5 rounded-xl bg-amber-500/12 border border-amber-400/35 flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-[11px] text-amber-200 font-medium">${pendingCount} grade${pendingCount === 1 ? "" : "s"} waiting to push to Google Classroom</span>
+          <button type="button" id="pushPendingClassroomGradesBtn" class="px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/50 text-amber-100 text-[11px] font-semibold transition">
+            Push Pending Grades to Classroom
+          </button>
+        </div>
+      `
+      : "";
+
+    box.innerHTML = pendingBanner + docs
       .map((d) => {
         const s = d.data() || {};
         const hasOfficial = typeof s.officialFirstScore === "number";
@@ -1274,13 +1306,37 @@ async function loadLessonSubmissions(lessonId) {
             </div>
             ${s.acousticFeedback ? `<div class="text-slate-300">${esc(s.acousticFeedback)}</div>` : ""}
             <div class="flex items-center flex-wrap gap-2 text-[11px]">
-              ${s.classroomSynced ? `<span class="text-emerald-400 font-medium">✓ Synced to Google Classroom</span>` : ""}
+              ${s.classroomSynced
+                ? `<span class="text-emerald-400 font-medium">✓ Synced to Google Classroom</span>`
+                : (useCourseScope && activeCourse?.classroomCourseId
+                    ? `<span class="text-amber-300 font-medium">⏳ Pending Classroom push</span>`
+                    : "")}
               ${replayCount > 0 ? `<span class="text-amber-300">↻ ${replayCount} Practice Replay${replayCount === 1 ? "" : "s"}${typeof s.latestScore === "number" ? ` (Latest: ${Math.round(s.latestScore)}%)` : ""}</span>` : ""}
             </div>
           </div>
         `;
       })
       .join("");
+
+    const pushBtn = box.querySelector("#pushPendingClassroomGradesBtn");
+    if (pushBtn && activeCourse?.id) {
+      pushBtn.addEventListener("click", async () => {
+        pushBtn.disabled = true;
+        pushBtn.textContent = "Pushing…";
+        try {
+          const accessToken = await getClassroomAccessToken({ forceRefresh: true, requestOffline: true });
+          const syncFn = httpsCallable(functions, "syncCourseClassroomRoster", { timeout: 60000 });
+          const res = await syncFn({ firestoreCourseId: activeCourse.id, accessToken });
+          const pushed = Number(res?.data?.pushedPendingGradesCount || 0);
+          pushBtn.textContent = pushed > 0 ? `✓ Pushed ${pushed}` : "✓ Checked";
+          await loadLessonSubmissions(lessonId);
+        } catch (err) {
+          pushBtn.disabled = false;
+          pushBtn.textContent = "Push Pending Grades to Classroom";
+          alert(`Could not push grades to Google Classroom: ${err?.message || err}`);
+        }
+      });
+    }
   } catch (err) {
     console.warn("loadLessonSubmissions error:", err);
     if (state.activeLessonId !== lessonId) return;
@@ -2039,7 +2095,7 @@ el("assignIntakeLevelCheckBtn")?.addEventListener("click", async () => {
 
     showToast(
       classroomSync
-        ? `Publishing $0.00 Intake Level Check to Google Classroom (“${activeCourse.TITLE}”)…`
+        ? `Publishing Intake Level Check to Google Classroom (“${activeCourse.TITLE}”)…`
         : `Creating tracked Intake Level Check link for “${activeCourse.TITLE}”…`
     );
     const fn = httpsCallable(functions, "publishIntakeLevelCheckToClassroom", { timeout: 120000 });
@@ -2125,7 +2181,7 @@ function renderCefrDiffTheaterProgress(targets, activeIndex) {
     titleEl.textContent = `Recalibrating ${band} (${activeIndex + 1} of ${targets.length})`;
   }
   if (subEl) {
-    subEl.textContent = `Adapting reading gradient, vocabulary & exercises for ${band} — reusing backdrops & cached art at $0.00…`;
+    subEl.textContent = `Adapting reading gradient, vocabulary & exercises for ${band} — reusing studio backdrops & artwork…`;
   }
   if (fillEl) {
     const pct = Math.max(8, Math.min(96, Math.round(((activeIndex + 0.35) / Math.max(1, targets.length)) * 100)));
@@ -2392,12 +2448,12 @@ function deliverExportUrl(url, label, { isFileDownload = true } = {}) {
   soundEngine.playCorrect(1);
 }
 
-async function triggerExport(fnName, label) {
+async function triggerExport(fnName, label, extraArgs = {}) {
   if (!state.activeLessonId) return;
   showToast(`Generating ${label}…`);
   try {
     const fn = httpsCallable(functions, fnName, { timeout: 180000 });
-    const res = await fn({ lessonId: state.activeLessonId });
+    const res = await fn({ lessonId: state.activeLessonId, ...extraArgs });
     if (res.data?.downloadUrl) {
       deliverExportUrl(res.data.downloadUrl, label, { isFileDownload: true });
       showToast(`${label} ready! Check your Downloads or click the green download button in the panel.`);
@@ -2410,7 +2466,10 @@ async function triggerExport(fnName, label) {
   }
 }
 
-el("drawerExportPdfBtn").onclick = () => triggerExport("exportLessonPdf", "PDF Worksheet Pack");
+el("drawerExportPdfBtn").onclick = () => triggerExport("exportLessonPdf", "Magazine PDF Pack", { printerFriendly: false });
+if (el("drawerExportEcoPdfBtn")) {
+  el("drawerExportEcoPdfBtn").onclick = () => triggerExport("exportLessonPdf", "Eco Print PDF", { printerFriendly: true });
+}
 el("drawerExportPptxBtn").onclick = () => triggerExport("exportLessonPptx", "PowerPoint (.pptx)");
 
 el("drawerExportSlidesBtn").onclick = async () => {
@@ -2483,6 +2542,17 @@ observeAuthState(async (augmentedUser) => {
   }
   state.user = augmentedUser;
   window.__currentStudioUser = augmentedUser;
+  const userPill = el("studioUserIdPill");
+  const userText = el("studioUserIdText");
+  if (userPill && userText) {
+    const label = augmentedUser.email || augmentedUser.displayName || augmentedUser.uid || "";
+    if (label) {
+      userText.textContent = label;
+      const tipParts = [augmentedUser.displayName, augmentedUser.email, augmentedUser.uid ? `UID: ${augmentedUser.uid}` : ""].filter(Boolean);
+      userPill.title = tipParts.join(" · ");
+      userPill.classList.remove("hidden");
+    }
+  }
   studioBalanceUsd = Number(augmentedUser.profile?.currentBalance ?? 0);
   await ensureFxRatesLoaded();
   if (augmentedUser.profile?.displayCurrency) {
@@ -2503,8 +2573,42 @@ observeAuthState(async (augmentedUser) => {
     openLessonDrawer(initialLessonId);
   }
 
+  // Auto-open Clone & Customize studio modal when coming from Free Global Library (?cloneLibrary=<slug>)
+  const cloneLibId = params.get("cloneLibrary");
+  if (cloneLibId && /^[a-z0-9_-]{3,80}$/i.test(cloneLibId)) {
+    try {
+      let libPayload = null;
+      if (/^starter_(a0|a1|a2|b1|b2|c1|c2)$/i.test(cloneLibId)) {
+        const sr = await fetch("/assets/cdn/starter_library.json");
+        if (sr.ok) libPayload = (await sr.json())?.lessons?.[cloneLibId.toLowerCase()] || null;
+      } else if (/^lib_[a-z0-9_]+_(a0|a1|a2|b1|b2|c1|c2)$/i.test(cloneLibId)) {
+        const lr = await fetch(`/assets/cdn/library/${encodeURIComponent(cloneLibId.toLowerCase())}.json`);
+        if (lr.ok) libPayload = await lr.json();
+      }
+      if (libPayload) {
+        const cloneSource = {
+          id: libPayload.lessonId || cloneLibId,
+          TITLE: libPayload.TITLE || "Library Lesson",
+          CEFR_LEVEL: libPayload.CEFR_LEVEL || "B1",
+          THEME: libPayload.THEME || "General English",
+          learningPointName: libPayload.learningPointName || "Core English",
+          Main_Text: Array.isArray(libPayload.Main_Text) ? libPayload.Main_Text.join("\n\n") : String(libPayload.Main_Text || ""),
+          vocabularyWords: (libPayload.vocabulary || []).map((v) => v.word).filter(Boolean),
+          enabledTabs: libPayload.enabledTabs || [],
+          sourceMode: "library",
+          isPublicLibrary: true,
+          compiled_json_payload: libPayload
+        };
+        builderModal.open({ cloneSource, user: state.user });
+      }
+    } catch (libErr) {
+      console.warn("[ModuleContent] Could not load Free Library clone source:", libErr);
+    }
+  }
+
   // Handle return from Stripe Checkout / Card Setup
   const walletStatus = params.get("wallet");
+  const returnedSessionId = params.get("session_id") || "";
   if (walletStatus) {
     params.delete("wallet");
     params.delete("session_id");
@@ -2512,8 +2616,9 @@ observeAuthState(async (augmentedUser) => {
     window.history.replaceState({}, "", cleanUrl);
     if (walletStatus === "success") {
       walletModal.open({
-        initialTab: "history",
-        bannerMsg: "Payment received! Your settled credit is now live in your wallet."
+        initialTab: "topup",
+        confirmSessionId: returnedSessionId,
+        bannerMsg: "✓ Top-up successful! Your updated credit balance is now live in your wallet."
       });
     } else if (walletStatus === "card_saved") {
       walletModal.open({

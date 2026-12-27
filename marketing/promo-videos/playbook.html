@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Video Concepts, Budget &amp; Cross-Cultural Humour Playbook</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #040914;
+      color: #f8fafc;
+      line-height: 1.6;
+      padding: 32px 22px 72px;
+      background-image:
+        radial-gradient(75% 45% at 50% 0%, rgba(56, 189, 248, 0.20), rgba(4, 9, 20, 0.95) 70%),
+        url("/assets/marble-clean.webp");
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+    header {
+      text-align: center;
+      padding: 30px 26px;
+      border-radius: 26px;
+      background: rgba(7, 15, 34, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+    }
+    .brand-row { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .brand-row img { width: 54px; height: 54px; border-radius: 50%; filter: drop-shadow(0 0 16px rgba(45, 212, 191, 0.6)); }
+    .brand-row span { font-size: 26px; font-weight: 800; letter-spacing: 0.03em; }
+    .spectrum { height: 4px; width: 280px; max-width: 80%; margin: 10px auto 16px; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #2dd4bf, #fb923c, #facc15); }
+    header h1 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; letter-spacing: -0.02em; }
+    header p { color: #cbd5e1; max-width: 760px; margin: 8px auto 16px; font-size: 15px; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      text-decoration: none; color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+    }
+    .panel {
+      background: rgba(7, 15, 34, 0.90);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      border-radius: 24px;
+      padding: 26px 28px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+    }
+    .panel h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .sub { font-size: 14px; color: #94a3b8; margin-bottom: 18px; }
+    .cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .subcard {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .subcard.c-blue { border-color: rgba(56, 189, 248, 0.40); }
+    .subcard.c-teal { border-color: rgba(45, 212, 191, 0.40); }
+    .subcard.c-orange { border-color: rgba(251, 146, 60, 0.40); }
+    .subcard.c-gold { border-color: rgba(250, 204, 21, 0.40); }
+    .badge {
+      display: inline-block; width: fit-content;
+      padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .b-blue { background: rgba(56, 189, 248, 0.16); border: 1px solid #38bdf8; color: #7dd3fc; }
+    .b-teal { background: rgba(45, 212, 191, 0.16); border: 1px solid #2dd4bf; color: #5eead4; }
+    .b-orange { background: rgba(251, 146, 60, 0.16); border: 1px solid #fb923c; color: #fdba74; }
+    .b-gold { background: rgba(250, 204, 21, 0.16); border: 1px solid #facc15; color: #fde047; }
+    .subcard h3 { font-size: 18px; font-weight: 800; color: #fff; }
+    .subcard p, .subcard li { font-size: 14px; color: #cbd5e1; }
+    .subcard ul, .subcard ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .callout {
+      padding: 12px 14px; border-radius: 12px; font-size: 13.5px;
+      background: rgba(45, 212, 191, 0.09);
+      border-left: 3px solid #2dd4bf; color: #e2e8f0;
+    }
+    .avoid {
+      padding: 10px 13px; border-radius: 12px; font-size: 13px;
+      background: rgba(251, 146, 60, 0.09);
+      border-left: 3px solid #fb923c; color: #fed7aa;
+      margin-top: auto;
+    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 10px; }
+    .stat {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .stat .val { font-size: 24px; font-weight: 800; color: #38bdf8; }
+    .stat .lbl { font-size: 13px; color: #cbd5e1; margin-top: 4px; }
+    abbr { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand-row">
+        <img src="/assets/brand/eye-open.webp" alt="AI Learning Eye Logo" />
+        <span>AI Learning</span>
+      </div>
+      <div class="spectrum"></div>
+      <h1>Campaign Concepts, Humour Playbook &amp; Ad Budget</h1>
+      <p>Review sheet for queued dynamic video concepts (#5 &amp; #6 — recorded only, <strong>$0.00 spent</strong>), cross-cultural comedy hooks for Spanish, Portuguese, Chinese &amp; Arabic (<abbr title="Middle East and North Africa">MENA</abbr>) markets, and our profit-protected launch budget.</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a class="nav-btn" href="/vault">🗂️ Founder Vault</a>
+        <a class="nav-btn" href="/vault/promo/index.html">🎬 6-Video Screening Room</a>
+        <a class="nav-btn" href="/vault/promo/financial_model.html" style="border-color: rgba(250,204,21,0.55); color: #fde047;">📊 Real-Situation Runway &amp; P&amp;L Model →</a>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>1. Cross-Cultural Humour Playbook (High-Converting &amp; Classroom-Safe)</h2>
+      <p class="sub">Warm, locally authentic comedy tailored to each major growth market — built for instant relatability and high organic shares without cringe or offence.</p>
+      <div class="cards-2">
+        <article class="subcard c-orange">
+          <span class="badge b-orange">Spanish · LatAm &amp; Spain</span>
+          <h3><em>Falsos Amigos</em> &amp; Mini-Telenovela Relief</h3>
+          <ul>
+            <li><strong>False-Friend Slip-Ups:</strong> Harmless classic mishaps everyone has lived through (<em>embarrassed</em> vs. <em>embarazada</em>, <em>actually</em> vs. <em>actualmente</em>, <em>constipated</em> vs. <em>constipado</em>).</li>
+            <li><strong>Theatrical Micro-Drama:</strong> A sudden dramatic zoom-in with a tiny gasp over an intimidating English word — broken instantly when one double-click clears it in 2 seconds.</li>
+            <li><strong>Warm Family Pride:</strong> Relatives boasting proudly when a student drops a crisp British phrase (<em>"¡Míralo, ya parece de Londres!"</em>).</li>
+          </ul>
+          <div class="callout"><strong>Ad Joke Hook:</strong> Student freezes over <em>"actually"</em> in front of a crush → mini telenovela sting → double-click clears it → smooth sentence → impressed smile.</div>
+          <div class="avoid"><strong>Avoid:</strong> Mocking accents harshly or blending Mexico/Colombia/Spain regional slang in the same voiceover.</div>
+        </article>
+
+        <article class="subcard c-teal">
+          <span class="badge b-teal">Portuguese · Brazil</span>
+          <h3><em>Inglês de Enrolação</em> &amp; Self-Aware Meme Joy</h3>
+          <ul>
+            <li><strong>Good-Natured <em>Zoeira</em> Energy:</strong> Brazilians excel at joyful, fast-paced self-mocking humour that turns everyday awkwardness into punchlines.</li>
+            <li><strong>Faking It Politely:</strong> The universal joke of nodding along (<em>"Yes, yes, very good!"</em>) when you understood zero words of a meeting, lyric, or question.</li>
+            <li><strong>Expressive Friend Teasing:</strong> Quick reaction cuts and playful disbelief when a friend suddenly speaks real, confident English.</li>
+          </ul>
+          <div class="callout"><strong>Ad Joke Hook:</strong> Student nods politely while inner monologue panics over one word → double-clicks on screen → switches into crisp English while friends ask <em>"Desde quando você fala assim?!"</em></div>
+          <div class="avoid"><strong>Avoid:</strong> Stiff, formal lecturing — Brazil converts far better on energetic warmth and playful relatability.</div>
+        </article>
+
+        <article class="subcard c-gold">
+          <span class="badge b-gold">Chinese · Mainland, Taiwan &amp; Diaspora</span>
+          <h3>6 AM–10 PM Study Relief &amp; <em>Mute English</em> Irony</h3>
+          <ul>
+            <li><strong>6:00 AM–10:00 PM Grind Relief (<em>Nèijuǎn</em> / 内卷):</strong> Deep empathy for students grinding until 10 PM under intense parental pressure — turning grim late-night rote study into a joyful 15-minute breakthrough that <em>gives them their evening back</em> while still making Mum &amp; Dad proud.</li>
+            <li><strong>"Mute English" (<em>Yǎbā Yīngyǔ</em> / 哑巴英语):</strong> Acing written grammar tests yet freezing when asked <em>"How's it going?"</em> and blurting out textbook <em>"I'm fine, thank you, and you?"</em></li>
+            <li><strong>Clever Puns &amp; Deadpan Poise:</strong> Lighthearted wordplay (<em>xiéyīn gěng</em>) and calm, face-saving fluency.</li>
+          </ul>
+          <div class="callout"><strong>Ad Joke Hook (9:45 PM Study Rescue):</strong> Tired student at a tower of flashcards at 9:45 PM as a caring parent brings warm milk → double-clicks a stubborn word, finishes early laughing through a game, and speaks natural British <abbr title="Received Pronunciation — standard British English accent">RP</abbr> English → parent beams in surprised delight.</div>
+          <div class="avoid"><strong>Avoid:</strong> Public humiliation / loss of <em>miànzi</em> (face), mocking parents disrespectfully (keep parents loving &amp; proud), or loud slapstick.</div>
+        </article>
+
+        <article class="subcard c-blue">
+          <span class="badge b-blue">Arabic · <abbr title="Middle East and North Africa">MENA</abbr> (Gulf, Levant, Egypt)</span>
+          <h3>Warm <em>Majlis</em> Banter &amp; Dignified Prestige Wit</h3>
+          <ul>
+            <li><strong>Family &amp; Café Gathering Banter:</strong> Playful, affectionate humour around a proud uncle or cousin trying to show off "fancy English" — and the student smoothly saving the moment with crisp British <abbr title="Received Pronunciation">RP</abbr> English.</li>
+            <li><strong>Classic Literalisms &amp; P/B Smiles:</strong> Universally loved, good-natured smiles over <em>"I opened the light"</em> or <em>P/B</em> mix-ups — always framed with warmth and self-confidence.</li>
+            <li><strong>Aspirational Polish:</strong> High-status clarity, quick wit, and proud family approval (<em>"Masha'Allah!"</em>).</li>
+          </ul>
+          <div class="callout"><strong>Ad Joke Hook:</strong> Everyone at a lively café/family table puzzles over an English phrase → student double-clicks the word on AI Learning, gets instant meaning + British <abbr title="Received Pronunciation">RP</abbr> audio → delivers a crisp reply earning admiring smiles all round.</div>
+          <div class="avoid"><strong>Avoid:</strong> Disrespect toward family, elders, faith, or modest social norms (use classmates, siblings, or proud family instead of a girlfriend in <abbr title="Middle East and North Africa">MENA</abbr> school-safe cuts).</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Video 5 Draft Storyboard &amp; Concept #6 (Review Before Spending $0.01)</h2>
+      <p class="sub">Punchier, less "bookish" storytelling built around immediate human tension, emotional turnaround, and comedy. Nothing generated yet — estimated cost: <strong>~$1.20–$1.75 each</strong> at 720p once you approve the script.</p>
+      <div class="cards-2">
+        <article class="subcard c-teal">
+          <span class="badge b-teal">Video 5 Revised Storyboard · ~48s · 9:16 Vertical · $0 Spent</span>
+          <h3>"The Slump to 'Wow!'" (Word-Clearing Mini-Drama)</h3>
+          <p><strong>Lead Profile:</strong> Ethnically non-white Caucasian young man (e.g., Latino/Brazilian, Asian, Arab, or Black — confirm preferred look) · <strong>Target Word:</strong> <em>extraordinary</em></p>
+          <ol>
+            <li><strong>00:00–00:08 (Wrong Foot):</strong> Enters study lounge and sees his girlfriend across the room chatting pleasantly with a polished, unmistakably white British male classmate; she glances over suddenly, his face turns serious and unsettled, and he sits down at his terminal.</li>
+            <li><strong>00:08–00:15 (Word Block):</strong> Already deflated among smiling classmates, he hits <em>extraordinary</em> on screen and slumps down in frustration.</li>
+            <li><strong>00:15–00:25 (Double-Click):</strong> Real AI Learning screen — double-clicks <em>extraordinary</em> → Black &amp; Gold Marble Word Panel opens with meaning, British <abbr title="Received Pronunciation">RP</abbr> audio, syllables &amp; phonemes.</li>
+            <li><strong>00:25–00:34 (3 Sentences Aloud):</strong> Types &amp; speaks 3 sentences aloud → 4-colour Colour Boom fires; the cloud lifts, posture straightens, and confidence glows back.</li>
+            <li><strong>00:34–00:43 (Warm Restoration &amp; "Wow!"):</strong> Girlfriend walks over affectionately: <em>"How's it going?"</em> — he smiles warmly and drops <em>extraordinary</em> into a natural sentence; she beams <strong>"Wow!"</strong>, restoring the full warmth of their relationship.</li>
+            <li><strong>00:43–00:48 (Brand Close):</strong> Blinking AI Learning Eye + 4-colour spectrum + <em>"Clear every word. Restore your confidence."</em></li>
+          </ol>
+        </article>
+
+        <article class="subcard c-blue">
+          <span class="badge b-blue">Concept #6 · Viral Teacher Comedy · $0 Spent</span>
+          <h3>"If You Can't Beat 'Em, Join 'Em"</h3>
+          <ol>
+            <li>Teacher tries to teach while <strong>90% of the class is buried head-down in their smartphones</strong> ignoring him (only <strong>1 student</strong> looks up smiling politely).</li>
+            <li>Teacher looks frustrated — suddenly a lightbulb moment hits: <em>"If you can't beat 'em… join 'em."</em></li>
+            <li>Opens AI Learning and sends a tailored interactive lesson via <strong>Google Classroom</strong>.</li>
+            <li>Every phone chimes at once — students tap in, faces light up as the vibrant interactive lesson comes alive right on their phones, and the whole room locks in.</li>
+            <li>Final beat: the teacher leans back and <strong>folds his arms in quiet satisfaction</strong>.</li>
+          </ol>
+        </article>
+
+        <article class="subcard c-orange">
+          <span class="badge b-orange">Concept #7 · East Asian Teacher Ethos · $0 Spent</span>
+          <h3>"From the Drab Desk to the Park — The Honoured Teacher"</h3>
+          <ol>
+            <li><strong>Simultaneous Contrast:</strong> Regimented, drab classroom where overworked students sit tense as a strict teacher whacks the desk with a pointer — contrasted beside a joyful student laughing in a sunlit park learning on their mobile phone.</li>
+            <li><strong>The Teacher-Honour Shift:</strong> Reflecting deep Asian respect for great teachers, the teacher discovers AI Learning and brings it to the whole class to serve them better.</li>
+            <li><strong>Vibrant Payoff:</strong> The classroom transforms from grey tension into warm, colourful energy — happy students beaming with genuine respect for the caring teacher who serves them rightly.</li>
+          </ol>
+        </article>
+
+        <article class="subcard c-gold">
+          <span class="badge b-gold">Concept #8 · Global Accessibility Cinema · $0 Spent</span>
+          <h3>"Steppe to Yurt — English Everywhere on Earth"</h3>
+          <ol>
+            <li><strong>Vast Aerial Opening:</strong> Starts soaring high over breathtaking, extraordinarily remote Mongolian steppe terrain and zooms smoothly down to a single traditional Mongolian yurt (<em>ger</em>).</li>
+            <li><strong>Warm Interior Reveal:</strong> Inside the traditional tent, ethnic Mongolian children gather happily with mobile phones, laughing and loving their English lesson on AI Learning.</li>
+            <li><strong>Universal Proof:</strong> If AI Learning brings world-class British English inside a remote Mongolian yurt, it can reach any learner on Earth.</li>
+          </ol>
+        </article>
+
+        <article class="subcard c-blue">
+          <span class="badge b-blue">Video 6 · PRODUCED &amp; VERIFIED · 20.5s · ~$1.17</span>
+          <h3>"Built on All the Masters of the Past"</h3>
+          <ol>
+            <li><strong>The Literary Round Table:</strong> Five unmistakable English literary giants gather around an Oxford library table with your real luminous AI Learning Eye inside the crystal orb.</li>
+            <li><strong>Stacked Hands &amp; Unison Lift:</strong> Turquoise-and-gold light flows from their stacked hands into the Eye, then all five lift their hands together into the <em>AI Learning — Built on all the masters of the past</em> prestige reveal.</li>
+          </ol>
+        </article>
+
+        <article class="subcard c-teal">
+          <span class="badge b-teal">Concept #10 · CEFR Disparity Pain Point · $0 Spent</span>
+          <h3>"The Mixed-Level Classroom Trap"</h3>
+          <ol>
+            <li><strong>Beat 1 (Pitch Too Low/Mixed):</strong> Teacher speaks — the advanced student looks bored because it's too simplistic, while a beginner struggles visibly to follow.</li>
+            <li><strong>Beat 2 (Pitch Too High):</strong> Teacher switches up to match the most advanced student — immediately the other two students tune out, looking bored and disaffected.</li>
+            <li><strong>Beat 3 (The Fix):</strong> AI Learning streams the exact same theme across <abbr title="Common European Framework of Reference for Languages (A0–C2)">CEFR</abbr> levels so every student stays challenged and hooked at once.</li>
+          </ol>
+        </article>
+
+        <article class="subcard c-orange">
+          <span class="badge b-orange">Video 7 · PRODUCED &amp; LIVE · 26.2s · ~$1.50</span>
+          <h3>"Dāi Méng (呆萌)" — Your Avatar Speaks Your Language</h3>
+          <p><strong>Lead Profile:</strong> Friendly, slightly podgy Chinese man learning beginner English (<abbr title="Common European Framework of Reference for Languages">CEFR</abbr> A0/A1).</p>
+          <ol>
+            <li><strong>Beat 1 (Puzzled Beginner):</strong> He stares at an English exercise screen, scratching his head.</li>
+            <li><strong>Beat 2 (Colloquial Mandarin Twist):</strong> He taps the mini-Earth globe → the Living Avatar switches to natural Mandarin and affectionately teases him with <strong>"呆萌" (<em>dāi méng</em> — endearingly dorky/cute)</strong> before explaining the task simply.</li>
+            <li><strong>Beat 3 (Instant Smile &amp; Mastery):</strong> He chuckles, smiles warmly, nods his head, and completes the exercise cleanly with a 4-colour Colour Boom.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Distribution &amp; Profit-Protected Starter Budget</h2>
+      <p class="sub">Validate winners organically at $0 first, then put controlled daily spend only behind proven hooks.</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="val">$0</div>
+          <div class="lbl"><strong>Weeks 1–2 Organic Seeding:</strong> Videos 1 &amp; 3 on TikTok / Reels / Shorts; Video 2 in Facebook <abbr title="English as a Second Language">ESL</abbr> Groups &amp; LinkedIn; Video 4 on YouTube &amp; Hero.</div>
+        </div>
+        <div class="stat">
+          <div class="val">$150–$300</div>
+          <div class="lbl"><strong>Weeks 3–4 Paid Test:</strong> $5–$10/day boosting <em>only</em> the top organic winners across mobile feeds &amp; YouTube In-Stream.</div>
+        </div>
+        <div class="stat">
+          <div class="val">+$5.67</div>
+          <div class="lbl"><strong>Day-1 Net Cash Profit</strong> per settled $10 <abbr title="United States Dollars">USD</abbr> starter top-up (after Stripe &amp; AI overhead).</div>
+        </div>
+        <div class="stat">
+          <div class="val">27–53</div>
+          <div class="lbl"><strong>Paid Sign-Ups to Break Even</strong> on the full starter ad test — before any repeat wallet top-ups.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

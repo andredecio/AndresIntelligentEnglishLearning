@@ -1,0 +1,609 @@
+{
+  "lessonId": "lib_europe_forest_city_a2",
+  "isPublicLibrary": true,
+  "storySlug": "europe_forest_city",
+  "region": "Europe",
+  "countryTag": "Sweden & EU · Europe",
+  "heroImageUrl": "/assets/cdn/library/covers/europe_forest_city.webp",
+  "TITLE": "Green Cities and Community Gardens",
+  "CEFR_LEVEL": "A2",
+  "THEME": "Urban Forests & Community Living",
+  "learningPointName": "Used To vs. Present Habits",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "European Forest Institute & Tree Cities of Europe Report",
+  "citations": [
+    {
+      "title": "European Forest Institute & Tree Cities of Europe Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Växjö in Sweden is a wonderful green city where woodland paths go straight through neighbourhoods. People used to walk past empty grey lots, but today they plant lovely orchards together. Trees keep hot summer streets cool and clean the air nicely.",
+    "Citizens across Europe now meet in these gardens every weekend. When children play under leafy branches, neighbours share stories and smile. This friendly habit makes every town feel bright, healthy, and full of joyful life for everyone."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Welcome to our joyful lesson about green cities and community habits in Europe.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/europe_forest_city.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Used To vs. Present Habits",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Past Habit",
+        "formula": "Subject + used to + verb",
+        "chips": [
+          {
+            "text": "People",
+            "role": "subj"
+          },
+          {
+            "text": "used to",
+            "role": "verb"
+          },
+          {
+            "text": "walk",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "People used to walk past empty lots."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Present Habit",
+        "formula": "Subject + present verb",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "plant",
+            "role": "verb"
+          },
+          {
+            "text": "gardens",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "They plant lovely orchards today."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Past Habit",
+        "tense": "past",
+        "sentence": "People used to walk past empty lots.",
+        "note": "We use this for things we did regularly in the past but do not do now."
+      },
+      {
+        "label": "Present Habit",
+        "tense": "present",
+        "sentence": "They plant lovely orchards today.",
+        "note": "We use this for actions we do regularly right now."
+      },
+      {
+        "label": "Contrast",
+        "tense": "mixed",
+        "sentence": "It used to be grey, but now it is green.",
+        "note": "We use but to show a change between then and now."
+      }
+    ],
+    "registerVariants": [
+      "They used to ignore the empty space.",
+      "Now they plant trees every single spring.",
+      "Neighbours work together to keep the street cool."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "People ",
+      "answer": "used to",
+      "after": " walk past empty lots years ago.",
+      "choices": [
+        "used to",
+        "use to",
+        "using"
+      ],
+      "why": "We use 'used to' with a past time reference for finished past habits."
+    },
+    {
+      "before": "Now they ",
+      "answer": "plant",
+      "after": " lovely orchards every spring.",
+      "choices": [
+        "plant",
+        "planted",
+        "planting"
+      ],
+      "why": "Present simple is used for current regular habits."
+    },
+    {
+      "before": "She ",
+      "answer": "used to",
+      "after": " live in a grey area before moving here.",
+      "choices": [
+        "used to",
+        "uses to",
+        "is used"
+      ],
+      "why": "Past habit requires 'used to' followed by the base verb."
+    },
+    {
+      "before": "Every weekend, neighbours ",
+      "answer": "meet",
+      "after": " in the community garden.",
+      "choices": [
+        "meet",
+        "met",
+        "meeting"
+      ],
+      "why": "Regular present actions take the present simple tense."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "People used to walk past empty grey lots.",
+      "zoneA": "Finished past habit",
+      "zoneB": "Current action",
+      "answer": "A",
+      "why": "It describes a situation that happened regularly in the past."
+    },
+    {
+      "sentence": "Today they plant lovely orchards together.",
+      "zoneA": "Finished past habit",
+      "zoneB": "Current routine",
+      "answer": "B",
+      "why": "It shows what people do right now as a habit."
+    },
+    {
+      "sentence": "Trees keep hot summer streets cool.",
+      "zoneA": "Present fact",
+      "zoneB": "Past memory",
+      "answer": "A",
+      "why": "It is a true fact about trees happening now."
+    },
+    {
+      "sentence": "It used to be very hot in summer.",
+      "zoneA": "Present fact",
+      "zoneB": "Past habit or state",
+      "answer": "B",
+      "why": "It talks about how things were before."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to present habit",
+      "before": [
+        "They",
+        "used",
+        "to",
+        "visit",
+        "the",
+        "park"
+      ],
+      "after": [
+        "They",
+        "visit",
+        "the",
+        "park",
+        "now"
+      ],
+      "changed": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Change to past habit",
+      "before": [
+        "We",
+        "plant",
+        "trees",
+        "today"
+      ],
+      "after": [
+        "We",
+        "used",
+        "to",
+        "plant",
+        "trees"
+      ],
+      "changed": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Change to present habit",
+      "before": [
+        "She",
+        "used",
+        "to",
+        "walk",
+        "alone"
+      ],
+      "after": [
+        "She",
+        "walks",
+        "with",
+        "friends",
+        "today"
+      ],
+      "changed": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What goes straight through Växjö neighbourhoods?",
+      "options": [
+        "Woodland paths",
+        "Wide highways",
+        "Busy railways",
+        "Long rivers"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What do citizens turn empty city lots into?",
+      "options": [
+        "Parking spaces",
+        "Community orchards",
+        "Tall office blocks",
+        "Shopping malls"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What do urban trees do in summer?",
+      "options": [
+        "Make streets hotter",
+        "Cool hot streets",
+        "Block the sunshine",
+        "Create loud noise"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "When do citizens meet in the gardens?",
+      "options": [
+        "Every weekend",
+        "Only at night",
+        "Once a year",
+        "During winter storms"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct past habit form:",
+      "options": [
+        "They used to have grey lots.",
+        "They using to have grey lots.",
+        "They use to had grey lots."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Now the neighbours ",
+      "options": [
+        "plant",
+        "planted",
+        "were planting"
+      ],
+      "answer": "plant",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Select the proper present habit sentence:",
+      "options": [
+        "She use to garden every day.",
+        "She gardens every weekend.",
+        "She gardening right now."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Växjö ",
+      "options": [
+        "used to",
+        "using to",
+        "uses to"
+      ],
+      "answer": "used to",
+      "after": " be less green."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "People ",
+      "answer": "used",
+      "after": " to ignore empty spaces.",
+      "choices": [
+        "used",
+        "use",
+        "using"
+      ]
+    },
+    {
+      "before": "Now they ",
+      "answer": "plant",
+      "after": " lovely orchards together.",
+      "choices": [
+        "plant",
+        "planted",
+        "planting"
+      ]
+    },
+    {
+      "before": "Trees ",
+      "answer": "keep",
+      "after": " the hot summer streets cool.",
+      "choices": [
+        "keep",
+        "kept",
+        "keeping"
+      ]
+    },
+    {
+      "before": "Neighbours ",
+      "answer": "meet",
+      "after": " every weekend in the park.",
+      "choices": [
+        "meet",
+        "met",
+        "meeting"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "People",
+        "used",
+        "to",
+        "walk",
+        "here"
+      ],
+      "hint": "Past habit"
+    },
+    {
+      "target": [
+        "They",
+        "plant",
+        "gardens",
+        "today"
+      ],
+      "hint": "Present habit"
+    },
+    {
+      "target": [
+        "Trees",
+        "clean",
+        "city",
+        "air"
+      ],
+      "hint": "Fact"
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Växjö has woodland paths running through neighbourhoods.",
+      "answer": true,
+      "explain": "The text states that Växjö weaves green woodland paths directly through its neighbourhoods."
+    },
+    {
+      "statement": "Citizens turn empty city lots into community orchards.",
+      "answer": true,
+      "explain": "People across Europe are turning empty city lots into thriving community orchards and gardens."
+    },
+    {
+      "statement": "Urban trees make hot summer streets even hotter.",
+      "answer": false,
+      "explain": "Trees actually cool hot streets in summer."
+    },
+    {
+      "statement": "Neighbours never meet each other in these green spaces.",
+      "answer": false,
+      "explain": "The text notes that gardens bring neighbours of every generation together."
+    }
+  ],
+  "discussionQuestions": [
+    "What are some green spaces near your home?",
+    "Do you prefer walking in a city or a forest?",
+    "How can plants help improve our neighbourhoods?",
+    "What activities do you do with your neighbours?"
+  ],
+  "starterPhrases": [
+    "Near my home, there is …",
+    "I like visiting parks because …",
+    "Trees help our city by …"
+  ],
+  "vocabulary": [
+    {
+      "word": "woodland",
+      "pos": "noun",
+      "ipa": "wʊdlənd",
+      "definition": "Land covered with trees.",
+      "exampleSentence": "We walked through the green _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Combination of wood and land.",
+      "components": {
+        "prefix": null,
+        "root": "woodland",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An area of land covered with trees.",
+          "example": "The woodland is full of birds.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "neighbourhood",
+      "pos": "noun",
+      "ipa": "neɪbəhʊd",
+      "definition": "A district or area where people live.",
+      "exampleSentence": "Our _____ is very quiet and green.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From neighbour and -hood.",
+      "components": {
+        "prefix": null,
+        "root": "neighbour",
+        "infix": null,
+        "suffix": "hood"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A particular area in a town or city.",
+          "example": "She lives in a friendly neighbourhood.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "orchard",
+      "pos": "noun",
+      "ipa": "ɔːtʃəd",
+      "definition": "A piece of land planted with fruit trees.",
+      "exampleSentence": "They picked fresh apples from the _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From ort (yard) and geard (garden).",
+      "components": {
+        "prefix": null,
+        "root": "orchard",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An area of land where fruit trees grow.",
+          "example": "The orchard produces sweet pears.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "summer",
+      "pos": "noun",
+      "ipa": "sʌmə",
+      "definition": "The warmest season of the year.",
+      "exampleSentence": "The days are long and warm in _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Germanic origin.",
+      "components": {
+        "prefix": null,
+        "root": "summer",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The season between spring and autumn.",
+          "example": "We like to visit the park in summer.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "branch",
+      "pos": "noun",
+      "ipa": "brɑːntʃ",
+      "definition": "A part of a tree that grows out from the trunk.",
+      "exampleSentence": "Birds sat on the leafy _____.",
+      "originLanguage": "Old French",
+      "etymologyNote": "From Late Latin branca.",
+      "components": {
+        "prefix": null,
+        "root": "branch",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A woody arm-like stem growing from a tree.",
+          "example": "The branch was covered in green leaves.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "habit",
+      "pos": "noun",
+      "ipa": "hæbɪt",
+      "definition": "Something that you do often and regularly.",
+      "exampleSentence": "Planting trees is a wonderful _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin habitus.",
+      "components": {
+        "prefix": null,
+        "root": "habit",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A settled or regular tendency or practice.",
+          "example": "He has a habit of walking every morning.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

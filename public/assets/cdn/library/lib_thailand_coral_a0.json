@@ -1,0 +1,478 @@
+{
+  "lessonId": "lib_thailand_coral_a0",
+  "isPublicLibrary": true,
+  "storySlug": "thailand_coral",
+  "region": "Southeast Asia",
+  "countryTag": "Thailand · Southeast Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/thailand_coral.webp",
+  "TITLE": "New Corals in Thailand",
+  "CEFR_LEVEL": "A0",
+  "THEME": "Ocean Restoration & Community Science",
+  "learningPointName": "There is / There are",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+  "citations": [
+    {
+      "title": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Look at the blue sea in Thailand. There is a happy coral reef near the island. People help the little fish and the warm water.",
+    "Look at the bright coral in the sea. There are many green plants on the reef today. Divers save the ocean and make the water safe."
+  ],
+  "enabledTabs": [
+    "first",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Welcome to our joyful English lesson about saving beautiful coral reefs in Thailand.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/thailand_coral.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "There is / There are",
+    "views": []
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Singular",
+        "tense": "Present",
+        "sentence": "There is one coral reef.",
+        "note": "Use this when you see just one thing."
+      },
+      {
+        "label": "Plural",
+        "tense": "Present",
+        "sentence": "There are many fish.",
+        "note": "Use this when you see two or more things."
+      },
+      {
+        "label": "Question",
+        "tense": "Present",
+        "sentence": "Is there a diver?",
+        "note": "Use this to ask about one thing in the water."
+      }
+    ],
+    "registerVariants": [
+      "There is a big fish.",
+      "There are small fish too.",
+      "Is there any coral here?"
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Look, ",
+      "answer": "there is",
+      "after": " a blue sea.",
+      "choices": [
+        "there is",
+        "there are",
+        "they are"
+      ],
+      "why": "We use there is with one sea."
+    },
+    {
+      "before": "Look, ",
+      "answer": "there are",
+      "after": " many fish.",
+      "choices": [
+        "there is",
+        "there are",
+        "this is"
+      ],
+      "why": "We use there are with many fish."
+    },
+    {
+      "before": "In the water, ",
+      "answer": "there is",
+      "after": " one green plant.",
+      "choices": [
+        "there are",
+        "there is",
+        "they is"
+      ],
+      "why": "One plant means we use there is."
+    },
+    {
+      "before": "On the reef, ",
+      "answer": "there are",
+      "after": " four diver teams.",
+      "choices": [
+        "there is",
+        "there are",
+        "their are"
+      ],
+      "why": "Four teams means we use there are."
+    }
+  ],
+  "practiceMeaningCards": [],
+  "transforms": [
+    {
+      "cue": "Make it plural",
+      "before": [
+        "There",
+        "is",
+        "a",
+        "coral."
+      ],
+      "after": [
+        "There",
+        "are",
+        "many",
+        "corals."
+      ],
+      "changed": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Make it singular",
+      "before": [
+        "There",
+        "are",
+        "two",
+        "fish."
+      ],
+      "after": [
+        "There",
+        "is",
+        "one",
+        "fish."
+      ],
+      "changed": [
+        1,
+        2
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where is the coral reef?",
+      "options": [
+        "In Thailand",
+        "In London",
+        "In Paris",
+        "In Tokyo"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What is in the sea?",
+      "options": [
+        "Cars",
+        "Coral",
+        "Trains",
+        "Buses"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Who helps the ocean?",
+      "options": [
+        "Divers",
+        "Cats",
+        "Birds",
+        "Dogs"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "How is the water?",
+      "options": [
+        "Cold",
+        "Warm",
+        "Dry",
+        "Hard"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct words for one coral.",
+      "options": [
+        "There is",
+        "There are",
+        "They is"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Look! ",
+      "options": [
+        "there is",
+        "there are",
+        "their is"
+      ],
+      "answer": "there are",
+      "after": " five fish."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct words for many plants.",
+      "options": [
+        "There is",
+        "There are",
+        "There am"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Listen, ",
+      "options": [
+        "there is",
+        "there are",
+        "they are"
+      ],
+      "answer": "there is",
+      "after": " a blue wave."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Look, ",
+      "answer": "there is",
+      "after": " a fish.",
+      "choices": [
+        "there is",
+        "there are",
+        "they are"
+      ]
+    },
+    {
+      "before": "Look, ",
+      "answer": "there are",
+      "after": " two fish.",
+      "choices": [
+        "there is",
+        "there are",
+        "this is"
+      ]
+    },
+    {
+      "before": "Today, ",
+      "answer": "there is",
+      "after": " warm water.",
+      "choices": [
+        "there are",
+        "there is",
+        "their is"
+      ]
+    },
+    {
+      "before": "Today, ",
+      "answer": "there are",
+      "after": " happy divers.",
+      "choices": [
+        "there is",
+        "there are",
+        "they are"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "There",
+        "is",
+        "coral"
+      ],
+      "hint": "Put the words in order."
+    },
+    {
+      "target": [
+        "There",
+        "are",
+        "fish"
+      ],
+      "hint": "Put the words in order."
+    },
+    {
+      "target": [
+        "Water",
+        "is",
+        "warm"
+      ],
+      "hint": "Put the words in order."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "There is a coral reef in Thailand.",
+      "answer": true,
+      "explain": "The story says there is a coral reef near the island."
+    },
+    {
+      "statement": "There are no fish in the sea.",
+      "answer": false,
+      "explain": "The story talks about helping little fish."
+    },
+    {
+      "statement": "The water is warm.",
+      "answer": true,
+      "explain": "The text mentions the warm water."
+    },
+    {
+      "statement": "Divers do not help the ocean.",
+      "answer": false,
+      "explain": "The text says divers save the ocean."
+    }
+  ],
+  "discussionQuestions": [
+    "Do you like the sea?",
+    "What colour is the water?",
+    "Can you swim?",
+    "Do you like fish?"
+  ],
+  "starterPhrases": [
+    "I like …",
+    "The sea is …",
+    "Look at …"
+  ],
+  "vocabulary": [
+    {
+      "word": "coral",
+      "pos": "noun",
+      "ipa": "ˈkɒrəl",
+      "definition": "A hard colorful sea animal substance that makes reefs.",
+      "exampleSentence": "There is beautiful _____ in the sea.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From ancient Greek korallion.",
+      "components": {
+        "prefix": null,
+        "root": "coral",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A hard marine growth forming reefs.",
+          "example": "The coral is pink.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "island",
+      "pos": "noun",
+      "ipa": "ˈaɪlənd",
+      "definition": "A piece of land with water all around it.",
+      "exampleSentence": "The small _____ has green trees.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English īgland.",
+      "components": {
+        "prefix": null,
+        "root": "island",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Land surrounded by water.",
+          "example": "They live on an island.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "water",
+      "pos": "noun",
+      "ipa": "ˈwɔːtə",
+      "definition": "The clear liquid that fills the seas and rivers.",
+      "exampleSentence": "The _____ is blue and clean.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English wæter.",
+      "components": {
+        "prefix": null,
+        "root": "water",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Clear liquid in oceans.",
+          "example": "Drink some water.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "plant",
+      "pos": "noun",
+      "ipa": "plɑːnt",
+      "definition": "A living thing that grows in the ground or water.",
+      "exampleSentence": "There is a green _____ on the reef.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin planta.",
+      "components": {
+        "prefix": null,
+        "root": "plant",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A living green organism.",
+          "example": "That plant is tall.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "ocean",
+      "pos": "noun",
+      "ipa": "ˈəʊʃən",
+      "definition": "The very large body of salt water.",
+      "exampleSentence": "We must save the blue _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek ōkeanos.",
+      "components": {
+        "prefix": null,
+        "root": "ocean",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The vast sea.",
+          "example": "Whales live in the ocean.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

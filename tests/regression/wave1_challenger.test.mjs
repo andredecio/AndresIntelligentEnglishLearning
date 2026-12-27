@@ -306,24 +306,24 @@ test("2.3 Word-Clearing depth strictly capped <= 4, token normalization on empty
   }
 });
 
-test("2.4 80/20 grading math boundaries, unopened 0%, attempt-decay contract & 60/40 acoustic blend", () => {
+test("2.4 90/10 weighted grading math boundaries, unopened 0%, tightened attempt-decay contract & 60/40 acoustic blend", () => {
   // Unopened lesson (no answered items) must be 0%, even with 100% conformity
   const unopened = computeAutoGradedScore8020({ scoresIterable: [], sequentialConformityPct: 100 });
   assert.equal(unopened.autoGradedScorePct, 0);
 
-  // 0% mastery + 100% conformity = 20%
+  // 0% mastery + 100% conformity = 10%
   const zeroMasteryFullConf = computeAutoGradedScore8020({ scoresIterable: [0, 0], sequentialConformityPct: 100 });
-  assert.equal(zeroMasteryFullConf.autoGradedScorePct, 20);
-  assert.equal(computeServer8020Score({ firstAttemptMasteryPct: 0, sequentialConformityPct: 100 }), 20);
+  assert.equal(zeroMasteryFullConf.autoGradedScorePct, 10);
+  assert.equal(computeServer8020Score({ firstAttemptMasteryPct: 0, sequentialConformityPct: 100 }), 10);
 
   // 100% mastery + 100% conformity = 100%
   const perfect = computeAutoGradedScore8020({ scoresIterable: [100, 100, 100], sequentialConformityPct: 100 });
   assert.equal(perfect.autoGradedScorePct, 100);
   assert.equal(computeServer8020Score({ firstAttemptMasteryPct: 100, sequentialConformityPct: 100 }), 100);
 
-  // 100% mastery + 0% conformity = 80%
-  assert.equal(computeAutoGradedScore8020({ scoresIterable: [100], sequentialConformityPct: 0 }).autoGradedScorePct, 80);
-  assert.equal(computeServer8020Score({ firstAttemptMasteryPct: 100, sequentialConformityPct: 0 }), 80);
+  // 100% mastery + 0% conformity = 90%
+  assert.equal(computeAutoGradedScore8020({ scoresIterable: [100], sequentialConformityPct: 0 }).autoGradedScorePct, 90);
+  assert.equal(computeServer8020Score({ firstAttemptMasteryPct: 100, sequentialConformityPct: 0 }), 90);
 
   // Out-of-bounds clamping
   assert.equal(computeServer8020Score({ firstAttemptMasteryPct: 150, sequentialConformityPct: 150 }), 100);
@@ -341,9 +341,10 @@ test("2.4 80/20 grading math boundaries, unopened 0%, attempt-decay contract & 6
   assert.equal(combineWithAcousticScore(85, null), 85);
   assert.equal(combineWithAcousticScore(85, NaN), 85);
 
-  // Verify attempt decay formula in sessionApp.js (100 / 50 / 20, hint cap 50, reveal 0)
+  // Verify tightened attempt decay formula in sessionApp.js (binary T/F 100/0; 3+ choices 100/40/0; hint cap 50; reveal 0)
   const sessionAppSrc = readFileSync(path.join(ROOT, "public/js/session/sessionApp.js"), "utf8");
-  assert.match(sessionAppSrc, /entry\.wrongCount === 0 \? 100 : entry\.wrongCount === 1 \? 50 : 20/);
+  assert.match(sessionAppSrc, /isBinary[\s\S]*entry\.wrongCount === 0 \? 100 : 0/);
+  assert.match(sessionAppSrc, /entry\.wrongCount === 0 \? 100 : entry\.wrongCount === 1 \? 40 : 0/);
   assert.match(sessionAppSrc, /entry\.hintUsed \? Math\.min\(base, 50\) : base/);
 });
 

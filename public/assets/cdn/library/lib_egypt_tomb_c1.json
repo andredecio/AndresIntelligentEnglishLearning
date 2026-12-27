@@ -1,0 +1,625 @@
+{
+  "lessonId": "lib_egypt_tomb_c1",
+  "isPublicLibrary": true,
+  "storySlug": "egypt_tomb",
+  "region": "Middle East & North Africa",
+  "countryTag": "Egypt · Ancient Origins",
+  "heroImageUrl": "/assets/cdn/library/covers/egypt_tomb.webp",
+  "TITLE": "Unearthing the Tomb of Thutmose II",
+  "CEFR_LEVEL": "C1",
+  "THEME": "Archaeology & Ancient History",
+  "learningPointName": "Modals of Past Deduction (must have / might have)",
+  "learningPointProfile": "grammar_modal",
+  "sourceMode": "library",
+  "sourceTitle": "Luxor Western Wadis Archaeological Discovery Report",
+  "citations": [
+    {
+      "title": "Luxor Western Wadis Archaeological Discovery Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Archaeologists working tirelessly across the windswept ridges of the Western Wadis near Luxor have recently made a breathtaking breakthrough by uncovering the long-lost royal tomb of 18th-Dynasty Pharaoh Thutmose II. This monumental discovery marks the first royal sepulchre of that specific dynasty to be unearthed since the legendary find of Tutankhamun, sending ripples of profound excitement throughout the global academic community. Researchers immediately realized they had stumbled upon something extraordinary when their excavation tools brushed away centuries of accumulated desert debris to reveal an impeccably preserved burial chamber.",
+    "The primary chamber was brilliantly identified through its breathtaking architectural features, most notably a rare deep cobalt-blue ceiling that was meticulously painted with radiant golden stars. Intricate sacred inscriptions drawn directly from the ancient Amduat adorned the surrounding limestone walls, offering undeniable testimony to elite royal craftsmanship from antiquity. Experts examining the delicate pigments deduced that the master artisans must have sourced high-grade minerals from distant trade networks, while contemporary detractors might have initially doubted the authenticity of such vibrant pigments surviving millennia intact.",
+    "Unravelling these subterranean secrets demands meticulous preservation techniques to ensure fragile artifacts do not degrade upon exposure to modern air. Specialists are now cataloguing every sacred amulet and funerary fragment with utmost precision, knowing that each recovered item illuminates a pivotal chapter of Egyptian history. This unprecedented triumph not only enriches our comprehension of ancient dynastic succession but also reminds us that the sands of Egypt still conceal countless majestic mysteries waiting for determined scholars to illuminate them."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's advanced exploration of archaeological discovery in Egypt. Let us examine modals of past deduction while uncovering the secrets of Pharaoh Thutmose II.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/egypt_tomb.webp"
+  },
+  "formSection": {
+    "profile": "grammar_modal",
+    "headline": "Modals of Past Deduction (must have / might have)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pattern",
+        "formula": "Subject + modal verb (must/might) + have + past participle",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "must have",
+            "role": "aux"
+          },
+          {
+            "text": "uncovered",
+            "role": "verb"
+          },
+          {
+            "text": "the tomb",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "They must have found the tomb.",
+          "Researchers might have used special lamps."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative / Variation",
+        "formula": "Subject + modal verb + not + have + past participle",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "might not have",
+            "role": "aux"
+          },
+          {
+            "text": "known",
+            "role": "verb"
+          },
+          {
+            "text": "the exact depth",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "They can't have left it empty.",
+          "They might not have expected such colours."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_modal",
+    "stops": [
+      {
+        "label": "Certainty",
+        "tense": "Past",
+        "sentence": "They must have worked for months.",
+        "note": "Use must have when you are almost 100 percent sure something happened in the past."
+      },
+      {
+        "label": "Possibility",
+        "tense": "Past",
+        "sentence": "The artisans might have used local minerals.",
+        "note": "Use might have when something is a realistic possibility, but you are not completely certain."
+      },
+      {
+        "label": "Impossibility",
+        "tense": "Past",
+        "sentence": "They can't have built this without help.",
+        "note": "Use can't have or couldn't have when you are certain something was impossible in the past."
+      }
+    ],
+    "registerVariants": [
+      "The researchers deduced that the builders must have used rare pigments.",
+      "It is plausible that the team might have overlooked the inner chamber initially.",
+      "Given the evidence, the artifact couldn't have originated from a later dynasty."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The team of experts ",
+      "answer": "must have",
+      "after": " celebrated when they saw the cobalt ceiling.",
+      "choices": [
+        "must have",
+        "might not have",
+        "can't have"
+      ],
+      "why": "We use must have because finding such a rare ceiling definitely caused great excitement."
+    },
+    {
+      "before": "The ancient artisans ",
+      "answer": "might have",
+      "after": " mixed the blue pigment using crushed lapis lazuli.",
+      "choices": [
+        "must have",
+        "might have",
+        "should have"
+      ],
+      "why": "We use might have to express a probable possibility about their exact technique."
+    },
+    {
+      "before": "The looters ",
+      "answer": "can't have",
+      "after": " entered this specific chamber because the seal was completely intact.",
+      "choices": [
+        "must have",
+        "can't have",
+        "might have"
+      ],
+      "why": "We use can't have because an intact seal makes looting logically impossible."
+    },
+    {
+      "before": "Historians ",
+      "answer": "might not have",
+      "after": " realized the true age of the tomb until carbon dating was completed.",
+      "choices": [
+        "must have",
+        "might not have",
+        "must"
+      ],
+      "why": "We use might not have to show that a specific realization was absent at first."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "The architects must have planned every single detail of the royal vault.",
+      "zoneA": "100% logical certainty",
+      "zoneB": "Weak guess",
+      "answer": "A",
+      "why": "Must have expresses near-absolute logical certainty based on physical evidence."
+    },
+    {
+      "sentence": "The workers might have stored their tools near the entrance.",
+      "zoneA": "Definite historical fact",
+      "zoneB": "Plausible past possibility",
+      "answer": "B",
+      "why": "Might have indicates that an action was possible, though not guaranteed."
+    },
+    {
+      "sentence": "The tomb can't have survived floods if it was built on low ground.",
+      "zoneA": "Logical impossibility in the past",
+      "zoneB": "Required past action",
+      "answer": "A",
+      "why": "Can't have expresses logical impossibility regarding past events."
+    },
+    {
+      "sentence": "The pharaoh might not have lived to see the completed decorations.",
+      "zoneA": "Probable occurrence",
+      "zoneB": "Possible negative outcome",
+      "answer": "B",
+      "why": "Might not have suggests a plausible negative scenario in history."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "It is certain they found gold.",
+      "before": [
+        "They",
+        "certainly",
+        "found",
+        "gold"
+      ],
+      "after": [
+        "They",
+        "must",
+        "have",
+        "found",
+        "gold"
+      ],
+      "changed": [
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "It is possible they used blue paint.",
+      "before": [
+        "Perhaps",
+        "they",
+        "used",
+        "blue",
+        "paint"
+      ],
+      "after": [
+        "They",
+        "might",
+        "have",
+        "used",
+        "blue",
+        "paint"
+      ],
+      "changed": [
+        0,
+        2
+      ]
+    },
+    {
+      "cue": "It is impossible that looters opened it.",
+      "before": [
+        "Looters",
+        "definitely",
+        "did",
+        "not",
+        "open",
+        "it"
+      ],
+      "after": [
+        "Looters",
+        "can't",
+        "have",
+        "opened",
+        "it"
+      ],
+      "changed": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where was the long-lost royal tomb discovered?",
+      "options": [
+        "In the Western Wadis near Luxor",
+        "Beneath the Great Pyramid of Giza",
+        "Inside the Valley of the Queens",
+        "Near the modern capital of Cairo"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Which pharaoh's tomb was uncovered in this recent breakthrough?",
+      "options": [
+        "Pharaoh Tutankhamun",
+        "Pharaoh Ramses II",
+        "Pharaoh Thutmose II",
+        "Pharaoh Akhenaten"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 2,
+      "question": "What unique feature helped researchers identify the burial chamber?",
+      "options": [
+        "A golden sarcophagus with jewels",
+        "A deep cobalt-blue ceiling painted with golden stars",
+        "A massive stone gateway with carved lions",
+        "A collection of silver statues"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 3,
+      "question": "Why do specialists need to use meticulous preservation techniques?",
+      "options": [
+        "To prevent fragile artifacts from degrading upon exposure to modern air",
+        "To transport the heavy stones to foreign museums quickly",
+        "To make the ancient colors look brighter than before",
+        "To clear away modern tourist graffiti"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct modal of past deduction: The inscriptions were so clear that the scribes _____ worked by torchlight.",
+      "options": [
+        "must have",
+        "might not have",
+        "can't have"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The tomb seal was intact, so robbers ",
+      "options": [
+        "can't have",
+        "must have",
+        "should have"
+      ],
+      "answer": "can't have",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Select the most accurate modal for this sentence: We are unsure, but the builders _____ imported the blue mineral from afar.",
+      "options": [
+        "can't have",
+        "might have",
+        "must have"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The craftsmanship was exceptionally refined; the artists ",
+      "options": [
+        "must have",
+        "might not have",
+        "can't have"
+      ],
+      "answer": "must have",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Based on the evidence, the team ",
+      "answer": "must have",
+      "after": " felt ecstatic.",
+      "choices": [
+        "must have",
+        "might not have",
+        "can't have"
+      ]
+    },
+    {
+      "before": "It is possible they ",
+      "answer": "might have",
+      "after": " utilized local sandstone.",
+      "choices": [
+        "must have",
+        "might have",
+        "can't have"
+      ]
+    },
+    {
+      "before": "Given the unbroken seal, intruders ",
+      "answer": "can't have",
+      "after": " entered before.",
+      "choices": [
+        "must have",
+        "might have",
+        "can't have"
+      ]
+    },
+    {
+      "before": "Historians realized the scribes ",
+      "answer": "might have",
+      "after": " followed sacred texts from the Amduat.",
+      "choices": [
+        "might have",
+        "can't have",
+        "must"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "They",
+        "must",
+        "have",
+        "celebrated",
+        "the",
+        "discovery"
+      ],
+      "hint": "Express certainty about their celebration."
+    },
+    {
+      "target": [
+        "Researchers",
+        "might",
+        "have",
+        "overlooked",
+        "small",
+        "details"
+      ],
+      "hint": "Express a possibility about missed details."
+    },
+    {
+      "target": [
+        "Looters",
+        "can't",
+        "have",
+        "reached",
+        "the",
+        "inner",
+        "chamber"
+      ],
+      "hint": "Express impossibility regarding looters."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The tomb found in the Western Wadis belonged to 18th-Dynasty Pharaoh Thutmose II.",
+      "answer": true,
+      "explain": "The text explicitly confirms archaeologists uncovered the long-lost tomb of Pharaoh Thutmose II."
+    },
+    {
+      "statement": "The burial chamber was identified by a plain white ceiling with no decorations.",
+      "answer": false,
+      "explain": "It was identified by a rare deep cobalt-blue ceiling painted with golden stars."
+    },
+    {
+      "statement": "This discovery is the first royal tomb of that specific dynasty found since Tutankhamun.",
+      "answer": true,
+      "explain": "The passage confirms it is the first royal tomb of the 18th dynasty found since Tutankhamun."
+    },
+    {
+      "statement": "Specialists do not need to worry about modern air damaging the fragile artifacts.",
+      "answer": false,
+      "explain": "The text states that meticulous preservation is required to ensure fragile artifacts do not degrade upon air exposure."
+    }
+  ],
+  "discussionQuestions": [
+    "Why do major archaeological discoveries like this capture the imagination of people worldwide?",
+    "How do technological advancements help researchers analyze ancient tombs without damaging them?",
+    "What challenges might archaeologists face when excavating fragile underground chambers?",
+    "If you could explore any ancient historical site in the world, which one would you choose and why?"
+  ],
+  "starterPhrases": [
+    "I believe the archaeologists must have …",
+    "It is fascinating that the ancient workers might have …",
+    "Given the intact seals, the intruders can't have …"
+  ],
+  "vocabulary": [
+    {
+      "word": "archaeologist",
+      "pos": "noun",
+      "ipa": "ɑːkiˈɒlədʒɪst",
+      "definition": "A person who studies human history and prehistory through the excavation of sites and the analysis of artifacts.",
+      "exampleSentence": "The lead _____ carefully brushed sand from the stone tablet. _____ ...",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from Greek archaios (ancient) and logos (science or study).",
+      "components": {
+        "prefix": null,
+        "root": "archaeo",
+        "infix": null,
+        "suffix": "ist"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A scientist who examines ancient remains.",
+          "example": "The archaeologist discovered a hidden doorway.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sepulchre",
+      "pos": "noun",
+      "ipa": "ˈsɛpəlkə",
+      "definition": "A small room or monument, cut in rock or built of stone, in which a dead person is laid or buried.",
+      "exampleSentence": "The royal _____ remained hidden beneath the desert dunes. _____ ...",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin sepulchrum, from sepelire meaning to bury.",
+      "components": {
+        "prefix": null,
+        "root": "sepulch",
+        "infix": null,
+        "suffix": "re"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A tomb or burial vault.",
+          "example": "Ancient rulers were placed in a magnificent sepulchre.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "cobalt",
+      "pos": "adjective",
+      "ipa": "ˈkəʊbɔːlt",
+      "definition": "Of a rich bright blue colour, resembling the chemical element cobalt.",
+      "exampleSentence": "The ceiling was painted in a stunning _____ shade with golden stars. _____ ...",
+      "originLanguage": "German",
+      "etymologyNote": "Derived from German Kobold, meaning goblin, because miners found ores difficult to smelt.",
+      "components": {
+        "prefix": null,
+        "root": "cobalt",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Deep blue in hue.",
+          "example": "She wore a vibrant cobalt dress.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "inscription",
+      "pos": "noun",
+      "ipa": "ɪnˈskrɪpʃən",
+      "definition": "Words inscribed on a monument, coin, or in a book, especially as a historical record.",
+      "exampleSentence": "Sacred _____ decorated the limestone walls of the burial vault. _____ ...",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin inscriptio, from inscribere meaning to write upon.",
+      "components": {
+        "prefix": "in",
+        "root": "script",
+        "infix": null,
+        "suffix": "ion"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Carved or written text on a hard surface.",
+          "example": "The translation of the ancient inscription took months.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "pigment",
+      "pos": "noun",
+      "ipa": "ˈpɪɡmənt",
+      "definition": "The natural coloring matter of animal or plant tissue, or powdered substances used for coloring paint.",
+      "exampleSentence": "The master artisans must have sourced high-grade _____ from afar. _____ ...",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin pigmentum, from pingere meaning to paint.",
+      "components": {
+        "prefix": null,
+        "root": "pig",
+        "infix": null,
+        "suffix": "ment"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A substance used for coloring.",
+          "example": "Natural mineral pigments created the brilliant blues.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "amulet",
+      "pos": "noun",
+      "ipa": "ˈæmjʊlət",
+      "definition": "An ornament or small piece of jewelry thought to give protection against evil, danger, or disease.",
+      "exampleSentence": "Each recovered _____ provided insight into ancient Egyptian protective rituals. _____ ...",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin amuletum, denoting a charm against evil.",
+      "components": {
+        "prefix": null,
+        "root": "amulet",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A protective charm or talisman.",
+          "example": "The pharaoh wore a sacred gold amulet.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

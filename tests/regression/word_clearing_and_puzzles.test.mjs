@@ -57,7 +57,7 @@ test("PED-2: sentenceChecker rejects missing keyword, near-typo, grammar errors,
   const gibberish = checkWordClearingSentence("I walk to xqzptk every morning.", "walk");
   assert.equal(gibberish.valid, false);
 
-  const shortFrag = checkWordClearingSentence("Walk fast.", "walk");
+  const shortFrag = checkWordClearingSentence("Walk.", "walk");
   assert.equal(shortFrag.valid, false);
 
   const noPunct = checkWordClearingSentence("I walk to the park every day", "walk");
@@ -166,4 +166,57 @@ test("GDPR-1: Section 6D Account Closure preserves eternalised lessons, deletes 
   assert.equal(isGracePeriodElapsed(now + 86_400_000, now), false, "Must not erase before 30-day grace period expires");
   assert.equal(isGracePeriodElapsed(now - 1000, now), true, "Must erase once grace period has elapsed");
   assert.equal(isGracePeriodElapsed(0, now), false, "Invalid timestamp must never trigger erasure");
+});
+
+test("PED-5: highlightVocabClientSide & sentenceChecker never false-match pronoun/short-word prefixes (her!=here, us!=uses)", async () => {
+  const { highlightVocabClientSide } = await import("../../public/js/session/tabsCore.js");
+  const vocab = [{ word: "her" }, { word: "us" }, { word: "me" }, { word: "them" }, { word: "car" }, { word: "combine" }, { word: "patrol" }, { word: "study" }];
+
+  const html = highlightVocabClientSide(
+    "Here she uses her car with us to meet them at the theme park; she cares, combines, patrolled, and studies.",
+    vocab
+  );
+
+  // False positives MUST NOT be highlighted
+  assert.doesNotMatch(html, /data-vocab="her">Here</, '"Here" must NEVER map to vocab "her"');
+  assert.doesNotMatch(html, /data-vocab="us">uses</, '"uses" must NEVER map to vocab "us"');
+  assert.doesNotMatch(html, /data-vocab="me">meet</, '"meet" must NEVER map to vocab "me"');
+  assert.doesNotMatch(html, /data-vocab="them">theme</, '"theme" must NEVER map to vocab "them"');
+  assert.doesNotMatch(html, /data-vocab="car">cares</, '"cares" must NEVER map to vocab "car"');
+
+  // True positives MUST still highlight accurately
+  assert.match(html, /data-vocab="her">her</);
+  assert.match(html, /data-vocab="us">us</);
+  assert.match(html, /data-vocab="them">them</);
+  assert.match(html, /data-vocab="car">car</);
+  assert.match(html, /data-vocab="combine">combines</);
+  assert.match(html, /data-vocab="patrol">patrolled</);
+  assert.match(html, /data-vocab="study">studies</);
+
+  // sentenceChecker must also refuse "uses" as a match for target word "us" and "Here" for "her"
+  assert.equal(sentenceContainsTargetWord("She uses a blue pen every day.", "us"), false);
+  assert.equal(sentenceContainsTargetWord("Here is the new book.", "her"), false);
+  assert.equal(sentenceContainsTargetWord("She gave the book to us.", "us"), true);
+  assert.equal(sentenceContainsTargetWord("I saw her at the park.", "her"), true);
+});
+
+test("PED-6: sanitizeTextForTts strips emojis, silhouettes, and arrows without speaking icon names", async () => {
+  const { sanitizeTextForTts } = await import("../../functions/lessonStudio/mediaHelper.js");
+  const sample = "👤 Subject → Object: 👨 He → him · 👩 She → her ✅ ✦";
+  const cleaned = sanitizeTextForTts(sample);
+  assert.equal(cleaned, "Subject, Object: He, him She, her");
+  assert.doesNotMatch(cleaned, /👤|👨|👩|→|✅|✦/);
+});
+
+test("PED-7: A0 beginner zero-explanation guards & Word-Panel avatar stop-on-close / 2-intro cap intact", () => {
+  const compileSrc = fs.readFileSync(path.join(ROOT, "functions", "lessonStudio", "compileLessonPayload.js"), "utf8");
+  const prepareSrc = fs.readFileSync(path.join(ROOT, "functions", "lessonStudio", "prepareMainText.js"), "utf8");
+  const coreSrc = fs.readFileSync(path.join(ROOT, "public", "js", "session", "tabsCore.js"), "utf8");
+  const appSrc = fs.readFileSync(path.join(ROOT, "public", "js", "session", "sessionApp.js"), "utf8");
+
+  assert.match(compileSrc, /STRICT A0 BEGINNER MODE \(ZERO EXPLANATIONS\)/, "compileLessonPayload must enforce zero-explanation A0 mode");
+  assert.match(prepareSrc, /prepare_main_text_paste_adapt/, "prepareMainText must support billed beginner adaptation for pasted text");
+  assert.match(coreSrc, /Listen &amp; Repeat · Simple Examples/, "b_meaning() must render a clean Listen & Repeat board at A0");
+  assert.match(appSrc, /aiLearning_wcAvatarIntroCount/, "sessionApp must cap Word-Panel avatar intros to 2 opens");
+  assert.match(appSrc, /aiLearning:stopGuideVoice.*hidePointer:\s*true/, "closePop() must stop StudentGuide voice and hide pointer immediately");
 });

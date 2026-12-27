@@ -114,6 +114,26 @@ export function formatMoneyFromUsd(amountUsd, currency = activeDisplayCurrency, 
 }
 
 /**
+ * Snaps a raw converted local preset upward to a clean, wholesome native price point
+ * (e.g. THB 35.45 -> 40, THB 106.35 -> 110, JPY 152 -> 160, GBP 0.79 -> 1.00, USD 1 -> 1.00).
+ * Under Option B (100% honest crediting), the exact converted USD value of the rounded local
+ * figure is credited straight into the user's wallet.
+ */
+export function roundUpWholesomeLocal(rawLocal, currency = activeDisplayCurrency) {
+  const code = String(currency || "USD").toUpperCase();
+  const val = Number(rawLocal || 0);
+  if (!Number.isFinite(val) || val <= 0) return 1;
+  if (code === "USD") return Number(val.toFixed(2));
+  if (code === "KRW") return Math.ceil(val / 500) * 500;
+  if (code === "JPY") return Math.ceil(val / 50) * 50;
+  if (code === "THB" || code === "INR") return Math.ceil(val / 10) * 10;
+  if (code === "MXN" || code === "HKD") return Math.ceil(val / 5) * 5;
+  if (code === "AED" || code === "SAR" || code === "BRL") return Math.ceil(val);
+  // GBP, EUR, AUD, CAD, NZD, SGD -> clean whole currency unit
+  return Math.ceil(val);
+}
+
+/**
  * Formats an exact already-converted local currency amount (e.g. top-up presets).
  */
 export function formatLocalAmount(amountLocal, currency = activeDisplayCurrency) {

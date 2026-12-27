@@ -207,7 +207,7 @@ transition: all 0.24s ease;
     <!-- Spacious Center Hero -->
     <main class="flex-1 flex flex-col items-center justify-center py-12 sm:py-16 space-y-7 max-w-4xl mx-auto w-full">
       <div id="walletZeroNotice" class="hidden max-w-2xl p-4 rounded-2xl bg-amber-500/12 border border-amber-400/35 text-xs sm:text-sm text-amber-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <span>Your Pay-As-You-Go wallet is currently <strong id="walletZeroAmount">$0.00</strong>. Browse Courses &amp; create <strong>$0.00 Tab-Only Clones</strong> anytime, or top up to generate new AI lessons.</span>
+        <span>Your Pay-As-You-Go wallet is currently <strong id="walletZeroAmount">$0.00</strong>. Browse Courses &amp; customize saved lessons anytime, or top up to generate new AI lessons.</span>
         <button id="zeroNoticeTopUpBtn" data-ti18n="topUpNow" type="button" class="shrink-0 px-4 py-1.5 rounded-full bg-blue-600/40 hover:bg-blue-500/55 border border-blue-300/65 text-white text-xs font-bold transition">+ Top Up Now</button>
       </div>
 
@@ -240,9 +240,9 @@ transition: all 0.24s ease;
 
   <script type="module" src="firebase-services.js"></script>
   <script type="module" src="ui-utilities.js"></script>
-  <script type="module" src="AdminSystem_Auth.js?v=wallet4"></script>
+  <script type="module" src="AdminSystem_Auth.js?v=wallet5"></script>
   <script type="module">
-    import { LessonBuilderModal } from "./js/LessonBuilderModal.js?v=wallet28";
+    import { LessonBuilderModal } from "./js/LessonBuilderModal.js?v=wallet30";
     import { bindHelpMeButton, setGuideContext, resumeGuideIfOpen } from "./js/guideBridge.js?v=avatar13";
     import { initAiLearningOpsBridge } from "./js/telemetryBridge.js";
 

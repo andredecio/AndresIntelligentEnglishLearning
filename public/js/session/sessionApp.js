@@ -6,14 +6,14 @@
 import { auth, functions, signInWithGoogle, signOutCurrentUser } from "../../firebase-services.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-functions.js";
-import { soundEngine } from "../soundEngine.js?v=perf15";
+import { soundEngine } from "../soundEngine.js?v=perf16";
 import { createTwilightBackdrop } from "./bgCanvas.js?v=perf2";
 import { GroupRoomSync, randomRoomCode } from "./roomSync.js";
-import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab42";
-import { createGameRenderers } from "./tabsGames.js?v=vocab41";
-import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide19";
-import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js";
-import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc5";
+import { createCoreRenderers, esc } from "./tabsCore.js?v=vocab44";
+import { createGameRenderers } from "./tabsGames.js?v=vocab43";
+import { bindStudentHelpButton, setStudentGuideContext } from "./studentGuideBridge.js?v=stuguide20";
+import { computeSequentialConformityPct, computeAutoGradedScore8020 } from "./gradingMath.js?v=grade2";
+import { checkWordClearingSentence, checkAllThreeSentences } from "./sentenceChecker.js?v=wc6";
 import { normalizeLangCode, guideLocaleForLang, localeForLang, detectAutoLang, populateLangSelect, loadLangPack } from "../langRegistry.js?v=lang12";
 import { getRuntimeFlags, applyFlagDrivenVisibility, emitTelemetryEvent, initAiLearningOpsBridge } from "../telemetryBridge.js";
 
@@ -444,7 +444,7 @@ function finishExerciseWithReplay(onReplay = null) {
 
 function computeLiveScorePct() {
   return computeAutoGradedScore8020({
-    scoresIterable: state.scores.values(),
+    scoresMap: state.scores,
     sequentialConformityPct: state.sequentialConformityPct
   }).autoGradedScorePct;
 }
@@ -477,11 +477,10 @@ function computeSkillBreakdown() {
 }
 
 /**
- * Anti-click-spam attempt-decay grading engine:
- * - 1st try right: 100%
- * - 1 wrong click, then right: 50%
- * - 2+ wrong clicks, then right: 20%
- * - 50/50 Hint / Reveal Letter used: capped at 50%
+ * Anti-click-spam strict attempt-decay grading engine:
+ * - Binary True/False (2 choices): 1st try right = 100%, wrong = 0% (no free 50% for clicking the only other button!)
+ * - 3+ choice & game items: 1st try right = 100%, 1 wrong then right = 40%, 2+ wrong = 0%
+ * - Hint / Reveal Letter used: capped at 50%
  * - Show Answer used: 0%
  */
 function recordScore(tabId, itemIdx, isCorrect, totalItems, explicitPct = null, meta = {}) {
@@ -509,7 +508,10 @@ function recordScore(tabId, itemIdx, isCorrect, totalItems, explicitPct = null, 
     }
   } else if (!entry.solved) {
     entry.solved = true;
-    const base = entry.wrongCount === 0 ? 100 : entry.wrongCount === 1 ? 50 : 20;
+    const isBinary = tabId === "l_true_false";
+    const base = isBinary
+      ? (entry.wrongCount === 0 ? 100 : 0)
+      : (entry.wrongCount === 0 ? 100 : entry.wrongCount === 1 ? 40 : 0);
     entry.score = entry.revealed ? 0 : entry.hintUsed ? Math.min(base, 50) : base;
   }
 
@@ -1178,16 +1180,34 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
       })
       .catch(() => {});
   }
-  // Summon Living Avatar (invoked or not!) right after the word's pronunciation finishes to suggest the 3-sentence task
+  // Summon Living Avatar right after the word's pronunciation finishes:
+  // - Opens #1 & #2: speak the 3-sentence practice invitation in the student's chosen language
+  // - Open #3+: keep the avatar present quietly (no tedious repetition!)
   clearPopAvatarSuggestTimer();
   const targetWord = resolved.word;
   popAvatarSuggestTimer = setTimeout(() => {
     if (wordPopover.classList.contains("hidden")) return;
     const anyTyped = [...document.querySelectorAll("[data-wc-sent]")].some((el) => el.value.trim().length > 0);
     if (anyTyped) return;
+
+    let introCount = 0;
+    try {
+      introCount = Number(sessionStorage.getItem("aiLearning_wcAvatarIntroCount") || "0");
+    } catch (_) {}
+    const shouldSpeakIntro = introCount < 2;
+    if (shouldSpeakIntro) {
+      try { sessionStorage.setItem("aiLearning_wcAvatarIntroCount", String(introCount + 1)); } catch (_) {}
+    }
+
     const activeLang = (() => {
       try {
-        return (localStorage.getItem("aiLearning_studentLang") || localStorage.getItem("aiLearning_uiLang") || "en").toLowerCase().split("-")[0];
+        const raw =
+          state.studentLang ||
+          localStorage.getItem(STU_LOCALE_KEY) ||
+          localStorage.getItem("aiLearning_studentLang") ||
+          localStorage.getItem("aiLearning_uiLang") ||
+          "en";
+        return String(raw).toLowerCase().split("-")[0];
       } catch (_) {
         return "en";
       }
@@ -1206,10 +1226,32 @@ async function openWordInspector(wordStr, { contextSentence = "", pushTrail = fa
       ja: `下の欄に「${targetWord}」を使って3つ文を書いて練習してみませんか？準備ができたらこのウィンドウを閉じてください。`,
       ko: `아래에 "${targetWord}" 단어로 3문장을 써서 연습해 볼까요? 준비되면 언제든 이 창을 닫으세요.`
     };
-    const suggestMsg = localizedSuggest[activeLang] || localizedSuggest.en;
+    const localizedQuiet = {
+      en: `Here to help with "${targetWord}" whenever you need.`,
+      th: `พร้อมช่วยเรื่องคำว่า "${targetWord}" ทุกเมื่อนะคะ`,
+      zh: `随时为你解答“${targetWord}”相关问题。`,
+      ar: `أنا هنا لمساعدتك في كلمة "${targetWord}" متى شئت.`,
+      es: `Aquí para ayudarte con "${targetWord}" cuando lo necesites.`,
+      pt: `Aqui para ajudar com "${targetWord}" sempre que precisar.`,
+      uk: `Готова допомогти зі словом "${targetWord}" у будь-який момент.`,
+      ru: `Готова помочь со словом "${targetWord}" в любой момент.`,
+      id: `Siap membantu dengan kata "${targetWord}" kapan saja.`,
+      vi: `Sẵn sàng hỗ trợ bạn với từ "${targetWord}" bất cứ lúc nào.`,
+      ja: `「${targetWord}」についていつでもお手伝いします。`,
+      ko: `"${targetWord}" 학습을 언제든 도와드릴게요.`
+    };
+    const suggestMsg = shouldSpeakIntro
+      ? (localizedSuggest[activeLang] || localizedSuggest.en)
+      : (localizedQuiet[activeLang] || localizedQuiet.en);
     soundEngine.ensureContext();
     window.dispatchEvent(new CustomEvent("aiLearning:avatarNudge", {
-      detail: { text: suggestMsg, target: "stu_wc_sentences", alreadySpoken: false }
+      detail: {
+        text: suggestMsg,
+        target: shouldSpeakIntro ? "stu_wc_sentences" : null,
+        alreadySpoken: !shouldSpeakIntro,
+        silent: !shouldSpeakIntro,
+        lang: activeLang
+      }
     }));
   }, 1150);
 }
@@ -1220,6 +1262,9 @@ const closePop = () => {
   }
   clearSylSeq();
   clearPopAvatarSuggestTimer();
+  // Immediately halt any ongoing Word Panel narration or Living Avatar speech when returning to main screen
+  soundEngine.stopSpeech?.();
+  try { window.dispatchEvent(new CustomEvent("aiLearning:stopGuideVoice", { detail: { hidePointer: true } })); } catch (_) {}
   soundEngine.unlockSpeechVoice();
   popTrail = [];
   wordPopover.classList.add("hidden");
@@ -1627,7 +1672,7 @@ window.addEventListener("online", () => { flushOfflineGradeQueue(); });
 function buildCheckpointPayload() {
   const { completedPct } = computeCompletionStats();
   const grade = computeAutoGradedScore8020({
-    scoresIterable: state.scores.values(),
+    scoresMap: state.scores,
     sequentialConformityPct: state.sequentialConformityPct
   });
   return {
@@ -1695,7 +1740,7 @@ async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
   }
 
   const gradeStats = computeAutoGradedScore8020({
-    scoresIterable: state.scores.values(),
+    scoresMap: state.scores,
     sequentialConformityPct: state.sequentialConformityPct
   });
   const pct = gradeStats.autoGradedScorePct;
@@ -1772,7 +1817,16 @@ async function submitScoreToClassroom({ autoSubmitted = false } = {}) {
   }
 }
 
-submitBtn.onclick = () => submitScoreToClassroom({ autoSubmitted: false });
+submitBtn.title = "Click to show or hide your Journey progress bar";
+submitBtn.onclick = () => {
+  const jBar = document.getElementById("journeyMomentumBar");
+  if (jBar) {
+    const willShow = jBar.classList.contains("hidden");
+    jBar.classList.toggle("hidden", !willShow);
+    submitBtn.setAttribute("aria-expanded", String(willShow));
+  }
+  soundEngine.playTap();
+};
 
 // --- Navigation & Tab Rendering ---
 let allRenderers = {};
@@ -1845,7 +1899,7 @@ function triggerSequenceJumpWarning(prevIdx) {
   const nextRecommended = state.activeTabs[Math.min(prevIdx + 1, state.activeTabs.length - 1)];
   const ui = getShellUi();
   const label = ui.tabs?.[nextRecommended?.id] || nextRecommended?.label || "the next step";
-  const msg = `Hold on! Jumping ahead out of sequence lowers your 20% sequence score — try "${label}" first!`;
+  const msg = `Hold on! Try not to skip ahead — jumping out of sequence can cost up to 10% of your final score. Let's do "${label}" first!`;
   soundEngine.ensureContext();
   soundEngine.playGentleMiss();
   soundEngine.speak(msg);
@@ -2261,12 +2315,20 @@ async function boot() {
     emitTelemetryEvent("session_boot", { lessonId });
     let loadedPayload = null;
     const isStarterSlug = /^starter_(a0|a1|a2|b1|b2|c1|c2)$/i.test(lessonId);
+    const isPublicLibSlug = /^lib_[a-z0-9_]+_(a0|a1|a2|b1|b2|c1|c2)$/i.test(lessonId);
     if (isStarterSlug) {
       try {
         const starterRes = await fetch("/assets/cdn/starter_library.json");
         if (starterRes.ok) {
           const starterJson = await starterRes.json();
           loadedPayload = starterJson?.lessons?.[lessonId.toLowerCase()] || null;
+        }
+      } catch (_) {}
+    } else if (isPublicLibSlug) {
+      try {
+        const libRes = await fetch(`/assets/cdn/library/${encodeURIComponent(lessonId.toLowerCase())}.json`);
+        if (libRes.ok) {
+          loadedPayload = await libRes.json();
         }
       } catch (_) {}
     }

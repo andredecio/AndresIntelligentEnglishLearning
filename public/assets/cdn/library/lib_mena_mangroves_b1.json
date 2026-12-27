@@ -1,0 +1,631 @@
+{
+  "lessonId": "lib_mena_mangroves_b1",
+  "isPublicLibrary": true,
+  "storySlug": "mena_mangroves",
+  "region": "Middle East & North Africa",
+  "countryTag": "UAE · Middle East (MENA)",
+  "heroImageUrl": "/assets/cdn/library/covers/mena_mangroves.webp",
+  "TITLE": "Drones Restore UAE Mangroves",
+  "CEFR_LEVEL": "B1",
+  "THEME": "Marine Tech & Coastal Restoration",
+  "learningPointName": "First Conditional",
+  "learningPointProfile": "grammar_conditional",
+  "sourceMode": "library",
+  "sourceTitle": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+  "citations": [
+    {
+      "title": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Along the sunny coast of the United Arab Emirates, environmental engineers are using clever technology to restore fragile wetlands. If teams plant seeds by hand, human feet can damage delicate mudflats. To solve this problem, experts in Abu Dhabi deploy custom autonomous drones guided by satellite maps. These smart flying machines drop thousands of seeds across remote tidal areas quickly and safely.",
+    "If these green projects succeed, coastal mangrove forests will expand rapidly across the region. This innovative approach lowers restoration costs and protects local wildlife. Furthermore, these amazing trees absorb harmful carbon dioxide effectively, helping our planet fight climate change while creating a greener, brighter future for everyone."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello brilliant learners! Let us explore how clever technology and nature team up in the United Arab Emirates today.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mena_mangroves.webp"
+  },
+  "formSection": {
+    "profile": "grammar_conditional",
+    "headline": "First Conditional",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pattern",
+        "formula": "If + present simple, will + base verb",
+        "chips": [
+          {
+            "text": "If",
+            "role": "subj"
+          },
+          {
+            "text": "teams plant",
+            "role": "verb"
+          },
+          {
+            "text": "seeds",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "If teams plant seeds, drones will help."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative / Variation",
+        "formula": "If + present simple, will not + base verb",
+        "chips": [
+          {
+            "text": "If",
+            "role": "subj"
+          },
+          {
+            "text": "we do not protect",
+            "role": "aux"
+          },
+          {
+            "text": "nature",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "If we do not protect nature, habitats will suffer."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_conditional",
+    "stops": [
+      {
+        "label": "Condition",
+        "tense": "Present Simple",
+        "sentence": "If teams plant seeds by hand",
+        "note": "We use the present simple after if to talk about a possible future condition."
+      },
+      {
+        "label": "Result",
+        "tense": "Future Simple",
+        "sentence": "human feet can damage delicate mudflats",
+        "note": "We use will or modal verbs to show the likely result."
+      },
+      {
+        "label": "Outcome",
+        "tense": "Future Simple",
+        "sentence": "coastal mangrove forests will expand",
+        "note": "This shows what happens if the condition occurs."
+      }
+    ],
+    "registerVariants": [
+      "If these green projects succeed, forests will expand.",
+      "Should these green projects succeed, forests will expand.",
+      "Provided these green projects succeed, forests will expand."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "If engineers ",
+      "answer": "use",
+      "after": " drones, the work will be faster.",
+      "choices": [
+        "use",
+        "used",
+        "will use"
+      ],
+      "why": "We use the present simple tense in the if-clause for first conditionals."
+    },
+    {
+      "before": "If drones scatter seeds, nature ",
+      "answer": "will recover",
+      "after": " quickly.",
+      "choices": [
+        "recover",
+        "will recover",
+        "recovered"
+      ],
+      "why": "We use will plus the base verb in the main clause for probable future results."
+    },
+    {
+      "before": "The ecosystem will improve if we ",
+      "answer": "protect",
+      "after": " the coastline.",
+      "choices": [
+        "protected",
+        "protect",
+        "will protect"
+      ],
+      "why": "The if-clause takes the present simple even when it comes second."
+    },
+    {
+      "before": "If the weather ",
+      "answer": "is",
+      "after": " calm, the drones will fly safely.",
+      "choices": [
+        "is",
+        "will be",
+        "was"
+      ],
+      "why": "The verb to be in the present simple after if takes is for singular nouns."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "If we use drones, they will protect fragile soil.",
+      "zoneA": "Condition",
+      "zoneB": "Result",
+      "answer": "A",
+      "why": "Using drones is the action that triggers the outcome."
+    },
+    {
+      "sentence": "Forests will grow if seeds reach the mudflats.",
+      "zoneA": "Condition",
+      "zoneB": "Result",
+      "answer": "B",
+      "why": "Forests growing is the consequence of the seeds reaching the mudflats."
+    },
+    {
+      "sentence": "If satellites guide them, drones never get lost.",
+      "zoneA": "Condition",
+      "zoneB": "Result",
+      "answer": "A",
+      "why": "Satellite guidance is the initial condition."
+    },
+    {
+      "sentence": "Costs will decrease if technology improves.",
+      "zoneA": "Condition",
+      "zoneB": "Result",
+      "answer": "B",
+      "why": "Lower costs happen as a direct result of improved technology."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to first conditional",
+      "before": [
+        "Engineers",
+        "use",
+        "drones",
+        "and",
+        "cost",
+        "drops"
+      ],
+      "after": [
+        "If",
+        "engineers",
+        "use",
+        "drones,",
+        "cost",
+        "will",
+        "drop"
+      ],
+      "changed": [
+        0,
+        3,
+        5
+      ]
+    },
+    {
+      "cue": "Invert clause order",
+      "before": [
+        "If",
+        "projects",
+        "succeed,",
+        "forests",
+        "will",
+        "expand"
+      ],
+      "after": [
+        "Forests",
+        "will",
+        "expand",
+        "if",
+        "projects",
+        "succeed"
+      ],
+      "changed": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "cue": "Make negative condition",
+      "before": [
+        "If",
+        "we",
+        "plant",
+        "seeds,",
+        "wildlife",
+        "returns"
+      ],
+      "after": [
+        "If",
+        "we",
+        "do",
+        "not",
+        "plant",
+        "seeds,",
+        "wildlife",
+        "will",
+        "suffer"
+      ],
+      "changed": [
+        2,
+        3,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where is the mangrove initiative taking place?",
+      "options": [
+        "United Arab Emirates",
+        "United Kingdom",
+        "United States",
+        "Australia"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Why do engineers use drones instead of human feet?",
+      "options": [
+        "To run faster",
+        "To avoid damaging fragile mudflats",
+        "To take holiday photos",
+        "To water plants with hoses"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What guides the autonomous drones?",
+      "options": [
+        "Satellite maps",
+        "Fishing boats",
+        "Local guides",
+        "Paper compasses"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What positive effect do the growing mangrove trees have?",
+      "options": [
+        "They make loud noises",
+        "They absorb harmful carbon dioxide",
+        "They block all sunlight",
+        "They create heavy traffic"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct first conditional form.",
+      "options": [
+        "If we plant trees, nature will thrive.",
+        "If we planted trees, nature thrives.",
+        "If we will plant trees, nature thrives."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "If the drone flies high, it ",
+      "options": [
+        "will map",
+        "mapped",
+        "maps"
+      ],
+      "answer": "will map",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Identify the correct negative first conditional sentence.",
+      "options": [
+        "If they don't hurry, they miss the drone.",
+        "If they don't hurry, they will miss the drone.",
+        "If they won't hurry, they miss the drone."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Ecosystems recover quickly if we ",
+      "options": [
+        "help",
+        "helped",
+        "will help"
+      ],
+      "answer": "help",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "If engineers use drones, work ",
+      "answer": "will become",
+      "after": " easier.",
+      "choices": [
+        "will become",
+        "becomes",
+        "became"
+      ]
+    },
+    {
+      "before": "If satellites guide them, drones ",
+      "answer": "will find",
+      "after": " the correct spots.",
+      "choices": [
+        "found",
+        "will find",
+        "find"
+      ]
+    },
+    {
+      "before": "Mangroves will grow faster if we ",
+      "answer": "protect",
+      "after": " the mudflats.",
+      "choices": [
+        "protect",
+        "protected",
+        "will protect"
+      ]
+    },
+    {
+      "before": "If the project expands, wildlife ",
+      "answer": "will return",
+      "after": " in large numbers.",
+      "choices": [
+        "returned",
+        "returns",
+        "will return"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "If",
+        "drones",
+        "plant",
+        "seeds,",
+        "nature",
+        "will",
+        "flourish"
+      ],
+      "hint": "Put the conditional sentence in order."
+    },
+    {
+      "target": [
+        "Forests",
+        "will",
+        "expand",
+        "if",
+        "teams",
+        "use",
+        "technology"
+      ],
+      "hint": "Start with the main clause."
+    },
+    {
+      "target": [
+        "If",
+        "we",
+        "protect",
+        "wetlands,",
+        "carbon",
+        "levels",
+        "will",
+        "drop"
+      ],
+      "hint": "Arrange the environmental statement."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The Abu Dhabi Mangrove Initiative uses drones to plant seeds safely.",
+      "answer": true,
+      "explain": "Engineers deploy autonomous drones to plant Avicennia marina seeds across tidal mudflats."
+    },
+    {
+      "statement": "Walking on fragile mudflats helps young mangrove shoots grow better.",
+      "answer": false,
+      "explain": "Heavy human footprints can damage delicate wetlands, which is why drones are used instead."
+    },
+    {
+      "statement": "Mangrove forests help store carbon and protect local wildlife.",
+      "answer": true,
+      "explain": "The text confirms that growing coastal forests shelter wildlife and absorb carbon dioxide."
+    },
+    {
+      "statement": "Drones increase the overall cost of coastal restoration projects.",
+      "answer": false,
+      "explain": "Using drones actually lowers restoration costs and makes planting much faster."
+    }
+  ],
+  "discussionQuestions": [
+    "How can technology help us protect natural environments in your country?",
+    "Why is it important to protect coastal wetlands and mangrove forests?",
+    "What are the benefits of using robots or drones instead of manual labor?",
+    "How might climate change affect coastal regions in the future?"
+  ],
+  "starterPhrases": [
+    "I think technology helps nature because ...",
+    "If we protect our coastals areas, ...",
+    "Using drones is beneficial because ..."
+  ],
+  "vocabulary": [
+    {
+      "word": "drone",
+      "pos": "noun",
+      "ipa": "droʊn",
+      "definition": "An aircraft without a human pilot that is controlled by computer or remote.",
+      "exampleSentence": "The engineer launched a custom _____ to map the tidal mudflat.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from Old English dran, meaning a male bee, later applied to humming sounds and unmanned flying machines.",
+      "components": {
+        "prefix": null,
+        "root": "drone",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An unmanned aircraft guided by remote control or built-in navigation.",
+          "example": "The delivery drone arrived quickly.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "habitat",
+      "pos": "noun",
+      "ipa": "ˈhæbɪtæt",
+      "definition": "The natural home or environment of an animal, plant, or other organism.",
+      "exampleSentence": "Mangroves provide a safe _____ for coastal wildlife and fish.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin habitare, meaning to inhabit or dwell.",
+      "components": {
+        "prefix": null,
+        "root": "habitat",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The natural environment where a species normally lives.",
+          "example": "Wetlands are a vital habitat for birds.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "forest",
+      "pos": "noun",
+      "ipa": "ˈfɒrɪst",
+      "definition": "A large area covered chiefly with trees and undergrowth.",
+      "exampleSentence": "The new mangrove _____ will grow along the sunny shoreline.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Medieval Latin forestis silva, meaning open wood.",
+      "components": {
+        "prefix": null,
+        "root": "forest",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A dense growth of trees and plants covering a large area.",
+          "example": "Sunlight filtered through the green forest.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "seed",
+      "pos": "noun",
+      "ipa": "siːd",
+      "definition": "The unit of reproduction of a flowering plant, capable of developing into another such plant.",
+      "exampleSentence": "Each _____ grows into a strong mangrove tree.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English sēd, related to the verb to sow.",
+      "components": {
+        "prefix": null,
+        "root": "seed",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A fertilized plant ovule that can grow into a new plant.",
+          "example": "Planting a seed brings new life.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "coast",
+      "pos": "noun",
+      "ipa": "koʊst",
+      "definition": "The part of the land near the sea; the edge of the land.",
+      "exampleSentence": "Strong waves hit the rocky _____ during high tide.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin costa, meaning rib or side, later meaning the side or edge of a country.",
+      "components": {
+        "prefix": null,
+        "root": "coast",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Land next to or close to the sea.",
+          "example": "They walked along the sandy coast.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "project",
+      "pos": "noun",
+      "ipa": "ˈprɒdʒɛkt",
+      "definition": "An individual or collaborative enterprise that is carefully planned to achieve a particular aim.",
+      "exampleSentence": "The mangrove restoration _____ is supported by local environmental experts.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin proiectum, meaning something thrown forward.",
+      "components": {
+        "prefix": "pro",
+        "root": "ject",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A planned piece of work designed to achieve a specific goal.",
+          "example": "The science project was a great success.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

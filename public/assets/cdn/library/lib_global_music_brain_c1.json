@@ -1,0 +1,648 @@
+{
+  "lessonId": "lib_global_music_brain_c1",
+  "isPublicLibrary": true,
+  "storySlug": "global_music_brain",
+  "region": "Global",
+  "countryTag": "Global · Community & Science",
+  "heroImageUrl": "/assets/cdn/library/covers/global_music_brain.webp",
+  "TITLE": "Harmonies of the Mind",
+  "CEFR_LEVEL": "C1",
+  "THEME": "Music, Memory & Human Connection",
+  "learningPointName": "Third & Mixed Conditionals",
+  "learningPointProfile": "grammar_conditional",
+  "sourceMode": "library",
+  "sourceTitle": "Neuroplasticity & Community Music Wellbeing Review",
+  "citations": [
+    {
+      "title": "Neuroplasticity & Community Music Wellbeing Review",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Neuroscience studies increasingly demonstrate that engaging in communal singing or mastering an instrument profoundly enhances cognitive vitality across all ages. When older adults join a local community choir, their brains undergo remarkable structural stimulation, lighting up memory, language, and movement networks simultaneously across both hemispheres. Had these participants neglected such enriching activities, their neural plasticity might have declined more rapidly.",
+    "If individuals had not discovered these vocal groups in their fifties and sixties, they would have missed out on profound psychological rejuvenation. Beyond the immediate cognitive surge, singers consistently report sharper focus, calmer breathing, and an immense sense of belonging. Had they stayed isolated at home, they could never have forged such resilient neighbourhood friendships, proving that creative collaboration is vital for human wellness.",
+    "Furthermore, contemporary neurological research suggests that if older learners had engaged in musical training earlier, their cognitive reserves might be even more formidable today. Nevertheless, beginning later in life still yields staggering health benefits. If current members were to stop attending weekly rehearsals, their overall mood and vitality would surely deteriorate, illustrating that ongoing artistic expression remains a powerful tonic for the aging brain."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to our advanced British English session exploring the neuroscience of community choirs! Let us master complex conditionals while discovering how music transforms the aging brain.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/global_music_brain.webp"
+  },
+  "formSection": {
+    "profile": "grammar_conditional",
+    "headline": "Third & Mixed Conditionals",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Third Conditional (Past Hypotheses)",
+        "formula": "If + past perfect, would have + past participle",
+        "chips": [
+          {
+            "text": "If",
+            "role": "conj"
+          },
+          {
+            "text": "they had joined",
+            "role": "verb"
+          },
+          {
+            "text": "earlier,",
+            "role": "adv"
+          },
+          {
+            "text": "they would have thrived.",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "If she had practiced, she would have mastered the song."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Mixed Conditional (Past cause, Present result)",
+        "formula": "If + past perfect, would + base verb",
+        "chips": [
+          {
+            "text": "If",
+            "role": "conj"
+          },
+          {
+            "text": "he had sung",
+            "role": "verb"
+          },
+          {
+            "text": "then,",
+            "role": "adv"
+          },
+          {
+            "text": "he would feel calmer now.",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "If they had joined the choir, they would feel happier today."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_conditional",
+    "stops": [
+      {
+        "label": "Hypothetical Past Event",
+        "tense": "Past Perfect",
+        "sentence": "If they had practiced...",
+        "note": "Looking back at a past action that did not happen."
+      },
+      {
+        "label": "Hypothetical Past Result",
+        "tense": "Modal Perfect",
+        "sentence": "...they would have succeeded.",
+        "note": "Imagining a different outcome in the past."
+      },
+      {
+        "label": "Mixed Present Result",
+        "tense": "Modal + Base Verb",
+        "sentence": "...they would feel relaxed now.",
+        "note": "Connecting a past action to how someone feels right now."
+      }
+    ],
+    "registerVariants": [
+      "Had they known about the choir, they would have joined immediately.",
+      "Were she to miss a rehearsal, her mood would instantly shift.",
+      "Should you ever join a choir, you will notice immediate benefits."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "If she _____ practiced the vocal exercises, she would have performed brilliantly last night.",
+      "answer": "had",
+      "after": "notable progress.",
+      "choices": [
+        "had",
+        "has",
+        "would have"
+      ],
+      "why": "The third conditional requires 'had' plus a past participle in the if-clause."
+    },
+    {
+      "before": "If they had joined the choir years ago, they _____ feel much healthier today.",
+      "answer": "would",
+      "after": "more connected to their peers.",
+      "choices": [
+        "will",
+        "would",
+        "had"
+      ],
+      "why": "This is a mixed conditional connecting a past action to a present state using 'would'."
+    },
+    {
+      "before": "Had he known the neurological benefits, he _____ enrolled much sooner.",
+      "answer": "would have",
+      "after": "participated actively.",
+      "choices": [
+        "would have",
+        "will have",
+        "had"
+      ],
+      "why": "Inverted third conditionals use 'had + subject' followed by 'would have' in the main clause."
+    },
+    {
+      "before": "If the seniors _____ missed the weekly sessions, their focus would not be so sharp right now.",
+      "answer": "had",
+      "after": "depleted energy levels.",
+      "choices": [
+        "have",
+        "had",
+        "would"
+      ],
+      "why": "A mixed conditional if-clause requires the past perfect tense ('had missed')."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "If they had sung together, they would have felt happier.",
+      "zoneA": "Both events happened in the past.",
+      "zoneB": "Both events are happening right now.",
+      "answer": "A",
+      "why": "The third conditional purely addresses a purely hypothetical past scenario."
+    },
+    {
+      "sentence": "If she had learned an instrument, she would feel more relaxed today.",
+      "zoneA": "The result affects the present moment.",
+      "zoneB": "The result occurred entirely in the past.",
+      "answer": "A",
+      "why": "Mixed conditionals link a past condition to a present consequence."
+    },
+    {
+      "sentence": "Had we known about the concert, we would have attended.",
+      "zoneA": "An inversion replacing an 'if' clause.",
+      "zoneB": "A statement about a future certainty.",
+      "answer": "A",
+      "why": "Starting with 'Had' is a formal inversion for third conditionals."
+    },
+    {
+      "sentence": "If he had practiced daily, his technique would be flawless now.",
+      "zoneA": "Past training influences present skill.",
+      "zoneB": "Past training influenced past skill only.",
+      "answer": "A",
+      "why": "The present result is marked by 'would be flawless now'."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "If they hadn't joined the choir, they wouldn't feel so calm.",
+      "before": [
+        "Had",
+        "they",
+        "not",
+        "joined",
+        "the",
+        "choir,",
+        "they",
+        "wouldn't",
+        "feel",
+        "so",
+        "calm."
+      ],
+      "after": [
+        "If",
+        "they",
+        "had",
+        "not",
+        "joined",
+        "the",
+        "choir,",
+        "they",
+        "would",
+        "not",
+        "feel",
+        "so",
+        "calm."
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    },
+    {
+      "cue": "If she had practiced, she would have won.",
+      "before": [
+        "Had",
+        "she",
+        "practiced,",
+        "she",
+        "would",
+        "have",
+        "won."
+      ],
+      "after": [
+        "If",
+        "she",
+        "had",
+        "practiced,",
+        "she",
+        "would",
+        "have",
+        "won."
+      ],
+      "changed": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "If we had rehearsed, we would be ready.",
+      "before": [
+        "Had",
+        "we",
+        "rehearsed,",
+        "we",
+        "would",
+        "be",
+        "ready."
+      ],
+      "after": [
+        "If",
+        "we",
+        "had",
+        "rehearsed,",
+        "we",
+        "would",
+        "be",
+        "ready."
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What happens in the brain when individuals sing in a community choir?",
+      "options": [
+        "Memory, language, and movement networks light up across both brain hemispheres simultaneously.",
+        "Only the left hemisphere processes the musical notes.",
+        "Brain activity temporarily halts during intense singing.",
+        "Only visual cortex areas are stimulated."
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What psychological benefits do older adults consistently report from choir participation?",
+      "options": [
+        "Sharper focus, calmer breathing, and strong neighbourhood friendships.",
+        "Increased stress and social isolation.",
+        "Reduced lung capacity and fatigue.",
+        "Indifference towards community activities."
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 3,
+      "question": "According to neurological research, what might have happened if participants started even earlier?",
+      "options": [
+        "Their cognitive reserves could be even more formidable today.",
+        "Their brain plasticity would have stopped working entirely.",
+        "They would have forgotten how to speak.",
+        "No measurable difference would exist."
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 4,
+      "question": "What would likely happen if current choir members stopped attending weekly rehearsals?",
+      "options": [
+        "Their overall mood and vitality would surely deteriorate.",
+        "Their musical talent would instantly double.",
+        "Their friendships would instantly dissolve forever.",
+        "Their physical strength would increase."
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct third conditional sentence:",
+      "options": [
+        "If she had sung, she would have won.",
+        "If she sang, she would win.",
+        "If she had sung, she will win."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "If they had practiced harder, they _____ performing brilliantly right now.",
+      "options": [
+        "would be",
+        "will be",
+        "had been"
+      ],
+      "answer": "would be",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Identify the inverted third conditional:",
+      "options": [
+        "If they had known, they would have come.",
+        "Had they known, they would have come.",
+        "They had known if they would come."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Had he joined earlier, he _____ feel much more confident today.",
+      "options": [
+        "would",
+        "will",
+        "had"
+      ],
+      "answer": "would",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "If they _____ joined the choir, they wouldn't have experienced such joy.",
+      "answer": "had",
+      "after": "such joy.",
+      "choices": [
+        "had",
+        "have",
+        "would"
+      ]
+    },
+    {
+      "before": "Had she known the neurological perks, she _____ enrolled immediately.",
+      "answer": "would have",
+      "after": "enrolled immediately.",
+      "choices": [
+        "would have",
+        "will have",
+        "had"
+      ]
+    },
+    {
+      "before": "If he had started singing in his fifties, he _____ feel sharper today.",
+      "answer": "would",
+      "after": "feel sharper today.",
+      "choices": [
+        "would",
+        "will",
+        "had"
+      ]
+    },
+    {
+      "before": "If the members _____ missed rehearsals, their focus wouldn't be so strong now.",
+      "answer": "had",
+      "after": "missed rehearsals.",
+      "choices": [
+        "had",
+        "have",
+        "were"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Had",
+        "they",
+        "known",
+        "they",
+        "would",
+        "have",
+        "joined"
+      ],
+      "hint": "Inverted third conditional structure"
+    },
+    {
+      "target": [
+        "If",
+        "she",
+        "had",
+        "sung",
+        "she",
+        "would",
+        "feel",
+        "better"
+      ],
+      "hint": "Mixed conditional structure"
+    },
+    {
+      "target": [
+        "We",
+        "would",
+        "have",
+        "thrived",
+        "had",
+        "we",
+        "started"
+      ],
+      "hint": "Alternative inverted clause order"
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Third conditionals are used to discuss hypothetical situations in the past.",
+      "answer": true,
+      "explain": "They explore past counterfactual events and their imaginary past results."
+    },
+    {
+      "statement": "Mixed conditionals always connect a present cause to a past result.",
+      "answer": false,
+      "explain": "Mixed conditionals typically connect a past cause to a present result."
+    },
+    {
+      "statement": "Inverted third conditionals replace the word 'if' with 'had'.",
+      "answer": true,
+      "explain": "Starting a clause with 'Had' is a formal stylistic variation."
+    },
+    {
+      "statement": "Community choirs stimulate only one side of the brain at a time.",
+      "answer": false,
+      "explain": "Neuroscience shows they light up networks across both hemispheres simultaneously."
+    }
+  ],
+  "discussionQuestions": [
+    "How does collaborative music-making alter our emotional state and neurological health?",
+    "Why might learning a complex skill later in life prove exceptionally rewarding?",
+    "In what ways do community choirs foster stronger neighbourhood bonds?",
+    "Reflect on a past decision: what might your life look like now had you taken a different path?"
+  ],
+  "starterPhrases": [
+    "Had I known earlier that …",
+    "If society invested more in community arts, …",
+    "Music fundamentally reshapes how we …"
+  ],
+  "vocabulary": [
+    {
+      "word": "plasticity",
+      "pos": "noun",
+      "ipa": "plæˈstɪsɪti",
+      "definition": "The adaptability of an organism to changes in its environment or neurological wiring.",
+      "exampleSentence": "Brain _____ allows older adults to learn new instruments.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from plastikos, meaning able to be moulded.",
+      "components": {
+        "prefix": null,
+        "root": "plastic",
+        "infix": null,
+        "suffix": "ity"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The quality of being easily shaped or moulded.",
+          "example": "The plasticity of clay.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "rejuvenation",
+      "pos": "noun",
+      "ipa": "rɪˌdʒuːvəˈneɪʃən",
+      "definition": "The action or process of making someone look or feel younger, fresher, or more lively.",
+      "exampleSentence": "Singers experience incredible mental _____ during rehearsals.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From re- (again) and juvenis (young).",
+      "components": {
+        "prefix": "re",
+        "root": "juven",
+        "infix": null,
+        "suffix": "ation"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The restoration of vitality or youthful appearance.",
+          "example": "A spiritual rejuvenation.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "hemispheres",
+      "pos": "noun",
+      "ipa": "ˈhɛmɪsfɪəz",
+      "definition": "The two halves of the brain, left and right.",
+      "exampleSentence": "Music lights up networks across both _____ simultaneously.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From hemi (half) and sphaira (sphere).",
+      "components": {
+        "prefix": "hemi",
+        "root": "sphere",
+        "infix": null,
+        "suffix": "s"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Either half of a spherical or symmetrical object.",
+          "example": "The northern and southern hemispheres.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "formidable",
+      "pos": "adjective",
+      "ipa": "ˈfɔːmɪdəbl",
+      "definition": "Inspiring respect through being impressively powerful, large, or capable.",
+      "exampleSentence": "Their cognitive reserves became truly _____ over time.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From formidare, meaning to fear.",
+      "components": {
+        "prefix": null,
+        "root": "formid",
+        "infix": null,
+        "suffix": "able"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Causing fear or impressive through sheer strength.",
+          "example": "A formidable opponent.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "deteriorate",
+      "pos": "verb",
+      "ipa": "dɪˈtɪəriəreɪt",
+      "definition": "To become progressively worse over time.",
+      "exampleSentence": "Without mental stimulation, cognitive skills may _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From deterior, meaning worse.",
+      "components": {
+        "prefix": "de",
+        "root": "deterior",
+        "infix": null,
+        "suffix": "ate"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To decay or drop in quality.",
+          "example": "His health began to deteriorate.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resilient",
+      "pos": "adjective",
+      "ipa": "rɪˈzɪliənt",
+      "definition": "Able to withstand or recover quickly from difficult conditions.",
+      "exampleSentence": "Choir members build _____ friendships through song.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From resilire, meaning to leap back.",
+      "components": {
+        "prefix": "re",
+        "root": "sil",
+        "infix": null,
+        "suffix": "ient"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Tough and quick to recover.",
+          "example": "A resilient economy.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

@@ -73,7 +73,20 @@ export async function generateAudioAndUpload(text, ipaForSsml, ttsRespelling, fi
             };
             logMessage = `Synthesizing British Wavenet-A IPA SSML for "${ipaForSsml}" (ph="${googlePh}")`;
         } else {
-            const raw = String(text || '').trim();
+            let raw = String(text || '').trim();
+            if (!raw.startsWith('<speak>')) {
+                raw = raw
+                    .replace(/\s*[\u2190-\u21FF\u2794-\u27BF\u2B00-\u2BFF]+\s*/g, ', ')
+                    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2500}-\u{25FF}\u{2B00}-\u{2BFF}\u{FE0E}\u{FE0F}\u{200D}\u{20E3}]/gu, ' ')
+                    .replace(/\p{Extended_Pictographic}/gu, ' ')
+                    .replace(/[•·▪▫◆◇●○✦✧★☆✓✔✕✖]/g, ' ')
+                    .replace(/\s+([,.;:!?])/g, '$1')
+                    .replace(/,\s*,+/g, ', ')
+                    .replace(/^[\s,;]+/, '')
+                    .replace(/\s{2,}/g, ' ')
+                    .trim();
+            }
+            if (!raw) return null;
             input = raw.startsWith('<speak>') ? { ssml: raw } : { text: raw };
             logMessage = `Synthesizing audio for plain text (first 50 chars): "${raw.substring(0, 50)}..."`;
         }

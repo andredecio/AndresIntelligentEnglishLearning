@@ -1,0 +1,609 @@
+{
+  "lessonId": "lib_china_solar_a1",
+  "isPublicLibrary": true,
+  "storySlug": "china_solar",
+  "region": "China",
+  "countryTag": "China · East Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/china_solar.webp",
+  "TITLE": "China's Great Solar Wall Turns the Desert Green",
+  "CEFR_LEVEL": "A1",
+  "THEME": "Clean Energy & Desert Greening",
+  "learningPointName": "Present Simple Facts",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+  "citations": [
+    {
+      "title": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Bright blue solar panels cover the dry desert sand in China. These giant panels make clean electricity from the sun and block the hot wind. Because the soil stays cool and wet, green grass grows quickly across the land.",
+    "Happy sheep walk and eat the fresh grass under the tall panels. Local herders watch their animals safely in the new green pasture. The wonderful solar wall helps nature grow and brings new life to the desert."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Welcome to our joyful lesson about green energy and growing plants in China.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/china_solar.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Present Simple Facts",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pattern",
+        "formula": "Subject + Verb (Present Simple) + Object",
+        "chips": [
+          {
+            "text": "Panels",
+            "role": "subj"
+          },
+          {
+            "text": "shade",
+            "role": "verb"
+          },
+          {
+            "text": "the sand",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Solar panels make electricity.",
+          "Green grass grows."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative / Variation",
+        "formula": "Subject + do/does + not + Verb",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "do not",
+            "role": "aux"
+          },
+          {
+            "text": "burn",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "The desert does not stay hot.",
+          "Animals do not run away."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Fact One",
+        "tense": "Present Simple",
+        "sentence": "Solar panels make clean electricity.",
+        "note": "We talk about real facts that happen every day."
+      },
+      {
+        "label": "Fact Two",
+        "tense": "Present Simple",
+        "sentence": "Cool soil helps grass grow.",
+        "note": "This is a true fact about nature."
+      },
+      {
+        "label": "Fact Three",
+        "tense": "Present Simple",
+        "sentence": "Sheep eat the fresh grass.",
+        "note": "We describe normal daily routines."
+      }
+    ],
+    "registerVariants": [
+      "Panels generate electricity every day.",
+      "The sun gives power to the machines.",
+      "Clean energy lights up our homes."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Solar panels ",
+      "answer": "make",
+      "after": " clean electricity.",
+      "choices": [
+        "make",
+        "makes",
+        "making"
+      ],
+      "why": "Plural subject 'panels' takes the base verb 'make'."
+    },
+    {
+      "before": "The dry desert sand ",
+      "answer": "stays",
+      "after": " cool under the panels.",
+      "choices": [
+        "stay",
+        "stays",
+        "staying"
+      ],
+      "why": "Singular subject 'sand' takes the verb with an 's'."
+    },
+    {
+      "before": "Local herders ",
+      "answer": "watch",
+      "after": " their sheep safely.",
+      "choices": [
+        "watches",
+        "watch",
+        "watching"
+      ],
+      "why": "Plural subject 'herders' takes the base verb 'watch'."
+    },
+    {
+      "before": "Green grass ",
+      "answer": "grows",
+      "after": " quickly.",
+      "choices": [
+        "grow",
+        "grows",
+        "growing"
+      ],
+      "why": "Singular subject 'grass' takes the verb with an 's'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Solar panels make electricity from the bright sun.",
+      "zoneA": "Making power",
+      "zoneB": "Running away",
+      "answer": "A",
+      "why": "Solar panels create energy from sunlight."
+    },
+    {
+      "sentence": "The giant panels block the hot wind.",
+      "zoneA": "Stopping wind",
+      "zoneB": "Creating storms",
+      "answer": "A",
+      "why": "Panels shade the land and block harsh wind."
+    },
+    {
+      "sentence": "Sheep eat the fresh green grass.",
+      "zoneA": "Eating plants",
+      "zoneB": "Drinking milk",
+      "answer": "A",
+      "why": "Sheep graze on the pasture growing underneath."
+    },
+    {
+      "sentence": "The wonderful solar wall helps nature grow.",
+      "zoneA": "Helping plants grow",
+      "zoneB": "Breaking things",
+      "answer": "A",
+      "why": "The project brings new life to the desert."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Make plural subject negative",
+      "before": [
+        "Panels",
+        "make",
+        "clean",
+        "electricity"
+      ],
+      "after": [
+        "Panels",
+        "do",
+        "not",
+        "make",
+        "smoke"
+      ],
+      "changed": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "cue": "Change subject to singular",
+      "before": [
+        "Sheep",
+        "eat",
+        "the",
+        "grass"
+      ],
+      "after": [
+        "Sheep",
+        "eats",
+        "the",
+        "grass"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Make negative fact",
+      "before": [
+        "The",
+        "sand",
+        "stays",
+        "hot"
+      ],
+      "after": [
+        "The",
+        "sand",
+        "does",
+        "not",
+        "stay",
+        "hot"
+      ],
+      "changed": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What covers the desert sand in China?",
+      "options": [
+        "Blue solar panels",
+        "Tall green trees",
+        "Big white houses",
+        "Cold winter snow"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What do the panels make from the sun?",
+      "options": [
+        "Fresh water",
+        "Clean electricity",
+        "Sweet honey",
+        "Hot steam"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Which animal walks and eats under the panels?",
+      "options": [
+        "Happy sheep",
+        "Wild tigers",
+        "Fast horses",
+        "Big cows"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What happens to the land because of the panels?",
+      "options": [
+        "It becomes green pasture",
+        "It turns into stone",
+        "It becomes an ocean",
+        "It catches fire"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct Present Simple sentence:",
+      "options": [
+        "Solar panels makes clean energy.",
+        "Solar panels make clean energy.",
+        "Solar panels making clean energy."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The cool soil ",
+      "options": [
+        "help",
+        "helps",
+        "helping"
+      ],
+      "answer": "helps",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct negative sentence:",
+      "options": [
+        "The desert does not stay hot.",
+        "The desert do not stay hot.",
+        "The desert not stay hot."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "Herders ",
+      "options": [
+        "watch",
+        "watches",
+        "watching"
+      ],
+      "answer": "watch",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Solar panels ",
+      "answer": "block",
+      "after": " the hot wind.",
+      "choices": [
+        "block",
+        "blocks",
+        "blocking"
+      ]
+    },
+    {
+      "before": "Green grass ",
+      "answer": "grows",
+      "after": " quickly in the sand.",
+      "choices": [
+        "grow",
+        "grows",
+        "growing"
+      ]
+    },
+    {
+      "before": "Local herders ",
+      "answer": "protect",
+      "after": " their sheep.",
+      "choices": [
+        "protect",
+        "protects",
+        "protecting"
+      ]
+    },
+    {
+      "before": "The solar wall ",
+      "answer": "brings",
+      "after": " new life.",
+      "choices": [
+        "bring",
+        "brings",
+        "bringing"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Solar",
+        "panels",
+        "make",
+        "clean",
+        "electricity"
+      ],
+      "hint": "Put the energy facts in order."
+    },
+    {
+      "target": [
+        "Sheep",
+        "eat",
+        "fresh",
+        "green",
+        "grass"
+      ],
+      "hint": "Arrange the animals' meal."
+    },
+    {
+      "target": [
+        "Grass",
+        "grows",
+        "under",
+        "the",
+        "panels"
+      ],
+      "hint": "Describe where the plants grow."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Solar panels make clean electricity from the sun.",
+      "answer": true,
+      "explain": "The text states panels make clean electricity."
+    },
+    {
+      "statement": "The desert stays very hot and never grows grass.",
+      "answer": false,
+      "explain": "Grass grows quickly because the soil stays cool."
+    },
+    {
+      "statement": "Sheep eat fresh grass under the tall panels.",
+      "answer": true,
+      "explain": "Sheep walk and eat grass under the solar panels."
+    },
+    {
+      "statement": "Local herders do not care about their animals.",
+      "answer": false,
+      "explain": "Local herders safely watch their animals in the pasture."
+    }
+  ],
+  "discussionQuestions": [
+    "What do solar panels make from the sun?",
+    "Why is green grass good for the desert?",
+    "How do animals help herders in the green pasture?",
+    "Would you like to visit a solar farm in the desert?"
+  ],
+  "starterPhrases": [
+    "Solar panels make …",
+    "Green grass grows because …",
+    "Happy sheep eat …"
+  ],
+  "vocabulary": [
+    {
+      "word": "panels",
+      "pos": "noun",
+      "ipa": "ˈpænlz",
+      "definition": "Flat, rectangular pieces of equipment that capture sunlight.",
+      "exampleSentence": "Blue solar _____ cover the sand. _____",
+      "originLanguage": "Old French",
+      "etymologyNote": "From Old French panel meaning a small piece of cloth or surface.",
+      "components": {
+        "prefix": null,
+        "root": "panel",
+        "infix": null,
+        "suffix": "s"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Flat pieces of glass or metal for collecting solar energy.",
+          "example": "Solar panels generate power.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "desert",
+      "pos": "noun",
+      "ipa": "ˈdɛzət",
+      "definition": "A large, dry area of land with very little water or rain.",
+      "exampleSentence": "The hot _____ gets very sunny. _____",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin desertum meaning left abandoned.",
+      "components": {
+        "prefix": null,
+        "root": "desert",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A dry, sandy region.",
+          "example": "Cactus plants grow in the desert.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "wind",
+      "pos": "noun",
+      "ipa": "wɪnd",
+      "definition": "Moving air outside.",
+      "exampleSentence": "The panels block the hot _____. _____",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Germanic roots meaning to blow.",
+      "components": {
+        "prefix": null,
+        "root": "wind",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Natural movement of air.",
+          "example": "A cool wind blows across the grass.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "grass",
+      "pos": "noun",
+      "ipa": "ɡrɑːs",
+      "definition": "Short green plants that cover the ground.",
+      "exampleSentence": "Fresh green _____ grows quickly. _____",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Germanic roots for growing plants.",
+      "components": {
+        "prefix": null,
+        "root": "grass",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Green plants eaten by animals.",
+          "example": "Sheep eat the grass.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sheep",
+      "pos": "noun",
+      "ipa": "ʃiːp",
+      "definition": "An animal with thick wool that eats grass.",
+      "exampleSentence": "Happy _____ walk under the panels. _____",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English scēap.",
+      "components": {
+        "prefix": null,
+        "root": "sheep",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Farm animals raised for wool and meat.",
+          "example": "The sheep graze peacefully.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "nature",
+      "pos": "noun",
+      "ipa": "ˈneɪtʃə",
+      "definition": "All the animals, plants, and rocks in the world.",
+      "exampleSentence": "The solar wall helps _____ grow. _____",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin natura meaning birth or character.",
+      "components": {
+        "prefix": null,
+        "root": "nature",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The physical world and living things.",
+          "example": "We must protect nature.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

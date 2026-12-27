@@ -1,0 +1,474 @@
+{
+  "lessonId": "lib_global_music_brain_a0",
+  "isPublicLibrary": true,
+  "storySlug": "global_music_brain",
+  "region": "Global",
+  "countryTag": "Global · Community & Science",
+  "heroImageUrl": "/assets/cdn/library/covers/global_music_brain.webp",
+  "TITLE": "Sing Together, Feel Happy",
+  "CEFR_LEVEL": "A0",
+  "THEME": "Music, Memory & Human Connection",
+  "learningPointName": "I Can / We Can",
+  "learningPointProfile": "grammar_modal",
+  "sourceMode": "library",
+  "sourceTitle": "Neuroplasticity & Community Music Wellbeing Review",
+  "citations": [
+    {
+      "title": "Neuroplasticity & Community Music Wellbeing Review",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "We can sing a happy song. You can join a local choir today. Music brings joy to our daily life.",
+    "People can learn new songs at any age. We can make friends and smile together."
+  ],
+  "enabledTabs": [
+    "first",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Welcome to our joyful lesson about singing and music together.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/global_music_brain.webp"
+  },
+  "formSection": {
+    "profile": "grammar_modal",
+    "headline": "I Can / We Can",
+    "views": []
+  },
+  "meaningSection": {
+    "profile": "grammar_modal",
+    "stops": [
+      {
+        "label": "We can sing",
+        "tense": "Present Modal",
+        "sentence": "We can sing a happy song.",
+        "note": "Use 'can' to talk about things you are able to do."
+      },
+      {
+        "label": "You can join",
+        "tense": "Present Modal",
+        "sentence": "You can join a local choir.",
+        "note": "Use 'can' to talk about a choice or ability."
+      },
+      {
+        "label": "People can learn",
+        "tense": "Present Modal",
+        "sentence": "People can learn new songs.",
+        "note": "Use 'can' to show what people are able to do."
+      }
+    ],
+    "registerVariants": [
+      "We can sing a lovely song together.",
+      "Can we join this friendly group?",
+      "You can make new friends today."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "We ",
+      "answer": "can",
+      "after": " sing a happy song.",
+      "choices": [
+        "can",
+        "is",
+        "has"
+      ],
+      "why": "Use 'can' to show ability to do something."
+    },
+    {
+      "before": "You ",
+      "answer": "can",
+      "after": " join a local choir.",
+      "choices": [
+        "can",
+        "are",
+        "do"
+      ],
+      "why": "Use 'can' to talk about joining a group."
+    },
+    {
+      "before": "People ",
+      "answer": "can",
+      "after": " learn new songs.",
+      "choices": [
+        "can",
+        "be",
+        "does"
+      ],
+      "why": "Use 'can' to express ability for learning."
+    },
+    {
+      "before": "We ",
+      "answer": "can",
+      "after": " make nice friends.",
+      "choices": [
+        "can",
+        "am",
+        "was"
+      ],
+      "why": "Use 'can' to talk about making friends."
+    }
+  ],
+  "practiceMeaningCards": [],
+  "transforms": [
+    {
+      "cue": "Change to negative ability",
+      "before": [
+        "We",
+        "can",
+        "sing"
+      ],
+      "after": [
+        "We",
+        "cannot",
+        "sing"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change subject to You",
+      "before": [
+        "We",
+        "can",
+        "sing"
+      ],
+      "after": [
+        "You",
+        "can",
+        "sing"
+      ],
+      "changed": [
+        0
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What can people join in the text?",
+      "options": [
+        "A local choir",
+        "A fast train",
+        "A big school",
+        "A tall building"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What do people sing together?",
+      "options": [
+        "A happy song",
+        "A sad story",
+        "An old book",
+        "A cold number"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What can adults make at the choir?",
+      "options": [
+        "New friends",
+        "New shoes",
+        "New cars",
+        "New roads"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "How do people feel when they sing?",
+      "options": [
+        "Happy and together",
+        "Angry and alone",
+        "Cold and tired",
+        "Quiet and bored"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct word for ability:",
+      "options": [
+        "can",
+        "cat",
+        "cup"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "We ",
+      "options": [
+        "can",
+        "is",
+        "am"
+      ],
+      "answer": "can",
+      "after": " sing."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "What do people join to sing?",
+      "options": [
+        "A choir",
+        "A desk",
+        "A box"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "You ",
+      "options": [
+        "can",
+        "has",
+        "does"
+      ],
+      "answer": "can",
+      "after": " learn."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "We ",
+      "answer": "can",
+      "after": " sing songs.",
+      "choices": [
+        "can",
+        "do",
+        "are"
+      ]
+    },
+    {
+      "before": "You ",
+      "answer": "can",
+      "after": " join us.",
+      "choices": [
+        "can",
+        "was",
+        "has"
+      ]
+    },
+    {
+      "before": "People ",
+      "answer": "can",
+      "after": " feel happy.",
+      "choices": [
+        "can",
+        "did",
+        "is"
+      ]
+    },
+    {
+      "before": "We ",
+      "answer": "can",
+      "after": " make friends.",
+      "choices": [
+        "can",
+        "be",
+        "had"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "We",
+        "can",
+        "sing",
+        "songs"
+      ],
+      "hint": "Put the words in order to make a sentence about singing."
+    },
+    {
+      "target": [
+        "You",
+        "can",
+        "join",
+        "us"
+      ],
+      "hint": "Put the words in order to invite someone."
+    },
+    {
+      "target": [
+        "Music",
+        "brings",
+        "pure",
+        "joy"
+      ],
+      "hint": "Put the words in order to talk about music."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "We can sing a happy song in the choir.",
+      "answer": true,
+      "explain": "The text states that we can sing happy songs together."
+    },
+    {
+      "statement": "Only children can join a local choir.",
+      "answer": false,
+      "explain": "People can learn new songs at any age."
+    },
+    {
+      "statement": "Music brings joy to our daily life.",
+      "answer": true,
+      "explain": "The text mentions music brings joy to daily life."
+    },
+    {
+      "statement": "Choirs stop people from making friends.",
+      "answer": false,
+      "explain": "Choirs help people make friends and smile together."
+    }
+  ],
+  "discussionQuestions": [
+    "Do you like to sing songs?",
+    "What is your favourite song?",
+    "Can you play any instrument?",
+    "Do you have a local choir near your home?"
+  ],
+  "starterPhrases": [
+    "I like to …",
+    "My favourite song is …",
+    "We can sing …"
+  ],
+  "vocabulary": [
+    {
+      "word": "song",
+      "pos": "noun",
+      "ipa": "sɒŋ",
+      "definition": "Short piece of music with words.",
+      "exampleSentence": "We can sing a happy _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from Old English sang, meaning a musical piece.",
+      "components": {
+        "prefix": null,
+        "root": "song",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Short piece of music with words.",
+          "example": "She sang a sweet song.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "choir",
+      "pos": "noun",
+      "ipa": "kwaɪə",
+      "definition": "Group of people who sing together.",
+      "exampleSentence": "You can join a local _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin chorus, meaning a singing band.",
+      "components": {
+        "prefix": null,
+        "root": "choir",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Group of people who sing together.",
+          "example": "The choir sang in church.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "music",
+      "pos": "noun",
+      "ipa": "mjuːzɪk",
+      "definition": "Sounds made by singing or instruments.",
+      "exampleSentence": "_____ brings joy to our life.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek mousike, pertaining to the muses.",
+      "components": {
+        "prefix": null,
+        "root": "music",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Sounds made by singing or instruments.",
+          "example": "I love listening to music.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "friend",
+      "pos": "noun",
+      "ipa": "frɛnd",
+      "definition": "Person you like and know well.",
+      "exampleSentence": "We can make a new _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English freond, meaning one who loves.",
+      "components": {
+        "prefix": null,
+        "root": "friend",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Person you like and know well.",
+          "example": "She is my best friend.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "smile",
+      "pos": "verb",
+      "ipa": "smaɪl",
+      "definition": "Make a happy face with your mouth.",
+      "exampleSentence": "We can laugh and _____ together.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English smylian, meaning to look cheerful.",
+      "components": {
+        "prefix": null,
+        "root": "smile",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "Make a happy face with your mouth.",
+          "example": "Please smile for the photo.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

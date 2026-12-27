@@ -24,6 +24,7 @@ export {
 export { refreshExchangeRates } from "./billing/exchangeRates.js";
 export {
   createTopUpCheckoutSession,
+  confirmTopUpCheckoutSession,
   createCardSetupSession,
   stripeWebhook,
   handleTopUpAction,

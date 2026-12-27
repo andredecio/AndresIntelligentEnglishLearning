@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Founder's Human Pre-Prod MOT &amp; System Walkthrough</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #040914;
+      color: #f8fafc;
+      line-height: 1.62;
+      padding: 28px 22px 72px;
+      background-image:
+        radial-gradient(80% 45% at 50% 0%, rgba(56, 189, 248, 0.20), rgba(4, 9, 20, 0.95) 72%),
+        url("/assets/marble-clean.webp");
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    header {
+      padding: 28px 28px 24px; border-radius: 26px;
+      background: rgba(7, 15, 34, 0.92); border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: 0 22px 54px rgba(0,0,0,0.55);
+    }
+    .head-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand-row { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-row img { width: 48px; height: 48px; border-radius: 50%; filter: drop-shadow(0 0 14px rgba(45, 212, 191, 0.65)); }
+    .brand-row span { font-size: 22px; font-weight: 800; }
+    .spectrum { height: 4px; width: 100%; margin: 14px 0 16px; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #2dd4bf, #fb923c, #facc15); }
+    header h1 { font-size: clamp(22px, 3vw, 32px); font-weight: 800; letter-spacing: -0.02em; }
+    header p { color: #cbd5e1; font-size: 14.8px; margin-top: 8px; max-width: 860px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-row { display: flex; gap: 9px; flex-wrap: wrap; }
+    .btn {
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      text-decoration: none; color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.45);
+    }
+    .btn.gold { background: rgba(250, 204, 21, 0.16); border-color: rgba(250, 204, 21, 0.55); color: #fef08a; }
+    .progress-pill {
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      background: rgba(45, 212, 191, 0.18); border: 1px solid #2dd4bf; color: #5eead4;
+    }
+    .section {
+      background: rgba(7, 15, 34, 0.92); border: 1px solid rgba(125, 211, 252, 0.24);
+      border-radius: 24px; padding: 24px 26px; box-shadow: 0 18px 46px rgba(0,0,0,0.48);
+    }
+    .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+    .sec-badge {
+      padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .s-blue { background: rgba(56,189,248,0.16); border: 1px solid #38bdf8; color: #7dd3fc; }
+    .s-teal { background: rgba(45,212,191,0.16); border: 1px solid #2dd4bf; color: #5eead4; }
+    .s-orange { background: rgba(251,146,60,0.16); border: 1px solid #fb923c; color: #fdba74; }
+    .s-gold { background: rgba(250,204,21,0.16); border: 1px solid #facc15; color: #fde047; }
+    .section h2 { font-size: 20px; font-weight: 800; color: #fff; }
+    .sec-intro { font-size: 14px; color: #cbd5e1; margin-bottom: 16px; }
+    .step-list { display: flex; flex-direction: column; gap: 12px; }
+    .step {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 16px; padding: 14px 16px; transition: border-color 0.15s ease;
+    }
+    .step.done { border-color: rgba(45, 212, 191, 0.55); background: rgba(13, 42, 46, 0.45); }
+    .step input[type="checkbox"] {
+      width: 20px; height: 20px; margin-top: 2px; accent-color: #2dd4bf; cursor: pointer; flex-shrink: 0;
+    }
+    .step-body { flex: 1; }
+    .step-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .step.done .step-title { color: #5eead4; }
+    .step-how { font-size: 13.8px; color: #cbd5e1; }
+    .step-expect {
+      margin-top: 6px; padding: 7px 11px; border-radius: 10px; font-size: 13px;
+      background: rgba(56, 189, 248, 0.08); border-left: 3px solid #38bdf8; color: #e0f2fe;
+    }
+    abbr { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+    @media print {
+      body { background: #fff !important; color: #111 !important; padding: 12px; }
+      header, .section, .step { background: #fff !important; color: #111 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+      header p, .sec-intro, .step-how, .step-title, .section h2 { color: #111 !important; }
+      .step-expect { background: #f8fafc !important; color: #1e293b !important; }
+      .btn-row { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="head-top">
+        <div class="brand-row">
+          <img src="/assets/brand/eye-open.webp" alt="AI Learning Eye" />
+          <span>AI Learning · Founder's Personal Test Guide</span>
+        </div>
+        <div class="progress-pill" id="progPill">0 / 20 Verified</div>
+      </div>
+      <div class="spectrum"></div>
+      <h1>Human Pre-Prod <abbr title="Ministry of Transport test (UK nickname) — comprehensive pre-launch roadworthiness inspection">MOT</abbr> &amp; Plain-English System Blueprint</h1>
+      <p>Use this hands-on written guide to personally walk through and verify <strong>every real functional pillar of your system</strong> at your own pace—without needing an AI assistant to run it for you. Every tick box saves automatically on this computer, and you can print it as a paper checklist anytime.</p>
+      <div class="toolbar">
+        <div class="btn-row">
+          <a class="btn" href="/vault">← Back to Founder Vault</a>
+          <a class="btn" href="https://ai-learning-staging-edu.web.app/index.html" target="_blank" rel="noopener">Open Staging App ↗</a>
+          <button class="btn gold" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button class="btn" type="button" id="resetBtn">↺ Reset Ticks</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- PART 1: LAYER 1 TEACHER STUDIO -->
+    <section class="section">
+      <div class="sec-head">
+        <span class="sec-badge s-blue">Part 1 · Layer 1</span>
+        <h2>Teacher Authoring Studio &amp; Lesson Creation</h2>
+      </div>
+      <p class="sec-intro"><strong>What this layer is:</strong> Where teachers sign in, manage their pay-as-you-go <abbr title="United States Dollars">USD</abbr> wallet, build Courses, and generate reusable interactive lessons from prompts, worksheet photos, YouTube links, or breaking internet news.</p>
+      <div class="step-list">
+        <label class="step"><input type="checkbox" data-id="m1" /><div class="step-body">
+          <div class="step-title">1. Sign-In &amp; Header Navigation Check</div>
+          <div class="step-how">Open Preview (<code>AdminSystem.html</code>) and sign in with a standard teacher account (e.g., <code>lunatech001</code>) and later your admin account.</div>
+          <div class="step-expect"><strong>Expected:</strong> Clean Midnight Sapphire screen, luminous blinking AI Learning Eye logo, top-right Wallet + Top Up pill, mini-Earth globe language switcher, and zero broken/disabled clutter.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m2" /><div class="step-body">
+          <div class="step-title">2. Creator-Only Lesson Privacy Check</div>
+          <div class="step-how">Open <code>ModuleContent.html</code> signed in as a standard teacher account. Inspect the left Course list and right Lesson list.</div>
+          <div class="step-expect"><strong>Expected:</strong> Standard teachers see <em>only</em> Courses and Lessons they personally created. Only your Admin account can view all accounts' lessons.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m3" /><div class="step-body">
+          <div class="step-title">3. Create a Course &amp; Generate a Lesson (Prompt, Photo, YouTube, or Latest News)</div>
+          <div class="step-how">Create a new Course, open the Lesson Builder modal, pick a <abbr title="Common European Framework of Reference for Languages (A0–C2)">CEFR</abbr> level (e.g., B1), and generate a lesson (or clone/differentiate an existing lesson).</div>
+          <div class="step-expect"><strong>Expected:</strong> Pre-auth wallet check runs before calling AI (blocks cleanly if balance is too low—never unbilled spend), lesson compiles smoothly into the Course, and exact net charge appears in your Billing Ledger.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m4" /><div class="step-body">
+          <div class="step-title">4. Adaptive <abbr title="Common European Framework of Reference for Languages">CEFR</abbr> Intake &amp; Auto-Differentiation (A0–C2)</div>
+          <div class="step-how">Open the Level Check (<code>/level-test</code>), complete the 2-minute adaptive placement, and review the CEFR split variants in Teacher Studio.</div>
+          <div class="step-expect"><strong>Expected:</strong> Results screen shows accurate CEFR band, top-right Wallet + Top Up pill, and synchronized 4-colour Colour Boom + double brand Eye blink. Each variant preserves the same theme while strictly matching its CEFR vocabulary and grammar gradient.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m5" /><div class="step-body">
+          <div class="step-title">5. Permanent Library Reuse Check</div>
+          <div class="step-how">Re-open a lesson you created days ago and open its Student Session link.</div>
+          <div class="step-expect"><strong>Expected:</strong> Loads instantly from the sanitized <abbr title="Content Delivery Network — fast global file cache">CDN</abbr> JSON payload at <strong>$0.00 extra AI cost</strong>, reusable forever.</div>
+        </div></label>
+      </div>
+    </section>
+
+    <!-- PART 2: LAYER 2 BILLING & GOOGLE CLASSROOM -->
+    <section class="section">
+      <div class="sec-head">
+        <span class="sec-badge s-teal">Part 2 · Layer 2</span>
+        <h2>Pay-As-You-Go Wallet, Billing Safety &amp; Google Classroom Sync</h2>
+      </div>
+      <p class="sec-intro"><strong>What this layer is:</strong> Your protected commercial engine—ensuring settled Stripe payments only, exact Google API cost + markup reconciliation, and seamless round-trip Google Classroom assignment &amp; grading.</p>
+      <div class="step-list">
+        <label class="step"><input type="checkbox" data-id="m6" /><div class="step-body">
+          <div class="step-title">6. Billing Ledger &amp; Minimum Top-Up Guard</div>
+          <div class="step-how">Open your Wallet / Top-Up panel and inspect recent Billing Ledger lines.</div>
+          <div class="step-expect"><strong>Expected:</strong> Minimum top-up floor is $10 <abbr title="United States Dollars">USD</abbr> (protecting Stripe fixed fees), every AI/TTS generation shows exact reconciled debit, and no credits are ever granted before confirmed Stripe settlement.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m7" /><div class="step-body">
+          <div class="step-title">7. Google Classroom Roster Sync &amp; Lesson Dispatch</div>
+          <div class="step-how">Connect Google Classroom from Teacher Studio, sync a class roster, and push a lesson assignment (or CEFR-grouped variants) to students.</div>
+          <div class="step-expect"><strong>Expected:</strong> Assignment posts cleanly to Google Classroom with the direct student session link; students receive their invitation automatically.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m8" /><div class="step-body">
+          <div class="step-title">8. Student Completion → Gradebook Score Return</div>
+          <div class="step-how">Open the assigned lesson as a student, work through the activities, and check the teacher's Google Classroom gradebook afterward.</div>
+          <div class="step-expect"><strong>Expected:</strong> Student sees calm <em>Your Progress % Complete</em> (no harsh test anxiety), and their verified completion score syncs cleanly back to the teacher's Google Classroom gradebook.</div>
+        </div></label>
+      </div>
+    </section>
+
+    <!-- PART 3: LAYER 3 STUDENT DYNAMIC APP -->
+    <section class="section">
+      <div class="sec-head">
+        <span class="sec-badge s-orange">Part 3 · Layer 3</span>
+        <h2>Student Dynamic Learning App (<code>/session/:lessonId</code>)</h2>
+      </div>
+      <p class="sec-intro"><strong>What this layer is:</strong> The 4-stage AI Learning Sequence (Blue · Turquoise · Orange · Yellow) featuring the Virtual Broadcast Studio, infinite double-click Word Clearing, interactive games, and concert-hall orchestral audio.</p>
+      <div class="step-list">
+        <label class="step"><input type="checkbox" data-id="m9" /><div class="step-body">
+          <div class="step-title">9. Page 1 Virtual Broadcast Studio &amp; <code>Next →</code> Colour Boom</div>
+          <div class="step-how">Open any lesson session. Watch Clara/Oliver welcome you on Page 1 and listen until narration finishes.</div>
+          <div class="step-expect"><strong>Expected:</strong> Smooth living host loop with synced audio, Yin-Yang female/male toggle works cleanly, and the moment welcome narration finishes, the 4-colour Colour Boom pulses on the <code>Next →</code> button.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m10" /><div class="step-body">
+          <div class="step-title">10. Infinite Double-Click Word Clearing + Studio British <abbr title="Received Pronunciation — standard British English accent">RP</abbr> Syllables</div>
+          <div class="step-how">Double-click ANY word in the reading text (try a lesson word like <em>student</em>, a multi-syllable word like <em>mysterious</em> or <em>combines</em>, and a tiny word like <em>I</em>, <em>a</em>, or <em>brother</em>). Tap every syllable chip and phoneme chip.</div>
+          <div class="step-expect"><strong>Expected:</strong> Word speaks immediately on click (zero 3-second lag); single-screen Black &amp; Gold Marble modal opens cleanly without vertical cut-off; every syllable AND phoneme speaks in the exact same studio British WaveNet voice with accurate <abbr title="International Phonetic Alphabet">IPA</abbr> pronunciation (no slashes, no <code>&amp;quot;</code> entities).</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m11" /><div class="step-body">
+          <div class="step-title">11. 3-Sentence Mastery Gate Inside Word Panel</div>
+          <div class="step-how">Type three sentences using the cleared word in the left-hand practice column beneath the illustration (try one intentionally ungrammatical sentence first, then fix it).</div>
+          <div class="step-expect"><strong>Expected:</strong> Friendly grammar &amp; capital-letter guidance catches broken syntax gently without rigid unnecessary word-count blocks; valid 3rd sentence triggers mastery completion.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m12" /><div class="step-body">
+          <div class="step-title">12. 4-Stage Progression, Games, 90/10 Grading &amp; Orchestral Audio</div>
+          <div class="step-how">Step through Blue (Welcome) → Turquoise (Discover) → Orange (Practice &amp; Games) → Yellow (Speak &amp; Create) using <code>Next →</code>. Deliberately miss 1–2 answers and test skipping ahead once.</div>
+          <div class="step-expect"><strong>Expected:</strong> <code>Next →</code> steps through every internal sub-pill cleanly; warm concert-hall orchestral chimes play (zero 8-bit beeps); skipping ahead warns about up to <strong>10%</strong> sequential order score; wrong attempts across quizzes, gap-fill, unscramble, True/False (<code>0%</code>), and games are trapped cleanly in the <strong>90/10</strong> weighted grade.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m12b" /><div class="step-body">
+          <div class="step-title">12b. <abbr title="Common European Framework of Reference for Languages">CEFR</abbr> A0–C2 Wording &amp; Exercise Calibration Check</div>
+          <div class="step-how">Open an <strong>A0 (Absolute Beginner)</strong> lesson alongside a higher-level (B1/B2) lesson and inspect the Meaning board, exercise prompts, hints, and Clara/Oliver spoken guidance.</div>
+          <div class="step-expect"><strong>Expected:</strong> A0 lessons use zero grammar jargon—pure <em>Listen &amp; Repeat · Simple Examples</em>, short high-frequency words, concrete prompts, and beginner-paced avatar guidance—while higher levels scale naturally to their <abbr title="Common European Framework of Reference for Languages">CEFR</abbr> band.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m13" /><div class="step-body">
+          <div class="step-title">13. Language Globe &amp; Arabic <abbr title="Right-to-Left script layout">RTL</abbr> + Mobile Portrait/Landscape Check</div>
+          <div class="step-how">Click the mini-Earth globe to switch UI to Arabic (and Thai/Spanish/Chinese), then resize your browser window (or open on your phone in both portrait &amp; landscape).</div>
+          <div class="step-expect"><strong>Expected:</strong> Interface chrome flips cleanly to Arabic <abbr title="Right-to-Left">RTL</abbr> while English exercise passages &amp; Word Inspector stay strictly <code>dir="ltr"</code>; no clipped buttons or trapped scrollbars on phones.</div>
+        </div></label>
+      </div>
+    </section>
+
+    <!-- PART 4: CENTRAL COMMAND HUB OPERATIONS -->
+    <section class="section">
+      <div class="sec-head">
+        <span class="sec-badge s-gold">Part 4 · Operations</span>
+        <h2>Understanding Your Central Command Hub (<code>127.0.0.1:4177</code>)</h2>
+      </div>
+      <p class="sec-intro"><strong>What this layer is:</strong> Your private executive cockpit that auto-starts with Windows. Spend 10–15 minutes here walking through all three engines personally so you feel 100% conversant with how your business runs day-to-day.</p>
+      <div class="step-list">
+        <label class="step"><input type="checkbox" data-id="m14" /><div class="step-body">
+          <div class="step-title">14. Tab 1 — AI Learning &amp; Release Testing (Tier 0 / Tier 1 / Tier 2)</div>
+          <div class="step-how">Click <strong>AI Learning &amp; Release Testing</strong> at the top of port 4177. Click <strong>▶ Quick Check (Tier 0 · ~60s · $0)</strong> and watch the live log run to green <code>GO</code>.</div>
+          <div class="step-expect"><strong>How it works:</strong> Tier 0 runs 10 local safety checks (code syntax, secrets, billing profit math, Classroom sync, CEFR grouping, Living Docs). Tier 1 adds a real headless browser across Desktop + Mobile + Arabic. Tier 2 (<em>Full Pre-Prod MOT</em>) checks all 6 QA accounts before promoting Preview → Live.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m15" /><div class="step-body">
+          <div class="step-title">15. Tab 2 — Problem Management Engine (<abbr title="Problem Management Engine — your isolated uptime & incident-response hub">PME</abbr>)</div>
+          <div class="step-how">Click <strong>🛡️ Problem Management (PME)</strong>. Look at the incident board, <strong>DamageScore</strong> ranking (0–100), Cost Watchdog, Backup <abbr title="Service Level Agreement — target recovery freshness">SLA</abbr>, and Remote Circuit Breakers.</div>
+          <div class="step-expect"><strong>How it works:</strong> PME is your business safety net. If an AI API spikes or breaks, PME ranks it P0–P3 by business damage and lets you flip a <strong>Circuit Breaker</strong> (pausing just one feature like AI Chat without taking lessons offline) or use <strong>1-Click Rollback</strong>. Weekly routine: confirm zero open P0/P1 issues every Monday morning.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m16" /><div class="step-body">
+          <div class="step-title">16. Tab 3 — Marketing Engine: Creative Queue (Human-in-the-Loop)</div>
+          <div class="step-how">Click <strong>📣 Marketing Engine</strong> → open sub-tab 1 (<strong>Creative Queue</strong>). Inspect pending drafts (or click <em>Generate Multilingual Batch</em>).</div>
+          <div class="step-expect"><strong>How it works:</strong> Nothing <em>ever</em> posts to social media automatically behind your back. Every draft (EN/TH/ZH/AR) lands as <strong>Pending</strong> until you personally click <em>Edit</em>, <em>Approve</em>, or <em>Publish</em>.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m17" /><div class="step-body">
+          <div class="step-title">17. Tab 3 — Marketing Engine: Twin Lead Funnels &amp; Attribution</div>
+          <div class="step-how">Click sub-tab 2 (<strong>Twin Lead Funnels</strong>) and sub-tab 3 (<strong>Real-Outcome Attribution</strong>).</div>
+          <div class="step-expect"><strong>How it works:</strong> Compares your two growth engines side-by-side—the free 2-Minute Level Check vs. the <em>Give-$3 / Get-$3</em> referral loop—and tracks which <abbr title="Urchin Tracking Module — campaign tracking tags on ad links">UTM</abbr> links and Creator codes produce real paying $10+ Stripe top-ups (not vanity clicks).</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m18" /><div class="step-body">
+          <div class="step-title">18. Tab 3 — Marketing Engine: 30-Creator Affiliate <abbr title="Customer Relationship Management — organized partner outreach tracker">CRM</abbr></div>
+          <div class="step-how">Click sub-tab 4 (<strong>Partner &amp; Creator CRM</strong>). Filter by <em>New</em> and click <em>Outreach Draft</em> on one creator to inspect the tailored message.</div>
+          <div class="step-expect"><strong>How it works:</strong> Tracks your 30 seeded YouTube &amp; TikTok ESL creators from <em>New</em> → <em>Invited</em> → active partner (10% + 1% standard tier, or promote top vetted partners to 50% <abbr title="High Master Creator — top-tier vetted affiliate partner">HMC</abbr> profit share).</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m19" /><div class="step-body">
+          <div class="step-title">19. Tab 4 — Founder Vault (All Videos, Playbook, Runway &amp; Investor Deck)</div>
+          <div class="step-how">Click <strong>🗂️ Founder Vault</strong> on port 4177 and verify you can open all 6 promo videos, your brainstorm playbook, your 3/6-month P&amp;L model, and your Investor Report in one click.</div>
+          <div class="step-expect"><strong>Expected:</strong> Everything lives permanently on port 4177 (which auto-starts with Windows) so zero creative or strategic work ever gets lost.</div>
+        </div></label>
+
+        <label class="step"><input type="checkbox" data-id="m20" /><div class="step-body">
+          <div class="step-title">20. Final Go-Live Sign-Off Readiness</div>
+          <div class="step-how">Only once you are happy with Steps 1–19 above, run <strong>Full Pre-Prod MOT (Tier 2)</strong> and confirm green <code>GO</code> before giving the word to promote <code>v1-preview</code> → Live Production.</div>
+          <div class="step-expect"><strong>Golden Rule:</strong> Live production (<code>https://ailearningeducation.com</code>) is NEVER touched without your explicit approval.</div>
+        </div></label>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const KEY = "ai_learning_founder_mot_v1";
+    const boxes = [...document.querySelectorAll('input[type="checkbox"][data-id]')];
+    const pill = document.getElementById("progPill");
+
+    function loadState() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (_) {}
+      boxes.forEach(b => {
+        b.checked = Boolean(saved[b.dataset.id]);
+        b.closest(".step")?.classList.toggle("done", b.checked);
+      });
+      updatePill();
+    }
+
+    function saveState() {
+      const obj = {};
+      boxes.forEach(b => {
+        if (b.checked) obj[b.dataset.id] = true;
+        b.closest(".step")?.classList.toggle("done", b.checked);
+      });
+      try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch (_) {}
+      updatePill();
+    }
+
+    function updatePill() {
+      const n = boxes.filter(b => b.checked).length;
+      pill.textContent = `${n} / ${boxes.length} Verified`;
+    }
+
+    boxes.forEach(b => b.addEventListener("change", saveState));
+    document.getElementById("resetBtn")?.addEventListener("click", () => {
+      boxes.forEach(b => { b.checked = false; });
+      saveState();
+    });
+    loadState();
+  </script>
+</body>
+</html>

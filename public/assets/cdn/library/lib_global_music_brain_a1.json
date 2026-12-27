@@ -1,0 +1,591 @@
+{
+  "lessonId": "lib_global_music_brain_a1",
+  "isPublicLibrary": true,
+  "storySlug": "global_music_brain",
+  "region": "Global",
+  "countryTag": "Global · Community & Science",
+  "heroImageUrl": "/assets/cdn/library/covers/global_music_brain.webp",
+  "TITLE": "Singing and the Brain",
+  "CEFR_LEVEL": "A1",
+  "THEME": "Music, Memory & Human Connection",
+  "learningPointName": "Frequency Adverbs (Always / Often / Every Week)",
+  "learningPointProfile": "grammar_adverb",
+  "sourceMode": "library",
+  "sourceTitle": "Neuroplasticity & Community Music Wellbeing Review",
+  "citations": [
+    {
+      "title": "Neuroplasticity & Community Music Wellbeing Review",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Music brings joy to people every week. Adults often sing in a local community choir to make new friends. Science shows that learning a new song lights up the brain.",
+    "Singing helps us feel calm and happy. Many older adults always smile when they join the group. It is a wonderful way to learn and grow together."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello and welcome! Let us explore how music and singing help our brains stay bright and healthy.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/global_music_brain.webp"
+  },
+  "formSection": {
+    "profile": "grammar_adverb",
+    "headline": "Frequency Adverbs (Always / Often / Every Week)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pattern",
+        "formula": "Subject + Adverb + Verb",
+        "chips": [
+          {
+            "text": "Adults",
+            "role": "subj"
+          },
+          {
+            "text": "often",
+            "role": "verb"
+          },
+          {
+            "text": "sing",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Adults often sing in a choir."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Time Expression",
+        "formula": "Subject + Verb + Time Phrase",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "meet",
+            "role": "aux"
+          },
+          {
+            "text": "every week",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "They meet every week."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_adverb",
+    "stops": [
+      {
+        "label": "Always",
+        "tense": "Present",
+        "sentence": "She always smiles when she sings.",
+        "note": "100 percent of the time."
+      },
+      {
+        "label": "Often",
+        "tense": "Present",
+        "sentence": "They often practice new songs.",
+        "note": "Many times, regularly."
+      },
+      {
+        "label": "Every week",
+        "tense": "Present",
+        "sentence": "We join the choir every week.",
+        "note": "Happens once a week without fail."
+      }
+    ],
+    "registerVariants": [
+      "We always sing together.",
+      "Choir members often meet on Tuesdays.",
+      "The group practices every week."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Adults ",
+      "answer": "often",
+      "after": " sing in a local community choir.",
+      "choices": [
+        "often",
+        "loudly",
+        "yesterday"
+      ],
+      "why": "Often describes how frequently the action happens."
+    },
+    {
+      "before": "Many older adults ",
+      "answer": "always",
+      "after": " smile when they join the group.",
+      "choices": [
+        "always",
+        "table",
+        "quickly"
+      ],
+      "why": "Always shows 100 percent frequency."
+    },
+    {
+      "before": "They practice their favourite songs ",
+      "answer": "every week",
+      "after": ".",
+      "choices": [
+        "every week",
+        "blue",
+        "happily"
+      ],
+      "why": "Every week tells us the routine time period."
+    },
+    {
+      "before": "Music ",
+      "answer": "always",
+      "after": " brings joy to people.",
+      "choices": [
+        "always",
+        "running",
+        "chair"
+      ],
+      "why": "Always fits as a frequency adverb before the verb."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "She always sings in the morning.",
+      "zoneA": "100 percent of the time",
+      "zoneB": "Rarely",
+      "answer": "A",
+      "why": "Always means it happens every single time."
+    },
+    {
+      "sentence": "They often practice on Mondays.",
+      "zoneA": "Many times",
+      "zoneB": "Never",
+      "answer": "A",
+      "why": "Often means regular repeated action."
+    },
+    {
+      "sentence": "We meet every week.",
+      "zoneA": "Once a week",
+      "zoneB": "Once a year",
+      "answer": "A",
+      "why": "Every week points to a weekly schedule."
+    },
+    {
+      "sentence": "He smiles when he hears music.",
+      "zoneA": "Happy reaction",
+      "zoneB": "Sad reaction",
+      "answer": "A",
+      "why": "Music brings joy and positive feelings."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to always",
+      "before": [
+        "Adults",
+        "often",
+        "sing"
+      ],
+      "after": [
+        "Adults",
+        "always",
+        "sing"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Add time phrase",
+      "before": [
+        "They",
+        "sing",
+        "songs"
+      ],
+      "after": [
+        "They",
+        "sing",
+        "every",
+        "week"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Change frequency",
+      "before": [
+        "We",
+        "always",
+        "meet"
+      ],
+      "after": [
+        "We",
+        "often",
+        "meet"
+      ],
+      "changed": [
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What brings joy to people every week?",
+      "options": [
+        "Music",
+        "Maths",
+        "Rain",
+        "Traffic"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Where do adults often sing?",
+      "options": [
+        "In a local community choir",
+        "In a quiet library",
+        "On a fast train",
+        "At the empty park"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What does science show learning a new song does?",
+      "options": [
+        "Lights up the brain",
+        "Makes you sleepy",
+        "Causes headaches",
+        "Takes too long"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "How do many older adults feel when they join the group?",
+      "options": [
+        "They always smile",
+        "They feel angry",
+        "They stay quiet",
+        "They run away"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct frequency adverb: She ___ sings in the morning.",
+      "options": [
+        "always",
+        "table",
+        "running"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "They meet ",
+      "options": [
+        "every week",
+        "loudly",
+        "blue"
+      ],
+      "answer": "every week",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence uses 'often' correctly?",
+      "options": [
+        "Choir members sing often together.",
+        "Choir members often sing together.",
+        "Often choir members sing together."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Music lights up the ",
+      "options": [
+        "brain",
+        "shoe",
+        "spoon"
+      ],
+      "answer": "brain",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Adults ",
+      "answer": "often",
+      "after": " sing together.",
+      "choices": [
+        "often",
+        "run",
+        "desk"
+      ]
+    },
+    {
+      "before": "We join the choir ",
+      "answer": "every week",
+      "after": ".",
+      "choices": [
+        "every week",
+        "happily",
+        "red"
+      ]
+    },
+    {
+      "before": "She ",
+      "answer": "always",
+      "after": " smiles.",
+      "choices": [
+        "always",
+        "pencil",
+        "fast"
+      ]
+    },
+    {
+      "before": "Learning a song helps the ",
+      "answer": "brain",
+      "after": ".",
+      "choices": [
+        "brain",
+        "cloud",
+        "paper"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Adults",
+        "often",
+        "sing",
+        "together"
+      ],
+      "hint": "Put the sentence in order."
+    },
+    {
+      "target": [
+        "We",
+        "meet",
+        "every",
+        "week"
+      ],
+      "hint": "Arrange the time expression."
+    },
+    {
+      "target": [
+        "Music",
+        "brings",
+        "great",
+        "joy"
+      ],
+      "hint": "Order the words correctly."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Music and singing bring joy to people.",
+      "answer": true,
+      "explain": "The text states that music brings joy to people every week."
+    },
+    {
+      "statement": "Adults never sing in a choir.",
+      "answer": false,
+      "explain": "Adults often sing in a local community choir."
+    },
+    {
+      "statement": "Learning a new song lights up the brain.",
+      "answer": true,
+      "explain": "Science shows that learning a new song lights up the brain."
+    },
+    {
+      "statement": "Older adults always frown when they join the group.",
+      "answer": false,
+      "explain": "Many older adults always smile when they join the group."
+    }
+  ],
+  "discussionQuestions": [
+    "Do you like listening to music?",
+    "What is your favourite song?",
+    "Do you like singing with other people?",
+    "How does music make you feel?"
+  ],
+  "starterPhrases": [
+    "I like listening to …",
+    "Music makes me feel …",
+    "I often sing when …"
+  ],
+  "vocabulary": [
+    {
+      "word": "music",
+      "pos": "noun",
+      "ipa": "mjuːzɪk",
+      "definition": "Sounds made by singing or playing instruments.",
+      "exampleSentence": "We listen to _____ every day.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek mousike, art of the Muses.",
+      "components": {
+        "prefix": null,
+        "root": "music",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Vocal or instrumental sounds combined in beauty of form.",
+          "example": "She loves classical music.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "choir",
+      "pos": "noun",
+      "ipa": "kwaɪə",
+      "definition": "An organized group of singers.",
+      "exampleSentence": "She sings in a local community _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin chorus, a dance in a ring.",
+      "components": {
+        "prefix": null,
+        "root": "choir",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An organized group of singers, especially in a church.",
+          "example": "The choir sang a lovely hymn.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "brain",
+      "pos": "noun",
+      "ipa": "breɪn",
+      "definition": "The organ inside the head that controls thought and feeling.",
+      "exampleSentence": "Learning a new song lights up the _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English brægen.",
+      "components": {
+        "prefix": null,
+        "root": "brain",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An organ of soft nervous tissue contained in the skull.",
+          "example": "The brain helps us learn new things.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "friend",
+      "pos": "noun",
+      "ipa": "frend",
+      "definition": "A person whom one knows and likes.",
+      "exampleSentence": "They make a new _____ at the club.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English freond.",
+      "components": {
+        "prefix": null,
+        "root": "friend",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A person attached to another by feelings of affection.",
+          "example": "She is my best friend.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "smile",
+      "pos": "verb",
+      "ipa": "smaɪl",
+      "definition": "To form one's features into a pleased or kind expression.",
+      "exampleSentence": "The happy children _____ together.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English smilian.",
+      "components": {
+        "prefix": null,
+        "root": "smile",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "Form one's features into a pleased expression.",
+          "example": "He always smiles when he sings.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "song",
+      "pos": "noun",
+      "ipa": "sɒŋ",
+      "definition": "A short poem or set of words set to music.",
+      "exampleSentence": "They learn a new _____ every week.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English song.",
+      "components": {
+        "prefix": null,
+        "root": "song",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A short musical composition with words.",
+          "example": "That is a happy song.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

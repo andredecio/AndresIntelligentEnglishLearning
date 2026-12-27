@@ -1,0 +1,627 @@
+{
+  "lessonId": "lib_mena_mangroves_c2",
+  "isPublicLibrary": true,
+  "storySlug": "mena_mangroves",
+  "region": "Middle East & North Africa",
+  "countryTag": "UAE · Middle East (MENA)",
+  "heroImageUrl": "/assets/cdn/library/covers/mena_mangroves.webp",
+  "TITLE": "Restoring Coastal Ecosystems Through Drone Tech",
+  "CEFR_LEVEL": "C2",
+  "THEME": "Marine Tech & Coastal Restoration",
+  "learningPointName": "Cleft Sentences for Emphasis",
+  "learningPointProfile": "grammar_style",
+  "sourceMode": "library",
+  "sourceTitle": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+  "citations": [
+    {
+      "title": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "What defines the modern Abu Dhabi Mangrove Initiative is its brilliant fusion of automated flight technology and marine conservation. Across the sun-scorched tidal mudflats of the United Arab Emirates, environmental engineers deploy custom autonomous drones guided by precise satellite maps to disperse resilient Avicennia marina seeds directly into optimal sediment beds. It is through this sophisticated aerial deployment that field specialists have successfully slashed operational overheads while bypassing the logistical nightmares of traditional manual planting methods. Furthermore, what these unmanned aerial vehicles eliminate entirely is the detrimental compaction of fragile coastal wetlands caused by heavy human footsteps, preserving the delicate subterranean architecture essential for marine biodiversity to flourish.",
+    "Beyond mere logistical efficiency, it is the extraordinary acceleration of blue carbon sequestration that elevates this desert-coast restoration model to global prominence. As these meticulously mapped mangrove forests take root, they absorb atmospheric carbon at rates vastly surpassing terrestrial woodlands, locking greenhouse gases safely away within rich intertidal muds. It was specifically the imperative to protect vulnerable coastlines from severe erosion that galvanized regional authorities to pioneer large-scale drone reforestation. By synergising cutting-edge artificial intelligence with rigorous ecological stewardship, project leaders ensure that wildlife sanctuaries thrive once more, proving that advanced technological innovation can successfully mend damaged marine habitats on an unprecedented scale."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's advanced C2 masterclass on marine technology and grammar style! Let us explore how cleft sentences bring powerful emphasis to environmental restoration in the UAE.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mena_mangroves.webp"
+  },
+  "formSection": {
+    "profile": "grammar_style",
+    "headline": "Cleft Sentences for Emphasis",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "It-Cleft Pattern",
+        "formula": "It + is/was + [Focused Element] + that/who + [Relative Clause]",
+        "chips": [
+          {
+            "text": "It",
+            "role": "subj"
+          },
+          {
+            "text": "is",
+            "role": "verb"
+          },
+          {
+            "text": "this technology",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "It is this sophisticated aerial deployment that slashes overheads."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Wh-Cleft Pattern",
+        "formula": "What + [Clause] + is/was + [Focused Element]",
+        "chips": [
+          {
+            "text": "What",
+            "role": "subj"
+          },
+          {
+            "text": "we need",
+            "role": "verb"
+          },
+          {
+            "text": "is innovation",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "What these unmanned vehicles eliminate is the detrimental compaction."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_style",
+    "stops": [
+      {
+        "label": "Focusing the Agent",
+        "tense": "Present Simple",
+        "sentence": "It is environmental engineers who pioneer these projects.",
+        "note": "Use this structure to spotlight the specific person or group responsible."
+      },
+      {
+        "label": "Focusing the Action",
+        "tense": "Present Simple",
+        "sentence": "What drones achieve is remarkable coastal restoration.",
+        "note": "Use this structure to highlight a specific action or outcome."
+      },
+      {
+        "label": "Focusing the Location",
+        "tense": "Past Simple",
+        "sentence": "It was across UAE mudflats that the trial began.",
+        "note": "Use this structure to draw attention to a specific place or setting."
+      }
+    ],
+    "registerVariants": [
+      "It is precision mapping that guarantees seed survival.",
+      "What matters most is the long-term ecological impact.",
+      "It was through automated flight that costs plummeted."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "_____ precision mapping that guarantees optimal seed placement.",
+      "answer": "It is",
+      "after": "",
+      "choices": [
+        "It is",
+        "There is",
+        "This is"
+      ],
+      "why": "We use an it-cleft structure 'It is ... that' to emphasize the specific tool used."
+    },
+    {
+      "before": "_____ these unmanned drones eliminate is the heavy human footprint.",
+      "answer": "What",
+      "after": "",
+      "choices": [
+        "What",
+        "Which",
+        "That"
+      ],
+      "why": "A wh-cleft starting with 'What' is required to focus the direct object of the clause."
+    },
+    {
+      "before": "It was across remote tidal mudflats _____ engineers deployed the seeds.",
+      "answer": "that",
+      "after": "",
+      "choices": [
+        "that",
+        "where",
+        "which"
+      ],
+      "why": "In cleft sentences emphasizing a prepositional phrase, 'that' is the standard relative connector."
+    },
+    {
+      "before": "_____ was specifically the imperative to protect coastlines that drove the project.",
+      "answer": "It",
+      "after": "",
+      "choices": [
+        "It",
+        "There",
+        "This"
+      ],
+      "why": "The cleft subject pronoun required at the start of an it-cleft sentence is 'It'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "It is the drone technology that cuts operational costs.",
+      "zoneA": "Emphasises the technology",
+      "zoneB": "Emphasises the cost",
+      "answer": "A",
+      "why": "Placing 'the drone technology' immediately after 'It is' highlights it as the key factor."
+    },
+    {
+      "sentence": "What engineers value most is rapid ecological recovery.",
+      "zoneA": "Emphasises the recovery",
+      "zoneB": "Emphasises the engineers",
+      "answer": "A",
+      "why": "In a wh-cleft, the element following the 'is' copula carries the primary focus."
+    },
+    {
+      "sentence": "It was in Abu Dhabi that the initiative first launched.",
+      "zoneA": "Emphasises the location",
+      "zoneB": "Emphasises the date",
+      "answer": "A",
+      "why": "The cleft structure isolates 'in Abu Dhabi' to stress the geographical origin."
+    },
+    {
+      "sentence": "What automation achieves is minimal environmental disruption.",
+      "zoneA": "Emphasises minimal disruption",
+      "zoneB": "Emphasises automation",
+      "answer": "A",
+      "why": "The focus of this wh-cleft falls on the resulting state of minimal disruption."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Transform using an it-cleft focusing the subject.",
+      "before": [
+        "Engineers",
+        "plant",
+        "seeds",
+        "using",
+        "drones"
+      ],
+      "after": [
+        "It",
+        "is",
+        "engineers",
+        "who",
+        "plant",
+        "seeds",
+        "using",
+        "drones"
+      ],
+      "changed": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "Transform using a wh-cleft focusing the object.",
+      "before": [
+        "Drones",
+        "eliminate",
+        "heavy",
+        "human",
+        "footprints"
+      ],
+      "after": [
+        "What",
+        "drones",
+        "eliminate",
+        "is",
+        "heavy",
+        "human",
+        "footprints"
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    },
+    {
+      "cue": "Transform using an it-cleft focusing the location.",
+      "before": [
+        "They",
+        "plant",
+        "seeds",
+        "across",
+        "tidal",
+        "mudflats"
+      ],
+      "after": [
+        "It",
+        "is",
+        "across",
+        "tidal",
+        "mudflats",
+        "that",
+        "they",
+        "plant",
+        "seeds"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What primary technology guides the autonomous drones across the mudflats?",
+      "options": [
+        "Precise satellite maps",
+        "Manual remote controls",
+        "Subterranean sonar cables",
+        "Acoustic underwater beacons"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Why do engineers prefer drones over heavy human foot traffic in the wetlands?",
+      "options": [
+        "To prevent fragile wetland soil compaction",
+        "To increase the weight of seed distribution",
+        "To eliminate the need for any water",
+        "To harvest adult trees instantly"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What ecological benefit do the growing mangrove forests provide regarding carbon?",
+      "options": [
+        "They store blue carbon efficiently",
+        "They release carbon into the atmosphere",
+        "They convert carbon into solar energy",
+        "They neutralize carbon using chemical sprays"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What initial imperative galvanized regional authorities to start the project?",
+      "options": [
+        "Protecting vulnerable coastlines from erosion",
+        "Creating tourist water parks",
+        "Building commercial shipping ports",
+        "Testing military surveillance gear"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence correctly uses an it-cleft to emphasize the seed-planting method?",
+      "options": [
+        "It is custom autonomous drones that plant the mangrove seeds.",
+        "Drones are what planting the mangrove seeds.",
+        "What is custom drones that plant seeds."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "What the engineers achieved _____ remarkable cost reduction.",
+      "options": [
+        "is",
+        "are",
+        "was being"
+      ],
+      "answer": "is",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Identify the grammatically correct wh-cleft sentence.",
+      "options": [
+        "Which drones eliminate is human footprints.",
+        "What drones eliminate is heavy wetland compaction.",
+        "That drones eliminate is wetland footprints."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "It was through satellite guidance _____ precise seeding became possible.",
+      "options": [
+        "that",
+        "which",
+        "where"
+      ],
+      "answer": "that",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Engineers slash costs with drones.",
+      "answer": "It is with drones that engineers slash costs.",
+      "after": "",
+      "choices": [
+        "It is with drones that engineers slash costs.",
+        "It was drones what engineers slash costs.",
+        "What engineers slash costs with drones."
+      ]
+    },
+    {
+      "before": "Drones protect fragile wetlands.",
+      "answer": "What protects fragile wetlands is drones.",
+      "after": "",
+      "choices": [
+        "What protects fragile wetlands is drones.",
+        "It are fragile wetlands that drones protect.",
+        "Which protects fragile wetlands are drones."
+      ]
+    },
+    {
+      "before": "Satellite maps guide the flight path.",
+      "answer": "It is satellite maps that guide the flight path.",
+      "after": "",
+      "choices": [
+        "It is satellite maps that guide the flight path.",
+        "What guides satellite maps is the flight path.",
+        "It was flight path that satellite maps guide."
+      ]
+    },
+    {
+      "before": "Mangroves absorb atmospheric carbon.",
+      "answer": "What mangroves absorb is atmospheric carbon.",
+      "after": "",
+      "choices": [
+        "What mangroves absorb is atmospheric carbon.",
+        "It is atmospheric carbon what mangroves absorb.",
+        "Which atmospheric carbon is mangroves absorb."
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "It",
+        "is",
+        "advanced",
+        "technology",
+        "that",
+        "accelerates",
+        "restoration"
+      ],
+      "hint": "Unscramble the it-cleft sentence emphasizing the advanced technology."
+    },
+    {
+      "target": [
+        "What",
+        "the",
+        "drones",
+        "eliminate",
+        "is",
+        "soil",
+        "compaction"
+      ],
+      "hint": "Unscramble the wh-cleft sentence focusing on soil compaction."
+    },
+    {
+      "target": [
+        "It",
+        "was",
+        "in",
+        "Abu",
+        "Dhabi",
+        "that",
+        "conservationists",
+        "innovated"
+      ],
+      "hint": "Unscramble the it-cleft sentence highlighting the location."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Cleft sentences are used to add emphasis by splitting a single clause into two distinct information units.",
+      "answer": true,
+      "explain": "A cleft sentence divides a sentence into two clauses to spotlight a specific element."
+    },
+    {
+      "statement": "Wh-cleft sentences always begin with the relative pronoun 'Which'.",
+      "answer": false,
+      "explain": "Wh-cleft sentences typically begin with the pronoun 'What', not 'Which'."
+    },
+    {
+      "statement": "In an it-cleft emphasizing a place, the relative word introducing the second clause can be 'that'.",
+      "answer": true,
+      "explain": "Using 'that' is standard and grammatically correct in it-clefts after adverbial phrases."
+    },
+    {
+      "statement": "Cleft structures are exclusively restricted to spoken informal dialogue.",
+      "answer": false,
+      "explain": "Clefts are widely used in formal academic and professional writing for rhetorical emphasis."
+    }
+  ],
+  "discussionQuestions": [
+    "How does the use of autonomous drones transform traditional ecological conservation methods?",
+    "Why is the concept of 'blue carbon' particularly relevant to coastal mangrove restoration in arid regions?",
+    "In what ways can advanced AI tools assist humanity in mitigating global habitat degradation?",
+    "How do cleft sentences alter the communicative impact and rhetorical weight of a statement?"
+  ],
+  "starterPhrases": [
+    "What makes this drone initiative remarkable is …",
+    "It is through precise satellite mapping that …",
+    "From my perspective, integrating artificial intelligence into conservation ensures …"
+  ],
+  "vocabulary": [
+    {
+      "word": "autonomous",
+      "pos": "adjective",
+      "ipa": "ɔːˈtɒnəməs",
+      "definition": "Acting independently without external control or human intervention.",
+      "exampleSentence": "The _____ drones navigated the mudflats without human pilots.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from auto- (self) and nomos (law or governance).",
+      "components": {
+        "prefix": "auto",
+        "root": "nom",
+        "infix": null,
+        "suffix": "ous"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Having the freedom to govern itself or control its own actions.",
+          "example": "An autonomous vehicle drives safely in traffic.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sediment",
+      "pos": "noun",
+      "ipa": "ˈsɛdɪmənt",
+      "definition": "Particulate matter that settles to the bottom of a liquid or accumulates on land.",
+      "exampleSentence": "Seeds were planted directly into the optimal tidal _____ beds.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin sedimentum, meaning a settling.",
+      "components": {
+        "prefix": null,
+        "root": "sed",
+        "infix": null,
+        "suffix": "ment"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Matter that settles to the bottom of a liquid.",
+          "example": "River water left fine sediment along the banks.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "overheads",
+      "pos": "noun",
+      "ipa": "ˈəʊvəhɛdz",
+      "definition": "The ongoing regular business expenses of operating a project or enterprise.",
+      "exampleSentence": "Field specialists successfully slashed operational _____ using drones.",
+      "originLanguage": "English",
+      "etymologyNote": "Originally referring to business expenses incurred 'over head' in an office.",
+      "components": {
+        "prefix": "over",
+        "root": "head",
+        "infix": null,
+        "suffix": "s"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Regular operational expenses.",
+          "example": "Cutting overheads increased company profit margins.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "compaction",
+      "pos": "noun",
+      "ipa": "kəmˈpækʃən",
+      "definition": "The act of pressing something tightly together, reducing soil pore space.",
+      "exampleSentence": "Drones eliminate the detrimental _____ of fragile coastal wetlands.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin compactionem, meaning a packing together.",
+      "components": {
+        "prefix": "com",
+        "root": "pact",
+        "infix": null,
+        "suffix": "ion"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The compression of soil or materials into a denser state.",
+          "example": "Heavy machinery causes severe soil compaction.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sequestration",
+      "pos": "noun",
+      "ipa": "siːkwɪˈstreɪʃən",
+      "definition": "The action of taking legal or chemical possession of something, or capturing carbon.",
+      "exampleSentence": "The extraordinary acceleration of blue carbon _____ elevates this model.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin sequestrare, meaning to surrender or put aside.",
+      "components": {
+        "prefix": "se",
+        "root": "quest",
+        "infix": null,
+        "suffix": "ation"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The long-term storage of carbon dioxide or other forms of carbon.",
+          "example": "Forests play a vital role in carbon sequestration.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "stewardship",
+      "pos": "noun",
+      "ipa": "ˈstjuːədʃɪp",
+      "definition": "The careful and responsible management of something entrusted to one's care.",
+      "exampleSentence": "Project leaders ensure success through rigorous ecological _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From stigweard, combining house/hall and guardian.",
+      "components": {
+        "prefix": null,
+        "root": "steward",
+        "infix": null,
+        "suffix": "ship"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The job of supervising or taking care of something.",
+          "example": "Good environmental stewardship protects natural resources.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

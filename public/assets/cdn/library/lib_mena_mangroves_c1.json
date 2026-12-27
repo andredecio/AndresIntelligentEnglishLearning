@@ -1,0 +1,627 @@
+{
+  "lessonId": "lib_mena_mangroves_c1",
+  "isPublicLibrary": true,
+  "storySlug": "mena_mangroves",
+  "region": "Middle East & North Africa",
+  "countryTag": "UAE · Middle East (MENA)",
+  "heroImageUrl": "/assets/cdn/library/covers/mena_mangroves.webp",
+  "TITLE": "Drones Rejuvenating UAE Mangroves",
+  "CEFR_LEVEL": "C1",
+  "THEME": "Marine Tech & Coastal Restoration",
+  "learningPointName": "Future Continuous & Future Perfect",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+  "citations": [
+    {
+      "title": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Along the glistening shores of the United Arab Emirates, an ambitious ecological transformation is unfolding through the Abu Dhabi Mangrove Initiative. Environmental engineers are deploying custom autonomous drones guided by precise satellite maps to plant Avicennia marina seeds across remote tidal mudflats. By bypassing traditional manual planting methods, these high-tech aerial vehicles are lowering restoration costs significantly while simultaneously protecting fragile coastal wetlands from the heavy footprints of human workforces.",
+    "This meticulous integration of artificial intelligence and marine conservation has proven remarkably effective. As conservationists scale up their operations, specialized drones will be scattering millions of resilient propagules across inaccessible salt marshes. By the end of this decade, scientists anticipate that these thriving forests will have sequestered unprecedented quantities of blue carbon, mitigating climate impacts while providing vital sanctuaries for diverse marine wildlife.",
+    "The sheer velocity of this technological leap demonstrates how modern engineering can mend delicate ecosystems. When international observers visit the coastal nurseries next year, local researchers will be showcasing advanced automated monitoring fleets that ensure long-term woodland survival. Through this innovative synergy between robotics and nature, the region is forging a resilient green blueprint for coastal restoration worldwide."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's advanced lesson on marine technology in the UAE! Let us explore how automated drones are restoring coastal ecosystems.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mena_mangroves.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Future Continuous & Future Perfect",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Future Continuous Pattern",
+        "formula": "will + be + -ing verb",
+        "chips": [
+          {
+            "text": "drones",
+            "role": "subj"
+          },
+          {
+            "text": "will be scattering",
+            "role": "verb"
+          },
+          {
+            "text": "seeds",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Specialized drones will be scattering millions of seeds across salt marshes."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Future Perfect Pattern",
+        "formula": "will + have + past participle",
+        "chips": [
+          {
+            "text": "forests",
+            "role": "subj"
+          },
+          {
+            "text": "will have sequestered",
+            "role": "verb"
+          },
+          {
+            "text": "carbon",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "These thriving forests will have sequestered unprecedented quantities of blue carbon."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Action in Progress",
+        "tense": "Future Continuous",
+        "sentence": "Researchers will be showcasing automated monitoring fleets next year.",
+        "note": "Use this form to describe an action that will be happening at a specific time in the future."
+      },
+      {
+        "label": "Completed Milestone",
+        "tense": "Future Perfect",
+        "sentence": "Forests will have sequestered unprecedented quantities of carbon by 2030.",
+        "note": "Use this form to describe an action that will be finished before a certain point in the future."
+      },
+      {
+        "label": "Ongoing State",
+        "tense": "Future Continuous",
+        "sentence": "Engineers will be monitoring mangrove growth continuously.",
+        "note": "Emphasizes the duration or ongoing nature of a future task."
+      }
+    ],
+    "registerVariants": [
+      "By next month, the team will be planting thousands of seeds daily.",
+      "The initiative will have completed phase one before the summer heat arrives.",
+      "Advanced drones will be operating across remote mudflats throughout the year."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "By this time tomorrow, the aerial drone fleet ",
+      "answer": "will be planting",
+      "after": " seeds across the remote tidal mudflats.",
+      "choices": [
+        "will be planting",
+        "will have plant",
+        "plants"
+      ],
+      "why": "Use the Future Continuous tense (will be + -ing) to describe an ongoing action at a specific time in the future."
+    },
+    {
+      "before": "By the end of the decade, the project ",
+      "answer": "will have restored",
+      "after": " over one hundred hectares of wetlands.",
+      "choices": [
+        "will be restoring",
+        "will have restored",
+        "restores"
+      ],
+      "why": "Use the Future Perfect tense (will have + past participle) for an action completed before a specific future deadline."
+    },
+    {
+      "before": "At noon next Tuesday, local technicians ",
+      "answer": "will be reviewing",
+      "after": " high-resolution satellite maps.",
+      "choices": [
+        "will have reviewed",
+        "will be reviewing",
+        "reviewed"
+      ],
+      "why": "The time phrase 'At noon next Tuesday' points to an ongoing action, requiring the Future Continuous."
+    },
+    {
+      "before": "Before the rainy season begins, the team ",
+      "answer": "will have finished",
+      "after": " the initial aerial mapping phase.",
+      "choices": [
+        "will be finishing",
+        "will have finished",
+        "finishes"
+      ],
+      "why": "The preposition 'Before' paired with a future milestone indicates an action completed prior to that point (Future Perfect)."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "The autonomous drones will be seeding the mudflats all afternoon.",
+      "zoneA": "Action in progress at a future time",
+      "zoneB": "Action completed before a future deadline",
+      "answer": "A",
+      "why": "The Future Continuous highlights an ongoing activity over a duration."
+    },
+    {
+      "sentence": "By 2030, the initiative will have planted millions of mangroves.",
+      "zoneA": "Action in progress at a future time",
+      "zoneB": "Action completed before a future deadline",
+      "answer": "B",
+      "why": "The Future Perfect stresses completion prior to the year 2030."
+    },
+    {
+      "sentence": "Engineers will be inspecting drone telemetry throughout the morning.",
+      "zoneA": "Action in progress at a future time",
+      "zoneB": "Action completed before a future deadline",
+      "answer": "A",
+      "why": "This indicates an uninterrupted activity happening during a future timeframe."
+    },
+    {
+      "sentence": "The nursery will have cultivated fifty thousand saplings by next spring.",
+      "zoneA": "Action in progress at a future time",
+      "zoneB": "Action completed before a future deadline",
+      "answer": "B",
+      "why": "This denotes a completed result achieved by a targeted future date."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to Future Continuous",
+      "before": [
+        "The",
+        "team",
+        "plants",
+        "seeds",
+        "tomorrow",
+        "morning"
+      ],
+      "after": [
+        "The",
+        "team",
+        "will",
+        "be",
+        "planting",
+        "seeds",
+        "tomorrow",
+        "morning"
+      ],
+      "changed": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "cue": "Change to Future Perfect",
+      "before": [
+        "The",
+        "project",
+        "restores",
+        "the",
+        "marsh",
+        "by",
+        "2030"
+      ],
+      "after": [
+        "The",
+        "project",
+        "will",
+        "have",
+        "restored",
+        "the",
+        "marsh",
+        "by",
+        "2030"
+      ],
+      "changed": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "cue": "Change to Future Continuous",
+      "before": [
+        "Engineers",
+        "test",
+        "drones",
+        "at",
+        "noon"
+      ],
+      "after": [
+        "Engineers",
+        "will",
+        "be",
+        "testing",
+        "drones",
+        "at",
+        "noon"
+      ],
+      "changed": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What primary technology do environmental engineers use to plant seeds across tidal mudflats in Abu Dhabi?",
+      "options": [
+        "Custom autonomous drones",
+        "Manned helicopters",
+        "Automated tractors",
+        "Submersible boats"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Why do engineers prefer aerial drones over traditional manual planting methods?",
+      "options": [
+        "They eliminate human footprints and lower restoration costs",
+        "They require twice as many workers",
+        "They remove the need for satellite maps",
+        "They operate exclusively at night"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What specific ecological benefit is anticipated by the end of the decade?",
+      "options": [
+        "Massive sequestration of blue carbon and wildlife sanctuary",
+        "A complete halt to all tidal movements",
+        "The elimination of marine salt",
+        "Increased commercial shipping lanes"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 3,
+      "question": "What will researchers be showcasing to international observers next year?",
+      "options": [
+        "Advanced automated monitoring fleets",
+        "New underwater drilling rigs",
+        "Traditional wooden sailing boats",
+        "Commercial fishing nets"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "By next month, the autonomous drone fleet _____ its first major mapping milestone.",
+      "options": [
+        "will have achieved",
+        "will be achieving",
+        "achieves"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "At 8 AM tomorrow, environmental engineers ",
+      "options": [
+        "will be surveying",
+        "will have surveyed",
+        "survey"
+      ],
+      "answer": "will be surveying",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Scientists estimate the new mangroves _____ substantial carbon quantities before the decade ends.",
+      "options": [
+        "will be sequestering",
+        "will have sequestered",
+        "sequester"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Throughout the entire afternoon, the drones ",
+      "options": [
+        "will be scattering",
+        "will have scattered",
+        "scatter"
+      ],
+      "answer": "will be scattering",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "By sunset, the technicians ",
+      "answer": "will have calibrated",
+      "after": " every drone navigation system.",
+      "choices": [
+        "will have calibrated",
+        "will be calibrating",
+        "calibrate"
+      ]
+    },
+    {
+      "before": "At this exact time next week, we ",
+      "answer": "will be observing",
+      "after": " the seed-dropping trial.",
+      "choices": [
+        "will have observed",
+        "will be observing",
+        "observe"
+      ]
+    },
+    {
+      "before": "Before the tide rises completely, the team ",
+      "answer": "will have finished",
+      "after": " planting across the mudflat.",
+      "choices": [
+        "will be finishing",
+        "will have finished",
+        "finish"
+      ]
+    },
+    {
+      "before": "Throughout next autumn, researchers ",
+      "answer": "will be monitoring",
+      "after": " sapling growth rates.",
+      "choices": [
+        "will be monitoring",
+        "will have monitored",
+        "monitor"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Drones",
+        "will",
+        "be",
+        "planting",
+        "mangrove",
+        "seeds"
+      ],
+      "hint": "Rearrange to form a Future Continuous sentence about planting."
+    },
+    {
+      "target": [
+        "Forests",
+        "will",
+        "have",
+        "sequestered",
+        "carbon",
+        "by",
+        "2030"
+      ],
+      "hint": "Rearrange to form a Future Perfect sentence about carbon storage."
+    },
+    {
+      "target": [
+        "Engineers",
+        "will",
+        "be",
+        "reviewing",
+        "satellite",
+        "data"
+      ],
+      "hint": "Rearrange to form a Future Continuous sentence about reviewing data."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The Abu Dhabi Mangrove Initiative uses custom autonomous drones to protect delicate mudflats.",
+      "answer": true,
+      "explain": "The text explicitly confirms that environmental engineers deploy custom autonomous drones across remote tidal mudflats to prevent heavy human footprints."
+    },
+    {
+      "statement": "The project relies entirely on manual planting by large human workforces.",
+      "answer": false,
+      "explain": "The initiative bypasses traditional manual planting methods by utilizing high-tech aerial vehicles."
+    },
+    {
+      "statement": "Blue carbon stored by mangroves helps mitigate global climate impacts.",
+      "answer": true,
+      "explain": "Growing coastal mangrove forests store blue carbon, which effectively mitigates climate impacts."
+    },
+    {
+      "statement": "International observers will see traditional wooden boats rather than automated fleets next year.",
+      "answer": false,
+      "explain": "Local researchers will be showcasing advanced automated monitoring fleets."
+    }
+  ],
+  "discussionQuestions": [
+    "How does utilizing autonomous drones transform traditional ecological conservation methods?",
+    "What are the long-term economic and environmental benefits of restoring mangrove forests?",
+    "In what other challenging environments might autonomous drone technology be successfully applied?",
+    "How can local communities contribute to large-scale coastal restoration projects?"
+  ],
+  "starterPhrases": [
+    "Autonomous drone technology significantly reduces …",
+    "By deploying aerial seeders, environmentalists can …",
+    "The integration of artificial intelligence in conservation ensures …"
+  ],
+  "vocabulary": [
+    {
+      "word": "autonomous",
+      "pos": "adjective",
+      "ipa": "ɔːˈtɒnəməs",
+      "definition": "Operating independently without direct human control.",
+      "exampleSentence": "The _____ drones navigated the tidal flats safely _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from autos (self) and nomos (law).",
+      "components": {
+        "prefix": "auto",
+        "root": "nom",
+        "infix": null,
+        "suffix": "ous"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Acting independently or having the freedom to govern itself.",
+          "example": "An autonomous vehicle.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "mudflats",
+      "pos": "noun",
+      "ipa": "ˈmʌdflæts",
+      "definition": "Coastal wetlands that form when mud is deposited by tides or rivers.",
+      "exampleSentence": "Engineers planted seeds across the remote tidal _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Compound of mud and flat.",
+      "components": {
+        "prefix": null,
+        "root": "mudflat",
+        "infix": null,
+        "suffix": "s"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Reaches of muddy land left uncovered by the tide.",
+          "example": "Birds feeding on the mudflats.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "propagules",
+      "pos": "noun",
+      "ipa": "ˈprɒpəɡjuːlz",
+      "definition": "Vegetative structures capable of propagating a new plant.",
+      "exampleSentence": "Drones scattered healthy mangrove _____ across the marsh _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From propagare (to set, propagate).",
+      "components": {
+        "prefix": null,
+        "root": "propagule",
+        "infix": null,
+        "suffix": "s"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A part of a plant that becomes detached and grows into a new plant.",
+          "example": "Mangrove propagules floating in the water.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sequestered",
+      "pos": "verb",
+      "ipa": "sɪˈkwɛstəd",
+      "definition": "Isolated or absorbed and stored over a long period.",
+      "exampleSentence": "The mature forest _____ vast amounts of carbon _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From sequestrare (to surrender, put in safe keeping).",
+      "components": {
+        "prefix": null,
+        "root": "sequester",
+        "infix": null,
+        "suffix": "ed"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To isolate or store carbon dioxide from the atmosphere.",
+          "example": "Trees sequester carbon effectively.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sanctuaries",
+      "pos": "noun",
+      "ipa": "ˈsæŋktʃuəriz",
+      "definition": "Nature reserves where wildlife is protected from harm.",
+      "exampleSentence": "The wetlands provide safe _____ for diverse species _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From sanctus (holy).",
+      "components": {
+        "prefix": null,
+        "root": "sanctuary",
+        "infix": null,
+        "suffix": "ies"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Places of safety or refuge, especially for animals.",
+          "example": "A wildlife sanctuary.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "synergy",
+      "pos": "noun",
+      "ipa": "ˈsɪnədʒi",
+      "definition": "The interaction of elements that produce a combined effect greater than the sum of their separate parts.",
+      "exampleSentence": "A wonderful _____ between technology and ecology _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From synergos (working together).",
+      "components": {
+        "prefix": "syn",
+        "root": "erg",
+        "infix": null,
+        "suffix": "y"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Combined cooperative action.",
+          "example": "The synergy of team efforts.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

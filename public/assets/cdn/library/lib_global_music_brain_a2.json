@@ -1,0 +1,601 @@
+{
+  "lessonId": "lib_global_music_brain_a2",
+  "isPublicLibrary": true,
+  "storySlug": "global_music_brain",
+  "region": "Global",
+  "countryTag": "Global · Community & Science",
+  "heroImageUrl": "/assets/cdn/library/covers/global_music_brain.webp",
+  "TITLE": "Singing and Brain Power",
+  "CEFR_LEVEL": "A2",
+  "THEME": "Music, Memory & Human Connection",
+  "learningPointName": "Countable & Uncountable Nouns",
+  "learningPointProfile": "grammar_noun",
+  "sourceMode": "library",
+  "sourceTitle": "Neuroplasticity & Community Music Wellbeing Review",
+  "citations": [
+    {
+      "title": "Neuroplasticity & Community Music Wellbeing Review",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Joining a local choir is a wonderful way to boost your memory and make new friends. When older adults sing together every week, their brains light up with activity. Music helps people share joy and builds strong friendships in the neighbourhood because singing calms breathing and increases focus.",
+    "Science shows that practice brings great health benefits for everyone. You only need to learn a simple song to start feeling happier. Many people discover that joining a musical group transforms their daily life and brings a lot of energy to their minds."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello and welcome! Let us explore how singing in a community choir keeps our brains active and healthy.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/global_music_brain.webp"
+  },
+  "formSection": {
+    "profile": "grammar_noun",
+    "headline": "Countable & Uncountable Nouns",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Countable Pattern",
+        "formula": "Noun + s (Plural)",
+        "chips": [
+          {
+            "text": "one",
+            "role": "subj"
+          },
+          {
+            "text": "friend",
+            "role": "verb"
+          },
+          {
+            "text": "friends",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "I have a friend.",
+          "I have many friends."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Uncountable Pattern",
+        "formula": "No plural form",
+        "chips": [
+          {
+            "text": "some",
+            "role": "subj"
+          },
+          {
+            "text": "music",
+            "role": "aux"
+          },
+          {
+            "text": "helps",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "Music helps us.",
+          "Much music is joyful."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_noun",
+    "stops": [
+      {
+        "label": "Countable Nouns",
+        "tense": "Present",
+        "sentence": "I sing a song every Tuesday.",
+        "note": "Things you can count like one song, two songs."
+      },
+      {
+        "label": "Uncountable Nouns",
+        "tense": "Present",
+        "sentence": "Music brings us joy.",
+        "note": "Things you cannot count like music or joy."
+      },
+      {
+        "label": "Quantifiers",
+        "tense": "Present",
+        "sentence": "We make many friends.",
+        "note": "Words that show how much or how many."
+      }
+    ],
+    "registerVariants": [
+      "I need a song to practice.",
+      "Could you give me some advice on singing?",
+      "We share much joy in the choir."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "I have",
+      "answer": "friends",
+      "after": "in my choir.",
+      "choices": [
+        "friend",
+        "friends",
+        "friendship"
+      ],
+      "why": "Friends is the correct countable plural noun after the number or plural context."
+    },
+    {
+      "before": "She listens to",
+      "answer": "music",
+      "after": "every evening.",
+      "choices": [
+        "musics",
+        "music",
+        "musical"
+      ],
+      "why": "Music is an uncountable noun and does not take an s at the end."
+    },
+    {
+      "before": "We need",
+      "answer": "energy",
+      "after": "for the concert.",
+      "choices": [
+        "energies",
+        "energy",
+        "energetic"
+      ],
+      "why": "Energy is an uncountable noun in this context."
+    },
+    {
+      "before": "He learns a new",
+      "answer": "song",
+      "after": "each week.",
+      "choices": [
+        "song",
+        "songs",
+        "singing"
+      ],
+      "why": "Song is a singular countable noun taking the article a."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "I bought three books.",
+      "zoneA": "Countable",
+      "zoneB": "Uncountable",
+      "answer": "A",
+      "why": "Books can be counted as one, two, three."
+    },
+    {
+      "sentence": "Please pass some water.",
+      "zoneA": "Countable",
+      "zoneB": "Uncountable",
+      "answer": "B",
+      "why": "Water is a liquid mass noun which is uncountable."
+    },
+    {
+      "sentence": "We have many singers here.",
+      "zoneA": "Countable",
+      "zoneB": "Uncountable",
+      "answer": "A",
+      "why": "Singers are people who can be counted individually."
+    },
+    {
+      "sentence": "She enjoys quiet time.",
+      "zoneA": "Countable",
+      "zoneB": "Uncountable",
+      "answer": "B",
+      "why": "Time here represents an uncountable concept."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Make plural",
+      "before": [
+        "I",
+        "sing",
+        "a",
+        "song"
+      ],
+      "after": [
+        "I",
+        "sing",
+        "many",
+        "songs"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Change to singular",
+      "before": [
+        "We",
+        "have",
+        "good",
+        "friends"
+      ],
+      "after": [
+        "We",
+        "have",
+        "one",
+        "friend"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Add uncountable quantifier",
+      "before": [
+        "She",
+        "likes",
+        "music"
+      ],
+      "after": [
+        "She",
+        "likes",
+        "some",
+        "music"
+      ],
+      "changed": [
+        2
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What does joining a local choir help boost?",
+      "options": [
+        "Memory and friendships",
+        "Driving skills",
+        "Cooking techniques",
+        "Computer speed"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "When do adults sing together in the choir?",
+      "options": [
+        "Every month",
+        "Every week",
+        "Every year",
+        "Every morning"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 1,
+      "question": "What happens to adult brains when they sing?",
+      "options": [
+        "They feel tired",
+        "They light up with activity",
+        "They go to sleep",
+        "They stop working"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What do participants need to start feeling happier?",
+      "options": [
+        "A simple song",
+        "An expensive guitar",
+        "A professional teacher",
+        "A large theatre"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which of these is a countable noun?",
+      "options": [
+        "Water",
+        "Song",
+        "Music"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "I need to learn a new",
+      "options": [
+        "song",
+        "music",
+        "information"
+      ],
+      "answer": "song",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which of these is an uncountable noun?",
+      "options": [
+        "Friend",
+        "Energy",
+        "Singer"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "We shared wonderful",
+      "options": [
+        "moments",
+        "joy",
+        "friends"
+      ],
+      "answer": "joy",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "I have",
+      "answer": "friends",
+      "after": "in the choir.",
+      "choices": [
+        "friend",
+        "friends",
+        "friendship"
+      ]
+    },
+    {
+      "before": "She listens to",
+      "answer": "music",
+      "after": "at home.",
+      "choices": [
+        "musics",
+        "music",
+        "musical"
+      ]
+    },
+    {
+      "before": "We need",
+      "answer": "energy",
+      "after": "to sing well.",
+      "choices": [
+        "energies",
+        "energy",
+        "energetic"
+      ]
+    },
+    {
+      "before": "He sings a",
+      "answer": "song",
+      "after": "with us.",
+      "choices": [
+        "song",
+        "songs",
+        "singing"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Choir",
+        "singing",
+        "brings",
+        "us",
+        "joy"
+      ],
+      "hint": "Order the words to make a sentence about choir joy."
+    },
+    {
+      "target": [
+        "Music",
+        "helps",
+        "our",
+        "brains",
+        "grow"
+      ],
+      "hint": "Order the words about music and the brain."
+    },
+    {
+      "target": [
+        "We",
+        "make",
+        "many",
+        "good",
+        "friends"
+      ],
+      "hint": "Order the words about making friends."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Joining a choir helps boost memory and make friends.",
+      "answer": true,
+      "explain": "The text states that choirs boost memory and build friendships."
+    },
+    {
+      "statement": "Adults in the choir only sing once a year.",
+      "answer": false,
+      "explain": "Adults sing together every week."
+    },
+    {
+      "statement": "Singing helps calm breathing and increases focus.",
+      "answer": true,
+      "explain": "The text confirms that singing calms breathing and increases focus."
+    },
+    {
+      "statement": "You need an advanced degree to start feeling happier.",
+      "answer": false,
+      "explain": "You only need to learn a simple song to start feeling happier."
+    }
+  ],
+  "discussionQuestions": [
+    "Do you like singing songs with other people?",
+    "What kind of music helps you feel calm?",
+    "How do you make new friends in your neighbourhood?",
+    "Why is learning new things good for the brain?"
+  ],
+  "starterPhrases": [
+    "I like singing when …",
+    "My favourite song is …",
+    "Music helps me to feel …"
+  ],
+  "vocabulary": [
+    {
+      "word": "choir",
+      "pos": "noun",
+      "ipa": "kwɑɪə",
+      "definition": "An organized group of singers, typically one that takes part in church services or performs publicly.",
+      "exampleSentence": "She joined a local _____ to sing with neighbours.",
+      "originLanguage": "Old French",
+      "etymologyNote": "Derived from Latin chorus, meaning a dance or band of singers.",
+      "components": {
+        "prefix": null,
+        "root": "choir",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An organized group of singers.",
+          "example": "The choir sang a lovely tune.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "memory",
+      "pos": "noun",
+      "ipa": "mɛməri",
+      "definition": "The faculty by the mind stores and remembers information.",
+      "exampleSentence": "Learning songs improves your _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin memoria, meaning mindfulness or recollection.",
+      "components": {
+        "prefix": null,
+        "root": "memor",
+        "infix": null,
+        "suffix": "y"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The ability to remember things.",
+          "example": "He has a good memory for tunes.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "friend",
+      "pos": "noun",
+      "ipa": "frɛnd",
+      "definition": "A person whom one knows and with whom one has a bond of mutual affection.",
+      "exampleSentence": "He made a new _____ at the choir practice.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Germanic origin meaning to love.",
+      "components": {
+        "prefix": null,
+        "root": "friend",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A person you like and trust.",
+          "example": "She is my best friend.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "energy",
+      "pos": "noun",
+      "ipa": "ɛnədʒi",
+      "definition": "The strength and vitality required for sustained physical or mental activity.",
+      "exampleSentence": "Singing gives my mind a lot of _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek energeia, meaning activity or operation.",
+      "components": {
+        "prefix": null,
+        "root": "erg",
+        "infix": null,
+        "suffix": "y"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Power and vitality for activity.",
+          "example": "I feel full of energy today.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "music",
+      "pos": "noun",
+      "ipa": "mjuːzɪk",
+      "definition": "Vocal or instrumental sounds combined in such a way as to produce beauty of form, harmony, and expression of emotion.",
+      "exampleSentence": "Listening to _____ helps me relax.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From Greek mousike, art of the Muses.",
+      "components": {
+        "prefix": null,
+        "root": "music",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Sounds combined for artistic expression.",
+          "example": "She plays music every day.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "focus",
+      "pos": "noun",
+      "ipa": "fəʊkəs",
+      "definition": "The center of interest or activity.",
+      "exampleSentence": "The activity helps to improve your _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Latin word meaning hearth or fireplace.",
+      "components": {
+        "prefix": null,
+        "root": "focus",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Concentration of attention.",
+          "example": "Good focus helps you learn faster.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

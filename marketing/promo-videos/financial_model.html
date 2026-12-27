@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Real-Situation Founder Runway, Marketing &amp; P&amp;L Model</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #040914;
+      color: #f8fafc;
+      line-height: 1.55;
+      padding: 26px 22px 68px;
+      background-image:
+        radial-gradient(80% 45% at 50% 0%, rgba(56, 189, 248, 0.22), rgba(4, 9, 20, 0.95) 72%),
+        url("/assets/marble-clean.webp");
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    header {
+      text-align: center; padding: 24px 24px; border-radius: 26px;
+      background: rgba(7, 15, 34, 0.90); border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: 0 22px 54px rgba(0,0,0,0.55);
+    }
+    .brand-row { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .brand-row img { width: 48px; height: 48px; border-radius: 50%; filter: drop-shadow(0 0 16px rgba(45, 212, 191, 0.65)); }
+    .brand-row span { font-size: 24px; font-weight: 800; }
+    .spectrum { height: 4px; width: 280px; max-width: 80%; margin: 8px auto 12px; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #2dd4bf, #fb923c, #facc15); }
+    header h1 { font-size: clamp(22px, 3vw, 33px); font-weight: 800; letter-spacing: -0.02em; }
+    header p { color: #cbd5e1; max-width: 860px; margin: 8px auto 14px; font-size: 14.5px; }
+    .nav-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; text-decoration: none; color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.45);
+    }
+    .panel {
+      background: rgba(7, 15, 34, 0.91); border: 1px solid rgba(125, 211, 252, 0.24);
+      border-radius: 24px; padding: 22px 24px; box-shadow: 0 18px 46px rgba(0,0,0,0.50);
+    }
+    .panel h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; color: #fff; }
+    .sub { font-size: 13.5px; color: #94a3b8; margin-bottom: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .preset-btn, .horizon-btn {
+      cursor: pointer; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(15, 23, 42, 0.85); color: #cbd5e1;
+      transition: all 0.15s ease;
+    }
+    .preset-btn.active, .horizon-btn.active {
+      background: linear-gradient(90deg, #0284c7, #0d9488); color: #fff;
+      border-color: rgba(186, 230, 253, 0.75); box-shadow: 0 0 16px rgba(45, 212, 191, 0.35);
+    }
+    .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .sl-box {
+      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 11px 14px;
+    }
+    .sl-box.personal { border-color: rgba(250, 204, 21, 0.42); background: rgba(30, 26, 12, 0.45); }
+    .sl-head { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    .sl-head strong { color: #38bdf8; font-size: 13px; white-space: nowrap; }
+    .sl-box.personal .sl-head strong { color: #fde047; }
+    input[type="range"] { width: 100%; accent-color: #2dd4bf; cursor: pointer; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi {
+      background: rgba(15, 23, 42, 0.84); border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .kpi.highlight { border-color: rgba(250, 204, 21, 0.55); box-shadow: 0 0 24px rgba(250, 204, 21, 0.12); }
+    .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; font-weight: 700; }
+    .kpi .val { font-size: 23px; font-weight: 800; margin-top: 3px; }
+    .kpi .note { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .pos { color: #2dd4bf; }
+    .neg { color: #fb923c; }
+    .gold { color: #facc15; }
+    .blue { color: #38bdf8; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; }
+    @media (max-width: 560px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: rgba(9, 17, 36, 0.92); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; padding: 16px 18px;
+    }
+    .chart-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 3px; color: #fff; }
+    .chart-card .csub { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
+    svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 12px; color: #cbd5e1; }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; margin-top: 8px; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid rgba(255,255,255,0.09); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: #7dd3fc; font-size: 10.8px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .insight {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.10), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 18px; padding: 18px 20px;
+      font-size: 13.8px; color: #e2e8f0;
+    }
+    .insight h3 { font-size: 15.5px; color: #5eead4; margin-bottom: 6px; }
+    .insight ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    abbr { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand-row">
+        <img src="/assets/brand/eye-open.webp" alt="AI Learning Eye" />
+        <span>AI Learning</span>
+      </div>
+      <div class="spectrum"></div>
+      <h1>Real-Situation Founder Runway, Marketing &amp; <abbr title="Profit and Loss Statement">P&amp;L</abbr> Model</h1>
+      <p>Your complete real-world burn &amp; profit tracker — combining <strong>Part-Time Teaching Income (22,000 <abbr title="Thai Baht">THB</abbr> ≈ $647/mo)</strong> minus <strong>Personal Living Costs (20,000 <abbr title="Thai Baht">THB</abbr> ≈ $588/mo)</strong>, <strong>Google <abbr title="Artificial Intelligence">AI</abbr> Ultra ($250/mo)</strong>, <strong><abbr title="United Kingdom">UK</abbr> Ltd Formation &amp; Admin</strong>, promo videos, and ramping paid ads against real net wallet margins (<strong>+$5.67</strong> first top-up + compounding repeats).</p>
+      <div class="nav-row">
+        <a class="nav-btn" href="/vault">🗂️ Founder Vault</a>
+        <a class="nav-btn" href="/vault/promo/index.html">🎬 6-Video Screening Room</a>
+        <a class="nav-btn" href="/vault/promo/playbook.html">📋 Concepts &amp; Cultural Humour Playbook</a>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <div>
+          <h2>Interactive Real-Life Assumptions</h2>
+          <p class="sub" style="margin-bottom:0;">See the exact cash cushion required at the lowest dip and the exact week AI Learning covers <strong>business + full personal living costs</strong>.</p>
+        </div>
+        <div class="btn-group">
+          <button class="horizon-btn active" data-months="3">3 Months (12 Wks)</button>
+          <button class="horizon-btn" data-months="6">6 Months (24 Wks)</button>
+          <span style="width:8px;"></span>
+          <button class="preset-btn" data-preset="conservative">Conservative</button>
+          <button class="preset-btn active" data-preset="base">Realistic Base</button>
+          <button class="preset-btn" data-preset="growth">Strong Winners</button>
+        </div>
+      </div>
+
+      <div class="sliders">
+        <div class="sl-box" style="border-color: rgba(45, 212, 191, 0.45); background: rgba(10, 34, 38, 0.50);">
+          <div class="sl-head"><span>Part-Time Teaching Income</span><strong id="vIncome" style="color:#5eead4;">22,000 THB ($647)</strong></div>
+          <input id="sIncomeThb" type="range" min="0" max="50000" step="2000" value="22000" />
+        </div>
+        <div class="sl-box personal">
+          <div class="sl-head"><span>Personal Living (Rent + Food)</span><strong id="vLiving">20,000 THB ($588)</strong></div>
+          <input id="sLivingThb" type="range" min="10000" max="45000" step="2000" value="20000" />
+        </div>
+        <div class="sl-box">
+          <div class="sl-head"><span>Google AI Ultra (<abbr title="United States Dollars">USD</abbr>/mo)</span><strong id="vUltra">$250</strong></div>
+          <input id="sUltra" type="range" min="0" max="300" step="10" value="250" />
+        </div>
+        <div class="sl-box">
+          <div class="sl-head"><span><abbr title="United Kingdom">UK</abbr> Ltd Setup (One-Off W1)</span><strong id="vLtd">$150</strong></div>
+          <input id="sLtd" type="range" min="0" max="400" step="25" value="150" />
+        </div>
+        <div class="sl-box">
+          <div class="sl-head"><span>Infra + Ltd Admin / mo</span><strong id="vInfra">$55</strong></div>
+          <input id="sInfra" type="range" min="15" max="150" step="5" value="55" />
+        </div>
+        <div class="sl-box">
+          <div class="sl-head"><span>Monthly Ad Spend Ramp (Avg)</span><strong id="vAds">$600/mo</strong></div>
+          <input id="sAdsMo" type="range" min="150" max="2000" step="50" value="600" />
+        </div>
+        <div class="sl-box">
+          <div class="sl-head"><span>Paid <abbr title="Customer Acquisition Cost">CAC</abbr> per Paying User</span><strong id="vCac">$6.50</strong></div>
+          <input id="sCac" type="range" min="3.5" max="13.0" step="0.5" value="6.5" />
+        </div>
+        <div class="sl-box">
+          <div class="sl-head"><span>Monthly Repeat Top-Up Rate</span><strong id="vRep">45%</strong></div>
+          <input id="sRep" type="range" min="15" max="75" step="3" value="45" />
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi highlight">
+          <div class="lbl">Peak Cash Cushion Needed</div>
+          <div class="val gold" id="kCushion">$0</div>
+          <div class="note" id="kCushionThb">Max cash needed before turning up</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">"Relax" Break-Even Point</div>
+          <div class="val blue" id="kBreakWeek">Week —</div>
+          <div class="note" id="kBreakNote">Covers Ultra + Admin + Ads + 20k THB</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">End-of-Period Cumulative P&amp;L</div>
+          <div class="val pos" id="kCumNet">$0</div>
+          <div class="note" id="kCumSub">Net cash after ALL life &amp; biz costs</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Final Month Surplus / mo</div>
+          <div class="val pos" id="kEndRate">+$0/mo</div>
+          <div class="note" id="kUsersEnd">Above all bills &amp; 20,000 THB living</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>1. Cumulative Real Cash Position (J-Curve)</h3>
+          <p class="csub">Bottom of the dip = exact cash reserve needed; crossing $0 = every penny of life + Ultra + Ltd + ads repaid.</p>
+          <svg id="chartCum" class="chart" viewBox="0 0 540 270"></svg>
+          <div class="legend">
+            <span class="leg-item"><span class="dot" style="background:#2dd4bf;"></span>Cumulative Net Cash (After Living + Ultra + Ltd + Ads)</span>
+            <span class="leg-item"><span class="dot" style="background:#facc15;"></span>Break-Even ($0)</span>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>2. Weekly Net Contribution vs. Total Real Outgoings</h3>
+          <p class="csub">The moment blue + teal bars pass the orange bar, your weekly income pays Ultra, ads, admin, AND your 20,000 THB living costs.</p>
+          <svg id="chartWeekly" class="chart" viewBox="0 0 540 270"></svg>
+          <div class="legend">
+            <span class="leg-item"><span class="dot" style="background:#fb923c;"></span>Total Weekly Outgoing (Living + Ultra + Ltd + Ads)</span>
+            <span class="leg-item"><span class="dot" style="background:#38bdf8;"></span>New User Margin</span>
+            <span class="leg-item"><span class="dot" style="background:#2dd4bf;"></span>Repeat Top-Up Margin</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Month-by-Month Real Cash Ledger (USD &amp; THB Context)</h2>
+      <p class="sub">Exchange rate benchmark: <strong>~34 <abbr title="Thai Baht">THB</abbr> = $1 <abbr title="United States Dollar">USD</abbr></strong> (so 20,000 THB ≈ $588/mo). Total baseline burn before paid ads = <strong>Living ($588) + Ultra ($250) + Infra/Admin ($55) + Video ($20) ≈ $913/mo</strong> (plus $150 one-off <abbr title="United Kingdom">UK</abbr> Ltd formation in Month 1).</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Net Personal (Liv - Inc)</th>
+              <th>Ultra + Infra + Ltd</th>
+              <th>Ads + Video</th>
+              <th>Total Cash Out</th>
+              <th>New Users</th>
+              <th>Repeat Top-Ups</th>
+              <th>Net Margin In</th>
+              <th>Monthly Net</th>
+              <th>Cumulative Cash</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="insight">
+      <h3>Real-World Founder Takeaway (When You Can Truly Relax)</h3>
+      <ul>
+        <li><strong>Your Honest Baseline Floor (~$913/mo before ads):</strong> Covering 20,000 THB rent &amp; food ($588) + Ultra ($250) + infra/admin ($55) + fresh promo videos ($20) takes roughly <strong>160 net wallet top-ups/month</strong> before counting ad spend.</li>
+        <li><strong>Why Month 1–2 Is a Planned Runway Dip:</strong> You won't cover full personal living + Ultra + company setup in Week 2 — that's completely normal. Toggle <strong>6 Months (24 Wks)</strong> above to see how smoothly Month 3–4 repeat top-ups push you past total life+business break-even!</li>
+        <li><strong>Why Ads Stay On Long-Term:</strong> Once a video's 90-day <abbr title="Lifetime Value">LTV</abbr> ($14–$24 net margin per active teacher/learner) cleanly beats its <abbr title="Customer Acquisition Cost">CAC</abbr> ($5–$7), keeping the winning ad running is <em>not</em> "forking out money"—each month's customer repeat top-ups pay next month's ad bill AND grow your monthly surplus!</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const THB_PER_USD = 34.0;
+    const PRESETS = {
+      conservative: { incomeThb: 22000, livingThb: 20000, ultra: 250, ltd: 150, infra: 55, adsMo: 300, cac: 9.0, rep: 33, orgBase: 6 },
+      base:         { incomeThb: 22000, livingThb: 20000, ultra: 250, ltd: 150, infra: 55, adsMo: 500, cac: 6.5, rep: 45, orgBase: 10 },
+      growth:       { incomeThb: 22000, livingThb: 20000, ultra: 250, ltd: 150, infra: 55, adsMo: 900, cac: 4.8, rep: 55, orgBase: 16 }
+    };
+    let currentOrgBase = 10;
+    let horizonMonths = 3;
+
+    const el = id => document.getElementById(id);
+    const fmt = n => (n < 0 ? "-$" : "+$") + Math.abs(Math.round(n)).toLocaleString();
+    const fmtAbs = n => "$" + Math.round(n).toLocaleString();
+
+    function simulate() {
+      const incomeThb = +el("sIncomeThb").value;
+      const incomeUsd = incomeThb / THB_PER_USD;
+      const livingThb = +el("sLivingThb").value;
+      const livingUsd = livingThb / THB_PER_USD;
+      const ultra = +el("sUltra").value;
+      const ltd = +el("sLtd").value;
+      const infra = +el("sInfra").value;
+      const adsMo = +el("sAdsMo").value;
+      const cac = +el("sCac").value;
+      const repMonthly = +el("sRep").value / 100;
+
+      el("vIncome").textContent = `${incomeThb.toLocaleString()} THB ($${Math.round(incomeUsd)})`;
+      el("vLiving").textContent = `${livingThb.toLocaleString()} THB ($${Math.round(livingUsd)})`;
+      el("vUltra").textContent = "$" + ultra;
+      el("vLtd").textContent = "$" + ltd;
+      el("vInfra").textContent = "$" + infra;
+      el("vAds").textContent = "$" + adsMo.toLocaleString() + "/mo";
+      el("vCac").textContent = "$" + cac.toFixed(2);
+      el("vRep").textContent = Math.round(repMonthly * 100) + "%";
+
+      const totalWeeks = horizonMonths * 4;
+      const netPersonalPerWeek = (livingUsd - incomeUsd) / 4; // negative when teaching income exceeds living costs!
+      const fixedBizPerWeek = (ultra + infra) / 4;
+      const videoPerWeek = 5; // $20/mo creative refresh & $0.05 dubs
+      const firstTopUpMargin = 5.67;
+      const repeatTopUpMargin = 6.85;
+      const weeklyRepProb = 1 - Math.pow(1 - repMonthly, 1 / 4);
+
+      function weekAdSpend(wIdx) {
+        const m = Math.floor(wIdx / 4);
+        if (wIdx === 0) return 0; // Week 1 pure organic seeding
+        if (wIdx === 1) return adsMo * 0.08;
+        if (m === 0) return adsMo * 0.14;
+        if (m === 1) return adsMo * 0.22;
+        if (m === 2) return adsMo * 0.34;
+        return adsMo * 0.40;
+      }
+
+      const weeks = [];
+      let cumNet = 0;
+      let minCum = 0;
+      let minWeek = 1;
+      let activePool = 0;
+      let weeklyBreakEven = null;
+
+      for (let w = 0; w < totalWeeks; w++) {
+        const ltdCost = (w === 0) ? ltd : 0;
+        const adSpend = weekAdSpend(w);
+        const paidNew = adSpend / cac;
+        const organicNew = currentOrgBase * (0.55 + w * 0.10) + activePool * 0.028;
+        const totalNew = paidNew + organicNew;
+        const repeatTopUps = activePool * weeklyRepProb;
+
+        const newMargin = totalNew * firstTopUpMargin;
+        const repMargin = repeatTopUps * repeatTopUpMargin;
+        const totalMargin = newMargin + repMargin;
+        const totalCost = Math.max(0, netPersonalPerWeek + fixedBizPerWeek + ltdCost + videoPerWeek + adSpend);
+        const weekNet = totalMargin - (netPersonalPerWeek + fixedBizPerWeek + ltdCost + videoPerWeek + adSpend);
+        cumNet += weekNet;
+        if (cumNet < minCum) { minCum = cumNet; minWeek = w + 1; }
+        activePool += totalNew;
+
+        if (weeklyBreakEven === null && weekNet >= 0 && w >= 1) weeklyBreakEven = w + 1;
+
+        weeks.push({
+          w: w + 1, living: netPersonalPerWeek, fixedBiz: fixedBizPerWeek + ltdCost,
+          adsVid: adSpend + videoPerWeek, totalCost, totalNew, repeatTopUps,
+          newMargin, repMargin, totalMargin, weekNet, cumNet, activePool
+        });
+      }
+
+      const cushionUsd = Math.abs(Math.min(0, minCum));
+      const cushionThb = Math.round(cushionUsd * THB_PER_USD);
+      el("kCushion").textContent = fmtAbs(cushionUsd);
+      el("kCushionThb").textContent = `≈ ฿${cushionThb.toLocaleString()} THB (lowest dip at W${minWeek})`;
+
+      el("kBreakWeek").textContent = weeklyBreakEven ? `Week ${weeklyBreakEven}` : `After M${horizonMonths}`;
+      el("kBreakNote").textContent = weeklyBreakEven
+        ? `Weekly profit covers 20k THB + Ultra + ads`
+        : `Switch to 6-Month view to see crossover`;
+
+      const endCum = weeks[weeks.length - 1].cumNet;
+      el("kCumNet").textContent = fmt(endCum);
+      el("kCumNet").className = "val " + (endCum >= 0 ? "pos" : "neg");
+
+      const lastMoNet = weeks.slice(totalWeeks - 4).reduce((s, x) => s + x.weekNet, 0);
+      el("kEndRate").textContent = fmt(lastMoNet) + "/mo";
+      el("kEndRate").className = "val " + (lastMoNet >= 0 ? "pos" : "neg");
+      el("kUsersEnd").textContent = `~${Math.round(activePool).toLocaleString()} cumulative paying users`;
+
+      renderCumChart(weeks, minWeek);
+      renderWeeklyChart(weeks);
+      renderLedger(weeks);
+    }
+
+    function renderCumChart(weeks, minWeek) {
+      const svg = el("chartCum");
+      const W = 540, H = 270, padL = 62, padR = 16, padT = 18, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const N = weeks.length;
+      const vals = [0, ...weeks.map(x => x.cumNet)];
+      const minV = Math.min(-400, ...vals) * 1.12;
+      const maxV = Math.max(400, ...vals) * 1.15;
+      const xPos = i => padL + (i / N) * plotW;
+      const yPos = v => padT + ((maxV - v) / (maxV - minV)) * plotH;
+      const yZero = yPos(0);
+
+      let out = "";
+      for (let i = 0; i <= 4; i++) {
+        const v = minV + (i / 4) * (maxV - minV);
+        const y = yPos(v);
+        out += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" />`;
+        out += `<text x="${padL-8}" y="${y+4}" text-anchor="end" fill="#94a3b8" font-size="11">${v<0?"-$":"$"}${Math.abs(Math.round(v)).toLocaleString()}</text>`;
+      }
+      out += `<line x1="${padL}" y1="${yZero}" x2="${W-padR}" y2="${yZero}" stroke="#facc15" stroke-width="1.6" stroke-dasharray="5 4" />`;
+      out += `<text x="${W-padR}" y="${yZero-6}" text-anchor="end" fill="#facc15" font-size="11" font-weight="700">Break-Even ($0)</text>`;
+
+      const pts = vals.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+      const area = `${xPos(0).toFixed(1)},${yZero.toFixed(1)} ${pts} ${xPos(N).toFixed(1)},${yZero.toFixed(1)}`;
+      out += `<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.34"/><stop offset="100%" stop-color="#fb923c" stop-opacity="0.06"/></linearGradient></defs>`;
+      out += `<polygon points="${area}" fill="url(#cg)" />`;
+      out += `<polyline points="${pts}" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />`;
+
+      vals.forEach((v, i) => {
+        const cx = xPos(i), cy = yPos(v);
+        if (i > 0) {
+          const isMin = i === minWeek && v < 0;
+          out += `<circle cx="${cx}" cy="${cy}" r="${isMin ? 5.2 : 3.2}" fill="${isMin ? '#facc15' : (v >= 0 ? '#2dd4bf' : '#fb923c')}" stroke="#040914" stroke-width="1.3"><title>Week ${i}: ${fmt(v)}</title></circle>`;
+          if (N <= 12 || i % 2 === 0) {
+            out += `<text x="${cx}" y="${H-10}" text-anchor="middle" fill="#94a3b8" font-size="10.5">W${i}</text>`;
+          }
+        }
+      });
+      for (let m = 4; m < N; m += 4) {
+        const mx = xPos(m);
+        out += `<line x1="${mx}" y1="${padT}" x2="${mx}" y2="${H-padB}" stroke="rgba(125,211,252,0.18)" stroke-dasharray="3 3" />`;
+      }
+      svg.innerHTML = out;
+    }
+
+    function renderWeeklyChart(weeks) {
+      const svg = el("chartWeekly");
+      const W = 540, H = 270, padL = 54, padR = 14, padT = 18, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const N = weeks.length;
+      const maxV = Math.max(...weeks.map(x => Math.max(x.totalCost, x.totalMargin))) * 1.15;
+      const yPos = v => padT + ((maxV - v) / maxV) * plotH;
+
+      let out = "";
+      for (let i = 0; i <= 4; i++) {
+        const v = (i / 4) * maxV;
+        const y = yPos(v);
+        out += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" />`;
+        out += `<text x="${padL-8}" y="${y+4}" text-anchor="end" fill="#94a3b8" font-size="11">$${Math.round(v)}</text>`;
+      }
+      const groupW = plotW / N;
+      const barW = Math.max(4.5, groupW * 0.36);
+
+      weeks.forEach((wk, i) => {
+        const gx = padL + i * groupW + groupW * 0.12;
+        const cH = (wk.totalCost / maxV) * plotH;
+        const nH = (wk.newMargin / maxV) * plotH;
+        const rH = (wk.repMargin / maxV) * plotH;
+        out += `<rect x="${gx}" y="${H-padB-cH}" width="${barW}" height="${cH}" rx="2" fill="#fb923c" opacity="0.88"><title>W${wk.w} Outgoing: ${fmtAbs(wk.totalCost)}</title></rect>`;
+        const mx = gx + barW + 1.5;
+        out += `<rect x="${mx}" y="${H-padB-nH}" width="${barW}" height="${nH}" rx="2" fill="#38bdf8"><title>W${wk.w} New Margin: ${fmtAbs(wk.newMargin)}</title></rect>`;
+        out += `<rect x="${mx}" y="${H-padB-nH-rH}" width="${barW}" height="${rH}" rx="2" fill="#2dd4bf"><title>W${wk.w} Repeat Margin: ${fmtAbs(wk.repMargin)}</title></rect>`;
+        if (N <= 12 || (i + 1) % 2 === 0) {
+          out += `<text x="${gx + barW}" y="${H-10}" text-anchor="middle" fill="#94a3b8" font-size="10.5">W${wk.w}</text>`;
+        }
+      });
+      svg.innerHTML = out;
+    }
+
+    function renderLedger(weeks) {
+      let html = "";
+      let running = 0;
+      for (let m = 0; m < horizonMonths; m++) {
+        const sl = weeks.slice(m * 4, m * 4 + 4);
+        const liv = sl.reduce((s, x) => s + x.living, 0);
+        const fix = sl.reduce((s, x) => s + x.fixedBiz, 0);
+        const ads = sl.reduce((s, x) => s + x.adsVid, 0);
+        const outCash = liv + fix + ads;
+        const newU = sl.reduce((s, x) => s + x.totalNew, 0);
+        const repU = sl.reduce((s, x) => s + x.repeatTopUps, 0);
+        const inMargin = sl.reduce((s, x) => s + x.totalMargin, 0);
+        const net = inMargin - outCash;
+        running += net;
+        html += `<tr>
+          <td><strong>Month ${m+1}</strong></td>
+          <td class="${liv <= 0 ? 'pos' : 'gold'}">${liv < 0 ? "-$" + Math.abs(Math.round(liv)) + " surplus" : fmtAbs(liv)}</td>
+          <td>${fmtAbs(fix)}</td>
+          <td>${fmtAbs(ads)}</td>
+          <td>${fmtAbs(outCash)}</td>
+          <td>${Math.round(newU).toLocaleString()}</td>
+          <td>${Math.round(repU).toLocaleString()}</td>
+          <td class="blue"><strong>${fmtAbs(inMargin)}</strong></td>
+          <td class="${net>=0?'pos':'neg'}"><strong>${fmt(net)}</strong></td>
+          <td class="${running>=0?'pos':'neg'}"><strong>${fmt(running)}</strong></td>
+        </tr>`;
+      }
+      el("ledgerBody").innerHTML = html;
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = PRESETS[btn.dataset.preset];
+        el("sIncomeThb").value = p.incomeThb;
+        el("sLivingThb").value = p.livingThb;
+        el("sUltra").value = p.ultra;
+        el("sLtd").value = p.ltd;
+        el("sInfra").value = p.infra;
+        el("sAdsMo").value = p.adsMo;
+        el("sCac").value = p.cac;
+        el("sRep").value = p.rep;
+        currentOrgBase = p.orgBase;
+        simulate();
+      });
+    });
+
+    document.querySelectorAll(".horizon-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".horizon-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        horizonMonths = +btn.dataset.months;
+        simulate();
+      });
+    });
+
+    ["sIncomeThb", "sLivingThb", "sUltra", "sLtd", "sInfra", "sAdsMo", "sCac", "sRep"].forEach(id => el(id).addEventListener("input", simulate));
+    simulate();
+  </script>
+</body>
+</html>

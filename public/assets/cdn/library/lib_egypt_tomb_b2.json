@@ -1,0 +1,627 @@
+{
+  "lessonId": "lib_egypt_tomb_b2",
+  "isPublicLibrary": true,
+  "storySlug": "egypt_tomb",
+  "region": "Middle East & North Africa",
+  "countryTag": "Egypt · Ancient Origins",
+  "heroImageUrl": "/assets/cdn/library/covers/egypt_tomb.webp",
+  "TITLE": "Unearthing the Tomb of Pharaoh Thutmose II",
+  "CEFR_LEVEL": "B2",
+  "THEME": "Archaeology & Ancient History",
+  "learningPointName": "Reported Speech & Attribution",
+  "learningPointProfile": "grammar_speech",
+  "sourceMode": "library",
+  "sourceTitle": "Luxor Western Wadis Archaeological Discovery Report",
+  "citations": [
+    {
+      "title": "Luxor Western Wadis Archaeological Discovery Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Archaeologists working in the arid Western Wadis near Luxor have made a breathtaking discovery, unearthing the long-lost royal tomb of 18th-Dynasty Pharaoh Thutmose II. Researchers announced that this remarkable site is the first royal tomb of that dynasty found since Tutankhamun, sparking immense excitement across the international academic community. Lead specialists explained that they had identified the burial chamber from its rare deep cobalt-blue ceiling, which features intricate golden stars and sacred inscriptions from the ancient Amduat text.",
+    "Experts stated that the preservation of these delicate wall paintings exceeded all initial expectations despite centuries of environmental erosion in the desert valley. Government officials declared that the monumental find would significantly enhance our understanding of early New Kingdom mortuary practices and royal lineage. Furthermore, senior excavators confirmed that they would continue intensive exploration of the surrounding cliffs to locate additional hidden shafts and funerary caches.",
+    "Cultural authorities reported that public exhibitions featuring high-resolution scans of the painted ceiling are already being planned for museums worldwide. Historians noted that such breakthroughs remind us how much of Egypt's glorious past remains buried beneath the sands, waiting for dedicated scientists to reveal its secrets. As analysis of the tomb proceeds, the scientific team emphasized that every single artifact uncovered will be meticulously documented and preserved for future generations."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to our archaeological journey exploring the newly discovered tomb of Pharaoh Thutmose II near Luxor! Today, we will master reported speech and attribution while uncovering fascinating secrets of ancient Egypt.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/egypt_tomb.webp"
+  },
+  "formSection": {
+    "profile": "grammar_speech",
+    "headline": "Reported Speech & Attribution",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Direct to Reported Shift",
+        "formula": "Reporting Verb + (that) + Backshifted Tense",
+        "chips": [
+          {
+            "text": "Researchers",
+            "role": "subj"
+          },
+          {
+            "text": "announced",
+            "role": "verb"
+          },
+          {
+            "text": "that the tomb was found",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Direct: 'We found the tomb.' -> Reported: They stated that they had found the tomb."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Reporting Questions & Commands",
+        "formula": "Reporting Verb + if/whether + Subject + Verb",
+        "chips": [
+          {
+            "text": "Experts",
+            "role": "subj"
+          },
+          {
+            "text": "asked",
+            "role": "verb"
+          },
+          {
+            "text": "if the ceiling was blue",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Direct: 'Is the ceiling blue?' -> Reported: Experts asked if the ceiling was blue."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_speech",
+    "stops": [
+      {
+        "label": "Past Simple to Past Perfect",
+        "tense": "Past Perfect",
+        "sentence": "He said that he discovered the tomb.",
+        "note": "When the direct speech uses past simple, reported speech usually moves back one step to past perfect."
+      },
+      {
+        "label": "Present to Past",
+        "tense": "Past Simple",
+        "sentence": "She explained that the paint is delicate.",
+        "note": "Present tense verbs in direct speech become past tense in reported speech when the reporting verb is in the past."
+      },
+      {
+        "label": "Modals in Reporting",
+        "tense": "Modal Shift",
+        "sentence": "They confirmed that they would return.",
+        "note": "Modal verbs like will change to would, and can changes to could when shifting to reported speech."
+      }
+    ],
+    "registerVariants": [
+      "Casual: He told me they found a tomb.",
+      "Standard: Researchers announced that they had found a royal tomb.",
+      "Formal: Authorities officially declared that the discovery was unprecedented."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The lead archaeologist stated that they _____ the ancient chamber.",
+      "answer": "had discovered",
+      "after": ".",
+      "choices": [
+        "discover",
+        "had discovered",
+        "discoveries"
+      ],
+      "why": "After a past reporting verb, past simple shifts to past perfect."
+    },
+    {
+      "before": "Experts confirmed that the ceiling _____ painted with golden stars.",
+      "answer": "was",
+      "after": ".",
+      "choices": [
+        "is",
+        "was",
+        "be"
+      ],
+      "why": "Present tense 'is' shifts to past tense 'was' in reported speech."
+    },
+    {
+      "before": "The minister announced that excavation work _____ continue next month.",
+      "answer": "would",
+      "after": ".",
+      "choices": [
+        "will",
+        "would",
+        "shall"
+      ],
+      "why": "Future 'will' shifts to modal 'would' in reported speech contexts."
+    },
+    {
+      "before": "Researchers explained that they _____ analyze the artifacts carefully.",
+      "answer": "would",
+      "after": ".",
+      "choices": [
+        "will",
+        "would",
+        "can"
+      ],
+      "why": "Modal verbs shift appropriately when reporting past statements about the future."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "The researcher stated that the tomb belonged to Thutmose II.",
+      "zoneA": "Reporting speech with attribution",
+      "zoneB": "Describing a direct quote in present tense",
+      "answer": "A",
+      "why": "The sentence attributes a statement to a researcher using past reported speech."
+    },
+    {
+      "sentence": "Officials declared that new artifacts had been uncovered.",
+      "zoneA": "Reporting a completed past finding",
+      "zoneB": "Asking a question about future excavation",
+      "answer": "A",
+      "why": "It uses reported speech to convey a verified past announcement."
+    },
+    {
+      "sentence": "They asked if the sacred inscriptions were fully legible.",
+      "zoneA": "Reporting an inquiry or question",
+      "zoneB": "Making a direct command",
+      "answer": "A",
+      "why": "This is a reported yes/no question using 'if'."
+    },
+    {
+      "sentence": "The director confirmed that the exhibition would open soon.",
+      "zoneA": "Reporting a future intention",
+      "zoneB": "Refusing permission to enter",
+      "answer": "A",
+      "why": "It reports a confirmed future plan made by the director."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to reported speech: 'We found the tomb,' said the expert.",
+      "before": [
+        "The",
+        "expert",
+        "stated",
+        "that",
+        "they",
+        "found",
+        "the",
+        "tomb"
+      ],
+      "after": [
+        "The",
+        "expert",
+        "stated",
+        "that",
+        "they",
+        "had",
+        "found",
+        "the",
+        "tomb"
+      ],
+      "changed": [
+        5,
+        6
+      ]
+    },
+    {
+      "cue": "Change to reported speech: 'The paint will last,' claimed the chemist.",
+      "before": [
+        "The",
+        "chemist",
+        "claimed",
+        "that",
+        "the",
+        "paint",
+        "will",
+        "last"
+      ],
+      "after": [
+        "The",
+        "chemist",
+        "claimed",
+        "that",
+        "the",
+        "paint",
+        "would",
+        "last"
+      ],
+      "changed": [
+        6
+      ]
+    },
+    {
+      "cue": "Change to reported speech: 'Is it real?' asked the visitor.",
+      "before": [
+        "The",
+        "visitor",
+        "asked",
+        "if",
+        "it",
+        "is",
+        "real"
+      ],
+      "after": [
+        "The",
+        "visitor",
+        "asked",
+        "if",
+        "it",
+        "was",
+        "real"
+      ],
+      "changed": [
+        5
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Which pharaoh's long-lost tomb was uncovered in the Western Wadis?",
+      "options": [
+        "Tutankhamun",
+        "Thutmose II",
+        "Ramses II",
+        "Amenhotep III"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 1,
+      "question": "What feature helped researchers identify the burial chamber?",
+      "options": [
+        "A golden throne",
+        "A deep cobalt-blue ceiling with stars",
+        "A giant stone statue",
+        "Hieroglyphic papyrus scrolls"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "How did experts describe the condition of the wall paintings?",
+      "options": [
+        "Completely destroyed",
+        "Exceeding initial expectations",
+        "Faded beyond recognition",
+        "Damaged by modern water leaks"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 3,
+      "question": "What are cultural authorities planning for museums worldwide?",
+      "options": [
+        "Selling original artifacts",
+        "Public exhibitions featuring scans of the ceiling",
+        "Closing all tombs permanently",
+        "Moving the entire mountain"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct reported speech form of: 'I discovered the chamber,' said the archaeologist.",
+      "options": [
+        "The archaeologist said that he had discovered the chamber.",
+        "The archaeologist says that he discovered the chamber.",
+        "The archaeologist tells that he has discovering the chamber."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The director explained that the team _____ working in the Western Wadis.",
+      "options": [
+        "is",
+        "was",
+        "be"
+      ],
+      "answer": "was",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Select the correct reported question: 'Where is the entrance?' asked the reporter.",
+      "options": [
+        "The reporter asked where the entrance is.",
+        "The reporter asked where the entrance was.",
+        "The reporter asked where was the entrance."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Historians stated that this discovery _____ our knowledge of the dynasty.",
+      "options": [
+        "enhance",
+        "enhanced",
+        "would enhance"
+      ],
+      "answer": "would enhance",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Direct: 'We will protect the site.' -> Reported: They promised that they _____ protect the site.",
+      "answer": "would",
+      "after": ".",
+      "choices": [
+        "will",
+        "would",
+        "can"
+      ]
+    },
+    {
+      "before": "Direct: 'The paint is fragile.' -> Reported: She noted that the paint _____ fragile.",
+      "answer": "was",
+      "after": ".",
+      "choices": [
+        "is",
+        "was",
+        "be"
+      ]
+    },
+    {
+      "before": "Direct: 'Did you see the stars?' -> He asked if I _____ seen the stars.",
+      "answer": "had",
+      "after": ".",
+      "choices": [
+        "have",
+        "had",
+        "did"
+      ]
+    },
+    {
+      "before": "Direct: 'I found a gold ring.' -> She reported that she _____ found a gold ring.",
+      "answer": "had",
+      "after": ".",
+      "choices": [
+        "have",
+        "had",
+        "did"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Researchers",
+        "announced",
+        "that",
+        "they",
+        "found",
+        "the",
+        "tomb"
+      ],
+      "hint": "Unscramble the reported statement."
+    },
+    {
+      "target": [
+        "Experts",
+        "confirmed",
+        "the",
+        "ceiling",
+        "was",
+        "blue"
+      ],
+      "hint": "Unscramble the attribution sentence."
+    },
+    {
+      "target": [
+        "Officials",
+        "declared",
+        "the",
+        "find",
+        "was",
+        "monumental"
+      ],
+      "hint": "Unscramble the official statement."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The tomb of Thutmose II was found in the Western Wadis near Luxor.",
+      "answer": true,
+      "explain": "The verified text confirms archaeologists uncovered the tomb in the Western Wadis near Luxor."
+    },
+    {
+      "statement": "The ceiling of the burial chamber is painted plain white.",
+      "answer": false,
+      "explain": "The text states the ceiling is a rare deep cobalt-blue painted with golden stars."
+    },
+    {
+      "statement": "This is the first royal tomb of the 18th Dynasty found since Tutankhamun.",
+      "answer": true,
+      "explain": "Researchers announced that it is indeed the first royal tomb of that dynasty found since Tutankhamun."
+    },
+    {
+      "statement": "Government officials decided to cancel all future excavations.",
+      "answer": false,
+      "explain": "Officials and excavators confirmed they would continue intensive exploration and planning."
+    }
+  ],
+  "discussionQuestions": [
+    "Why are discoveries like the tomb of Thutmose II so important for understanding ancient history?",
+    "How does reported speech help journalists and historians share factual news accurately?",
+    "What challenges do modern archaeologists face when preserving delicate ancient artifacts?",
+    "If you could visit an archaeological dig in Egypt, what would you most want to find?"
+  ],
+  "starterPhrases": [
+    "I believe that archaeologists …",
+    "According to the research report …",
+    "It was fascinating to discover that …"
+  ],
+  "vocabulary": [
+    {
+      "word": "archaeologist",
+      "pos": "noun",
+      "ipa": "ˌɑːkiˈɒlədʒɪst",
+      "definition": "A person who studies human history and prehistory through the excavation of sites and the analysis of artifacts.",
+      "exampleSentence": "The _____ carefully brushed sand off the ancient stone.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from archaios (ancient) + logos (study of).",
+      "components": {
+        "prefix": null,
+        "root": "archaeo",
+        "infix": null,
+        "suffix": "ist"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A scientist studying ancient peoples and cultures.",
+          "example": "An archaeologist found pottery in the trench.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "excavate",
+      "pos": "verb",
+      "ipa": "ˈɛkskəveɪt",
+      "definition": "To dig out and remove material from the ground, especially in an archaeological site.",
+      "exampleSentence": "The team plans to _____ the hidden chamber next week.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin excavatus, meaning 'hollowed out'.",
+      "components": {
+        "prefix": "ex",
+        "root": "cav",
+        "infix": null,
+        "suffix": "ate"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To uncover by digging.",
+          "example": "They will excavate the site carefully.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "monumental",
+      "pos": "adjective",
+      "ipa": "ˌmɒnjʊˈmɛntəl",
+      "definition": "Great in importance, extent, or size.",
+      "exampleSentence": "Finding the royal tomb was a _____ achievement for science.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From monumentum, relating to a monument or lasting reminder.",
+      "components": {
+        "prefix": null,
+        "root": "monument",
+        "infix": null,
+        "suffix": "al"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Very great or significant.",
+          "example": "It was a monumental discovery.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "inscription",
+      "pos": "noun",
+      "ipa": "ɪnˈskrɪpʃən",
+      "definition": "Words that are inscribed or carved on a monument, coin, or wall.",
+      "exampleSentence": "The sacred _____ on the wall described the journey to the afterlife.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From in- (upon) + scribere (to write).",
+      "components": {
+        "prefix": "in",
+        "root": "script",
+        "infix": null,
+        "suffix": "ion"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Written words carved into a hard surface.",
+          "example": "The translation of the inscription took months.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "artifact",
+      "pos": "noun",
+      "ipa": "ˈɑːtɪfækt",
+      "definition": "An object made by a human being, typically one of cultural or historical interest.",
+      "exampleSentence": "Every single _____ was catalogued and stored securely.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From ars (art) + factum (something made).",
+      "components": {
+        "prefix": null,
+        "root": "fact",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A historical object made by humans.",
+          "example": "Ancient pottery is a common artifact.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "preserve",
+      "pos": "verb",
+      "ipa": "prɪˈzɜːv",
+      "definition": "To maintain something in its original or existing state.",
+      "exampleSentence": "Experts work hard to _____ the delicate wall paintings.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From prae- (before) + servare (to keep, watch over).",
+      "components": {
+        "prefix": "pre",
+        "root": "serve",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To keep safe from harm or decay.",
+          "example": "Museums preserve ancient treasures.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

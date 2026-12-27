@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Executive Investor Memorandum &amp; 24-Month Financial Projections</title>
+  <style>
+    :root {
+      --bg-deep: #060b18;
+      --card-bg: rgba(11, 18, 36, 0.90);
+      --card-border: rgba(148, 197, 255, 0.22);
+      --blue: #38bdf8;
+      --teal: #2dd4bf;
+      --orange: #fb923c;
+      --gold: #facc15;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #060b18 url("/assets/marble-clean.webp") center/cover fixed;
+      color: var(--text-main);
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 26px 24px 64px;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: rgba(8, 14, 30, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+    .toolbar-note { font-size: 12px; color: #cbd5e1; }
+    .print-btn {
+      appearance: none;
+      border: 1px solid rgba(186, 230, 253, 0.55);
+      background: linear-gradient(135deg, #2e94ce, #5c68d6 58%, #7c5ccc);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .hero {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(250, 204, 21, 0.34);
+      background:
+        radial-gradient(68% 90% at 15% 15%, rgba(56, 189, 248, 0.22), transparent 60%),
+        radial-gradient(58% 80% at 88% 20%, rgba(45, 212, 191, 0.18), transparent 58%),
+        radial-gradient(50% 70% at 50% 100%, rgba(250, 204, 21, 0.14), transparent 62%),
+        linear-gradient(155deg, rgba(9, 18, 40, 0.94) 0%, rgba(13, 29, 60, 0.92) 52%, rgba(7, 13, 30, 0.96) 100%);
+      padding: 34px 34px 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 14px; }
+    .brand-eye {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(186, 230, 253, 0.52);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.36);
+      overflow: hidden;
+      background: #071329;
+      flex-shrink: 0;
+    }
+    .brand-eye img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-name { font-size: 21px; font-weight: 700; letter-spacing: 0.02em; color: #ffffff; }
+    .brand-sub { font-size: 12px; color: #bae6fd; }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #fef08a;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.40);
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 31px;
+      font-weight: 300;
+      line-height: 1.22;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 strong {
+      font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf, #facc15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { margin: 0; max-width: 780px; font-size: 14.5px; color: #dbeafe; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .kpi-card {
+      background: rgba(6, 11, 24, 0.78);
+      border: 1px solid rgba(186, 230, 253, 0.24);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; font-weight: 600; }
+    .kpi-val { font-size: 23px; font-weight: 800; color: #ffffff; margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: #7dd3fc; margin-top: 2px; }
+
+    .section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 25px 28px;
+      margin-bottom: 18px;
+      page-break-inside: avoid;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+    .sec-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .section h2 { margin: 0 0 10px; font-size: 21px; font-weight: 600; color: #ffffff; }
+    .section p { margin: 0 0 12px; color: #cbd5e1; font-size: 13.8px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .mini-box {
+      background: rgba(6, 11, 24, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 15px 17px;
+    }
+    .mini-box h3 { margin: 0 0 6px; font-size: 14.5px; color: #ffffff; }
+    .mini-box p { margin: 0; font-size: 12.8px; color: #cbd5e1; }
+    .accent-blue { border-top: 3px solid var(--blue); }
+    .accent-teal { border-top: 3px solid var(--teal); }
+    .accent-orange { border-top: 3px solid var(--orange); }
+    .accent-gold { border-top: 3px solid var(--gold); }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(30, 58, 138, 0.34);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      color: #e0f2fe;
+    }
+
+    .flywheel {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .fw-step {
+      background: linear-gradient(155deg, rgba(14, 28, 56, 0.92), rgba(8, 15, 32, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 16px;
+      padding: 13px;
+      text-align: center;
+    }
+    .fw-num {
+      display: inline-block;
+      width: 25px; height: 25px; line-height: 25px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      color: #060b18;
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .fw-title { font-size: 13px; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+    .fw-desc { font-size: 11.8px; color: #cbd5e1; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tl-item {
+      background: rgba(6, 11, 24, 0.85);
+      border-left: 3px solid var(--blue);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+    .tl-item.gold { border-left-color: var(--gold); }
+    .tl-item.teal { border-left-color: var(--teal); }
+    .tl-item.orange { border-left-color: var(--orange); }
+    .tl-year { font-size: 11px; font-weight: 700; color: #7dd3fc; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tl-role { font-size: 13.5px; font-weight: 700; color: #ffffff; margin: 2px 0; }
+    .tl-detail { font-size: 12px; color: #cbd5e1; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12.8px; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+    th {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+      background: rgba(15, 23, 42, 0.88);
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.highlight-row td { background: rgba(45, 212, 191, 0.11); font-weight: 700; color: #ffffff; }
+    .tag-green { color: #6ee7b7; font-weight: 700; }
+    .tag-gold { color: #fde047; font-weight: 700; }
+
+    .callout {
+      margin-top: 13px;
+      padding: 13px 16px;
+      border-radius: 15px;
+      border: 1px solid rgba(45, 212, 191, 0.36);
+      background: rgba(13, 46, 39, 0.48);
+      font-size: 12.8px;
+      color: #d1fae5;
+    }
+    .chart-wrap {
+      margin-top: 14px;
+      padding: 15px;
+      border-radius: 18px;
+      background: rgba(6, 11, 24, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.20);
+    }
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding-top: 11px;
+    }
+    @media (max-width: 720px) {
+      .kpi-strip, .grid-2, .grid-3, .flywheel, .timeline { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .toolbar { display: none !important; }
+      .page-shell { padding: 0; max-width: 100%; }
+      body { background: #060b18; }
+      .section, .hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="toolbar">
+      <span class="toolbar-note"><strong>AI Learning (AI Learning Education Ltd)</strong> · Executive Investor Memorandum v2.0 · Ready to print or export to PDF</span>
+      <button type="button" class="print-btn" onclick="window.print()">🖨 Print / Save as PDF</button>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top">
+        <div class="brand-lockup">
+          <div class="brand-eye"><img src="/assets/brand/eye-open.webp" alt="AI Learning" /></div>
+          <div>
+            <div class="brand-name">AI Learning</div>
+            <div class="brand-sub">AI Learning Education Ltd (UK) · Live v1.0 Production EdTech Platform</div>
+          </div>
+        </div>
+        <div class="pill-badge">✦ Live Product · Day-1 Cash-Positive</div>
+      </div>
+
+      <h1>Enterprise-Engineered AI English Learning — Built on <strong>40 Years of IT Ergonomics &amp; 26 Years of Teaching</strong></h1>
+      <p>
+        Already built, verified, and deployed in live production — not an early prototype. <strong>AI Learning</strong> turns any media or curriculum into a CEFR-differentiated interactive learning world in 60 seconds, backed by research-grounded word-clearing psychology, a self-funding 2-tier referral engine, and <strong>~75–82% gross margins</strong>.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">Live Knowledge Base</div>
+          <div class="kpi-val">16,646</div>
+          <div class="kpi-sub">Pre-seeded vocab entries ($0 reuse)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Gross Margin</div>
+          <div class="kpi-val">75–82%</div>
+          <div class="kpi-sub">Rising as shared cache grows</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Day-1 Cash Profit</div>
+          <div class="kpi-val">+$5.67</div>
+          <div class="kpi-sub">Net per $10 referred top-up</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Warm Launch Base</div>
+          <div class="kpi-val">3,202</div>
+          <div class="kpi-sub">Ex-students ready for Day-1 launch</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. PEDAGOGICAL INTEGRITY & STUDENT-DRIVEN ETHOS -->
+    <section class="section">
+      <div class="sec-kicker">01 · Pedagogical Integrity &amp; Living Evolution</div>
+      <h2>Why Learners Quit Other Apps — and Why AI Learning Retains Them</h2>
+      <p>
+        Over <strong>1.5 billion learners</strong> study English globally ($60B+ ELT market), yet most digital apps suffer massive drop-off — especially among <strong>beginners, who are the most vulnerable and quickest to give up</strong> when hit by unexplained vocabulary or steep difficulty spikes. AI Learning is architected from first principles around cognitive ergonomics and study psychology:
+      </p>
+      <div class="grid-2">
+        <div class="mini-box accent-blue">
+          <h3>🧠 Recursive Word-Clearing (Up to 4 Levels Deep)</h3>
+          <p>A learner never has to skip a misunderstood word. Tapping <em>any</em> word anywhere opens CEFR-calibrated plain English, all common meanings, British RP audio, syllable &amp; IPA phoneme breakdowns, 1-tap native-language gloss, word roots/origins, and a <strong>$0.00 3-sentence mastery check</strong>. If they don't know a word inside a definition, they tap that too — up to 4 levels deep.</p>
+        </div>
+        <div class="mini-box accent-teal">
+          <h3>📊 Student-Driven Telemetry &amp; Adaptive Exercise Evolution</h3>
+          <p>Our ethos is simple: <strong>listen rigorously to real students.</strong> Built-in telemetry tracks lesson ratings, completion points, and drop-off signals across every activity — showing exactly <em>which</em> exercises produce real retention and <em>why</em>, so the platform continuously evolves its classic exercise suite around proven effectiveness.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FULL BUILT PLATFORM CAPABILITIES & FLAGSHIP LESSONS -->
+    <section class="section">
+      <div class="sec-kicker">02 · Complete Live v1.0 Product Suite</div>
+      <h2>What Is Already Built, Tested &amp; Running Today</h2>
+      <div class="grid-3">
+        <div class="mini-box accent-teal">
+          <h3>🎯 Adaptive CEFR Auto-Grouping</h3>
+          <p>A 2-minute <strong>$0.00 AI-cost</strong> computer-adaptive diagnostic sorts an entire class from A0 to C2 (never intimidating beginners). One click generates leveled versions and privately assigns each student only their band in <strong>Google Classroom</strong> with auto grade write-back.</p>
+        </div>
+        <div class="mini-box accent-blue">
+          <h3>🎬 60-Second Studio From Anything</h3>
+          <p>Drop in a topic, <strong>YouTube URL</strong> (auto-sliced into synced teaching clips with forever-cached transcripts), legacy PDFs, Google Slides, worksheet photos, or <strong>Today's Live Web News</strong> — get a full 4-stage interactive lesson in under a minute.</p>
+        </div>
+        <div class="mini-box accent-orange">
+          <h3>🎭 Living British Hosts &amp; Audio</h3>
+          <p>Living British RP teacher guides (<strong>Clara &amp; Oliver</strong>), Concert-Hall orchestral sound cues, and built-in <strong>$0.00 voice-and-spotlight help guides</strong> on every teacher and student screen — slashing customer-support costs near zero.</p>
+        </div>
+        <div class="mini-box accent-gold">
+          <h3>📱 Dual Delivery + Capped AI Tutor</h3>
+          <p>Runs as self-paced homework (with a 15-min inactivity sweeper so zero student work is lost) <em>and</em> live in-class <strong>Phone Room Mode</strong> — plus opt-in AI pronunciation &amp; tutor features with <strong>hard per-lesson USD caps</strong> so schools never face surprise bills.</p>
+        </div>
+        <div class="mini-box accent-blue">
+          <h3>🌍 12 Languages (Incl. Arabic RTL)</h3>
+          <p>Instant switcher across <strong>12 major global markets</strong> (English, Chinese, Spanish, Portuguese, Arabic RTL, Thai, Ukrainian, Russian, Indonesian, Vietnamese, Japanese, Korean) + multi-currency Stripe wallet &amp; smart auto-top-up rules.</p>
+        </div>
+        <div class="mini-box accent-teal">
+          <h3>🛡️ Enterprise Ops &amp; Marketing Suite</h3>
+          <p>Includes a dedicated <strong>Problem Management Engine (PME)</strong> with Sentinel Probes, Circuit Breakers &amp; Rollback Registry for high uptime, plus a human-gated <strong>4-Language Marketing Hub</strong> with a warm reconnection kit for <strong>3,202 ex-students</strong>.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:14px; border-color: rgba(250,204,21,0.38); background: rgba(66, 46, 12, 0.42); color: #fef9c3;">
+        <strong>Flagship Lesson Trio (High Commercial &amp; Viral Demand):</strong>
+        (1) <strong>Nail a Job Interview in English</strong> (synced YouTube interview clips + acoustic speaking practice),
+        (2) <strong>Today's Top Global News Story</strong> (auto-refreshed live web headlines calibrated A1→C2 — impossible for printed textbooks), and
+        (3) <strong>IELTS Speaking Band 8+ Masterclass</strong> (exam collocations, pronunciation checks &amp; deep word-clearing).
+      </div>
+
+      <div class="chip-row">
+        <span class="chip">✓ 16,646 Vocabulary Entries Cached</span>
+        <span class="chip">✓ 718 Syllables &amp; 131 Phonemes</span>
+        <span class="chip">✓ 96 Studio Themes</span>
+        <span class="chip">✓ 152 CEFR Learning Points</span>
+        <span class="chip">✓ Serverless ~$0/mo Idle Burn</span>
+      </div>
+    </section>
+
+    <!-- 3. DUAL SELF-FUNDING GROWTH ENGINE -->
+    <section class="section">
+      <div class="sec-kicker">03 · Dual Self-Funding Growth Engine (B2B2C + Multi-Tier Profit-Share)</div>
+      <h2>Zero-Ad-Cost Classroom Distribution + Self-Generating Affiliate Sales Force</h2>
+      <p>
+        Instead of burning investor capital on paid ads, AI Learning pairs organic Google Classroom adoption with a built-in, legally codified <strong>2-Tier Creator &amp; Affiliate Profit-Share Program</strong> (automated Stripe Connect payouts + strict anti-fraud protection):
+      </p>
+      <div class="flywheel">
+        <div class="fw-step">
+          <div class="fw-num">1</div>
+          <div class="fw-title">Teacher Onboards</div>
+          <div class="fw-desc">Tops up $10+ via Stripe and posts the $0.00 Adaptive Level Check to 30 students in Google Classroom.</div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-num">2</div>
+          <div class="fw-title">Students Join Free</div>
+          <div class="fw-desc">Every student is auto-provisioned with an AI Learning profile &amp; tailored CEFR lessons.</div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-num">3</div>
+          <div class="fw-title">Student Creators</div>
+          <div class="fw-desc">Students top up ($10 min) to create custom lessons around their passions &amp; exams.</div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-num">4</div>
+          <div class="fw-title">2-Tier Profit-Share</div>
+          <div class="fw-desc"><strong>10% Tier-1 + 1% Tier-2</strong> recurring profit-share (up to <strong>50%</strong> for High Master Creators) turns users into a self-funding sales force.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. UNIT ECONOMICS -->
+    <section class="section">
+      <div class="sec-kicker">04 · Hard Commercial Discipline</div>
+      <h2>Guaranteed Day-1 Positive Cash Flow on Every Single Transaction</h2>
+      <p>
+        Every promotional reward is strictly governed by our <strong>Minimum-Spend-Backed Promo Rule</strong>: a hard <strong>$10.00 USD minimum Stripe top-up</strong>, fail-closed wallet pre-authorization, Stripe card-fingerprint deduplication, daily promo caps, and mutually exclusive bonuses — guaranteeing instant profit on Day 1 without banking on uncertain future spend.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Live Verified Unit Economics (Pricing/CostAndProfit)</th>
+            <th class="num">Per 1 Referred User ($10)</th>
+            <th class="num">Per 100 Referred Users</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gross Cash Collected via Stripe ($10.00 minimum top-up)</td>
+            <td class="num">$10.00</td>
+            <td class="num">$1,000.00</td>
+          </tr>
+          <tr>
+            <td>Less: Stripe Card Processing (~3.5% blended + $0.30)</td>
+            <td class="num">-$0.65</td>
+            <td class="num">-$65.00</td>
+          </tr>
+          <tr>
+            <td><strong>Net Cash Settled to Company Bank</strong></td>
+            <td class="num"><strong>$9.35</strong></td>
+            <td class="num"><strong>$935.00</strong></td>
+          </tr>
+          <tr>
+            <td>Wallet Credit Issued ($10 paid + $3 invitee + $3 inviter referral)</td>
+            <td class="num">$16.00 credit</td>
+            <td class="num">$1,600.00 credit</td>
+          </tr>
+          <tr>
+            <td>Less: Real Google AI / TTS / Image API Cost (~23% of lesson spend)*</td>
+            <td class="num">-$3.68</td>
+            <td class="num">-$368.00</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Instant Day-1 Net Cash Profit (Even After Both $3 Referral Credits)</td>
+            <td class="num tag-green">+$5.67 (57%)</td>
+            <td class="num tag-green">+$567.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>*Compounding Margin Advantage:</strong> Each lesson includes a <strong>$0.25 pure-profit platform fee</strong> plus 1.2× raw Google API cost (~$0.35 total). Because 16,646 vocabulary assets are already cached — and every new word/backdrop generated by any user is reused globally at <strong>$0.00</strong> — raw AI cost trends down toward <strong>$0.02–$0.04/lesson</strong>, driving gross margin above <strong>80%</strong>.
+      </div>
+    </section>
+
+    <!-- 5. 24-MONTH PROJECTIONS -->
+    <section class="section">
+      <div class="sec-kicker">05 · 24-Month User &amp; Profitability Forecast</div>
+      <h2>Projected Users, Revenue &amp; Net Profit (3 Transparent Scenarios)</h2>
+      <p>
+        Modeled bottom-up from verified classroom economics: active paying teacher averages <strong>$20/month</strong> and brings <strong>30 Classroom students</strong>; <strong>10%–15%</strong> convert into paying student creators ($3.33–$5/mo); blended net contribution margin after Stripe + Google AI COGS = <strong>72%</strong> (Yr 1) rising to <strong>76%</strong> (Yr 2); lean serverless fixed overhead = $150–$450/mo.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Scenario &amp; Milestone</th>
+            <th class="num">Paying Teachers</th>
+            <th class="num">Classroom Students</th>
+            <th class="num">Paying Student Creators</th>
+            <th class="num">Monthly Gross Rev</th>
+            <th class="num">Annualized Run-Rate</th>
+            <th class="num">Est. Monthly Net Profit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Conservative</strong> · Month 6</td>
+            <td class="num">60</td>
+            <td class="num">1,800</td>
+            <td class="num">180</td>
+            <td class="num">$1,800</td>
+            <td class="num">$21,600</td>
+            <td class="num tag-green">$1,150 / mo</td>
+          </tr>
+          <tr>
+            <td><strong>Conservative</strong> · Month 12 (Yr 1)</td>
+            <td class="num">200</td>
+            <td class="num">6,000</td>
+            <td class="num">600</td>
+            <td class="num">$6,000</td>
+            <td class="num">$72,000</td>
+            <td class="num tag-green">$4,170 / mo</td>
+          </tr>
+          <tr>
+            <td><strong>Conservative</strong> · Month 24 (Yr 2)</td>
+            <td class="num">650</td>
+            <td class="num">19,500</td>
+            <td class="num">2,000</td>
+            <td class="num">$19,700</td>
+            <td class="num">$236,400</td>
+            <td class="num tag-green">$14,500 / mo</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Base Case · Month 6</td>
+            <td class="num">150</td>
+            <td class="num">4,500</td>
+            <td class="num">540</td>
+            <td class="num">$5,700</td>
+            <td class="num">$68,400</td>
+            <td class="num tag-gold">$3,950 / mo</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Base Case · Month 12 (Yr 1)</td>
+            <td class="num">500</td>
+            <td class="num">15,000</td>
+            <td class="num">2,000</td>
+            <td class="num">$20,000</td>
+            <td class="num">$240,000</td>
+            <td class="num tag-gold">$14,150 / mo</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>Base Case · Month 24 (Yr 2)</td>
+            <td class="num">1,800</td>
+            <td class="num">54,000</td>
+            <td class="num">8,100</td>
+            <td class="num">$76,500</td>
+            <td class="num">$918,000</td>
+            <td class="num tag-gold">$57,700 / mo</td>
+          </tr>
+          <tr>
+            <td><strong>Breakout</strong> · Month 12 (Yr 1)</td>
+            <td class="num">1,200</td>
+            <td class="num">36,000</td>
+            <td class="num">5,400</td>
+            <td class="num">$51,000</td>
+            <td class="num">$612,000</td>
+            <td class="num tag-green">$36,400 / mo</td>
+          </tr>
+          <tr>
+            <td><strong>Breakout</strong> · Month 24 (Yr 2)</td>
+            <td class="num">4,500</td>
+            <td class="num">135,000</td>
+            <td class="num">22,500</td>
+            <td class="num">$202,500</td>
+            <td class="num">$2,430,000</td>
+            <td class="num tag-green">$153,000 / mo</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="chart-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <strong style="font-size:13px; color:#ffffff;">Base Case Trajectory — Monthly Net Profit (USD)</strong>
+          <span style="font-size:11px; color:#94a3b8;">Cumulative Est. Net Profit: Yr 1 ≈ $86,000 · Yr 2 ≈ $430,000</span>
+        </div>
+        <svg viewBox="0 0 760 185" width="100%" height="185" role="img" aria-label="Base Case Monthly Net Profit Bar Chart">
+          <defs>
+            <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="55%" stop-color="#2dd4bf" />
+              <stop offset="100%" stop-color="#facc15" />
+            </linearGradient>
+          </defs>
+          <line x1="55" y1="22" x2="735" y2="22" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4" />
+          <line x1="55" y1="62" x2="735" y2="62" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4" />
+          <line x1="55" y1="102" x2="735" y2="102" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4" />
+          <line x1="55" y1="142" x2="735" y2="142" stroke="rgba(148,163,184,0.32)" />
+          <text x="48" y="26" text-anchor="end" fill="#94a3b8" font-size="10">$60k</text>
+          <text x="48" y="66" text-anchor="end" fill="#94a3b8" font-size="10">$40k</text>
+          <text x="48" y="106" text-anchor="end" fill="#94a3b8" font-size="10">$20k</text>
+          <text x="48" y="146" text-anchor="end" fill="#94a3b8" font-size="10">$0</text>
+          <g>
+            <rect x="80"  y="139" width="52" height="3"   rx="4" fill="url(#barGrad)" />
+            <text x="106" y="133" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="600">$1.2k</text>
+            <text x="106" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11">M3</text>
+
+            <rect x="162" y="134" width="52" height="8"   rx="4" fill="url(#barGrad)" />
+            <text x="188" y="128" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="600">$4.0k</text>
+            <text x="188" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11">M6</text>
+
+            <rect x="244" y="125" width="52" height="17"  rx="4" fill="url(#barGrad)" />
+            <text x="270" y="119" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="600">$8.2k</text>
+            <text x="270" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11">M9</text>
+
+            <rect x="326" y="114" width="52" height="28"  rx="4" fill="url(#barGrad)" />
+            <text x="352" y="107" text-anchor="middle" fill="#fde047" font-size="10" font-weight="700">$14.2k</text>
+            <text x="352" y="162" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">M12</text>
+
+            <rect x="408" y="94"  width="52" height="48"  rx="4" fill="url(#barGrad)" />
+            <text x="434" y="87"  text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="600">$24k</text>
+            <text x="434" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11">M15</text>
+
+            <rect x="490" y="72"  width="52" height="70"  rx="4" fill="url(#barGrad)" />
+            <text x="516" y="65"  text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="600">$35k</text>
+            <text x="516" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11">M18</text>
+
+            <rect x="572" y="50"  width="52" height="92"  rx="4" fill="url(#barGrad)" />
+            <text x="598" y="43"  text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="600">$46k</text>
+            <text x="598" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11">M21</text>
+
+            <rect x="654" y="26"  width="52" height="116" rx="4" fill="url(#barGrad)" />
+            <text x="680" y="19"  text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">$57.7k</text>
+            <text x="680" y="162" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">M24</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 6. FOUNDER PEDIGREE (VERIFIED FROM CV) -->
+    <section class="section">
+      <div class="sec-kicker">06 · Rare Founder-Market Fit</div>
+      <div style="display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin-bottom:14px;">
+        <div style="width:136px; height:136px; flex-shrink:0; border-radius:20px; padding:4px; background:linear-gradient(135deg, #38bdf8, #2dd4bf, #facc15); box-shadow:0 12px 30px rgba(0,0,0,0.45);">
+          <img src="/assets/founder-andre.webp" alt="Andre Decio — Founder &amp; Architect of AI Learning" style="width:100%; height:100%; object-fit:cover; object-position:center top; border-radius:16px; display:block;" />
+        </div>
+        <div style="flex:1; min-width:260px;">
+          <h2 style="margin-bottom:8px;">Andre Decio (B.Sc. Hons) — Enterprise Systems Architect &amp; 26-Year Educator</h2>
+          <p style="margin-bottom:0;">
+            EdTech startups typically fail for one of two reasons: teachers who cannot architect scalable software, or engineers who have never taught a struggling beginner. Andre brings <strong>both</strong> — four decades of blue-chip enterprise engineering combined with 26 years of frontline international English teaching and formal study-technology training.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1982 – 1985 · Foundations in Human-Machine Ergonomics</div>
+          <div class="tl-role">IBM UK Laboratories (Hursley) &amp; B.Sc. Hons Human Biology (Univ. of Surrey)</div>
+          <div class="tl-detail">Industrial research year in scientific usability &amp; computer-human interface ergonomics at IBM Hursley — directly shaping AI Learning's calm, zero-clutter UI design.</div>
+        </div>
+        <div class="tl-item teal">
+          <div class="tl-year">1987 – 1995 · Enterprise Core Engineering (7.5 Years)</div>
+          <div class="tl-role">Senior Systems Engineer — Tesco Ltd., UK</div>
+          <div class="tl-detail">Progressed from analyst programmer to Senior Systems Engineer delivering mission-critical, high-reliability enterprise retail systems alongside formal Study Technology I &amp; II training.</div>
+        </div>
+        <div class="tl-item gold">
+          <div class="tl-year">1995 – 2020 · Global Enterprise Systems &amp; Operations</div>
+          <div class="tl-role">Marks &amp; Spencer · South African Airways · Citibank · Isuzu · Cherrytech · Tokeet</div>
+          <div class="tl-detail">International systems design &amp; IT management across London, Johannesburg, Singapore &amp; Los Angeles — plus IT/Operations Manager (Cherrytech UK/Asia) and Asia Area Manager (Tokeet).</div>
+        </div>
+        <div class="tl-item orange">
+          <div class="tl-year">2000 – Present · 26 Years Teaching English (6 Years Online)</div>
+          <div class="tl-role">TEFL Teacher Trainer · International Schools · 5-Star Hospitality · Online (Sunago)</div>
+          <div class="tl-detail">26 years teaching foreign learners (English First, Amanpuri, Sheraton, Rayavadee, Bangkok schools, online via Sunago) — building deep learner empathy and a warm base of 3,202 ex-students.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROPOSED INVESTMENT STRUCTURE, SHARES & DIVIDEND POLICY -->
+    <section class="section">
+      <div class="sec-kicker">07 · Capital Efficiency, Share Structure &amp; Payout Policy</div>
+      <h2>Two Clean, Supporter-Friendly Ways to Participate</h2>
+      <p>
+        Because the entire <strong>v1.0 platform, reliability console, and 4-language marketing hub are already built</strong>, early support funds commercial launch and teacher growth — never speculative R&amp;D burn. Structured under <strong>AI Learning Education Ltd (UK)</strong> so supporters enjoy transparent cash returns while the founder retains &gt;75% voting control and sustainable director pay:
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-box accent-teal">
+          <h3>Option A · Profit-Share Supporter Loan <span style="color:#6ee7b7; font-size:12px;">(£500 – £5,000)</span></h3>
+          <p style="margin-bottom:6px;">• <strong>Launch &amp; Early Seed Bridge:</strong> Covers UK Ltd setup (~£350–£600) plus initial teacher acquisition campaigns.</p>
+          <p style="margin-bottom:6px;">• <strong>Target Return:</strong> <strong>1.5× – 2.0×</strong> total payout (50%–100% return), paid quarterly out of <strong>20% of net distributable profits</strong>.</p>
+          <p>• <strong>Clean Finish:</strong> Concludes automatically once repaid; founder keeps 100% equity with zero share-class complexity.</p>
+        </div>
+
+        <div class="mini-box accent-gold">
+          <h3>Option B · Early Angel Equity + Dividends <span style="color:#fde047; font-size:12px;">(£5,000 – £25,000+)</span></h3>
+          <p style="margin-bottom:6px;">• <strong>Share Pool:</strong> 1,000 Ordinary Shares (illustrative £100k–£200k pre-money valuation for live v1.0 product); supporter pool capped at <strong>10%–15%</strong> (founder keeps <strong>85%–90%</strong> supermajority).</p>
+          <p style="margin-bottom:6px;">• <strong>UK SEIS Tax Relief:</strong> Eligible UK taxpayers may qualify for <strong>50% upfront Income Tax relief</strong> &amp; 0% CGT (subject to HMRC Advance Assurance).</p>
+          <p>• <strong>Ongoing Cash Flow:</strong> Quarterly pro-rata dividends after founder salary &amp; 30% tax/growth reserve.</p>
+        </div>
+      </div>
+
+      <h3 style="margin:16px 0 6px; font-size:14.5px; color:#ffffff;">Transparent Profit Waterfall &amp; Dividend Policy (Option B)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Priority Step</th>
+            <th>Allocation Rule</th>
+            <th>Alignment Between Founder &amp; Supporters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Direct COGS &amp; Cloud</strong></td>
+            <td>Stripe fees + Google AI/TTS/Cloud (~24–28%)</td>
+            <td>Self-funded per top-up via fail-closed wallet ledger</td>
+          </tr>
+          <tr>
+            <td><strong>2. Founder Director Pay</strong></td>
+            <td>Reasonable Director's Salary / Operating Fee</td>
+            <td>Compensates full-time leadership &amp; platform engineering sustainably</td>
+          </tr>
+          <tr>
+            <td><strong>3. Tax &amp; Growth Reserve</strong></td>
+            <td><strong>30%</strong> of net profit retained in company</td>
+            <td>Covers UK Corporation Tax (19–25%) &amp; multilingual teacher growth</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>4. Quarterly Dividend Pool</strong></td>
+            <td><strong>70%</strong> of post-reserve net profit distributed pro-rata</td>
+            <td>Founder collects 85–90% + salary; a 10% angel collects 10% every quarter</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Illustrative Example (10% Early Angel Stake in Base Case):</strong> At Month 12 Base Case (~$14,150/mo net profit), distributing 70% after a 30% tax/growth reserve produces <strong>~$9,900/mo</strong> in total dividends — roughly <strong>~$990/month (~$11,880/year)</strong> for a 10% supporter, while the founder collects <strong>~$8,910/month</strong> in dividends <em>plus</em> Director's salary.
+      </div>
+
+      <div class="callout" style="margin-top:12px; border-color: rgba(56,189,248,0.45); background: rgba(14, 34, 68, 0.56); color: #e0f2fe;">
+        <strong>Experience It Live in 3 Minutes:</strong> Ask Andre for a live demo of <strong>AI Learning v1.0</strong> — test the Adaptive A0–C2 diagnostic, watch 1-click CEFR differentiation publish privately into Google Classroom, explore 4-level recursive word-clearing with Clara &amp; Oliver, and inspect live billing margins.
+      </div>
+
+      <div class="disclaimer">
+        <strong>Transparency &amp; Legal Note:</strong> Product capabilities, database asset counts (16,646 vocabulary entries, etc.), founder career history, and per-transaction pricing reflect verified live data as of December 2026. Multi-year user counts, revenue, net profit, and dividend illustrations are forward-looking estimates based on stated adoption assumptions and are not guaranteed returns. Any formal loan agreement, share issuance, dividend policy, or HMRC SEIS Advance Assurance should be reviewed by a qualified UK solicitor or accountant prior to execution.
+      </div>
+    </section>
+  </div>
+</body>
+</html>

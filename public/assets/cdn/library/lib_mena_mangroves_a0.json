@@ -1,0 +1,481 @@
+{
+  "lessonId": "lib_mena_mangroves_a0",
+  "isPublicLibrary": true,
+  "storySlug": "mena_mangroves",
+  "region": "Middle East & North Africa",
+  "countryTag": "UAE · Middle East (MENA)",
+  "heroImageUrl": "/assets/cdn/library/covers/mena_mangroves.webp",
+  "TITLE": "Green Drones in Abu Dhabi",
+  "CEFR_LEVEL": "A0",
+  "THEME": "Marine Tech & Coastal Restoration",
+  "learningPointName": "This is / These are",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+  "citations": [
+    {
+      "title": "Abu Dhabi Mangrove Initiative & Coastal Conservation Brief",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "This is a clever flying drone. The smart machine carries tiny green seeds across the sunny coast. This is a very safe way to grow trees without heavy boots.",
+    "These are young mangrove plants in the wet sand. The green leaves help friendly fish and birds. These are happy homes for wild animals."
+  ],
+  "enabledTabs": [
+    "first",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Welcome to our fun lesson about green drones in the sunny UAE.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/mena_mangroves.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "This is / These are",
+    "views": []
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Singular",
+        "tense": "Present",
+        "sentence": "This is a drone.",
+        "note": "We use this is for one object close to us."
+      },
+      {
+        "label": "Plural",
+        "tense": "Present",
+        "sentence": "These are seeds.",
+        "note": "We use these are for two or more objects close to us."
+      },
+      {
+        "label": "Action",
+        "tense": "Present",
+        "sentence": "This is a plant.",
+        "note": "Everyday simple words help us talk about nature."
+      }
+    ],
+    "registerVariants": [
+      "This is a fast flying drone.",
+      "These are tiny green seeds.",
+      "This is a lovely coastal home."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "",
+      "answer": "This is",
+      "after": " a clever flying drone.",
+      "choices": [
+        "This is",
+        "These are",
+        "They is"
+      ],
+      "why": "We use This is for one singular item."
+    },
+    {
+      "before": "",
+      "answer": "These are",
+      "after": " young mangrove plants.",
+      "choices": [
+        "This is",
+        "These are",
+        "That is"
+      ],
+      "why": "We use These are for plural items."
+    },
+    {
+      "before": "",
+      "answer": "This is",
+      "after": " a very safe way.",
+      "choices": [
+        "These are",
+        "This is",
+        "Those are"
+      ],
+      "why": "Way is singular, so we use This is."
+    },
+    {
+      "before": "",
+      "answer": "These are",
+      "after": " happy homes for birds.",
+      "choices": [
+        "This is",
+        "These are",
+        "It is"
+      ],
+      "why": "Homes is plural, so we use These are."
+    }
+  ],
+  "practiceMeaningCards": [],
+  "transforms": [
+    {
+      "cue": "Make it plural",
+      "before": [
+        "This",
+        "is",
+        "a",
+        "plant"
+      ],
+      "after": [
+        "These",
+        "are",
+        "plants"
+      ],
+      "changed": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "cue": "Make it singular",
+      "before": [
+        "These",
+        "are",
+        "seeds"
+      ],
+      "after": [
+        "This",
+        "is",
+        "a",
+        "seed"
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What flies across the sunny coast?",
+      "options": [
+        "A clever flying drone",
+        "A big red bus",
+        "A fast blue train",
+        "A heavy boat"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What does the machine carry?",
+      "options": [
+        "Sweet candy",
+        "Tiny green seeds",
+        "Cold water bottles",
+        "Hot metal keys"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Where do the young plants grow?",
+      "options": [
+        "In dry desert sand",
+        "In the wet sand",
+        "On high cold mountains",
+        "Inside dark caves"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Who enjoys the happy mangrove homes?",
+      "options": [
+        "Friendly fish and birds",
+        "Lions and tigers",
+        "Bears and wolves",
+        "Cows and sheep"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct phrase for one object:",
+      "options": [
+        "These are",
+        "This is",
+        "They are"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "_____ young mangrove plants.",
+      "options": [
+        "This is",
+        "These are",
+        "That is"
+      ],
+      "answer": "These are",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct phrase for many objects:",
+      "options": [
+        "This is",
+        "These are",
+        "There is"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "_____ a clever flying drone.",
+      "options": [
+        "These are",
+        "This is",
+        "Those are"
+      ],
+      "answer": "This is",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "_____ a drone.",
+      "answer": "This is",
+      "after": "",
+      "choices": [
+        "This is",
+        "These are",
+        "They are"
+      ]
+    },
+    {
+      "before": "_____ seeds.",
+      "answer": "These are",
+      "after": "",
+      "choices": [
+        "This is",
+        "These are",
+        "There is"
+      ]
+    },
+    {
+      "before": "_____ a plant.",
+      "answer": "This is",
+      "after": "",
+      "choices": [
+        "These are",
+        "This is",
+        "Those are"
+      ]
+    },
+    {
+      "before": "_____ homes.",
+      "answer": "These are",
+      "after": "",
+      "choices": [
+        "This is",
+        "These are",
+        "It is"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "This",
+        "is",
+        "a",
+        "drone"
+      ],
+      "hint": "Singular introduction"
+    },
+    {
+      "target": [
+        "These",
+        "are",
+        "green",
+        "seeds"
+      ],
+      "hint": "Plural introduction"
+    },
+    {
+      "target": [
+        "Fish",
+        "love",
+        "mangrove",
+        "homes"
+      ],
+      "hint": "Wildlife habitat"
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Drones carry tiny green seeds.",
+      "answer": true,
+      "explain": "The text states the smart machine carries tiny green seeds."
+    },
+    {
+      "statement": "The plants grow in dry desert sand.",
+      "answer": false,
+      "explain": "The plants grow in the wet sand by the coast."
+    },
+    {
+      "statement": "This is is used for singular nouns.",
+      "answer": true,
+      "explain": "We use This is when talking about one item."
+    },
+    {
+      "statement": "These are is used for one single seed.",
+      "answer": false,
+      "explain": "These are is used for plural items like multiple seeds."
+    }
+  ],
+  "discussionQuestions": [
+    "Do you like flying drones?",
+    "What animals live near the water?",
+    "Why are green trees important?",
+    "Have you ever planted a seed?"
+  ],
+  "starterPhrases": [
+    "This is …",
+    "These are …",
+    "I like …"
+  ],
+  "vocabulary": [
+    {
+      "word": "drone",
+      "pos": "noun",
+      "ipa": "droʊn",
+      "definition": "A small flying machine with no pilot inside.",
+      "exampleSentence": "This is a clever flying _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from Old English descriptive terms.",
+      "components": {
+        "prefix": null,
+        "root": "drone",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A remote-controlled flying device.",
+          "example": "The drone flies high.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "seed",
+      "pos": "noun",
+      "ipa": "siːd",
+      "definition": "A small part of a plant that can grow into a new plant.",
+      "exampleSentence": "The smart machine carries tiny green _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Germanic origins meaning to sow.",
+      "components": {
+        "prefix": null,
+        "root": "seed",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The unit of reproduction of a flowering plant.",
+          "example": "Plant the seed in wet sand.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "coast",
+      "pos": "noun",
+      "ipa": "koʊst",
+      "definition": "The land near the sea or ocean.",
+      "exampleSentence": "Seeds travel across the sunny _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin costa meaning rib or side.",
+      "components": {
+        "prefix": null,
+        "root": "coast",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The edge of the land where it meets the sea.",
+          "example": "They walk along the coast.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "plant",
+      "pos": "noun",
+      "ipa": "plɑːnt",
+      "definition": "A living thing that grows in the ground with leaves and roots.",
+      "exampleSentence": "These are young mangrove _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin planta meaning sprout.",
+      "components": {
+        "prefix": null,
+        "root": "plant",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A small growing green organism.",
+          "example": "Water the small plant.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "bird",
+      "pos": "noun",
+      "ipa": "bɜːd",
+      "definition": "An animal with feathers and wings that can usually fly.",
+      "exampleSentence": "Leaves help friendly fish and _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English brid meaning young bird.",
+      "components": {
+        "prefix": null,
+        "root": "bird",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A warm-blooded egg-laying vertebrate.",
+          "example": "A bird sings in the tree.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

@@ -228,6 +228,10 @@ transition: all 0.2s ease;
       </div>
 
       <div class="flex items-center justify-end gap-2 flex-wrap">
+        <div id="studioUserIdPill" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/6 border border-slate-300/25 text-xs font-medium text-slate-200 max-w-[220px]" title="Signed-in account">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true" class="shrink-0 text-sky-300/90"><path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6.5 7a6.5 6.5 0 0 1 13 0 .75.75 0 0 1-.75.75h-11.5a.75.75 0 0 1-.75-.75Z"/></svg>
+          <span id="studioUserIdText" class="truncate"></span>
+        </div>
         <button id="studioWalletPill" type="button" title="Open Wallet, Top Up &amp; Currency Settings" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-600/30 hover:bg-blue-500/42 border border-blue-400/60 hover:border-blue-300/85 text-xs font-semibold text-blue-50 shadow-[0_0_16px_rgba(37,99,235,0.24)] transition cursor-pointer">
           <span>Wallet: <strong id="studioWalletAmount">$0.00 USD</strong></span>
           <span class="ml-1 px-2 py-0.5 rounded-full bg-blue-500/45 border border-blue-300/60 text-white text-[11px] font-bold">+ Top Up</span>
@@ -488,8 +492,9 @@ transition: all 0.2s ease;
 
               <div class="p-3 rounded-2xl bg-white/5 border border-white/12 space-y-2 shrink-0 flex flex-col">
                 <div data-ti18n="exportMaterials" class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Export Lesson Materials</div>
-                <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
-                  <button id="drawerExportPdfBtn" data-ti18n="pdfPack" type="button" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">PDF Pack</button>
+                <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
+                  <button id="drawerExportPdfBtn" data-ti18n="pdfPack" type="button" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">Magazine PDF</button>
+                  <button id="drawerExportEcoPdfBtn" type="button" title="Ink-saving printer-friendly worksheet PDF (white background, zero heavy dark fills)" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">Eco Print PDF</button>
                   <button id="drawerExportPptxBtn" data-ti18n="powerPoint" type="button" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">PowerPoint</button>
                   <button id="drawerExportSlidesBtn" data-ti18n="googleSlides" type="button" class="frosted-pill py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold">Google Slides</button>
                 </div>
@@ -539,7 +544,7 @@ transition: all 0.2s ease;
         <div>
           <div class="text-[11px] font-bold uppercase tracking-wider text-teal-300">✦ Differentiate by CEFR</div>
           <h3 id="cefrDiffSourceTitle" class="text-base font-semibold text-white mt-0.5">Source Lesson</h3>
-          <p class="text-xs text-slate-400 mt-1">Recalibrates the reading gradient, vocabulary &amp; exercises for each ticked CEFR band while reusing backdrops, YouTube clips &amp; cached art at $0.00.</p>
+          <p class="text-xs text-slate-400 mt-1">Recalibrates the reading gradient, vocabulary &amp; exercises for each ticked <abbr title="Common European Framework of Reference for Languages (A0–C2)" class="underline decoration-dotted underline-offset-2 cursor-help">CEFR</abbr> band while automatically reusing backdrops, YouTube clips &amp; artwork.</p>
         </div>
         <button id="cefrDiffCloseBtn" type="button" aria-label="Close" class="px-2.5 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs text-slate-300">✕</button>
       </div>
@@ -578,7 +583,7 @@ transition: all 0.2s ease;
 
           <div class="lbm-busy-commentary">
             <p id="cefrDiffTheaterTitle" class="text-base font-medium text-white tracking-wide" style="margin:0 0 4px;">Recalibrating Lesson…</p>
-            <p id="cefrDiffTheaterSub" class="text-xs text-sky-200/90" style="margin:0;">Adapting reading gradient, vocabulary &amp; exercises while reusing backdrops &amp; art at $0.00…</p>
+            <p id="cefrDiffTheaterSub" class="text-xs text-sky-200/90" style="margin:0;">Adapting reading gradient, vocabulary &amp; exercises while reusing backdrops &amp; artwork…</p>
           </div>
 
           <div class="w-full max-w-sm">
@@ -612,7 +617,7 @@ transition: all 0.2s ease;
       btnC.addEventListener("click", () => setTab("course"));
     })();
   </script>
-  <script type="module" src="js/ModuleContent_Studio.js?v=rework44"></script>
+  <script type="module" src="js/ModuleContent_Studio.js?v=rework49"></script>
   <script type="module">
     import { initAiLearningOpsBridge } from "./js/telemetryBridge.js";
     initAiLearningOpsBridge();

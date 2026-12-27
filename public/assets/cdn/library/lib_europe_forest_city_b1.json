@@ -1,0 +1,613 @@
+{
+  "lessonId": "lib_europe_forest_city_b1",
+  "isPublicLibrary": true,
+  "storySlug": "europe_forest_city",
+  "region": "Europe",
+  "countryTag": "Sweden & EU · Europe",
+  "heroImageUrl": "/assets/cdn/library/covers/europe_forest_city.webp",
+  "TITLE": "Växjö: Europe's Citizen-Built Urban Forests",
+  "CEFR_LEVEL": "B1",
+  "THEME": "Urban Forests & Community Living",
+  "learningPointName": "Gerunds & Infinitives",
+  "learningPointProfile": "grammar_verb",
+  "sourceMode": "library",
+  "sourceTitle": "European Forest Institute & Tree Cities of Europe Report",
+  "citations": [
+    {
+      "title": "European Forest Institute & Tree Cities of Europe Report",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Welcome to Växjö, a brilliant Swedish city known for weaving green woodland paths directly through its neighbourhoods. Named a proud European Forest City, this community loves planting trees to cool hot streets in summer and clean city air. Citizens enjoy walking along these shady trails, which bring neighbours of every single generation together outdoors.",
+    "Across Europe in places like Italy, Portugal, and Croatia, active residents are also transforming empty city lots into thriving community orchards and gardens. People stop to talk while watering flowers or harvesting fresh fruit together. Helping nature thrive requires planting native saplings and avoiding harsh chemical sprays, ensuring our urban spaces remain healthy for everyone."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Let's explore how European communities build gorgeous urban forests together while mastering useful verb patterns.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/europe_forest_city.webp"
+  },
+  "formSection": {
+    "profile": "grammar_verb",
+    "headline": "Gerunds & Infinitives",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Verb + Gerund (-ing)",
+        "formula": "Subject + enjoy / stop + verb-ing",
+        "chips": [
+          {
+            "text": "Citizens",
+            "role": "subj"
+          },
+          {
+            "text": "enjoy",
+            "role": "verb"
+          },
+          {
+            "text": "walking",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Citizens enjoy walking along shady trails.",
+          "People stop to talk while watering flowers."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Verb + Infinitive (to)",
+        "formula": "Subject + want / hope + to + verb",
+        "chips": [
+          {
+            "text": "Residents",
+            "role": "subj"
+          },
+          {
+            "text": "hope",
+            "role": "verb"
+          },
+          {
+            "text": "to transform",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Residents hope to transform empty lots.",
+          "Cities need to cool hot summer streets."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_verb",
+    "stops": [
+      {
+        "label": "Enjoy doing",
+        "tense": "Present Simple",
+        "sentence": "Citizens enjoy walking through green woodland paths.",
+        "note": "Use an -ing form after verbs like enjoy, finish, or practice."
+      },
+      {
+        "label": "Want to do",
+        "tense": "Present Simple",
+        "sentence": "Residents want to transform empty city lots.",
+        "note": "Use 'to' plus the base verb after verbs like want, hope, or need."
+      },
+      {
+        "label": "Stop doing",
+        "tense": "Present Simple",
+        "sentence": "Neighbours stop to talk while watering flowers.",
+        "note": "Match the correct verb pattern to express actions clearly."
+      }
+    ],
+    "registerVariants": [
+      "We enjoy planting trees in our local neighbourhood.",
+      "They hope to create more community orchards soon.",
+      "Everyone loves breathing fresh air in the city."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Citizens enjoy ",
+      "answer": "walking",
+      "after": " along the shady woodland paths every afternoon.",
+      "choices": [
+        "walking",
+        "to walk",
+        "walk"
+      ],
+      "why": "After the verb 'enjoy', we always use the gerund (-ing) form."
+    },
+    {
+      "before": "Residents hope ",
+      "answer": "to transform",
+      "after": " empty city lots into community orchards.",
+      "choices": [
+        "transforming",
+        "to transform",
+        "transform"
+      ],
+      "why": "After the verb 'hope', we use the infinitive with 'to'."
+    },
+    {
+      "before": "Neighbours stopped ",
+      "answer": "watering",
+      "after": " the flowers when the gentle rain started.",
+      "choices": [
+        "watering",
+        "to water",
+        "water"
+      ],
+      "why": "The verb 'stop' takes a gerund to mean finishing an ongoing action."
+    },
+    {
+      "before": "Cities need ",
+      "answer": "to cool",
+      "after": " hot summer streets with shady trees.",
+      "choices": [
+        "cooling",
+        "to cool",
+        "cool"
+      ],
+      "why": "After the verb 'need', we use the infinitive form with 'to'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Citizens enjoy walking along shady woodland trails.",
+      "zoneA": "Action liked",
+      "zoneB": "Action avoided",
+      "answer": "A",
+      "why": "Enjoying an activity means finding pleasure in doing it."
+    },
+    {
+      "sentence": "Residents hope to transform empty city lots.",
+      "zoneA": "Future goal",
+      "zoneB": "Past mistake",
+      "answer": "A",
+      "why": "Hoping to do something expresses a future intention or goal."
+    },
+    {
+      "sentence": "Urban trees cool hot streets during summer.",
+      "zoneA": "Temperature reduction",
+      "zoneB": "Heating up buildings",
+      "answer": "A",
+      "why": "Trees provide shade that naturally lowers summer temperatures."
+    },
+    {
+      "sentence": "Community gardens bring generations together.",
+      "zoneA": "Social connection",
+      "zoneB": "Complete isolation",
+      "answer": "A",
+      "why": "Shared community spaces unite people of all ages."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to gerund form",
+      "before": [
+        "They",
+        "love",
+        "to",
+        "plant",
+        "trees"
+      ],
+      "after": [
+        "They",
+        "love",
+        "planting",
+        "trees",
+        "here"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Change to infinitive form",
+      "before": [
+        "We",
+        "want",
+        "greening",
+        "our",
+        "street"
+      ],
+      "after": [
+        "We",
+        "want",
+        "to",
+        "green",
+        "our",
+        "street"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Adjust verb complement",
+      "before": [
+        "She",
+        "enjoys",
+        "to",
+        "grow",
+        "fruit"
+      ],
+      "after": [
+        "She",
+        "enjoys",
+        "growing",
+        "fresh",
+        "fruit"
+      ],
+      "changed": [
+        2,
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What is Växjö known for weaving through its neighbourhoods?",
+      "options": [
+        "Green woodland paths",
+        "Busy motorways",
+        "Tram railway lines",
+        "Long brick walls"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "How do urban trees help during hot summer days?",
+      "options": [
+        "They heat up streets",
+        "They cool hot streets",
+        "They block the breeze",
+        "They create loud shadows"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "What are residents in Italy, Portugal, and Croatia turning empty lots into?",
+      "options": [
+        "Large parking spaces",
+        "Busy shopping malls",
+        "Community orchards and gardens",
+        "Industrial warehouses"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 2,
+      "question": "What does helping nature thrive require?",
+      "options": [
+        "Planting native saplings",
+        "Using chemical sprays",
+        "Removing all wild grass",
+        "Cutting down old trees"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence correctly uses a gerund after 'enjoy'?",
+      "options": [
+        "We enjoy to plant trees.",
+        "We enjoy planting trees.",
+        "We enjoy plant trees."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "They hope ",
+      "options": [
+        "building",
+        "to build",
+        "build"
+      ],
+      "answer": "to build",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence correctly uses an infinitive after 'want'?",
+      "options": [
+        "She wants creating a garden.",
+        "She wants to create a garden.",
+        "She wants create a garden."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "Citizens love ",
+      "options": [
+        "walking",
+        "to walk",
+        "walk"
+      ],
+      "answer": "walking",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "People enjoy ",
+      "answer": "visiting",
+      "after": " the local woodland park on sunny weekends.",
+      "choices": [
+        "visiting",
+        "to visit",
+        "visit"
+      ]
+    },
+    {
+      "before": "Volunteers want ",
+      "answer": "to plant",
+      "after": " more native flowers around the neighbourhood.",
+      "choices": [
+        "planting",
+        "to plant",
+        "plant"
+      ]
+    },
+    {
+      "before": "Children love ",
+      "answer": "discovering",
+      "after": " hidden pathways among the tall pine trees.",
+      "choices": [
+        "discovering",
+        "to discover",
+        "discover"
+      ]
+    },
+    {
+      "before": "Cities need ",
+      "answer": "to protect",
+      "after": " urban wildlife habitats from heavy pollution.",
+      "choices": [
+        "protecting",
+        "to protect",
+        "protect"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Citizens",
+        "enjoy",
+        "walking",
+        "through",
+        "shady",
+        "woods"
+      ],
+      "hint": "Put the words in order to make a sentence about walking."
+    },
+    {
+      "target": [
+        "Residents",
+        "hope",
+        "to",
+        "transform",
+        "empty",
+        "lots"
+      ],
+      "hint": "Order the words to describe improving empty city spaces."
+    },
+    {
+      "target": [
+        "Urban",
+        "trees",
+        "cool",
+        "hot",
+        "summer",
+        "streets"
+      ],
+      "hint": "Rearrange the words to explain how trees affect street heat."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Växjö weaves green woodland paths directly through its neighbourhoods.",
+      "answer": "true",
+      "explain": "The text states that Växjö weaves green woodland paths directly through its neighbourhoods."
+    },
+    {
+      "statement": "Urban trees make hot summer streets even warmer.",
+      "answer": "false",
+      "explain": "Urban trees actually cool hot streets in summer."
+    },
+    {
+      "statement": "Citizens across Europe are turning empty lots into community orchards.",
+      "answer": "true",
+      "explain": "Residents in Italy, Portugal, and Croatia are turning empty city lots into thriving community gardens."
+    },
+    {
+      "statement": "Community gardens keep different generations separated.",
+      "answer": "false",
+      "explain": "Community gardens bring neighbours of every single generation together."
+    }
+  ],
+  "discussionQuestions": [
+    "What are some benefits of having woodland paths near your home?",
+    "How can young people help create more green spaces in towns?",
+    "Why do you think trees are important for cooling city streets?",
+    "Have you ever visited a community garden or orchard?"
+  ],
+  "starterPhrases": [
+    "I believe that green paths …",
+    "One way to help nature is …",
+    "In my neighbourhood, trees …"
+  ],
+  "vocabulary": [
+    {
+      "word": "neighbourhood",
+      "pos": "noun",
+      "ipa": "ˈneɪbəhʊd",
+      "definition": "A district or community within a town or city where people live.",
+      "exampleSentence": "Växjö weaves woodland paths directly through every _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from neah (near) and gebur (dweller) plus -hood.",
+      "components": {
+        "prefix": null,
+        "root": "neighbour",
+        "infix": null,
+        "suffix": "hood"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A particular area or district in a town.",
+          "example": "They live in a quiet residential neighbourhood.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "woodland",
+      "pos": "noun",
+      "ipa": "ˈwʊdlənd",
+      "definition": "Land covered with trees and bushes.",
+      "exampleSentence": "Green _____ paths run through the Swedish city.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Combination of wudu (wood) and land.",
+      "components": {
+        "prefix": null,
+        "root": "wood",
+        "infix": null,
+        "suffix": "land"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An area of land covered with trees.",
+          "example": "We walked through the peaceful woodland.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "transform",
+      "pos": "verb",
+      "ipa": "trænsˈfɔːm",
+      "definition": "To change completely in appearance or form.",
+      "exampleSentence": "Residents hope to _____ empty city lots into gardens.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From trans- (across) + formare (to form).",
+      "components": {
+        "prefix": "trans",
+        "root": "form",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To make a thorough or dramatic change.",
+          "example": "They want to transform the empty lot.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "orchard",
+      "pos": "noun",
+      "ipa": "ˈɔːtʃəd",
+      "definition": "A piece of land planted with fruit trees.",
+      "exampleSentence": "Citizens turned the empty lot into a community _____.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From ortgeard, meaning yard for growing vegetables or fruit.",
+      "components": {
+        "prefix": null,
+        "root": "ort",
+        "infix": null,
+        "suffix": "yard"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An enclosure containing fruit trees.",
+          "example": "Fresh apples grow in the community orchard.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "generation",
+      "pos": "noun",
+      "ipa": "ˌdʒenəˈreɪʃn",
+      "definition": "All of the people born and living at about the same time.",
+      "exampleSentence": "These gardens bring neighbours of every _____ together.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From generare (to beget or produce).",
+      "components": {
+        "prefix": null,
+        "root": "gener",
+        "infix": null,
+        "suffix": "ation"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "People of roughly the same age group.",
+          "example": "Three generations worked in the garden.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "thrive",
+      "pos": "verb",
+      "ipa": "θraɪv",
+      "definition": "To grow or develop well or vigorously.",
+      "exampleSentence": "Native saplings help the new community garden _____.",
+      "originLanguage": "Old Norse",
+      "etymologyNote": "From Old Norse þrífask (to grasp for oneself, thrive).",
+      "components": {
+        "prefix": null,
+        "root": "thrive",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To prosper and flourish successfully.",
+          "example": "The plants thrive in rich soil.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

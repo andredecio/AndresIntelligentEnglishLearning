@@ -58,6 +58,7 @@ import {
   canRequestPayout
 } from "../functions/billing/referralFunctions.js";
 import { canonicalizeEmail } from "../functions/billing/walletFunctions.js";
+import { evaluateTopUpTier } from "../functions/billing/topUpTiers.js";
 import {
   classifyLessonForAccountErasure,
   isGracePeriodElapsed,
@@ -174,7 +175,7 @@ test("A5: Placement test $0.00 scoring, email gate bypass, and Starter Library J
   }
 });
 
-test("A6: 80/20 Auto-Grading, Sequential Conformity, 60/40 Acoustic blend & Bound Beacon Token", () => {
+test("A6: 90/10 Weighted Auto-Grading, Sequential Conformity, 60/40 Acoustic blend & Bound Beacon Token", () => {
   assert.equal(computeSequentialConformityPct({ sequentialMoves: 10, outOfOrderMoves: 0 }), 100);
   assert.equal(computeSequentialConformityPct({ sequentialMoves: 3, outOfOrderMoves: 1 }), 75);
 
@@ -182,14 +183,14 @@ test("A6: 80/20 Auto-Grading, Sequential Conformity, 60/40 Acoustic blend & Boun
   assert.equal(full.autoGradedScorePct, 100);
 
   const mixed = computeAutoGradedScore8020({ scoresIterable: [80], sequentialConformityPct: 50 });
-  assert.equal(mixed.autoGradedScorePct, 74); // 80*0.8 + 50*0.2 = 64 + 10 = 74
+  assert.equal(mixed.autoGradedScorePct, 77); // 80*0.9 + 50*0.1 = 72 + 5 = 77
 
   const unopened = computeAutoGradedScore8020({ scoresIterable: [], sequentialConformityPct: 100 });
   assert.equal(unopened.autoGradedScorePct, 0);
 
-  assert.equal(computeServer8020Score({ firstAttemptMasteryPct: 80, sequentialConformityPct: 50 }), 74);
+  assert.equal(computeServer8020Score({ firstAttemptMasteryPct: 80, sequentialConformityPct: 50 }), 77);
   assert.equal(combineWithAcousticScore(80, 90), 84); // 80*0.6 + 90*0.4
-  assert.equal(combineWithAcousticScore(74, null), 74);
+  assert.equal(combineWithAcousticScore(77, null), 77);
 
   const bTok = signAttemptBeaconToken("att_1", "stu_1", { lessonId: "les_1", classroomCourseId: "cls_1" });
   assert.equal(verifyAttemptBeaconToken(bTok, { expectedLessonId: "les_1" })?.studentUid, "stu_1");
@@ -314,4 +315,47 @@ test("A9: Telemetry & Ecosystem Bridge fail-open defaults & strict events/v1 + o
   assert.equal(opsClient.schemaVersion, "ops/v1");
   assert.equal(opsClient.tenantId, "ai-learning");
   for (const k of Object.keys(opsClient)) assert.ok(ALLOWED_OPS_ROOT.has(k), `Unexpected client ops key ${k}`);
+});
+
+test("A10: Multi-Tiered Top-Up Ladder ($1 Clone Pass, $3, $5, $10, $25) & Eco Print PDF", async () => {
+  // $1 Clone Pass: cloneOnly, 0% bonus, does not unlock full studio
+  const t1 = evaluateTopUpTier(1, { isFirstWelcomeEligible: true });
+  assert.equal(t1.valid, true);
+  assert.equal(t1.tierId, "clone_pass_1");
+  assert.equal(t1.cloneOnly, true);
+  assert.equal(t1.unlocksFullStudio, false);
+  assert.equal(t1.totalCreditUsd, 1);
+
+  // Ambiguous $2 blocked cleanly
+  assert.equal(evaluateTopUpTier(2).valid, false);
+  assert.equal(evaluateTopUpTier(0.5).valid, false);
+
+  // $3 Try-It unlocks Full Studio with 0% bonus
+  const t3 = evaluateTopUpTier(3);
+  assert.equal(t3.valid, true);
+  assert.equal(t3.unlocksFullStudio, true);
+  assert.equal(t3.totalCreditUsd, 3);
+
+  // $5 Starter (+5% volume bonus = $5.25)
+  const t5 = evaluateTopUpTier(5);
+  assert.equal(t5.totalBonusUsd, 0.25);
+  assert.equal(t5.totalCreditUsd, 5.25);
+
+  // $10 Popular: first-time welcome = +$3 ($13.00); repeat = +15% ($11.50); referred = $0 extra here (Give-3/Get-3 never stacks!)
+  const t10First = evaluateTopUpTier(10, { isFirstWelcomeEligible: true, hasPendingReferralPromo: false });
+  assert.equal(t10First.totalCreditUsd, 13);
+  const t10Repeat = evaluateTopUpTier(10, { isFirstWelcomeEligible: false, hasPendingReferralPromo: false });
+  assert.equal(t10Repeat.totalCreditUsd, 11.5);
+  const t10Ref = evaluateTopUpTier(10, { isFirstWelcomeEligible: true, hasPendingReferralPromo: true });
+  assert.equal(t10Ref.totalBonusUsd, 0);
+
+  // $25 Power Studio (+25% volume bonus = $31.25)
+  const t25 = evaluateTopUpTier(25, { isFirstWelcomeEligible: false });
+  assert.equal(t25.totalCreditUsd, 31.25);
+
+  // Eco Print PDF generates cleanly with %PDF- header
+  const starterPack = JSON.parse(readFileSync(path.join(ROOT, "public/assets/cdn/starter_library.json"), "utf8"));
+  const ecoPdf = await buildMagazinePdfBytes("starter_a1", starterPack.lessons.starter_a1, { fetchImages: false, printerFriendly: true });
+  assert.equal(ecoPdf.subarray(0, 5).toString("ascii"), "%PDF-");
+  assert.ok(ecoPdf.length > 2000);
 });

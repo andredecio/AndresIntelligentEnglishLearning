@@ -1,0 +1,603 @@
+{
+  "lessonId": "lib_global_music_brain_b1",
+  "isPublicLibrary": true,
+  "storySlug": "global_music_brain",
+  "region": "Global",
+  "countryTag": "Global · Community & Science",
+  "heroImageUrl": "/assets/cdn/library/covers/global_music_brain.webp",
+  "TITLE": "Singing and the Brain",
+  "CEFR_LEVEL": "B1",
+  "THEME": "Music, Memory & Human Connection",
+  "learningPointName": "Relative Pronouns (who / which / that)",
+  "learningPointProfile": "grammar_clause",
+  "sourceMode": "library",
+  "sourceTitle": "Neuroplasticity & Community Music Wellbeing Review",
+  "citations": [
+    {
+      "title": "Neuroplasticity & Community Music Wellbeing Review",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Joining a local community choir is an experience which changes your life in wonderful ways. Older adults who start singing in their fifties or sixties discover that music sparks amazing energy across the brain. Neuroscience studies show that melody and rhythm activate memory, language, and movement networks simultaneously on both sides.",
+    "People who participate in weekly rehearsals notice calmer breathing and sharper focus. Furthermore, these friendly groups build deep neighbourhood connections that combat loneliness. Music is a natural medicine which heals the mind and brings joy to every participant."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello brilliant learners! Today we will explore how community choirs rewire the mind while mastering relative pronouns.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/global_music_brain.webp"
+  },
+  "formSection": {
+    "profile": "grammar_clause",
+    "headline": "Relative Pronouns (who / which / that)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "People (who / that)",
+        "formula": "noun + who/that + verb",
+        "chips": [
+          {
+            "text": "adults",
+            "role": "subj"
+          },
+          {
+            "text": "who",
+            "role": "verb"
+          },
+          {
+            "text": "sing",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Adults who sing experience sharper focus."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Things (which / that)",
+        "formula": "noun + which/that + verb",
+        "chips": [
+          {
+            "text": "music",
+            "role": "subj"
+          },
+          {
+            "text": "which",
+            "role": "verb"
+          },
+          {
+            "text": "heals",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Music which heals brings joy."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_clause",
+    "stops": [
+      {
+        "label": "Who for People",
+        "tense": "Present",
+        "sentence": "She is the singer who joined the choir.",
+        "note": "Use who when talking about human beings."
+      },
+      {
+        "label": "Which for Things",
+        "tense": "Present",
+        "sentence": "It is a song which everyone loves.",
+        "note": "Use which when talking about objects or ideas."
+      },
+      {
+        "label": "That for Both",
+        "tense": "Present",
+        "sentence": "This is the tune that makes me smile.",
+        "note": "Use that for either people or things in informal English."
+      }
+    ],
+    "registerVariants": [
+      "The choir members who practise daily improve fast.",
+      "The choir members that practise daily improve fast.",
+      "The choir members practising daily improve fast."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Adults ",
+      "answer": "who",
+      "after": " sing feel calmer.",
+      "choices": [
+        "who",
+        "which",
+        "where"
+      ],
+      "why": "Use who for people."
+    },
+    {
+      "before": "Music ",
+      "answer": "which",
+      "after": " heals the mind is powerful.",
+      "choices": [
+        "who",
+        "which",
+        "whom"
+      ],
+      "why": "Use which for things."
+    },
+    {
+      "before": "A choir ",
+      "answer": "that",
+      "after": " meets weekly builds friendship.",
+      "choices": [
+        "who",
+        "that",
+        "whom"
+      ],
+      "why": "Use that for groups or things."
+    },
+    {
+      "before": "Friends ",
+      "answer": "who",
+      "after": " sing together stay close.",
+      "choices": [
+        "who",
+        "which",
+        "whose"
+      ],
+      "why": "Use who for human friends."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "The friend who sings is happy.",
+      "zoneA": "Human subject",
+      "zoneB": "Inanimate object",
+      "answer": "A",
+      "why": "Who refers to a human friend."
+    },
+    {
+      "sentence": "The song which plays is catchy.",
+      "zoneA": "Human subject",
+      "zoneB": "Musical piece",
+      "answer": "B",
+      "why": "Which refers to a song."
+    },
+    {
+      "sentence": "The teacher who leads us is kind.",
+      "zoneA": "Person",
+      "zoneB": "Place",
+      "answer": "A",
+      "why": "Who connects to a person."
+    },
+    {
+      "sentence": "The melody that uplifts us is wonderful.",
+      "zoneA": "Person",
+      "zoneB": "Melody",
+      "answer": "B",
+      "why": "That connects to a melody."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change which to that",
+      "before": [
+        "A",
+        "song",
+        "which",
+        "inspires",
+        "us"
+      ],
+      "after": [
+        "A",
+        "song",
+        "that",
+        "inspires",
+        "us"
+      ],
+      "changed": [
+        2
+      ]
+    },
+    {
+      "cue": "Change who to that",
+      "before": [
+        "Singers",
+        "who",
+        "practise",
+        "improve"
+      ],
+      "after": [
+        "Singers",
+        "that",
+        "practise",
+        "improve"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change that to which",
+      "before": [
+        "An",
+        "anthem",
+        "that",
+        "unites",
+        "us"
+      ],
+      "after": [
+        "An",
+        "anthem",
+        "which",
+        "unites",
+        "us"
+      ],
+      "changed": [
+        2
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What happens when adults join a community choir?",
+      "options": [
+        "Music lights up memory networks in the brain",
+        "They forget how to speak",
+        "Their breathing becomes faster",
+        "They stop making friends"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "At what age do adults experience sharper focus from singing?",
+      "options": [
+        "Only in childhood",
+        "Fifties and sixties",
+        "Only under twenty",
+        "Only over ninety"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 3,
+      "question": "What do weekly choir rehearsals help reduce?",
+      "options": [
+        "Joy",
+        "Friendship",
+        "Loneliness",
+        "Energy"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 4,
+      "question": "Which brain networks are activated by learning an instrument or singing?",
+      "options": [
+        "Memory, language, and movement",
+        "Vision and digestion",
+        "Taste and smell",
+        "Sleep and fatigue"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct pronoun: The mentor _____ taught us music was patient.",
+      "options": [
+        "who",
+        "which",
+        "whose"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The choir practice ",
+      "options": [
+        "who",
+        "which",
+        "whom"
+      ],
+      "answer": "which",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct pronoun: Choirs _____ welcome everyone create strong bonds.",
+      "options": [
+        "which",
+        "who",
+        "where"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The rhythm ",
+      "options": [
+        "who",
+        "that",
+        "whom"
+      ],
+      "answer": "that",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The singers ",
+      "answer": "who",
+      "after": " joined the choir smile.",
+      "choices": [
+        "who",
+        "which",
+        "whose"
+      ]
+    },
+    {
+      "before": "The melody ",
+      "answer": "which",
+      "after": " played was soothing.",
+      "choices": [
+        "who",
+        "which",
+        "whom"
+      ]
+    },
+    {
+      "before": "Adults ",
+      "answer": "that",
+      "after": " sing feel calmer.",
+      "choices": [
+        "who",
+        "which",
+        "that"
+      ]
+    },
+    {
+      "before": "A song ",
+      "answer": "that",
+      "after": " uplifts us is best.",
+      "choices": [
+        "who",
+        "that",
+        "whom"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Adults",
+        "who",
+        "sing",
+        "feel",
+        "calmer"
+      ],
+      "hint": "Put the people pronoun first."
+    },
+    {
+      "target": [
+        "Music",
+        "which",
+        "heals",
+        "brings",
+        "joy"
+      ],
+      "hint": "Start with the thing pronoun clause."
+    },
+    {
+      "target": [
+        "Choirs",
+        "that",
+        "unite",
+        "neighbours",
+        "are",
+        "wonderful"
+      ],
+      "hint": "Begin with the community subject."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "Singing in a choir lights up memory networks in both sides of the brain.",
+      "answer": true,
+      "explain": "Neuroscience studies confirm singing activates networks across both brain hemispheres simultaneously."
+    },
+    {
+      "statement": "Only teenagers can experience calmer breathing from music.",
+      "answer": false,
+      "explain": "Adults starting in their fifties and sixties experience calmer breathing and focus."
+    },
+    {
+      "statement": "Community choirs help build stronger neighbourhood friendships.",
+      "answer": true,
+      "explain": "Regular group rehearsals combat loneliness and foster deep social connections."
+    },
+    {
+      "statement": "Relative pronouns like who and which are never used in music articles.",
+      "answer": false,
+      "explain": "Relative pronouns are essential grammar tools for connecting clauses smoothly."
+    }
+  ],
+  "discussionQuestions": [
+    "Have you ever sung in a group or choir?",
+    "How does listening to your favourite song change your mood?",
+    "Why do you think music helps people make friends easily?",
+    "What new hobby would you like to start in your fifties?"
+  ],
+  "starterPhrases": [
+    "I believe that music …",
+    "When I listen to a song …",
+    "Joining a local group …"
+  ],
+  "vocabulary": [
+    {
+      "word": "melody",
+      "pos": "noun",
+      "ipa": "ˈmɛlədi",
+      "definition": "A sequence of single notes that is musically satisfying.",
+      "exampleSentence": "She hummed a sweet _____ during lunch.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from melos (song) and aeidein (to sing).",
+      "components": {
+        "prefix": null,
+        "root": "melody",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A sequence of musical notes.",
+          "example": "The catchy melody stayed in his head.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "rhythm",
+      "pos": "noun",
+      "ipa": "ˈrɪðəm",
+      "definition": "A strong, regular, repeated pattern of movement or sound.",
+      "exampleSentence": "He tapped his foot to the steady _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from rhythmos, meaning measured flow.",
+      "components": {
+        "prefix": null,
+        "root": "rhythm",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A regular recurring pattern of sounds.",
+          "example": "The rhythm of the drumbeat kept everyone moving.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "harmony",
+      "pos": "noun",
+      "ipa": "ˈhɑːməni",
+      "definition": "The combination of simultaneously sounded musical notes to produce a pleasing effect.",
+      "exampleSentence": "The choir sang in perfect _____.",
+      "originLanguage": "Greek",
+      "etymologyNote": "From harmonia, meaning joint or agreement.",
+      "components": {
+        "prefix": null,
+        "root": "harmony",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Pleasing combination of musical sounds.",
+          "example": "Their voices blended in rich harmony.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "neuron",
+      "pos": "noun",
+      "ipa": "ˈnjʊərɒn",
+      "definition": "A specialised cell transmitting nerve impulses.",
+      "exampleSentence": "Music activates every single _____ in the brain.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Modern scientific term based on nerve.",
+      "components": {
+        "prefix": null,
+        "root": "neuron",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A nerve cell.",
+          "example": "Neurons communicate via electrical signals.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "memory",
+      "pos": "noun",
+      "ipa": "ˈmɛməri",
+      "definition": "The faculty by which the mind stores and remembers information.",
+      "exampleSentence": "Songs can trigger a happy childhood _____.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from memor, meaning mindful.",
+      "components": {
+        "prefix": null,
+        "root": "memory",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The ability to remember things.",
+          "example": "Her memory for lyrics is incredible.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "anthem",
+      "pos": "noun",
+      "ipa": "ˈænθəm",
+      "definition": "A rousing or uplifting song identified with a particular group.",
+      "exampleSentence": "The community sang their favourite _____ together.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From antefen, meaning a chant sung in alternate parts.",
+      "components": {
+        "prefix": null,
+        "root": "anthem",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A celebratory song for a group.",
+          "example": "The club anthem filled the stadium.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

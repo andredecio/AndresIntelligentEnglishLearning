@@ -1,0 +1,628 @@
+{
+  "lessonId": "lib_thailand_coral_c2",
+  "isPublicLibrary": true,
+  "storySlug": "thailand_coral",
+  "region": "Southeast Asia",
+  "countryTag": "Thailand · Southeast Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/thailand_coral.webp",
+  "TITLE": "Resurrecting Koh Tao's Coral Reefs",
+  "CEFR_LEVEL": "C2",
+  "THEME": "Ocean Restoration & Community Science",
+  "learningPointName": "Subjunctive & Formal Recommendations",
+  "learningPointProfile": "grammar_style",
+  "sourceMode": "library",
+  "sourceTitle": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+  "citations": [
+    {
+      "title": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Off the azure coastline of Koh Tao, an extraordinary marine restoration initiative is quietly reshaping the future of tropical biodiversity. Local dive schools, dedicated marine biologists, and academic researchers from Chulalongkorn University have successfully planted over one hundred thousand coral fragments onto degraded seabeds, achieving an astonishing survival rate exceeding eighty percent. It is vital that such community-led conservation efforts be championed globally, ensuring that fragile marine ecosystems are not abandoned to warming oceans and mounting ecological pressures. To achieve this unprecedented feat, multidisciplinary teams combine state-of-the-art three-dimensional printed artificial reef structures with an innovative coral cryobank, a specialized facility where genetic samples are safely frozen to protect reef biodiversity for generations yet unborn.",
+    "The institutional urgency driving this endeavor demands that scientists insist that every single fragment be meticulously monitored for resilience against thermal stress. Marine authorities have formally recommended that local stakeholders establish rigorous protocols for genetic preservation, lest invaluable biodiversity be lost forever to unmitigated climate change. Furthermore, researchers urge that the cryobank operate as an accessible repository, allowing international collaborators to study preserved lineages without disrupting delicate natural habitats. Through this harmonious fusion of advanced technology and grassroots stewardship, Koh Tao exemplifies how proactive ecological intervention can restore vitality to devastated marine landscapes.",
+    "Ultimately, the triumphs witnessed in the Gulf of Thailand underscore the profound truth that ecological recovery requires unwavering dedication and uncompromising scientific rigor. It is crucial that future policy recommendations demand that coastal development projects prioritize reef protection above all commercial expedience. As conservationists continue expanding these underwater nurseries, they prove that humanity possesses both the ingenuity and the moral imperative to safeguard our oceans. We therefore propose that every coastal community emulate this exemplary model, turning the tide against marine degradation through resolute action and shared stewardship."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to an advanced C2 masterclass on formal subjunctive structures and ocean conservation. Let us explore how elite discourse shapes environmental protection in Thailand.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/thailand_coral.webp"
+  },
+  "formSection": {
+    "profile": "grammar_style",
+    "headline": "Subjunctive & Formal Recommendations",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Mandative Subjunctive",
+        "formula": "Demand/Insist + that + subject + base verb",
+        "chips": [
+          {
+            "text": "It is vital that",
+            "role": "subj"
+          },
+          {
+            "text": "researchers",
+            "role": "verb"
+          },
+          {
+            "text": "monitor",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "They insisted that the project receive immediate funding.",
+          "It is crucial that the committee evaluate every proposal."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Formal Recommendation",
+        "formula": "Recommend + that + subject + (should) + base verb",
+        "chips": [
+          {
+            "text": "I recommend",
+            "role": "subj"
+          },
+          {
+            "text": "that they",
+            "role": "aux"
+          },
+          {
+            "text": "protect",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "The board recommended that no development take place.",
+          "Experts advise that the sample be frozen immediately."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_style",
+    "stops": [
+      {
+        "label": "Mandative Subjunctive",
+        "tense": "Present Subjunctive",
+        "sentence": "It is imperative that the team deploy the artificial reefs.",
+        "note": "Uses the base form of the verb without adding -s for third-person singular."
+      },
+      {
+        "label": "Formal Recommendation",
+        "tense": "Modal Subjunctive",
+        "sentence": "The biologist suggested that the coral sample be preserved.",
+        "note": "Employs passive 'be' following mandative verbs to express necessary actions."
+      },
+      {
+        "label": "Noun Complement Subjunctive",
+        "tense": "Subjunctive Clause",
+        "sentence": "Their demand that the policy change was met with approval.",
+        "note": "Follows abstract nouns representing requests or commands."
+      }
+    ],
+    "registerVariants": [
+      "It is vital that every citizen protect the reef.",
+      "We strongly urge that the committee reconsider its stance.",
+      "The guidelines require that all divers maintain a safe distance."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The director insisted that every coral fragment ",
+      "answer": "be",
+      "after": " catalogued before sunset.",
+      "choices": [
+        "is",
+        "be",
+        "was"
+      ],
+      "why": "After mandative verbs like 'insist', the bare infinitive 'be' is required in formal subjunctive structures."
+    },
+    {
+      "before": "It is crucial that the marine research team ",
+      "answer": "maintain",
+      "after": " strict temperature controls.",
+      "choices": [
+        "maintains",
+        "maintain",
+        "maintained"
+      ],
+      "why": "The mandative construction following 'It is crucial that' takes the base form of the verb."
+    },
+    {
+      "before": "The committee recommended that no construction ",
+      "answer": "take",
+      "after": " place near the nursery.",
+      "choices": [
+        "takes",
+        "take",
+        "taking"
+      ],
+      "why": "Formal recommendations require the uninflected base verb in the subordinate clause."
+    },
+    {
+      "before": "She requested that the tissue sample ",
+      "answer": "be",
+      "after": " transferred to the cryobank.",
+      "choices": [
+        "is",
+        "was",
+        "be"
+      ],
+      "why": "Passive subjunctive clauses use the bare auxiliary 'be' without tense inflection."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "It is essential that biodiversity be safeguarded.",
+      "zoneA": "Expresses an urgent requirement or recommendation",
+      "zoneB": "Describes a past factual event",
+      "answer": "A",
+      "why": "The sentence employs the mandative subjunctive to state a pressing ecological necessity."
+    },
+    {
+      "sentence": "Divers planted 100,000 coral fragments successfully.",
+      "zoneA": "Expresses a formal recommendation",
+      "zoneB": "States a verified real-world historical fact",
+      "answer": "B",
+      "why": "This is a straightforward past-tense statement reporting completed actions."
+    },
+    {
+      "sentence": "The biologist recommended that the valve be checked.",
+      "zoneA": "Commands a specific necessary action formally",
+      "zoneB": "Asks an open-ended question about diving",
+      "answer": "A",
+      "why": "The sentence uses a formal recommendation pattern with the subjunctive."
+    },
+    {
+      "sentence": "Coral reefs provide vital habitats for marine life.",
+      "zoneA": "States a general biological truth",
+      "zoneB": "Proposes a new hypothetical law",
+      "answer": "A",
+      "why": "Simple present states general facts about ecosystems."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Use mandative subjunctive with 'insist'",
+      "before": [
+        "They",
+        "insisted",
+        "that",
+        "every",
+        "coral",
+        "is",
+        "tagged."
+      ],
+      "after": [
+        "They",
+        "insisted",
+        "that",
+        "every",
+        "coral",
+        "be",
+        "tagged."
+      ],
+      "changed": [
+        5
+      ]
+    },
+    {
+      "cue": "Apply formal recommendation structure with 'recommend'",
+      "before": [
+        "We",
+        "recommend",
+        "that",
+        "the",
+        "team",
+        "monitors",
+        "temperatures."
+      ],
+      "after": [
+        "We",
+        "recommend",
+        "that",
+        "the",
+        "team",
+        "monitor",
+        "temperatures."
+      ],
+      "changed": [
+        5
+      ]
+    },
+    {
+      "cue": "Transform to subjunctive passive after 'crucial'",
+      "before": [
+        "It",
+        "is",
+        "crucial",
+        "that",
+        "samples",
+        "are",
+        "frozen",
+        "promptly."
+      ],
+      "after": [
+        "It",
+        "is",
+        "crucial",
+        "that",
+        "samples",
+        "be",
+        "frozen",
+        "promptly."
+      ],
+      "changed": [
+        5
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What milestone have conservationists achieved on Koh Tao?",
+      "options": [
+        "Planted over 100,000 coral fragments with high survival rates",
+        "Built an underwater hotel for tourists",
+        "Transplanted entire coral reefs to the Mediterranean",
+        "Banned all diving activities around the island"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What is the primary function of the coral cryobank?",
+      "options": [
+        "To freeze genetic samples and protect reef biodiversity",
+        "To manufacture artificial 3D-printed plastics",
+        "To store equipment for scuba diving instructors",
+        "To cool seawater temperatures during heatwaves"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 3,
+      "question": "Which institutions collaborated on this marine restoration project?",
+      "options": [
+        "Local dive schools, marine biologists, and Chulalongkorn University",
+        "International shipping conglomerates and navy officers",
+        "Agricultural cooperatives and mountain climbers",
+        "Tech startups and aerospace engineers"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 4,
+      "question": "What survival rate have the planted coral fragments achieved?",
+      "options": [
+        "Above eighty percent",
+        "Exactly fifty percent",
+        "Less than twenty percent",
+        "Around ninety-nine percent"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct C2 subjunctive form: It is vital that the specimen _____ preserved.",
+      "options": [
+        "is",
+        "be",
+        "was"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The researchers recommended that no fishing ",
+      "options": [
+        "take",
+        "takes",
+        "took"
+      ],
+      "answer": "take",
+      "after": " place in the nursery zone."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence demonstrates proper mandative subjunctive usage?",
+      "options": [
+        "She demanded that he apologises immediately.",
+        "She demanded that he apologize immediately.",
+        "She demanded that he apologized immediately."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "It is essential that every volunteer ",
+      "options": [
+        "completes",
+        "complete",
+        "completed"
+      ],
+      "answer": "complete",
+      "after": " the safety briefing."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "They recommended that ",
+      "answer": "the nursery",
+      "after": " be expanded.",
+      "choices": [
+        "the nursery",
+        "nurseries",
+        "that nurseries"
+      ]
+    },
+    {
+      "before": "It is imperative that ",
+      "answer": "biologists",
+      "after": " monitor the bleaching events.",
+      "choices": [
+        "biologists",
+        "biologist",
+        "biologists are"
+      ]
+    },
+    {
+      "before": "The board insisted that ",
+      "answer": "funding",
+      "after": " be allocated immediately.",
+      "choices": [
+        "funding",
+        "funds",
+        "funding is"
+      ]
+    },
+    {
+      "before": "She suggested that ",
+      "answer": "every sample",
+      "after": " undergo genetic testing.",
+      "choices": [
+        "every sample",
+        "all samples is",
+        "each sample are"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "It",
+        "is",
+        "vital",
+        "that",
+        "every",
+        "coral",
+        "be",
+        "protected"
+      ],
+      "hint": "Rearrange to form a mandative subjunctive sentence."
+    },
+    {
+      "target": [
+        "Researchers",
+        "insisted",
+        "that",
+        "the",
+        "cryobank",
+        "remain",
+        "accessible"
+      ],
+      "hint": "Unscramble the formal recommendation statement."
+    },
+    {
+      "target": [
+        "The",
+        "committee",
+        "recommended",
+        "that",
+        "construction",
+        "cease",
+        "immediately"
+      ],
+      "hint": "Order the words to create a correct C2 subjunctive structure."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The mandative subjunctive uses the base form of the verb in subordinate clauses.",
+      "answer": true,
+      "explain": "In formal English, expressions of demand or necessity are followed by base verbs without inflection."
+    },
+    {
+      "statement": "Koh Tao restoration projects have achieved survival rates below fifty percent.",
+      "answer": false,
+      "explain": "Verified facts state that survival rates exceed eighty percent."
+    },
+    {
+      "statement": "A cryobank freezes genetic samples to protect reef biodiversity.",
+      "answer": true,
+      "explain": "Cryopreservation allows genetic lineages of corals to be secured for future generations."
+    },
+    {
+      "statement": "Formal recommendations require adding '-s' to verbs when the subject is third-person singular.",
+      "answer": false,
+      "explain": "Subjunctive forms omit the third-person singular '-s' inflection entirely."
+    }
+  ],
+  "discussionQuestions": [
+    "How can emerging technologies like 3D printing transform global marine conservation?",
+    "Why is genetic preservation in cryobanks considered crucial for safeguarding biodiversity?",
+    "In what ways can local community dive schools drive effective ecological policy?",
+    "How does the mandative subjunctive enhance the precision and authority of scientific reports?"
+  ],
+  "starterPhrases": [
+    "It is imperative that marine policies …",
+    "We strongly recommend that conservationists …",
+    "The success on Koh Tao proves that …"
+  ],
+  "vocabulary": [
+    {
+      "word": "cryobank",
+      "pos": "noun",
+      "ipa": "ˈkraɪ.əʊ.bæŋk",
+      "definition": "A facility where biological samples such as genetic tissues are preserved at extremely low temperatures.",
+      "exampleSentence": "The marine team placed the genetic samples into the _____ for long-term preservation.",
+      "originLanguage": "Greek / English",
+      "etymologyNote": "Combined from Greek kryos (frost/ice) and English bank.",
+      "components": {
+        "prefix": "cryo-",
+        "root": "bank",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A cryogenic repository for biological specimens.",
+          "example": "Genetic material was secured inside the cryobank.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "biodiversity",
+      "pos": "noun",
+      "ipa": "ˌbaɪ.əʊ.daɪˈvɜː.sə.ti",
+      "definition": "The variety of plant and animal life in a particular habitat or in the world as a whole.",
+      "exampleSentence": "Coral reefs support an astonishing level of marine _____.",
+      "originLanguage": "Greek / English",
+      "etymologyNote": "Formed from bio- (life) and diversity.",
+      "components": {
+        "prefix": "bio-",
+        "root": "divers",
+        "infix": null,
+        "suffix": "-ity"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Biological variety across ecosystems.",
+          "example": "Protecting biodiversity ensures ecological resilience.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resilience",
+      "pos": "noun",
+      "ipa": "rɪˈzɪl.jən.s",
+      "definition": "The capacity to recover quickly from difficulties or withstand adverse conditions.",
+      "exampleSentence": "Scientists tested the heat _____ of the newly planted coral fragments.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from resilire, meaning to rebound or recoil.",
+      "components": {
+        "prefix": "re-",
+        "root": "sil",
+        "infix": null,
+        "suffix": "-ence"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Ability to spring back into shape or recover strength.",
+          "example": "The reef demonstrated remarkable resilience.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "stewardship",
+      "pos": "noun",
+      "ipa": "ˈstjuː.wəd.ʃɪp",
+      "definition": "The responsible overseeing and protection of something considered worth caring for.",
+      "exampleSentence": "Effective environmental _____ is essential for protecting ocean habitats.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from stigweard, meaning house guardian.",
+      "components": {
+        "prefix": null,
+        "root": "steward",
+        "infix": null,
+        "suffix": "-ship"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Careful and responsible management of an entrusted charge.",
+          "example": "Their stewardship of the marine park set a global standard.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "fragment",
+      "pos": "noun",
+      "ipa": "ˈfræɡ.mənt",
+      "definition": "A small part broken off or separated from something larger.",
+      "exampleSentence": "Divers carefully attached each coral _____ to the artificial reef.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From fragmentum, meaning a piece broken off.",
+      "components": {
+        "prefix": null,
+        "root": "frag",
+        "infix": null,
+        "suffix": "-ment"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "An isolated piece or part.",
+          "example": "A small coral fragment grew into a thriving colony.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "imperative",
+      "pos": "adjective",
+      "ipa": "ɪmˈper.ə.tɪv",
+      "definition": "Of vital importance; crucial and commanding immediate action.",
+      "exampleSentence": "It is _____ that marine conservation efforts receive urgent support.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From imperativus, relating to a command.",
+      "components": {
+        "prefix": "im-",
+        "root": "perat",
+        "infix": null,
+        "suffix": "-ive"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Crucial and authoritative.",
+          "example": "Action to reduce carbon emissions is imperative.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

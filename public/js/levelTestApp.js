@@ -451,20 +451,22 @@ async function renderResult() {
       <div class="glass-panel rounded-3xl border border-emerald-400/35 p-6 shadow-2xl">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">${state.referrerId ? "Referral Bonus on First $10+ Top-Up" : "Ready to Start Learning"}</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">${state.referrerId ? "One-Off Referral Bonus on First $10+ Top-Up" : "Free Library Unlocked · One-Off +$3 Welcome Credit"}</div>
             <h3 class="text-lg font-semibold text-white mt-0.5">
-              ${state.referrerId ? "Get +$3 Free Credit With Your First $10 Top-Up" : "Start Your Recommended Lesson Free"}
+              ${state.referrerId ? "Get +$3 Free Credit With Your First $10 Top-Up" : "Play Free Lessons Now — Or Start Cloning from Just $1"}
             </h3>
             <p class="text-xs text-slate-300 mt-1">
-              ${state.referrerId
-                ? `Play your calibrated <strong>${CEFR_ABBR} ${esc(profile.overall)}</strong> lesson free, or tap <strong>Wallet + Top Up</strong> in the top bar ($10 min) to unlock your <strong>+$3 referral welcome credit</strong>.`
-                : `Jump straight into your calibrated <strong>${CEFR_ABBR} ${esc(profile.overall)}</strong> lesson, or tap <strong>Wallet + Top Up</strong> in the top bar ($10 min) to create your own AI lessons.`}
+              Play your calibrated <strong>${CEFR_ABBR} ${esc(profile.overall)}</strong> lesson completely free (no subscription ever), explore our open Free Library, or tap <strong>Wallet + Top Up</strong> to try the <strong>$1 Clone Pass</strong> or claim your one-off <strong>+$3 Welcome Credit</strong> on your first $10 top-up!
             </p>
           </div>
-          <div class="flex flex-wrap gap-2.5 shrink-0">
+          <div class="flex flex-wrap gap-2 shrink-0">
             <a href="/session/${esc(starterSlug)}"
               class="luminous-btn rounded-full px-5 py-2.5 text-xs font-semibold">
               Play My ${esc(profile.overall)} Lesson →
+            </a>
+            <a href="/starter-library"
+              class="frosted-pill rounded-full px-4 py-2.5 text-xs font-semibold text-sky-200">
+              Browse Free Library →
             </a>
           </div>
         </div>
@@ -545,7 +547,7 @@ function wireHeaderTopUpButton() {
         state.currentUser = user;
         state.email = user?.email || state.email;
       }
-      const { WalletModal } = await import("./WalletModal.js");
+      const { WalletModal } = await import("./WalletModal.js?v=tiers7");
       if (!window.__sharedWalletModal) {
         window.__sharedWalletModal = new WalletModal();
       }

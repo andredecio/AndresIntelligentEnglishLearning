@@ -1,0 +1,612 @@
+{
+  "lessonId": "lib_thailand_coral_b1",
+  "isPublicLibrary": true,
+  "storySlug": "thailand_coral",
+  "region": "Southeast Asia",
+  "countryTag": "Thailand · Southeast Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/thailand_coral.webp",
+  "TITLE": "Saving Koh Tao's Coral Reefs",
+  "CEFR_LEVEL": "B1",
+  "THEME": "Ocean Restoration & Community Science",
+  "learningPointName": "Present Perfect Continuous",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+  "citations": [
+    {
+      "title": "Koh Tao Reef Conservation & Chulalongkorn Marine Science",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Marine biologists and local dive schools on Thailand's island of Koh Tao have been restoring vibrant coral reefs for several years. Teams have been planting over one hundred thousand fragile coral fragments using innovative 3D-printed artificial reef structures. These incredible efforts have achieved a remarkable survival rate above eighty percent, bringing life back to damaged underwater habitats.",
+    "Scientists have also been freezing genetic samples inside a specialised cryobank to protect ocean biodiversity for future generations. This community-driven science project demonstrates how dedicated teamwork can heal marine ecosystems. Volunteers have been monitoring water temperatures and tracking coral growth daily, ensuring these colourful underwater gardens continue to flourish."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello and welcome! Today we will explore coral reef restoration in Thailand while mastering the Present Perfect Continuous tense.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/thailand_coral.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Present Perfect Continuous",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Pattern",
+        "formula": "Subject + have/has + been + verb-ing",
+        "chips": [
+          {
+            "text": "Scientists",
+            "role": "subj"
+          },
+          {
+            "text": "have been",
+            "role": "verb"
+          },
+          {
+            "text": "planting",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "They have been restoring reefs.",
+          "She has been freezing samples."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Negative / Variation",
+        "formula": "Subject + have/has + not + been + verb-ing",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "have not been",
+            "role": "aux"
+          },
+          {
+            "text": "sleeping",
+            "role": "verb"
+          }
+        ],
+        "examples": [
+          "They haven't been ignoring the damage.",
+          "It hasn't been raining today."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Action started in the past and continuing now",
+        "tense": "Present Perfect Continuous",
+        "sentence": "Divers have been planting coral fragments for hours.",
+        "note": "Use this tense when an activity started earlier and is still happening right now."
+      },
+      {
+        "label": "Emphasising duration",
+        "tense": "Present Perfect Continuous",
+        "sentence": "She has been studying marine biology since morning.",
+        "note": "Focuses on how long an ongoing activity has lasted."
+      },
+      {
+        "label": "Temporary ongoing habits",
+        "tense": "Present Perfect Continuous",
+        "sentence": "We have been volunteering at the marine park this month.",
+        "note": "Great for temporary actions happening around the present time."
+      }
+    ],
+    "registerVariants": [
+      "We have been working on the reef all morning.",
+      "The team has been monitoring coral growth continuously.",
+      "Researchers have been freezing samples since dawn."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "Marine biologists ",
+      "answer": "have been studying",
+      "after": " coral growth for months.",
+      "choices": [
+        "have been studying",
+        "has been studying",
+        "are studying"
+      ],
+      "why": "Plural subject 'biologists' takes 'have been studying'."
+    },
+    {
+      "before": "The local team ",
+      "answer": "has been planting",
+      "after": " new coral fragments.",
+      "choices": [
+        "has been planting",
+        "have been planting",
+        "is planting"
+      ],
+      "why": "Singular subject 'team' takes 'has been planting'."
+    },
+    {
+      "before": "Volunteers ",
+      "answer": "have been monitoring",
+      "after": " water temperatures daily.",
+      "choices": [
+        "have been monitoring",
+        "has been monitoring",
+        "monitor"
+      ],
+      "why": "Plural subject 'Volunteers' takes 'have been monitoring'."
+    },
+    {
+      "before": "The university ",
+      "answer": "has been operating",
+      "after": " the cryobank successfully.",
+      "choices": [
+        "has been operating",
+        "have been operating",
+        "operates"
+      ],
+      "why": "Singular subject 'university' takes 'has been operating'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Divers have been cleaning the artificial reefs all morning.",
+      "zoneA": "Started in the past and still happening",
+      "zoneB": "Finished action in the past",
+      "answer": "A",
+      "why": "Focuses on an ongoing activity continuing into the present."
+    },
+    {
+      "sentence": "Scientists planted ten thousand corals last year.",
+      "zoneA": "Ongoing action",
+      "zoneB": "Completed action at a specific time",
+      "answer": "B",
+      "why": "Simple past indicates a completed action."
+    },
+    {
+      "sentence": "Students have been tracking fish populations since dawn.",
+      "zoneA": "Emphasising duration of an ongoing task",
+      "zoneB": "A permanent general truth",
+      "answer": "A",
+      "why": "Shows an action stretching from past to present."
+    },
+    {
+      "sentence": "The marine park opens every day at eight.",
+      "zoneA": "Temporary ongoing action",
+      "zoneB": "Routine fact",
+      "answer": "B",
+      "why": "Describes a regular schedule."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to negative",
+      "before": [
+        "They",
+        "have",
+        "been",
+        "planting",
+        "coral"
+      ],
+      "after": [
+        "They",
+        "haven't",
+        "been",
+        "planting",
+        "coral"
+      ],
+      "changed": [
+        1
+      ]
+    },
+    {
+      "cue": "Change subject to singular",
+      "before": [
+        "Biologists",
+        "have",
+        "been",
+        "working",
+        "hard"
+      ],
+      "after": [
+        "The",
+        "biologist",
+        "has",
+        "been",
+        "working",
+        "hard"
+      ],
+      "changed": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "Change to question form",
+      "before": [
+        "You",
+        "have",
+        "been",
+        "diving",
+        "here"
+      ],
+      "after": [
+        "Have",
+        "you",
+        "been",
+        "diving",
+        "here"
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "Where is the coral reef restoration project taking place?",
+      "options": [
+        "On Thailand's island of Koh Tao",
+        "Near Bangkok city centre",
+        "In a northern mountain lake",
+        "On a private resort pool"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "What is the survival rate of the planted coral fragments?",
+      "options": [
+        "Below fifty percent",
+        "Exactly ten percent",
+        "Above eighty percent",
+        "Around thirty percent"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 2,
+      "question": "What kind of structures are teams using to help plant corals?",
+      "options": [
+        "Wooden boxes",
+        "3D-printed artificial reef structures",
+        "Plastic bottles",
+        "Heavy metal cages"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Why did scientists create a coral cryobank?",
+      "options": [
+        "To freeze genetic samples and protect biodiversity",
+        "To make ice cubes for tourists",
+        "To cool down warm ocean water",
+        "To store seafood for restaurants"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct form: She _____ coral growth all afternoon.",
+      "options": [
+        "has been tracking",
+        "have been tracking",
+        "is track"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "They have ",
+      "options": [
+        "been",
+        "be",
+        "being"
+      ],
+      "answer": "been",
+      "after": " restoring the reef."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence is grammatically correct?",
+      "options": [
+        "I has been diving today.",
+        "We have been planting corals.",
+        "He have been studying fish."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "What _____ you been doing?",
+      "options": [
+        "have",
+        "has",
+        "are"
+      ],
+      "answer": "have",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "We ",
+      "answer": "have been working",
+      "after": " on the reef.",
+      "choices": [
+        "have been working",
+        "has been working",
+        "are work"
+      ]
+    },
+    {
+      "before": "She ",
+      "answer": "has been monitoring",
+      "after": " water temperatures.",
+      "choices": [
+        "have been monitoring",
+        "has been monitoring",
+        "is monitor"
+      ]
+    },
+    {
+      "before": "Divers ",
+      "answer": "have been planting",
+      "after": " new fragments.",
+      "choices": [
+        "has been planting",
+        "have been planting",
+        "are plant"
+      ]
+    },
+    {
+      "before": "The university ",
+      "answer": "has been running",
+      "after": " the cryobank.",
+      "choices": [
+        "have been running",
+        "has been running",
+        "is run"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Scientists",
+        "have",
+        "been",
+        "freezing",
+        "samples"
+      ],
+      "hint": "Order the words to make a sentence about genetic samples."
+    },
+    {
+      "target": [
+        "She",
+        "has",
+        "been",
+        "diving",
+        "all",
+        "day"
+      ],
+      "hint": "Order the words to describe an ongoing diving activity."
+    },
+    {
+      "target": [
+        "They",
+        "have",
+        "been",
+        "protecting",
+        "the",
+        "reef"
+      ],
+      "hint": "Order the words to show continuous reef protection."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "More than 100,000 coral fragments have been planted on Koh Tao.",
+      "answer": true,
+      "explain": "The text confirms over one hundred thousand fragments have been planted."
+    },
+    {
+      "statement": "The coral survival rate is below fifty percent.",
+      "answer": false,
+      "explain": "The survival rate is actually above eighty percent."
+    },
+    {
+      "statement": "A coral cryobank freezes genetic samples to protect biodiversity.",
+      "answer": true,
+      "explain": "Scientists use the cryobank to protect genetic diversity for future generations."
+    },
+    {
+      "statement": "Only tourists are allowed to participate in the project.",
+      "answer": false,
+      "explain": "Local dive schools, marine biologists, and universities collaborate on the project."
+    }
+  ],
+  "discussionQuestions": [
+    "Why is protecting coral reefs important for marine life?",
+    "How can local communities help preserve natural habitats?",
+    "What role does modern technology play in conservation?",
+    "Have you ever participated in a volunteer or community science project?"
+  ],
+  "starterPhrases": [
+    "I believe that protecting reefs …",
+    "In my opinion, community science …",
+    "Technology helps conservation by …"
+  ],
+  "vocabulary": [
+    {
+      "word": "coral",
+      "pos": "noun",
+      "ipa": "ˈkɒrəl",
+      "definition": "A hard substance formed from the skeletons of small sea animals, found in tropical waters.",
+      "exampleSentence": "Divers planted colourful _____ fragments on the seabed. _____",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from the ancient Greek word korallion.",
+      "components": {
+        "prefix": null,
+        "root": "coral",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Marine invertebrates that form reefs.",
+          "example": "The reef is full of healthy coral.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "fragment",
+      "pos": "noun",
+      "ipa": "ˈfræɡmənt",
+      "definition": "A small part broken off or detached from something larger.",
+      "exampleSentence": "Each coral _____ grew into a new colony. _____",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin fragmentum, meaning a piece broken off.",
+      "components": {
+        "prefix": null,
+        "root": "frag",
+        "infix": null,
+        "suffix": "ment"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A small broken piece.",
+          "example": "A fragment of glass was on the sand.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "habitat",
+      "pos": "noun",
+      "ipa": "ˈhæbɪtæt",
+      "definition": "The natural home or environment of an animal, plant, or other organism.",
+      "exampleSentence": "We must protect the natural _____ of marine creatures. _____",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin habitare, meaning to inhabit or dwell.",
+      "components": {
+        "prefix": null,
+        "root": "habitat",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Natural living environment.",
+          "example": "Coral reefs provide a habitat for many fish.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "cryobank",
+      "pos": "noun",
+      "ipa": "ˈkraɪəʊbæŋk",
+      "definition": "A facility where genetic material is frozen for future conservation.",
+      "exampleSentence": "Scientists stored samples inside the special _____. _____",
+      "originLanguage": "Greek",
+      "etymologyNote": "Compound of 'cryo' (cold/freezing) and 'bank'.",
+      "components": {
+        "prefix": "cryo",
+        "root": "bank",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Storage facility for frozen biological samples.",
+          "example": "The cryobank protects endangered species.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "biodiversity",
+      "pos": "noun",
+      "ipa": "ˌbaɪəʊdaɪˈvɜːsɪti",
+      "definition": "The variety of plant and animal life in a particular habitat or world.",
+      "exampleSentence": "Healthy reefs support incredible ocean _____. _____",
+      "originLanguage": "Greek",
+      "etymologyNote": "Combination of 'bio' (life) and 'diversity'.",
+      "components": {
+        "prefix": "bio",
+        "root": "diverse",
+        "infix": null,
+        "suffix": "ity"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Variety of living organisms.",
+          "example": "Conservationists try to preserve biodiversity.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "ecosystem",
+      "pos": "noun",
+      "ipa": "ˈiːkəʊsɪstəm",
+      "definition": "A biological community of interacting organisms and their physical environment.",
+      "exampleSentence": "Teamwork can heal fragile marine _____. _____",
+      "originLanguage": "Greek",
+      "etymologyNote": "Combination of 'eco' (house/environment) and 'system'.",
+      "components": {
+        "prefix": "eco",
+        "root": "system",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Interconnected community of living things.",
+          "example": "The ocean ecosystem is delicate.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

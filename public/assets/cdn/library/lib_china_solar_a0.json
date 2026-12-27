@@ -1,0 +1,479 @@
+{
+  "lessonId": "lib_china_solar_a0",
+  "isPublicLibrary": true,
+  "storySlug": "china_solar",
+  "region": "China",
+  "countryTag": "China · East Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/china_solar.webp",
+  "TITLE": "China's Great Solar Wall",
+  "CEFR_LEVEL": "A0",
+  "THEME": "Clean Energy & Desert Greening",
+  "learningPointName": "Subject + is / are",
+  "learningPointProfile": "grammar_tense",
+  "sourceMode": "library",
+  "sourceTitle": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+  "citations": [
+    {
+      "title": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "The sun is very hot in the sand. Big blue panels are on the dry land. The clean power is safe and good.",
+    "The green grass is under the warm panels. Many happy sheep are here today. The desert is alive and cool."
+  ],
+  "enabledTabs": [
+    "first",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Hello! Welcome to our joyful lesson about green energy in China today.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/china_solar.webp"
+  },
+  "formSection": {
+    "profile": "grammar_tense",
+    "headline": "Subject + is / are",
+    "views": []
+  },
+  "meaningSection": {
+    "profile": "grammar_tense",
+    "stops": [
+      {
+        "label": "Singular is",
+        "tense": "present",
+        "sentence": "The sun is hot.",
+        "note": "Use is with one thing like the sun."
+      },
+      {
+        "label": "Plural are",
+        "tense": "present",
+        "sentence": "The panels are blue.",
+        "note": "Use are with many things like panels."
+      },
+      {
+        "label": "Plural sheep",
+        "tense": "present",
+        "sentence": "The sheep are happy.",
+        "note": "Use are when there are many animals."
+      }
+    ],
+    "registerVariants": [
+      "The sun is bright.",
+      "The panels are blue.",
+      "The sheep are safe."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The sun ",
+      "answer": "is",
+      "after": " hot.",
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ],
+      "why": "Sun is singular, so we use is."
+    },
+    {
+      "before": "The panels ",
+      "answer": "are",
+      "after": " blue.",
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ],
+      "why": "Panels is plural, so we use are."
+    },
+    {
+      "before": "The land ",
+      "answer": "is",
+      "after": " green.",
+      "choices": [
+        "is",
+        "are",
+        "be"
+      ],
+      "why": "Land is singular, so we use is."
+    },
+    {
+      "before": "The sheep ",
+      "answer": "are",
+      "after": " here.",
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ],
+      "why": "Sheep here means many, so we use are."
+    }
+  ],
+  "practiceMeaningCards": [],
+  "transforms": [
+    {
+      "cue": "Make singular to plural",
+      "before": [
+        "The",
+        "panel",
+        "is",
+        "blue"
+      ],
+      "after": [
+        "The",
+        "panels",
+        "are",
+        "blue"
+      ],
+      "changed": [
+        1,
+        2
+      ]
+    },
+    {
+      "cue": "Make singular to plural",
+      "before": [
+        "The",
+        "sheep",
+        "is",
+        "safe"
+      ],
+      "after": [
+        "The",
+        "sheep",
+        "are",
+        "safe"
+      ],
+      "changed": [
+        2
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What colour are the big panels?",
+      "options": [
+        "Blue",
+        "Red",
+        "Yellow",
+        "Black"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 1,
+      "question": "Where is the sun very hot?",
+      "options": [
+        "In the sand",
+        "In the sea",
+        "In the snow",
+        "In the room"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What is under the warm panels?",
+      "options": [
+        "Green grass",
+        "Tall trees",
+        "Cold ice",
+        "Deep water"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "Which animals are happy here?",
+      "options": [
+        "Sheep",
+        "Cats",
+        "Dogs",
+        "Cows"
+      ],
+      "correct": 0
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct word: The sand _____ hot.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "The sheep ",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": "are",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct word: The grass _____ green.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The panels ",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": "are",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "The grass ",
+      "answer": "is",
+      "after": " green.",
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ]
+    },
+    {
+      "before": "The sheep ",
+      "answer": "are",
+      "after": " safe.",
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ]
+    },
+    {
+      "before": "The sun ",
+      "answer": "is",
+      "after": " warm.",
+      "choices": [
+        "is",
+        "are",
+        "be"
+      ]
+    },
+    {
+      "before": "The power ",
+      "answer": "is",
+      "after": " clean.",
+      "choices": [
+        "is",
+        "are",
+        "am"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "The",
+        "sun",
+        "is",
+        "hot"
+      ],
+      "hint": "Talk about the sun"
+    },
+    {
+      "target": [
+        "Panels",
+        "are",
+        "very",
+        "blue"
+      ],
+      "hint": "Talk about the panels"
+    },
+    {
+      "target": [
+        "Sheep",
+        "are",
+        "so",
+        "happy"
+      ],
+      "hint": "Talk about the sheep"
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The sun is very hot in the sand.",
+      "answer": true,
+      "explain": "Yes, the text says the sun is very hot in the sand."
+    },
+    {
+      "statement": "The panels are red.",
+      "answer": false,
+      "explain": "No, the panels are blue."
+    },
+    {
+      "statement": "Green grass is under the warm panels.",
+      "answer": true,
+      "explain": "Yes, the grass grows nicely under the panels."
+    },
+    {
+      "statement": "The desert is cold and dead.",
+      "answer": false,
+      "explain": "No, the text says the desert is alive and cool."
+    }
+  ],
+  "discussionQuestions": [
+    "Is the sun hot today?",
+    "What colour is the grass?",
+    "Are you happy today?",
+    "Do you like green trees?"
+  ],
+  "starterPhrases": [
+    "The sun is …",
+    "The grass is …",
+    "The sheep are …"
+  ],
+  "vocabulary": [
+    {
+      "word": "sun",
+      "pos": "noun",
+      "ipa": "sʌn",
+      "definition": "The bright star in the sky that gives us light and heat.",
+      "exampleSentence": "The _____ is very hot.",
+      "originLanguage": "Old English",
+      "etymologyNote": "Derived from Old English sunne.",
+      "components": {
+        "prefix": null,
+        "root": "sun",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The star around which the earth orbits.",
+          "example": "The sun shines.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sand",
+      "pos": "noun",
+      "ipa": "sænd",
+      "definition": "Tiny pieces of rock found on beaches and in deserts.",
+      "exampleSentence": "The hot _____ is dry.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English sand.",
+      "components": {
+        "prefix": null,
+        "root": "sand",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Loose granular sand grains.",
+          "example": "Walk on the sand.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "grass",
+      "pos": "noun",
+      "ipa": "grɑːs",
+      "definition": "Low green plants that cover the ground.",
+      "exampleSentence": "The green _____ is soft.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English gærs.",
+      "components": {
+        "prefix": null,
+        "root": "grass",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Vegetation consisting of short green plants.",
+          "example": "Sit on the grass.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "sheep",
+      "pos": "noun",
+      "ipa": "ʃiːp",
+      "definition": "A farm animal with thick wool that eats grass.",
+      "exampleSentence": "The happy _____ are eating.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English scēap.",
+      "components": {
+        "prefix": null,
+        "root": "sheep",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "A woolly ruminant mammal.",
+          "example": "Look at the sheep.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "land",
+      "pos": "noun",
+      "ipa": "lænd",
+      "definition": "The solid part of the surface of the earth.",
+      "exampleSentence": "The dry _____ is turning green.",
+      "originLanguage": "Old English",
+      "etymologyNote": "From Old English land.",
+      "components": {
+        "prefix": null,
+        "root": "land",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "Ground or soil.",
+          "example": "Buy some land.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

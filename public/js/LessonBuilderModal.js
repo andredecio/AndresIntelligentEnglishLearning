@@ -8,7 +8,7 @@ import { httpsCallable } from "https://www.gstatic.com/firebasejs/12.3.0/firebas
 import { ref as storageRef, uploadBytesResumable } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
 import { soundEngine } from "./soundEngine.js?v=perf9";
 import { ensureFxRatesLoaded, formatMoneyFromUsd, setDisplayCurrencyLocal } from "./currencyHelper.js?v=wallet1";
-import { WalletModal } from "./WalletModal.js?v=wallet4";
+import { WalletModal } from "./WalletModal.js?v=tiers7";
 import { bindHelpMeButton, setGuideContext } from "./guideBridge.js?v=avatar13";
 import { validateCefrChangeForLp } from "./cefrLpValidation.js?v=1";
 
@@ -27,14 +27,14 @@ const STUDIO_SPOTLIGHTS = [
     body: "Students can click any highlighted vocabulary word to drill all the way down from Word → Syllables → Individual IPA Phonemes with clear natural audio."
   },
   {
-    badge: "✦ Zero-Cost Smart Cloning",
-    title: "Create Tab-Only Clones for $0.00",
-    body: "Need a shorter Vocabulary & Games warm-up from an existing lesson? Click Clone & Customize in Courses & Lessons and swap presets at zero AI cost."
+    badge: "✦ Instant Smart Cloning",
+    title: "Customize Tab-Only Clones Instantly",
+    body: "Need a shorter Vocabulary & Games warm-up from an existing lesson? Click Clone & Customize in Courses & Lessons and swap activity presets immediately."
   },
   {
     badge: "✦ Unlimited Student Visits",
-    title: "Smart Caching Keeps Student Visits Free",
-    body: "Once your lesson is published, 1 student or 1,000 students can open, replay audio, and play Lantern Lexicon, Wordsearch, Crossword & Splash Cipher at $0.00 per visit."
+    title: "Unlimited Replays for Your Whole Class",
+    body: "Once your lesson is published, 1 student or 1,000 students can open, replay audio, and play Lantern Lexicon, Wordsearch, Crossword & Splash Cipher with unlimited student visits."
   },
   {
     badge: "✦ Google Classroom Integration",
@@ -412,6 +412,7 @@ export class LessonBuilderModal {
       imageIntent: "scene",
       includeMediaInLesson: true,
       refreshWithLatestWeb: false,
+      adaptPastedToCefr: true,
       adoptDeckPedagogy: false,
       teacherBlueprint: null,
       linkedVideoNote: "",
@@ -492,7 +493,12 @@ export class LessonBuilderModal {
       e.currentTarget.textContent = on ? "🔊" : "🔇";
     };
     div.querySelector("#lbmBackBtn").onclick = () => {
-      if (this.state.busy || this.state.step <= 0) return;
+      if (this.state.busy) return;
+      if (this.state.step <= 0 || (this.state.step === 1 && this.state.isClone)) {
+        soundEngine.playTap();
+        this.close();
+        return;
+      }
       if (this.state.step === 4 && this.state.materialFirst && !this.state.cefrLevel) {
         this.state.step = 0;
         this.state.materialFirst = false;
@@ -694,7 +700,10 @@ export class LessonBuilderModal {
         ? "Choose Starting Point"
         : `Step ${s.step} of 6`;
     const backBtn = this.overlay.querySelector("#lbmBackBtn");
-    if (backBtn) backBtn.style.display = !s.busy && (s.step > 1 || (s.step === 1 && !s.isClone)) ? "inline-flex" : "none";
+    if (backBtn) {
+      backBtn.style.display = !s.busy ? "inline-flex" : "none";
+      backBtn.title = s.step === 0 ? "Return to Create / Manage Hub" : "Go back to previous step";
+    }
     this.overlay.querySelector("#lbmSoundBtn").textContent = soundEngine.sfxEnabled ? "🔊" : "🔇";
     this.overlay.querySelector("#lbmProgressFill").style.width = s.step === 0 ? "0%" : `${Math.round((s.step / 6) * 100)}%`;
 
@@ -834,17 +843,17 @@ export class LessonBuilderModal {
       <div class="lbm-card" id="lbmActiveCard">
         <p class="lbm-ai-prompt">How would you like to build your lesson?</p>
         <p class="lbm-ai-sub">Start fresh step by step, or transform an existing lesson file, deck, image, or video.</p>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; align-items:stretch; margin-top:8px;">
-          <button type="button" id="lbmStartFreshBtn" class="lbm-cefr-btn" style="text-align:left; align-items:flex-start; padding:20px 18px; gap:8px;">
+        <div style="display:grid; grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr); gap:18px; align-items:stretch; max-width:780px; margin:10px auto 0;">
+          <button type="button" id="lbmStartFreshBtn" class="lbm-cefr-btn" style="text-align:left; align-items:flex-start; padding:22px 20px; gap:8px;">
             <strong style="font-size:1.05rem; color:#e0f2fe;">✦ Create New Lesson</strong>
-            <span style="font-size:0.82rem; color:#cbd5e1; line-height:1.45;">Choose your English level (CEFR), theme, learning point, and source step by step.</span>
+            <span style="font-size:0.83rem; color:#cbd5e1; line-height:1.5;">Choose your English level (<abbr title="Common European Framework of Reference for Languages — international English proficiency bands from A0 to C2" style="text-decoration:underline dotted;cursor:help;">CEFR</abbr>), theme, learning point, and source step by step.</span>
           </button>
           <div style="display:flex; align-items:center; justify-content:center;">
             <span class="lbm-or-divider" aria-hidden="true">OR</span>
           </div>
-          <button type="button" id="lbmStartReinvigorateBtn" class="lbm-cefr-btn" style="text-align:left; align-items:flex-start; padding:20px 18px; gap:8px;">
-            <strong style="font-size:1.05rem; color:#fde68a;">✦ Re-Invigorate Existing Lesson Material</strong>
-            <span style="font-size:0.82rem; color:#cbd5e1; line-height:1.45;">Upload Google Slides, PowerPoint, PDF, Word doc, photo, or video to auto-fill CEFR, theme, learning point &amp; exercises.</span>
+          <button type="button" id="lbmStartReinvigorateBtn" class="lbm-cefr-btn" style="text-align:left; align-items:flex-start; padding:22px 20px; gap:8px;">
+            <strong style="font-size:1.05rem; color:#fde68a;">✦ Re-Invigorate Existing Material</strong>
+            <span style="font-size:0.83rem; color:#cbd5e1; line-height:1.5;">Upload Google Slides, PowerPoint, <abbr title="Portable Document Format — standard document or worksheet file" style="text-decoration:underline dotted;cursor:help;">PDF</abbr>, Word doc, photo, or video to auto-fill <abbr title="Common European Framework of Reference for Languages (A0–C2)" style="text-decoration:underline dotted;cursor:help;">CEFR</abbr>, theme, learning point &amp; exercises.</span>
           </button>
         </div>
       </div>
@@ -1306,7 +1315,15 @@ export class LessonBuilderModal {
         ` : activeTab === "paste" ? `
           <div style="max-width:760px; margin:0 auto;">
             <textarea id="lbmRawText" class="lbm-textarea" rows="4" spellcheck="true" lang="en" placeholder="Paste or type your reading text / story here (minimum 40 characters)…">${this._esc(s.mainText)}</textarea>
-            <div id="lbmCharCount" style="font-size:0.74rem; color:#94a3b8; text-align:right; margin-top:4px;">${(s.mainText || "").trim().length} / 40+ characters</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:6px;">
+              ${(s.cefrLevel === "A0" || s.cefrLevel === "A1") ? `
+                <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.78rem; color:#bae6fd; cursor:pointer; text-align:left;" title="Turns pasted grammar notes or webpage tables into short, concrete beginner stories and everyday example sentences (no grammar lectures or icons)">
+                  <input id="lbmAdaptPasteChk" type="checkbox" ${s.adaptPastedToCefr ? "checked" : ""} style="width:15px; height:15px; accent-color:#38bdf8; cursor:pointer;" />
+                  <span>✦ Rewrite pasted notes as simple <strong>${this._esc(s.cefrLevel)}</strong> story &amp; examples (no grammar explanations)</span>
+                </label>
+              ` : `<span></span>`}
+              <div id="lbmCharCount" style="font-size:0.74rem; color:#94a3b8; text-align:right;">${(s.mainText || "").trim().length} / 40+ characters</div>
+            </div>
           </div>
           <div style="margin-top:14px;">
             <button id="lbmPrepareBtn" type="button" class="lbm-primary-btn">Use This Text →</button>
@@ -1555,9 +1572,12 @@ export class LessonBuilderModal {
           s.theme = "Custom Reading";
           s.learningPointName = "Core English Structures";
         }
+        const adaptChk = body.querySelector("#lbmAdaptPasteChk");
+        const shouldAdaptPaste = Boolean(adaptChk ? adaptChk.checked : ((s.cefrLevel === "A0" || s.cefrLevel === "A1") && s.adaptPastedToCefr));
+        s.adaptPastedToCefr = shouldAdaptPaste;
         s.busy = true;
         s.uploadProgressPct = 0;
-        s.busyText = "Preparing your text…";
+        s.busyText = shouldAdaptPaste ? `Adapting pasted text into simple ${s.cefrLevel} examples…` : "Preparing your text…";
         this._render();
         try {
           const res = await this.prepareTextFn({
@@ -1565,6 +1585,7 @@ export class LessonBuilderModal {
             cefrLevel: s.cefrLevel,
             theme: s.theme,
             learningPointName: s.learningPointName,
+            adaptToCefr: shouldAdaptPaste,
             rawText
           });
           s.busy = false;
@@ -1873,7 +1894,7 @@ export class LessonBuilderModal {
     body.innerHTML = `
       <div class="lbm-card" id="lbmActiveCard">
         <p class="lbm-ai-prompt">${s.isClone ? "Customize Cloned Lesson & Tabs" : "Final Review & Launch"}</p>
-        ${isFreeClone ? `<p class="lbm-ai-sub">Tab-only clone detected — reuses compiled content at <strong>$0.00 AI cost</strong>.</p>` : mode === "clone_partial" ? `<p class="lbm-ai-sub">Smart Partial Clone — adapts grammar/practice tabs to your new Learning Point (LP) while reusing Main Text &amp; media.</p>` : ""}
+        ${isFreeClone ? `<p class="lbm-ai-sub">Tab-only clone detected — reuses your compiled lesson content instantly.</p>` : mode === "clone_partial" ? `<p class="lbm-ai-sub">Smart Partial Clone — adapts grammar/practice tabs to your new Learning Point (LP) while reusing Main Text &amp; media.</p>` : ""}
 
         <div style="margin-bottom:14px;">
           <input id="lbmTitleInput" class="lbm-input" type="text" value="${this._esc(s.title)}" placeholder="Lesson Title" />
@@ -1905,7 +1926,7 @@ export class LessonBuilderModal {
           <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem;" title="Optional interactive AI suite: unlocks live Acoustic Voice Pronunciation Quiz, AI Conversation Partner, and AI sentence feedback inside Recursive Word-Clearing—strictly bounded by your Hard Lesson Spend Cap.">
             <input type="checkbox" id="lbmAdvAiToggle" ${s.advancedAiEnabled ? "checked" : ""} style="width:17px; height:17px; accent-color:#facc15;" />
             <span><strong>Experience Full AI Interactive Add-On — Extra Paid Service</strong></span>
-            <span title="Optional: adds Acoustic Voice Quiz, AI Chatbot, and live AI Word-Clearing sentence evaluation, capped by your Hard Lesson Spend Cap. Leave unchecked for standard $0.00 student-visit lessons." style="display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:999px; background:rgba(250,204,21,0.20); border:1px solid rgba(250,204,21,0.55); color:#fef08a; font-size:0.72rem; font-weight:700;">?</span>
+            <span title="Optional: adds Acoustic Voice Quiz, AI Chatbot, and live AI Word-Clearing sentence evaluation, capped by your Hard Lesson Spend Cap. Leave unchecked for standard lessons with unlimited student visits." style="display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:999px; background:rgba(250,204,21,0.20); border:1px solid rgba(250,204,21,0.55); color:#fef08a; font-size:0.72rem; font-weight:700;">?</span>
           </label>
           ${s.advancedAiEnabled ? `
             <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:0.8rem;">
@@ -1928,7 +1949,7 @@ export class LessonBuilderModal {
         ` : ""}
 
         <button id="lbmCompileBtn" type="button" class="lbm-primary-btn" ${insufficient ? "disabled" : ""}>
-          ${isFreeClone ? `✦ Create Tab-Only Clone (${this._esc(formatMoneyFromUsd(0))})` : "✦ Confirm &amp; Compile Lesson"}
+          ${isFreeClone ? "✦ Create Tab-Only Clone" : "✦ Confirm &amp; Compile Lesson"}
         </button>
 
         <div class="lbm-error-msg">${this._esc(s.errorMsg)}</div>

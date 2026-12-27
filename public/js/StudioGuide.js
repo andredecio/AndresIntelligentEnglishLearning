@@ -137,7 +137,7 @@ const LOCAL_FAQ = {
     clipId: "faq_intake_cefr",
     target: "ws_intake_level_check",
     q: "How does CEFR Intake Grouping work?",
-    a: "Set a Course's CEFR to All to use it as a whole-year intake container. Click “✦ Assign Level Check” to post the $0.00 A0–C2 diagnostic — students auto-sort into live CEFR groups as they finish (with 1-click teacher override). Then open any lesson, click “✦ Differentiate by CEFR”, and publish: each CEFR version goes privately only to students in its matching CEFR band!"
+    a: "Set a Course's CEFR to All to use it as a whole-year intake container. Click “✦ Assign Level Check” to post the Adaptive A0–C2 diagnostic — students auto-sort into live CEFR groups as they finish (with 1-click teacher override). Then open any lesson, click “✦ Differentiate by CEFR”, and publish: each CEFR version goes privately only to students in its matching CEFR band!"
   }
 };
 
@@ -225,7 +225,7 @@ function buildRunningGuidance(ctx) {
       key: "studio:6",
       clipId: "studio_6",
       target: "studio_compile",
-      text: "Step 6 of 6 — Final Review & Compile. Check the Lesson Title, pick your activity set (leave Experience Full AI Interactive Add-On unchecked for $0.00 student visits), and click “Confirm & Compile Lesson”.",
+      text: "Step 6 of 6 — Final Review & Compile. Check the Lesson Title, pick your activity set (leave the optional AI Interactive Add-On unchecked for standard lessons), and click “Confirm & Compile Lesson”.",
       chips: ["wallet_cost", "student_grading"]
     };
   }
@@ -1645,7 +1645,7 @@ class StudioGuideMedallion {
           <div id="asgRibbonText" class="asg-ribbon-text" dir="auto"></div>
           <a id="asgGuideLink" class="hidden" href="/guide.html" target="_blank" rel="noopener" style="display:none; margin-top:7px; padding:4px 10px; border-radius:999px; background:rgba(56,189,248,0.16); border:1px solid rgba(125,211,252,0.4); color:#bae6fd; font-size:11px; font-weight:600; text-decoration:none;">📖 Read full guide →</a>
           <div id="asgSessionNotice" class="asg-notice hidden">
-            Screen guidance is <strong>$0.00</strong>; custom AI answers use a tiny fraction of Wallet credit. Say <strong>“Forget what you remember about me”</strong> anytime to clear saved preferences.
+            Built-in screen guidance is included; custom open-ended AI answers use optional Wallet credit. Say <strong>“Forget what you remember about me”</strong> anytime to clear saved preferences.
           </div>
         </div>
 
@@ -1657,7 +1657,7 @@ class StudioGuideMedallion {
 
         <div id="asgDrawer" class="asg-drawer hidden">
           <div style="display:flex; align-items:center; justify-content:space-between; font-size:11px; color:#93c5fd;">
-            <span style="font-weight:600;">Conversation &amp; Quick Help ($0.00)</span>
+            <span style="font-weight:600;">Conversation &amp; Quick Help</span>
             <button id="asgDrawerHideBtn" type="button" style="background:none; border:none; color:#94a3b8; font-size:11px; cursor:pointer;">Hide</button>
           </div>
           <div id="asgLogList" class="asg-log-list" dir="auto"></div>
@@ -2145,7 +2145,7 @@ class StudioGuideMedallion {
       if (/insufficient|credit|balance|failed-precondition/i.test(msg)) {
         this._appendMessage(
           "guide",
-          "All running guidance and quick-help topics are $0.00! To ask spoken or custom AI questions, top up your blue Wallet first."
+          "Built-in guidance and quick-help topics are always ready! To ask custom spoken or open-ended AI questions, top up your blue Wallet first."
         );
       } else {
         this._appendMessage(
@@ -2220,7 +2220,7 @@ class StudioGuideMedallion {
       if (/insufficient|credit|balance|failed-precondition/i.test(msg)) {
         const reply = localFallback
           ? `${localFallback.a}\n\n(Top up your blue Wallet anytime for custom AI answers!)`
-          : "All running guidance and quick-help topics are $0.00! To ask custom open-ended AI questions, top up your blue Wallet first.";
+          : "Built-in guidance and quick-help topics are always ready! To ask custom open-ended AI questions, top up your blue Wallet first.";
         this._appendMessage("guide", reply, {
           clipId: localFallback?.clipId || null,
           playNow: Boolean(localFallback),

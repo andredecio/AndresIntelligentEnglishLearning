@@ -16,7 +16,7 @@ import {
 // Import UI utility functions.
 import { displayError, showErrorPopup } from './ui-utilities.js'; // Adjust path if ui-utilities.js is elsewhere
 import { ensureFxRatesLoaded, formatMoneyFromUsd, setDisplayCurrencyLocal } from './js/currencyHelper.js?v=wallet1';
-import { WalletModal } from './js/WalletModal.js?v=wallet4';
+import { WalletModal } from './js/WalletModal.js?v=tiers7';
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -135,6 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Handle return from Stripe Checkout / Card Setup
                     const urlParams = new URLSearchParams(window.location.search);
                     const walletStatus = urlParams.get('wallet');
+                    const returnedSessionId = urlParams.get('session_id') || '';
                     if (walletStatus) {
                         urlParams.delete('wallet');
                         urlParams.delete('session_id');
@@ -142,8 +143,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         window.history.replaceState({}, '', cleanUrl);
                         if (walletStatus === 'success') {
                             walletModal.open({
-                                initialTab: 'history',
-                                bannerMsg: 'Payment received! Your settled credit is now live in your wallet.'
+                                initialTab: 'topup',
+                                confirmSessionId: returnedSessionId,
+                                bannerMsg: '✓ Top-up successful! Your updated credit balance is now live in your wallet.'
                             });
                         } else if (walletStatus === 'card_saved') {
                             walletModal.open({

@@ -1,0 +1,626 @@
+{
+  "lessonId": "lib_japan_wooden_sat_c1",
+  "isPublicLibrary": true,
+  "storySlug": "japan_wooden_sat",
+  "region": "Japan & East Asia",
+  "countryTag": "Japan · Space Innovation",
+  "heroImageUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp",
+  "TITLE": "LignoSat: Eco-Friendly Orbit",
+  "CEFR_LEVEL": "C1",
+  "THEME": "Sustainable Space Technology",
+  "learningPointName": "Causatives (have / get something built)",
+  "learningPointProfile": "grammar_voice",
+  "sourceMode": "library",
+  "sourceTitle": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+  "citations": [
+    {
+      "title": "Kyoto University & Sumitomo Forestry LignoSat Mission",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "In a pioneering leap for sustainable space technology, ingenious engineers at Kyoto University and Sumitomo Forestry have successfully had an unprecedented wooden satellite built for Earth orbit. Named LignoSat, this diminutive marvel is crafted entirely from durable Japanese honoki magnolia wood, relying exclusively on traditional interlocking joinery with zero screws or glue holding its structure together. As humanity accelerates its exploration of the cosmos, orbital congestion and atmospheric pollution caused by defunct spacecraft have increasingly emerged as pressing global concerns that demand radical engineering solutions.",
+    "Conventionally, retired satellites disintegrate upon re-entering Earth's atmosphere, releasing hazardous metallic dust particles that linger indefinitely in the upper stratosphere and potentially disrupt sensitive climate layers. By contrast, when researchers have their wooden spacecraft decommissioned over oceanic expanses, LignoSat burns cleanly and harmlessly into fine wood ash. This brilliant technological triumph demonstrates how ancestral craftsmanship can harmonise seamlessly with hyper-modern aerospace engineering, offering a remarkably elegant blueprint for future eco-conscious missions navigating the fragile celestial commons above our heads.",
+    "Furthermore, rigorous preparatory testing conducted aboard the International Space Station proved that honoki wood exhibits extraordinary resilience against the extreme thermal fluctuations and intense cosmic radiation characteristic of low Earth orbit. The timber showed no measurable deformation, degradation, or structural cracking throughout months of punishing exposure. Encouraged by these stellar results, visionary space agencies worldwide are now looking closely at how they might have similar sustainable crafts engineered for deeper interplanetary exploration, proving that organic materials possess a surprisingly viable future among the stars."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to our advanced space innovation lesson! Let us explore how brilliant engineers had a wooden satellite built to protect our fragile atmosphere.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/japan_wooden_sat.webp"
+  },
+  "formSection": {
+    "profile": "grammar_voice",
+    "headline": "Causatives (have / get something built)",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Causative Pattern",
+        "formula": "Subject + have/get + object + past participle",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "had",
+            "role": "verb"
+          },
+          {
+            "text": "the satellite",
+            "role": "obj"
+          },
+          {
+            "text": "built",
+            "role": "vpp"
+          }
+        ],
+        "examples": [
+          "We had the wooden module constructed.",
+          "She got the spacecraft tested last week."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Past / Future Variation",
+        "formula": "Subject + auxiliary + have/get + object + past participle",
+        "chips": [
+          {
+            "text": "They",
+            "role": "subj"
+          },
+          {
+            "text": "did not have",
+            "role": "aux"
+          },
+          {
+            "text": "it",
+            "role": "obj"
+          },
+          {
+            "text": "launched",
+            "role": "vpp"
+          }
+        ],
+        "examples": [
+          "They did not have the panel installed.",
+          "Will you get the prototype finished?"
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_voice",
+    "stops": [
+      {
+        "label": "Arranging a Service",
+        "tense": "Present Simple",
+        "sentence": "They have the satellite built by experts.",
+        "note": "Use this when you arrange for someone else to do a job for you instead of doing it yourself."
+      },
+      {
+        "label": "Completed Action",
+        "tense": "Past Simple",
+        "sentence": "Kyoto University had LignoSat constructed.",
+        "note": "Focuses on the finished result of a service you commissioned in the past."
+      },
+      {
+        "label": "Future Project",
+        "tense": "Future Modal",
+        "sentence": "They will get the next rocket prepared.",
+        "note": "Describes arranging a task to be completed by someone else down the line."
+      }
+    ],
+    "registerVariants": [
+      "We had the wooden casing built in Kyoto.",
+      "They got the aerospace prototype assembled quickly.",
+      "The researchers will have the sensors calibrated tomorrow."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "The university ",
+      "answer": "had",
+      "after": " the wooden satellite built by skilled craftsmen.",
+      "choices": [
+        "had",
+        "has",
+        "having"
+      ],
+      "why": "We use the past tense 'had' to match the completed historical project described."
+    },
+    {
+      "before": "They are planning to ",
+      "answer": "get",
+      "after": " the new solar panel installed next week.",
+      "choices": [
+        "get",
+        "got",
+        "getting"
+      ],
+      "why": "After the infinitive marker 'to', we use the base form 'get'."
+    },
+    {
+      "before": "She ",
+      "answer": "had",
+      "after": " her research paper reviewed before submission.",
+      "choices": [
+        "had",
+        "did",
+        "made"
+      ],
+      "why": "The causative structure requires 'had' followed by the object and past participle."
+    },
+    {
+      "before": "Will you ",
+      "answer": "have",
+      "after": " the telemetry data analysed by Friday?",
+      "choices": [
+        "have",
+        "had",
+        "has"
+      ],
+      "why": "In interrogative clauses with 'will', the auxiliary is followed by base verb 'have'."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "They had the satellite built by experts.",
+      "zoneA": "They built it themselves",
+      "zoneB": "They arranged for experts to build it",
+      "answer": "B",
+      "why": "The causative structure indicates outsourcing the work to a third party."
+    },
+    {
+      "sentence": "She got her laptop repaired.",
+      "zoneA": "She fixed the laptop herself",
+      "zoneB": "A technician fixed the laptop for her",
+      "answer": "B",
+      "why": "Using 'got' with a past participle means someone else performed the service."
+    },
+    {
+      "sentence": "We had our house painted.",
+      "zoneA": "Professional painters did the work",
+      "zoneB": "We bought brushes and painted it",
+      "answer": "A",
+      "why": "The causative 'had' implies professional or commissioned execution."
+    },
+    {
+      "sentence": "He will get his passport renewed.",
+      "zoneA": "He will issue the passport himself",
+      "zoneB": "An official agency will renew it for him",
+      "answer": "B",
+      "why": "Getting a document renewed means paying or asking an authority to do it."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Use causative 'had'",
+      "before": [
+        "Experts",
+        "built",
+        "the",
+        "satellite",
+        "for",
+        "them."
+      ],
+      "after": [
+        "They",
+        "had",
+        "the",
+        "satellite",
+        "built."
+      ],
+      "changed": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "cue": "Use causative 'got'",
+      "before": [
+        "Mechanics",
+        "repaired",
+        "the",
+        "spacecraft.",
+        "",
+        ""
+      ],
+      "after": [
+        "They",
+        "got",
+        "the",
+        "spacecraft",
+        "repaired.",
+        ""
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    },
+    {
+      "cue": "Use causative 'have'",
+      "before": [
+        "Technicians",
+        "tested",
+        "the",
+        "timber.",
+        "",
+        ""
+      ],
+      "after": [
+        "We",
+        "had",
+        "the",
+        "timber",
+        "tested.",
+        ""
+      ],
+      "changed": [
+        0,
+        1
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What primary material was used to craft LignoSat?",
+      "options": [
+        "Aluminium alloy",
+        "Japanese honoki magnolia wood",
+        "Carbon fibre composite",
+        "Titanium plating"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 1,
+      "question": "What structural technique was employed instead of screws or glue?",
+      "options": [
+        "Traditional interlocking joinery",
+        "High-grade steel bolting",
+        "Industrial epoxy bonding",
+        "Laser-welded seams"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "What happens when LignoSat re-enters Earth's atmosphere at mission end?",
+      "options": [
+        "It shatters into sharp metal fragments",
+        "It remains in orbit permanently",
+        "It burns cleanly into fine wood ash",
+        "It sinks intact into the ocean floor"
+      ],
+      "correct": 2
+    },
+    {
+      "clip": 3,
+      "question": "Where was the preparatory durability testing of the timber conducted?",
+      "options": [
+        "A deep underground laboratory",
+        "The International Space Station",
+        "A desert research facility",
+        "An oceanic testing rig"
+      ],
+      "correct": 1
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Which sentence correctly uses the causative structure?",
+      "options": [
+        "They had built the satellite themselves.",
+        "They had the satellite built by experts.",
+        "They had building the satellite."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "The university successfully ",
+      "options": [
+        "had",
+        "did",
+        "made"
+      ],
+      "answer": "had",
+      "after": " the satellite constructed."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "What is the primary ecological benefit of a wooden satellite upon re-entry?",
+      "options": [
+        "It produces hazardous metallic dust.",
+        "It burns cleanly without leaving metallic pollutants.",
+        "It survives atmospheric entry intact."
+      ],
+      "correct": 1
+    },
+    {
+      "kind": "dropdown",
+      "before": "She will ",
+      "options": [
+        "get",
+        "got",
+        "getting"
+      ],
+      "answer": "get",
+      "after": " the timber panels tested tomorrow."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Engineers built ",
+      "answer": "the satellite",
+      "after": " for the university.",
+      "choices": [
+        "the satellite",
+        "satellite",
+        "a satellite"
+      ]
+    },
+    {
+      "before": "The university had ",
+      "answer": "the satellite",
+      "after": " built.",
+      "choices": [
+        "the satellite",
+        "satellite",
+        "satellites"
+      ]
+    },
+    {
+      "before": "They got ",
+      "answer": "the timber",
+      "after": " tested aboard the ISS.",
+      "choices": [
+        "the timber",
+        "timber",
+        "timbers"
+      ]
+    },
+    {
+      "before": "We will have ",
+      "answer": "the prototype",
+      "after": " assembled next week.",
+      "choices": [
+        "the prototype",
+        "prototype",
+        "prototypes"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "They",
+        "had",
+        "the",
+        "satellite",
+        "built"
+      ],
+      "hint": "Causative structure for commissioning construction"
+    },
+    {
+      "target": [
+        "Honoki",
+        "wood",
+        "burns",
+        "cleanly",
+        "in",
+        "orbit"
+      ],
+      "hint": "Eco-friendly re-entry behaviour"
+    },
+    {
+      "target": [
+        "Engineers",
+        "used",
+        "traditional",
+        "interlocking",
+        "joinery"
+      ],
+      "hint": "Method of connecting wood without glue"
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "LignoSat uses traditional metal screws and industrial glue in its construction.",
+      "answer": false,
+      "explain": "LignoSat is crafted using traditional interlocking joinery with zero screws or glue."
+    },
+    {
+      "statement": "Honoki magnolia wood proved resilient against cosmic radiation during tests on the ISS.",
+      "answer": true,
+      "explain": "Preparatory testing aboard the ISS showed the timber exhibited extraordinary resilience against thermal fluctuations and radiation."
+    },
+    {
+      "statement": "Conventional satellites release metallic dust particles when they disintegrate in the atmosphere.",
+      "answer": true,
+      "explain": "Traditional satellites leave hazardous metallic dust lingering indefinitely in the upper stratosphere."
+    },
+    {
+      "statement": "The causative structure 'have something built' means you perform the manual labor yourself.",
+      "answer": false,
+      "explain": "Causatives indicate that you arrange for someone else to carry out a service for you."
+    }
+  ],
+  "discussionQuestions": [
+    "How might the normalisation of wooden satellites transform the future of sustainable aerospace engineering?",
+    "What are the primary environmental advantages of replacing metallic spacecraft components with organic materials?",
+    "In what other high-tech industries could ancestral craftsmanship and traditional joinery be successfully revived?",
+    "How does orbital congestion threaten modern telecommunications, and what measures can space agencies take to mitigate it?"
+  ],
+  "starterPhrases": [
+    "From my perspective, using wood in space technology …",
+    "It is fascinating how traditional joinery …",
+    "One major advantage of wooden satellites is that …"
+  ],
+  "vocabulary": [
+    {
+      "word": "pioneering",
+      "pos": "adjective",
+      "ipa": "paɪəˈnɪərɪŋ",
+      "definition": "Involving new ideas or methods that never existed before.",
+      "exampleSentence": "Kyoto University launched a _____ satellite into Earth orbit.",
+      "originLanguage": "French",
+      "etymologyNote": "Derived from Old French pionier, meaning foot soldier or explorer.",
+      "components": {
+        "prefix": null,
+        "root": "pioneer",
+        "infix": null,
+        "suffix": "ing"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Introducing new and better methods or ideas.",
+          "example": "Their pioneering research changed the industry.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "diminutive",
+      "pos": "adjective",
+      "ipa": "dɪˈmɪn.jʊ.tɪv",
+      "definition": "Extremely or unusually small in size.",
+      "exampleSentence": "The _____ satellite orbited the Earth quietly.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin diminutivus, meaning lessening.",
+      "components": {
+        "prefix": null,
+        "root": "minutus",
+        "infix": null,
+        "suffix": "ive"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Very small.",
+          "example": "A diminutive figure walked across the stage.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "congested",
+      "pos": "adjective",
+      "ipa": "kənˈdʒɛstɪd",
+      "definition": "Blocked up or crowded with too much traffic or material.",
+      "exampleSentence": "Orbital space has become increasingly _____ with defunct debris.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin congestus, past participle of congerere (to heap together).",
+      "components": {
+        "prefix": "con",
+        "root": "gest",
+        "infix": null,
+        "suffix": "ed"
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Overcrowded or congested.",
+          "example": "The highway was heavily congested during rush hour.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "resilience",
+      "pos": "noun",
+      "ipa": "rɪˈzɪl.jəns",
+      "definition": "The capacity to recover quickly from tough conditions or damage.",
+      "exampleSentence": "Honoki wood demonstrated remarkable _____ against cosmic radiation.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin resilire, meaning to recoil or rebound.",
+      "components": {
+        "prefix": "re",
+        "root": "sil",
+        "infix": null,
+        "suffix": "ence"
+      },
+      "allMeanings": [
+        {
+          "pos": "noun",
+          "definition": "The ability to spring back or recover.",
+          "example": "Her mental resilience helped her overcome the crisis.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "decommission",
+      "pos": "verb",
+      "ipa": "diː.kəˈmɪʃ.ən",
+      "definition": "To officially take something out of service or active use.",
+      "exampleSentence": "Researchers will safely _____ the satellite at the end of its mission.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Formed from dis- (reversal) plus commission.",
+      "components": {
+        "prefix": "de",
+        "root": "commission",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To withdraw from active service.",
+          "example": "The navy decided to decommission the old vessel.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "harmonise",
+      "pos": "verb",
+      "ipa": "ˈhɑː.mə.naɪz",
+      "definition": "To make or be consistent and compatible with something else.",
+      "exampleSentence": "Traditional craftsmanship can _____ seamlessly with modern aerospace engineering.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from Greek harmonia, meaning joint or agreement.",
+      "components": {
+        "prefix": null,
+        "root": "harmoni",
+        "infix": null,
+        "suffix": "ise"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "To form a pleasing and consistent whole.",
+          "example": "The new architecture harmonises with the historic town.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

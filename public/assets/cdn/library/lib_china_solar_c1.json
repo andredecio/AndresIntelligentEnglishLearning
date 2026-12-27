@@ -1,0 +1,633 @@
+{
+  "lessonId": "lib_china_solar_c1",
+  "isPublicLibrary": true,
+  "storySlug": "china_solar",
+  "region": "China",
+  "countryTag": "China · East Asia",
+  "heroImageUrl": "/assets/cdn/library/covers/china_solar.webp",
+  "TITLE": "China's Great Solar Wall Turns the Desert Green",
+  "CEFR_LEVEL": "C1",
+  "THEME": "Clean Energy & Desert Greening",
+  "learningPointName": "Participle Clauses",
+  "learningPointProfile": "grammar_clause",
+  "sourceMode": "library",
+  "sourceTitle": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+  "citations": [
+    {
+      "title": "Agrivoltaics & Desert Greening Report (Qinghai & Inner Mongolia)",
+      "uri": "https://ailearningeducation.com/starter-library.html"
+    }
+  ],
+  "Main_Text": [
+    "Across Qinghai's Talatan plateau and Inner Mongolia's Kubuqi desert in China, vast rows of blue solar panels generate clean electricity while shading the hot desert sand. Spanning harsh arid terrain, these monumental installations harness intense sunlight to power thriving communities. Generating renewable electricity, the array simultaneously transforms local ecosystems through ingenious environmental engineering.",
+    "Reducing wind speeds and mitigating water evaporation, the towering photovoltaic structures allow grass coverage to surge up to eighty percent in specialized ecological parks. Shielded from scorching midday heat, barren land morphs organically into lush green pasture where local herders safely graze thousands of sheep underneath the panels. Benefiting both energy production and agriculture, this harmonious initiative exemplifies sustainable regional development.",
+    "Challenging traditional perceptions of barren wastelands, this ambitious green wall demonstrates how modern technology can successfully reverse desertification. Revitalising once-sterile soil, the project proves that ecological restoration and industrial progress can coexist seamlessly. Inspiring global policymakers, these sun-drenched initiatives illuminate a remarkably hopeful pathway toward a balanced ecological future worldwide."
+  ],
+  "enabledTabs": [
+    "first",
+    "a_form",
+    "b_meaning",
+    "transform",
+    "c_prac_form",
+    "d_prac_meaning",
+    "e_reading",
+    "f_listening",
+    "g_comp",
+    "k_gap_text",
+    "l_true_false",
+    "h_quiz",
+    "i_gap_sent",
+    "j_unscramble",
+    "n_flashcards",
+    "o_img_match",
+    "p_wordsearch",
+    "q_crossword",
+    "r_cipher",
+    "m_wheel"
+  ],
+  "evocation": {
+    "welcomeScript": "Welcome to today's advanced lesson on China's magnificent solar wall! Let us explore how brilliant engineering transforms barren deserts into flourishing green pastures.",
+    "studioBackdropUrl": "/assets/cdn/library/covers/china_solar.webp"
+  },
+  "formSection": {
+    "profile": "grammar_clause",
+    "headline": "Participle Clauses",
+    "views": [
+      {
+        "key": "affirm",
+        "label": "Present Participle (-ing)",
+        "formula": "V-ing ... , [Main Clause]",
+        "chips": [
+          {
+            "text": "Generating",
+            "role": "verb"
+          },
+          {
+            "text": "power",
+            "role": "obj"
+          },
+          {
+            "text": "clean electricity",
+            "role": "obj"
+          }
+        ],
+        "examples": [
+          "Generating renewable electricity, the array transforms local ecosystems."
+        ]
+      },
+      {
+        "key": "neg",
+        "label": "Past Participle (-ed)",
+        "formula": "V-ed ... , [Main Clause]",
+        "chips": [
+          {
+            "text": "Shielded",
+            "role": "verb"
+          },
+          {
+            "text": "from heat",
+            "role": "obj"
+          },
+          {
+            "text": "the land",
+            "role": "subj"
+          }
+        ],
+        "examples": [
+          "Shielded from scorching heat, barren land morphs into lush pasture."
+        ]
+      }
+    ]
+  },
+  "meaningSection": {
+    "profile": "grammar_clause",
+    "stops": [
+      {
+        "label": "Simultaneous Action",
+        "tense": "Present Participle",
+        "sentence": "Spanning harsh arid terrain, these installations harness intense sunlight.",
+        "note": "Use an -ing verb to show two things happening at the exact same time."
+      },
+      {
+        "label": "Result or Consequence",
+        "tense": "Present Participle",
+        "sentence": "Reducing wind speeds, the structures allow grass coverage to surge.",
+        "note": "Use an -ing verb to show the direct result of the main action."
+      },
+      {
+        "label": "Passive Condition",
+        "tense": "Past Participle",
+        "sentence": "Shielded from scorching heat, barren land morphs organically.",
+        "note": "Use an -ed verb to show something is receiving the action or protected."
+      }
+    ],
+    "registerVariants": [
+      "Because the panels reduce wind, grass coverage surges.",
+      "Reducing wind speeds, the panels allow grass coverage to surge.",
+      "Wind speeds being reduced by panels, grass coverage surges."
+    ]
+  },
+  "practiceFormItems": [
+    {
+      "before": "_____ clean electricity, the array transforms local ecosystems.",
+      "answer": "Generating",
+      "after": "",
+      "choices": [
+        "Generating",
+        "Generated",
+        "To generate"
+      ],
+      "why": "We use the present participle (-ing) to describe an active simultaneous action."
+    },
+    {
+      "before": "_____ from scorching midday heat, barren land morphs into pasture.",
+      "answer": "Shielded",
+      "after": "",
+      "choices": [
+        "Shielding",
+        "Shielded",
+        "Shield"
+      ],
+      "why": "We use the past participle (-ed) to show that the land receives the protection."
+    },
+    {
+      "before": "_____ wind speeds, the towering structures allow grass to surge.",
+      "answer": "Reducing",
+      "after": "",
+      "choices": [
+        "Reduce",
+        "Reduced",
+        "Reducing"
+      ],
+      "why": "The active participle 'Reducing' explains the ongoing causal effect."
+    },
+    {
+      "before": "_____ once-sterile soil, the project proves ecological restoration works.",
+      "answer": "Revitalising",
+      "after": "",
+      "choices": [
+        "Revitalise",
+        "Revitalised",
+        "Revitalising"
+      ],
+      "why": "The present participle (-ing) connects the action directly to the main clause."
+    }
+  ],
+  "practiceMeaningCards": [
+    {
+      "sentence": "Spanning harsh arid terrain, these installations harness sunlight.",
+      "zoneA": "The installations cover the terrain",
+      "zoneB": "The installations are flat surfaces",
+      "answer": "A",
+      "why": "'Spanning' means extending across or covering an area."
+    },
+    {
+      "sentence": "Shielded from scorching heat, the land morphs into pasture.",
+      "zoneA": "The land is protected from heat",
+      "zoneB": "The land creates extreme heat",
+      "answer": "A",
+      "why": "'Shielded' means protected from something harmful."
+    },
+    {
+      "sentence": "Reducing wind speeds, the panels allow grass to grow.",
+      "zoneA": "The panels actively lower wind speed",
+      "zoneB": "The panels increase wind speed",
+      "answer": "A",
+      "why": "'Reducing' indicates the active lowering of intensity."
+    },
+    {
+      "sentence": "Revitalising once-sterile soil, the project proves success.",
+      "zoneA": "The soil is given new life",
+      "zoneB": "The soil is completely destroyed",
+      "answer": "A",
+      "why": "'Revitalising' means bringing back to life or vigour."
+    }
+  ],
+  "transforms": [
+    {
+      "cue": "Change to a participle clause starting with Reducing",
+      "before": [
+        "Because",
+        "the",
+        "panels",
+        "reduce",
+        "wind,",
+        "grass",
+        "coverage",
+        "surges."
+      ],
+      "after": [
+        "Reducing",
+        "wind,",
+        "grass",
+        "coverage",
+        "surges."
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "cue": "Change to a participle clause starting with Shielded",
+      "before": [
+        "Since",
+        "it",
+        "is",
+        "shielded",
+        "from",
+        "heat,",
+        "land",
+        "morphs."
+      ],
+      "after": [
+        "Shielded",
+        "from",
+        "heat,",
+        "land",
+        "morphs."
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "cue": "Change to a participle clause starting with Generating",
+      "before": [
+        "As",
+        "they",
+        "generate",
+        "electricity,",
+        "they",
+        "transform",
+        "ecosystems."
+      ],
+      "after": [
+        "Generating",
+        "electricity,",
+        "they",
+        "transform",
+        "ecosystems."
+      ],
+      "changed": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "comprehensionItems": [
+    {
+      "clip": 1,
+      "question": "What primary dual function do the solar panels serve in the desert?",
+      "options": [
+        "Generating clean electricity while shading the hot sand",
+        "Extracting underground water and creating salt flats",
+        "Producing wind power and housing local tourists",
+        "Reflecting sunlight away to cool the upper atmosphere"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 2,
+      "question": "By what percentage has grass coverage surged in specialized ecological parks?",
+      "options": [
+        "Up to twenty percent",
+        "Up to eighty percent",
+        "Exactly one hundred percent",
+        "Roughly five percent"
+      ],
+      "correct": 1
+    },
+    {
+      "clip": 2,
+      "question": "Who safely grazes their animals underneath the protective panels?",
+      "options": [
+        "Local herders with thousands of sheep",
+        "Nomadic camel traders",
+        "Government agricultural inspectors",
+        "International wildlife rangers"
+      ],
+      "correct": 0
+    },
+    {
+      "clip": 3,
+      "question": "What broader environmental phenomenon does this ambitious project successfully reverse?",
+      "options": [
+        "Ocean acidification",
+        "Deforestation",
+        "Desertification",
+        "Urban sprawl"
+      ],
+      "correct": 2
+    }
+  ],
+  "quizItems": [
+    {
+      "kind": "mcq",
+      "prompt": "Choose the correct participle clause to complete the sentence: _____ intensive sunlight, the panels produce massive amounts of power.",
+      "options": [
+        "Harnessing",
+        "Harnessed",
+        "To harness"
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "_____ by the shade of the panels, the grass thrives despite intense heat",
+      "options": [
+        "Protected",
+        "Protecting",
+        "Protect"
+      ],
+      "answer": "Protected",
+      "after": "."
+    },
+    {
+      "kind": "mcq",
+      "prompt": "Select the grammatically accurate participle clause:",
+      "options": [
+        "Exemplifying sustainable development, this initiative inspires global leaders.",
+        "Exemplify sustainable development, this initiative inspires global leaders.",
+        "Exemplified sustainable development, this initiative inspires global leaders."
+      ],
+      "correct": 0
+    },
+    {
+      "kind": "dropdown",
+      "before": "_____ local ecosystems, the solar array proves industry and nature can coexist",
+      "options": [
+        "Transforming",
+        "Transformed",
+        "Transform"
+      ],
+      "answer": "Transforming",
+      "after": "."
+    }
+  ],
+  "bridgeSteps": [
+    {
+      "before": "Because it spans harsh terrain, the installation harnesses sunlight. -> _____ harsh terrain, the installation harnesses sunlight.",
+      "answer": "Spanning",
+      "after": "",
+      "choices": [
+        "Spanning",
+        "Spanned",
+        "Span"
+      ]
+    },
+    {
+      "before": "Because it reduces wind speed, the array helps grass grow. -> _____ wind speed, the array helps grass grow.",
+      "answer": "Reducing",
+      "after": "",
+      "choices": [
+        "Reducing",
+        "Reduced",
+        "Reduce"
+      ]
+    },
+    {
+      "before": "Since it is shielded from the sun, the soil retains moisture. -> _____ from the sun, the soil retains moisture.",
+      "answer": "Shielded",
+      "after": "",
+      "choices": [
+        "Shielding",
+        "Shielded",
+        "Shield"
+      ]
+    },
+    {
+      "before": "As it revitalises sterile land, the project inspires hope. -> _____ sterile land, the project inspires hope.",
+      "answer": "Revitalising",
+      "after": "",
+      "choices": [
+        "Revitalising",
+        "Revitalised",
+        "Revitalise"
+      ]
+    }
+  ],
+  "unscrambleItems": [
+    {
+      "target": [
+        "Spanning",
+        "harsh",
+        "arid",
+        "terrain,",
+        "these",
+        "installations",
+        "harness",
+        "sunlight"
+      ],
+      "hint": "Put the present participle clause and main sentence in order."
+    },
+    {
+      "target": [
+        "Reducing",
+        "wind",
+        "speeds,",
+        "the",
+        "structures",
+        "allow",
+        "grass",
+        "to",
+        "surge"
+      ],
+      "hint": "Unscramble the clause showing simultaneous environmental impact."
+    },
+    {
+      "target": [
+        "Shielded",
+        "from",
+        "scorching",
+        "heat,",
+        "barren",
+        "land",
+        "morphs",
+        "into",
+        "pasture"
+      ],
+      "hint": "Order the past participle clause describing protected land."
+    }
+  ],
+  "trueFalseItems": [
+    {
+      "statement": "The solar panels in Talatan and Kubuqi generate clean electricity while shading the desert sand.",
+      "answer": true,
+      "explain": "The text confirms vast rows of blue solar panels generate clean electricity while shading the hot sand."
+    },
+    {
+      "statement": "Grass coverage has decreased due to increased wind evaporation under the panels.",
+      "answer": false,
+      "explain": "Grass coverage has actually surged up to eighty percent because the panels reduce wind and water evaporation."
+    },
+    {
+      "statement": "Local herders safely graze thousands of sheep underneath the solar panels.",
+      "answer": true,
+      "explain": "The narrative notes that herders safely graze thousands of sheep underneath the panels on lush green pasture."
+    },
+    {
+      "statement": "The project demonstrates that industrial progress and ecological restoration are entirely incompatible.",
+      "answer": false,
+      "explain": "The project proves the exact opposite: ecological restoration and industrial progress can coexist seamlessly."
+    }
+  ],
+  "discussionQuestions": [
+    "How can large-scale renewable energy installations simultaneously combat climate change and local desertification?",
+    "In what ways does combining solar power with sheep grazing challenge traditional views on land use?",
+    "What other arid regions around the world might benefit from adopting a similar 'great solar wall' approach?",
+    "How important is it for modern industrial projects to actively restore local ecosystems rather than just avoid harm?"
+  ],
+  "starterPhrases": [
+    "This ambitious project brilliantly demonstrates how …",
+    "By combining renewable energy with agriculture, we can …",
+    "The use of participle clauses effectively highlights that …"
+  ],
+  "vocabulary": [
+    {
+      "word": "arid",
+      "pos": "adjective",
+      "ipa": "ˈarɪd",
+      "definition": "Very dry and having little or no rain; lacking moisture.",
+      "exampleSentence": "Spanning harsh _____ terrain, these monumental installations harness intense sunlight.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Derived from the Latin word 'aridus', meaning dry or parched.",
+      "components": {
+        "prefix": null,
+        "root": "arid",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "adjective",
+          "definition": "Very dry with little or no rainfall.",
+          "example": "Crops struggle to survive in arid desert conditions.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "harness",
+      "pos": "verb",
+      "ipa": "ˈhɑːnɪs",
+      "definition": "To control and make use of natural resources, especially to produce energy.",
+      "exampleSentence": "These monumental installations _____ intense sunlight to power thriving communities.",
+      "originLanguage": "Old French",
+      "etymologyNote": "From Old French 'harnois', originally referring to gear or armour for men and horses.",
+      "components": {
+        "prefix": null,
+        "root": "harness",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "Control and utilise natural energy or forces.",
+          "example": "Engineers found innovative ways to harness tidal power.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "mitigating",
+      "pos": "verb",
+      "ipa": "ˈmɪtɪɡeɪtɪŋ",
+      "definition": "Making something bad less severe, serious, or painful.",
+      "exampleSentence": "Reducing wind speeds and _____ water evaporation allows grass coverage to surge.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Latin 'mitigare', formed from 'mitis' (gentle) and 'agere' (to make).",
+      "components": {
+        "prefix": null,
+        "root": "mitigat",
+        "infix": null,
+        "suffix": "ing"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "Lessen the severity of something.",
+          "example": "Planting trees helps in mitigating soil erosion.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "morphs",
+      "pos": "verb",
+      "ipa": "mɔːfs",
+      "definition": "Undergoes or causes to undergo a gradual and smooth transformation.",
+      "exampleSentence": "Barren land _____ organically into lush green pasture under the protective panels.",
+      "originLanguage": "Greek",
+      "etymologyNote": "Derived from the ancient Greek word 'morphē', meaning form or shape.",
+      "components": {
+        "prefix": null,
+        "root": "morph",
+        "infix": null,
+        "suffix": "s"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "Transform smoothly from one image or form into another.",
+          "example": "The desolate valley morphs into a vibrant wetland in spring.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "exemplifies",
+      "pos": "verb",
+      "ipa": "ɪɡˈzɛmplɪfʌɪz",
+      "definition": "Serves as a typical example of something; embodies or illustrates.",
+      "exampleSentence": "This harmonious initiative _____ sustainable regional development.",
+      "originLanguage": "Latin",
+      "etymologyNote": "From Medieval Latin 'exemplificare', combining 'exemplum' (example) and 'facere' (to make).",
+      "components": {
+        "prefix": null,
+        "root": "exemplifi",
+        "infix": null,
+        "suffix": "es"
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "Be a typical example of.",
+          "example": "Her outstanding work ethic exemplifies professional dedication.",
+          "isPrimary": true
+        }
+      ]
+    },
+    {
+      "word": "coexist",
+      "pos": "verb",
+      "ipa": "kəʊɪɡˈzɪst",
+      "definition": "Exist at the same time or in the same place peacefully.",
+      "exampleSentence": "The project proves that ecological restoration and industrial progress can _____ seamlessly.",
+      "originLanguage": "Latin",
+      "etymologyNote": "Formed from the prefix 'co-' (together) and Latin 'existere' (to exist).",
+      "components": {
+        "prefix": "co",
+        "root": "exist",
+        "infix": null,
+        "suffix": null
+      },
+      "allMeanings": [
+        {
+          "pos": "verb",
+          "definition": "Live or exist together harmoniously.",
+          "example": "Urban parks allow human recreation and wildlife to coexist.",
+          "isPrimary": true
+        }
+      ]
+    }
+  ]
+}

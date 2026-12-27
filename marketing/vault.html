@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning — Founder Vault</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #040914;
+      color: #f8fafc;
+      line-height: 1.55;
+      padding: 24px 20px 56px;
+      background-image:
+        radial-gradient(80% 45% at 50% 0%, rgba(250, 204, 21, 0.14), rgba(4, 9, 20, 0.96) 72%),
+        url("/assets/marble-clean.webp");
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .hero {
+      padding: 24px 26px; border-radius: 24px;
+      background: rgba(7, 15, 34, 0.90); border: 1px solid rgba(250, 204, 21, 0.34);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .hero-left { display: flex; align-items: center; gap: 16px; }
+    .hero-left img { width: 56px; height: 56px; border-radius: 50%; filter: drop-shadow(0 0 16px rgba(45, 212, 191, 0.65)); }
+    .hero h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { font-size: 14px; color: #cbd5e1; margin-top: 3px; max-width: 720px; }
+    .shelf {
+      background: rgba(7, 15, 34, 0.88); border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: 22px; padding: 20px 22px;
+    }
+    .shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .shelf h2 { font-size: 18px; font-weight: 800; color: #fff; }
+    .shelf-sub { font-size: 13px; color: #94a3b8; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(125, 211, 252, 0.45); }
+    .card.c-gold { border-color: rgba(250, 204, 21, 0.45); }
+    .card.c-teal { border-color: rgba(45, 212, 191, 0.40); }
+    .card.c-blue { border-color: rgba(56, 189, 248, 0.40); }
+    .card.c-orange { border-color: rgba(251, 146, 60, 0.40); }
+    .tag {
+      display: inline-block; width: fit-content; padding: 3px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .t-gold { background: rgba(250,204,21,0.16); border: 1px solid #facc15; color: #fde047; }
+    .t-teal { background: rgba(45,212,191,0.16); border: 1px solid #2dd4bf; color: #5eead4; }
+    .t-blue { background: rgba(56,189,248,0.16); border: 1px solid #38bdf8; color: #7dd3fc; }
+    .t-orange { background: rgba(251,146,60,0.16); border: 1px solid #fb923c; color: #fdba74; }
+    .card h3 { font-size: 17px; font-weight: 800; color: #fff; }
+    .card p { font-size: 13.5px; color: #cbd5e1; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 999px;
+      font-size: 12.8px; font-weight: 700; text-decoration: none; color: #fff;
+      background: linear-gradient(90deg, #0284c7, #0d9488); border: 1px solid rgba(186,230,253,0.5);
+    }
+    .btn.secondary {
+      background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.2); color: #e2e8f0;
+    }
+    abbr { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-left">
+        <img src="/assets/brand/eye-open.webp" alt="AI Learning Eye" />
+        <div>
+          <h1>Founder Vault — Everything You've Built, Permanently Organized</h1>
+          <p>Served permanently from your auto-starting Central Command Hub (<code>127.0.0.1:4177</code>). Every promo film, brainstorm concept, financial model, investor deck, and your personal hands-on <abbr title="Ministry of Transport test — comprehensive pre-launch roadworthiness check">MOT</abbr> checklist stays one click away.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shelf">
+      <div class="shelf-head">
+        <h2>1. Start Here — Hands-On System Mastery &amp; Personal Testing</h2>
+        <span class="shelf-sub">Walk through every functional area yourself at your own pace</span>
+      </div>
+      <div class="cards">
+        <article class="card c-gold">
+          <span class="tag t-gold">Personal Human Checklist · Printable</span>
+          <h3>Founder's Human Pre-Prod <abbr title="Ministry of Transport test — comprehensive pre-launch roadworthiness check">MOT</abbr> Guide</h3>
+          <p>A 20-step plain-English manual walkthrough covering Layer 1 Teacher Studio, Layer 2 Billing &amp; Google Classroom, Layer 3 Student App, and how PME &amp; Marketing Engine actually work — with auto-saving tick boxes.</p>
+          <div class="actions">
+            <a class="btn" href="/vault/mot" target="_blank" rel="noopener">Open Personal MOT Checklist ↗</a>
+          </div>
+        </article>
+
+        <article class="card c-teal">
+          <span class="tag t-teal">Live Automated Walkthrough · 80+ Subtests</span>
+          <h3>Automated Test Requirements Matrix</h3>
+          <p>Every automated subtest mapped 1-to-1 to its plain-English business requirement and exact source line. Click Run to watch the automated system walk through every check live.</p>
+          <div class="actions">
+            <a class="btn" href="/vault/test-matrix" target="_blank" rel="noopener">Open Live Test Matrix ↗</a>
+            <a class="btn secondary" href="/api/test-matrix/markdown" target="_blank" rel="noopener">Markdown Spec ↗</a>
+          </div>
+        </article>
+
+        <article class="card c-orange">
+          <span class="tag t-orange">Regional Partners · 50%–60% Net-Profit Share</span>
+          <h3>Partner Consultation, Heads of Terms &amp; Monitoring Pack</h3>
+          <p>Backup documentation for 1-on-1 business consultations before signing partner agreements: 3-stage vetting &amp; 30-day pilot, UK Heads of Terms outline, and Monthly Progress &amp; Profitability Monitoring Scorecard.</p>
+          <div class="actions">
+            <a class="btn" href="/vault/partner-pack" target="_blank" rel="noopener">Open Partner Consultation Pack ↗</a>
+          </div>
+        </article>
+
+        <article class="card c-blue">
+          <span class="tag t-blue">Command Hub Reference</span>
+          <h3>Executive Command Hub User Guide</h3>
+          <p>Full plain-English reference manual and acronyms glossary for AI Learning Release Testing, Problem Management Engine (<abbr title="Problem Management Engine">PME</abbr>), and Marketing Engine.</p>
+          <div class="actions">
+            <a class="btn" href="/command-guide" target="_blank" rel="noopener">Open Command Guide ↗</a>
+          </div>
+        </article>
+
+        <article class="card c-teal">
+          <span class="tag t-teal">App Manual (Preview)</span>
+          <h3>Teacher &amp; Student Online User Manual</h3>
+          <p>The live user-facing documentation synced directly with Clara &amp; Oliver across Layer 1 and Layer 3.</p>
+          <div class="actions">
+            <a class="btn" href="https://ai-learning-staging-edu.web.app/guide.html" target="_blank" rel="noopener">Open App User Manual ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shelf">
+      <div class="shelf-head">
+        <h2>2. Promotional Video Suite &amp; Global Creative Strategy</h2>
+        <span class="shelf-sub">6 mastered broadcast MP4s + queued concepts &amp; cultural humour playbook</span>
+      </div>
+      <div class="cards">
+        <article class="card c-teal">
+          <span class="tag t-teal">7 Mastered Commercials · 50% Vol Default</span>
+          <h3>Promotional Video Screening Room</h3>
+          <p>Watch, compare, and download all 7 finished films — including <em>The Slump to "Wow!"</em>, <em>Built on All the Masters of the Past</em>, and <em>"Dāi Méng (呆萌)"</em> Chinese Avatar Comedy.</p>
+          <div class="actions">
+            <a class="btn" href="/vault/promo/index.html" target="_blank" rel="noopener">Open Screening Room ↗</a>
+          </div>
+        </article>
+
+        <article class="card c-orange">
+          <span class="tag t-orange">Concepts #5–#10 · 4 Cultural Markets</span>
+          <h3>Concepts &amp; Cross-Cultural Humour Playbook</h3>
+          <p>All your parked creative ideas (<em>90% Buried in Phones</em>, <em>Honoured Asian Teacher</em>, <em>Mongolian Yurt</em>, <em>Mixed-Level Trap</em>) plus Spanish, Portuguese, Chinese &amp; Arabic (<abbr title="Middle East and North Africa">MENA</abbr>) humour rules.</p>
+          <div class="actions">
+            <a class="btn" href="/vault/promo/playbook.html" target="_blank" rel="noopener">Open Creative Playbook ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shelf">
+      <div class="shelf-head">
+        <h2>3. Finance, Founder Runway &amp; Investor Room</h2>
+        <span class="shelf-sub">Real-world cash flow, equity &amp; SEIS planning, and pedagogical proof</span>
+      </div>
+      <div class="cards">
+        <article class="card c-gold">
+          <span class="tag t-gold">Interactive 3 &amp; 6 Month J-Curve</span>
+          <h3>Real-Situation Founder Runway &amp; <abbr title="Profit and Loss">P&amp;L</abbr> Model</h3>
+          <p>Includes your real 20,000 <abbr title="Thai Baht">THB</abbr> living costs (~$588/mo), Google AI Ultra ($250/mo), <abbr title="United Kingdom">UK</abbr> Ltd formation, ramping ads, peak cash cushion, and break-even crossover graphs.</p>
+          <div class="actions">
+            <a class="btn" href="/vault/promo/financial_model.html" target="_blank" rel="noopener">Open Runway &amp; P&amp;L Model ↗</a>
+          </div>
+        </article>
+
+        <article class="card c-blue">
+          <span class="tag t-blue">Investor Handout (v2)</span>
+          <h3>AI Learning Investor Pitch Report</h3>
+          <p>Complete investor briefing weaving your decades of usability/psychology leadership, automated <abbr title="Common European Framework of Reference for Languages">CEFR</abbr> scaling, Day-1 positive unit economics, and equity/dividend proposals.</p>
+          <div class="actions">
+            <a class="btn" href="/vault/reports/AI_Learning_Investor_Report.html" target="_blank" rel="noopener">Open Investor Report ↗</a>
+          </div>
+        </article>
+
+        <article class="card c-teal">
+          <span class="tag t-teal">Pedagogical Proof (A0–C2)</span>
+          <h3><abbr title="Common European Framework of Reference for Languages">CEFR</abbr> A0–C2 Differentiation Matrix</h3>
+          <p>Side-by-side tabular proof showing how one single lesson transforms smoothly across all 7 ability bands from complete beginner (A0) to mastery (C2).</p>
+          <div class="actions">
+            <a class="btn" href="/vault/reports/AI_Learning_CEFR_Differentiation_Comparison.html" target="_blank" rel="noopener">Open CEFR Matrix ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
