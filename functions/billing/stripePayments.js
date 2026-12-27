@@ -1055,7 +1055,7 @@ export const processScheduledTopUps = onSchedule(
     schedule: "0 6 * * *",
     timeZone: "Etc/UTC",
     region: REGION,
-    memory: "256MiB",
+    memory: "512MiB",
     timeoutSeconds: 180
   },
   async () => {
