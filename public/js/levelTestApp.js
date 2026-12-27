@@ -488,10 +488,10 @@ async function renderResult(overrideProfile = null) {
         </div>
         ${!state.currentUser ? `
           <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs text-slate-300">Save your ${esc(profile.overall)} profile &amp; manage your wallet in your account:</span>
+            <span class="text-xs text-slate-300">Create your free account to save your ${esc(profile.overall)} profile &amp; manage your wallet:</span>
             <a href="/AdminSystem.html${state.referrerId ? `?ref=${encodeURIComponent(state.referrerId)}` : ""}"
               class="rounded-full border border-amber-300/45 bg-amber-400/15 px-4 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-400/25">
-              Save Profile &amp; Sign In →
+              Save Profile &amp; Sign Up Free →
             </a>
           </div>
         ` : ""}

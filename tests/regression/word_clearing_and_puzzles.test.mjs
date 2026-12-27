@@ -220,3 +220,29 @@ test("PED-7: A0 beginner zero-explanation guards & Word-Panel avatar stop-on-clo
   assert.match(appSrc, /aiLearning_wcAvatarIntroCount/, "sessionApp must cap Word-Panel avatar intros to 2 opens");
   assert.match(appSrc, /aiLearning:stopGuideVoice.*hidePointer:\s*true/, "closePop() must stop StudentGuide voice and hide pointer immediately");
 });
+
+test("PED-8: Clear-Any-Word universal IPA fallback produces accurate syllables & phonemes for wetlands and compounds", async () => {
+  const {
+    arpabetToCleanIpa,
+    splitIpaIntoTrueSyllables,
+    deriveDeterministicEnglishIpa
+  } = await import("../../functions/lessonStudio/wordClearing.js");
+  const { getPhonemeIDsFromSyllableIPA } = await import("../../functions/helpers/ipaUtils.js");
+
+  // 1. CMUdict ARPAbet -> clean dot-delimited IPA with accurate Maximal Onset syllables
+  const wetlandsIpa = arpabetToCleanIpa("W EH1 T L AE0 N D Z");
+  assert.equal(wetlandsIpa, "ˈwet.lændz");
+  const wetSyls = splitIpaIntoTrueSyllables(wetlandsIpa);
+  assert.deepEqual(wetSyls, ["wet", "lændz"]);
+  assert.deepEqual(getPhonemeIDsFromSyllableIPA(wetSyls[0]), ["w", "e", "t"]);
+  assert.deepEqual(getPhonemeIDsFromSyllableIPA(wetSyls[1]), ["l", "æ", "n", "d", "z"]);
+
+  const occSyls = splitIpaIntoTrueSyllables(arpabetToCleanIpa("AH0 K EY1 ZH AH0 N AH0 L"));
+  assert.deepEqual(occSyls, ["ə", "keɪ", "ʒə", "nəl"]);
+
+  // 2. Deterministic offline G2P fallback guarantees every English word gets syllables & phonemes
+  const offlineWet = deriveDeterministicEnglishIpa("wetlands");
+  const offlineSyls = splitIpaIntoTrueSyllables(offlineWet);
+  assert.ok(offlineSyls.length >= 2, `Expected >=2 syllables for wetlands offline fallback, got ${offlineWet}`);
+  assert.ok(getPhonemeIDsFromSyllableIPA(offlineSyls[0]).length >= 2);
+});

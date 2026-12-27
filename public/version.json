@@ -1,16 +1,16 @@
 {
   "schemaVersion": "ops/v1",
   "tenantId": "ai-learning",
-  "version": "v1.1.1",
-  "gitTag": "v1.1.1",
-  "rollbackTag": "v1.1.0",
-  "deployedAt": "2026-12-27T09:46:00Z",
+  "version": "v1.1.2",
+  "gitTag": "v1.1.2",
+  "rollbackTag": "v1.1.1",
+  "deployedAt": "2026-12-27T15:26:00Z",
   "channel": "production",
   "changelog": [
-    "Official $0.00 Printable CEFR Certificate on /level-test with photorealistic 24K shiny gold-leaf outer margin, gold-trimmed embossed AI Learning Education verification seal, authentic founder handwritten signature, deterministic Verification ID, scannable self-hosted QR code, A4 Landscape PDF print, and 300-DPI PNG download",
-    "4-column horizontal Free Global Lesson Library (/library) with vivid solid CEFR Band + Label cover badges, 4px top level stripes, 24-card Load More pagination, and accent-neutral International English terminology worldwide",
-    "Traffic-light panel shading parity on the Individual Lesson Detail panel (emerald-green for Classroom-synced Courses, warm amber-gold for unsynced attached Courses)",
-    "Updated Google Classroom assignment instructions confirming automatic score registration (removing outdated top-right submit prompt)",
-    "Configurable Daily Auto-Lesson Pipeline locked at 2 global stories/day (14 CEFR A0-C2 lessons/day) with hard daily budget cap"
+    "Added prominent Free Lesson Library entry buttons across all 3 Teacher Studio surfaces: Launch Hub (AdminSystem.html), Courses & Lessons Workspace (ModuleContent.html), and Create New Lesson modal header (LessonBuilderModal.js)",
+    "Eliminated brief Sign-In card flash when navigating back to Hub while already signed in + fixed legacy .jpg marble references to .webp",
+    "Tightened responsive Free Library grid breakpoints (3 columns from 760px for split side-panels, 4 columns from 1080px on standard laptops/desktops)",
+    "Clarified new-user onboarding CTA on CEFR certificate results page to 'Save Profile & Sign Up Free →'",
+    "Upgraded Clear-Any-Word lookupWordClearing with 3-layer $0.00 IPA resolution (Free Dictionary + CMUdict/Datamuse 134k+ words + offline G2P fallback) and automatic healing so compounds/plurals like 'wetlands' always render full Syllables & Phonemes"
   ]
 }

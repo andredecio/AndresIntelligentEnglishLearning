@@ -1,9 +1,10 @@
 # AI Learning (*AI Learning Education Ltd*) — Project Status & Handoff
 
-> **Last Updated:** 2026-12-26 (12:05 ICT)  
+> **Last Updated:** 2026-12-27 (22:26 ICT)  
 > **Repo:** `C:\Users\ACER\AI TEACHING SYSTEM`  
-> **Branches:** Live Production **`main`** (`v1.0.0`, live at `https://ailearningeducation.com` HTTP 200 + HTTPS padlock) · Active Staging **`hotfix/v1.0.1-intake-panel-refresh`** (`dc6862c` + local Founder Vault, `emailNotifier.js` domain update, User ID pill & 8 `Source:` pills, & promo suite)  
-> **Firebase Projects (`.firebaserc`):** `default` = `enduring-victor-460703-a2` (Production) · `staging` = `ai-learning-staging-edu` (Isolated Cloud Staging, created 26 Dec 2026)  
+> **Branches:** Live Production **`main`** (`v1.1.2`, live at `https://ailearningeducation.com` HTTP 200 + HTTPS padlock · rollback tags `v1.1.1`, `v1.1.0`, `v1.0.1-pre-v1.1-live`) · Isolated Staging **`ai-learning-staging-edu`** (`https://ai-learning-staging-edu.web.app`, synchronized at `v1.1.2`)  
+> **Firebase Projects (`.firebaserc`):** `default` = `enduring-victor-460703-a2` (Production) · `staging` = `ai-learning-staging-edu` (Isolated Cloud Staging)  
+> **Latest Release (`v1.1.2`, 27 Dec 2026):** Official `$0.00` printable 24K Gold-Leaf CEFR Certificate (`Andre Decio, B.Sc. (Hons)` handwritten signature + embossed seal + QR), 3–4 column Free Global Library (`/library` — 63 lessons, accent-neutral International English, prominent CEFR badges), Free Library entry buttons across Launch Hub + Studio + Create New Lesson modal, zero Sign-In flash on Hub, Studio traffic-light drawer tinting, automatic Google Classroom score registration copy, universal 3-layer `$0.00` Clear-Any-Word IPA/Syllable/Phoneme resolution (healing compounds/plurals like `wetlands`), Daily Auto-Lesson (`2 stories/day → 14 CEFR lessons`) + Daily Founder Email Briefing pipeline, and deduplicated A→Z Name-searchable Contact Database (`3,171` unique contacts).  
 > **Engineering, Profitability & Living Documentation Rules:** Always read [`GEMINI.md`](./GEMINI.md) alongside this file.
 
 ---

@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (authorizedForAdminSystem) {
                     authSection.style.display = 'none';
                     generatorSection.style.display = 'flex';
-                    if (marbleBg) marbleBg.style.backgroundImage = 'url("assets/marble-streaky-gold.jpg")';
+                    if (marbleBg) marbleBg.style.backgroundImage = 'url("assets/marble-streaky-gold.webp")';
                     loginErrorDiv.textContent = '';
 
                     // Handle return from Stripe Checkout / Card Setup
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     authSection.style.display = 'block';
                     generatorSection.style.display = 'none';
-                    if (marbleBg) marbleBg.style.backgroundImage = 'url("assets/marble-black-gold-prestige.jpg")';
+                    if (marbleBg) marbleBg.style.backgroundImage = 'url("assets/marble-black-gold-prestige.webp")';
                 }
 
             } catch (error) {
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
             authSection.style.display = 'block';
             generatorSection.style.display = 'none';
             const marbleBgOut = document.getElementById('marbleBgLayer');
-            if (marbleBgOut) marbleBgOut.style.backgroundImage = 'url("assets/marble-black-gold-prestige.jpg")';
+            if (marbleBgOut) marbleBgOut.style.backgroundImage = 'url("assets/marble-black-gold-prestige.webp")';
             if (loadingSpinner) {
                 loadingSpinner.classList.add('hidden');
             }

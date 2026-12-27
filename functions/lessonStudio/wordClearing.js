@@ -90,6 +90,7 @@ function normalizeExternalRpIpa(rawIpa) {
     .replace(/^[/[\s]+|[/\]\s]+$/g, "")
     .replace(/\(ɹ\)|\(r\)/g, "")
     .replace(/ɹ/g, "r")
+    .replace(/ɫ/g, "l")
     .replace(/ɐ/g, "ʌ")
     .replace(/ɘ/g, "ə")
     .replace(/ɝ/g, "ɜː")
@@ -103,6 +104,131 @@ function normalizeExternalRpIpa(rawIpa) {
     .replace(/[()_'"\\]/g, "")
     .trim();
   return s;
+}
+
+const ARPABET_TO_IPA = {
+  AA: "ɑː", AE: "æ", AH0: "ə", AH: "ʌ", AO: "ɔː", AW: "aʊ", AY: "aɪ",
+  EH: "e", ER0: "ə", ER: "ɜː", EY: "eɪ", IH: "ɪ", IY0: "i", IY: "iː",
+  OW: "əʊ", OY: "ɔɪ", UH: "ʊ", UW: "uː",
+  B: "b", CH: "tʃ", D: "d", DH: "ð", F: "f", G: "ɡ", HH: "h", JH: "dʒ",
+  K: "k", L: "l", M: "m", N: "n", NG: "ŋ", P: "p", R: "r", S: "s",
+  SH: "ʃ", T: "t", TH: "θ", V: "v", W: "w", Y: "j", Z: "z", ZH: "ʒ"
+};
+
+/**
+ * Converts CMUdict ARPAbet (e.g. "W EH1 T L AE0 N D Z") into clean syllable-dot IPA ("ˈwet.lændz")
+ * using exact symbols from `phonemeData.js` and the Maximal Onset Principle.
+ */
+export function arpabetToCleanIpa(arpabetStr) {
+  const tokens = String(arpabetStr || "").trim().toUpperCase().split(/\s+/).filter(Boolean);
+  if (!tokens.length) return "";
+  const ipaPhones = [];
+  let primaryStressVowelPos = -1;
+  let vowelCount = 0;
+
+  for (const rawTok of tokens) {
+    const m = rawTok.match(/^([A-Z]+)([012])?$/);
+    if (!m) continue;
+    const base = m[1];
+    const stress = m[2] || "";
+    const mapped = (stress === "0" && ARPABET_TO_IPA[`${base}0`]) || ARPABET_TO_IPA[base];
+    if (!mapped) continue;
+    if (stress) {
+      if (stress === "1" && primaryStressVowelPos < 0) primaryStressVowelPos = vowelCount;
+      vowelCount++;
+    }
+    ipaPhones.push(mapped);
+  }
+  if (!ipaPhones.length) return "";
+  const syls = splitIpaIntoTrueSyllables(ipaPhones.join(""));
+  if (!syls.length) return ipaPhones.join("");
+  if (syls.length > 1 && primaryStressVowelPos >= 0 && primaryStressVowelPos < syls.length) {
+    syls[primaryStressVowelPos] = `ˈ${syls[primaryStressVowelPos]}`;
+  }
+  return syls.join(".");
+}
+
+async function fetchDatamuseIpa(word) {
+  const clean = normalizeWordClearingToken(word);
+  if (!clean) return "";
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 2500);
+  try {
+    const res = await fetch(`https://api.datamuse.com/words?sp=${encodeURIComponent(clean)}&md=r&ipa=1&max=3`, {
+      signal: ctrl.signal
+    });
+    if (!res.ok) return "";
+    const arr = await res.json();
+    if (!Array.isArray(arr) || !arr.length) return "";
+    const match = arr.find((it) => String(it?.word || "").toLowerCase() === clean) || null;
+    if (!match || !Array.isArray(match.tags)) return "";
+    const pronTag = match.tags.find((t) => String(t).startsWith("pron:"));
+    if (pronTag) {
+      const ipaFromArpa = arpabetToCleanIpa(String(pronTag).slice(5));
+      if (ipaFromArpa) return ipaFromArpa;
+    }
+    return "";
+  } catch (_) {
+    return "";
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Deterministic $0.00 offline English grapheme-to-phoneme fallback so NO valid English word
+ * ever opens without interactive Syllables & Phonemes even if external dictionaries lack IPA.
+ */
+export function deriveDeterministicEnglishIpa(word) {
+  const clean = normalizeWordClearingToken(word).replace(/-/g, "");
+  if (!clean) return "";
+  const digraphRules = [
+    ["tion", "ʃən"], ["sion", "ʒən"], ["igh", "aɪ"], ["tch", "tʃ"], ["dge", "dʒ"],
+    ["ch", "tʃ"], ["sh", "ʃ"], ["th", "θ"], ["ng", "ŋ"], ["ph", "f"], ["ck", "k"], ["wh", "w"], ["qu", "kw"],
+    ["ee", "iː"], ["ea", "iː"], ["oo", "uː"], ["ai", "eɪ"], ["ay", "eɪ"], ["oa", "əʊ"],
+    ["ou", "aʊ"], ["ow", "aʊ"], ["oi", "ɔɪ"], ["oy", "ɔɪ"], ["aw", "ɔː"], ["au", "ɔː"],
+    ["ar", "ɑː"], ["or", "ɔː"], ["er", "ɜː"], ["ir", "ɜː"], ["ur", "ɜː"]
+  ];
+  const singleMap = {
+    a: "æ", b: "b", c: "k", d: "d", e: "e", f: "f", g: "ɡ", h: "h", i: "ɪ", j: "dʒ",
+    k: "k", l: "l", m: "m", n: "n", o: "ɒ", p: "p", q: "k", r: "r", s: "s", t: "t",
+    u: "ʌ", v: "v", w: "w", x: "ks", y: "i", z: "z"
+  };
+  let out = "";
+  let i = 0;
+  while (i < clean.length) {
+    // Silent final 'e' on multi-letter words (e.g. "lake", "home")
+    if (i === clean.length - 1 && clean[i] === "e" && clean.length > 3 && /[aeiouy]/.test(clean.slice(0, -1))) {
+      break;
+    }
+    let matched = false;
+    for (const [pat, rep] of digraphRules) {
+      if (clean.startsWith(pat, i)) {
+        out += rep;
+        i += pat.length;
+        matched = true;
+        break;
+      }
+    }
+    if (matched) continue;
+    const ch = clean[i];
+    // Collapse doubled consonants (e.g. "tt" -> "t", "ss" -> "s")
+    if (i + 1 < clean.length && clean[i + 1] === ch && !"aeiouy".includes(ch)) {
+      i++;
+      continue;
+    }
+    // Plural/3rd-person -s after voiced sound -> /z/
+    if (i === clean.length - 1 && ch === "s" && clean.length > 2 && /[bdɡlmnrvzaeiouy]$/.test(clean.slice(0, -1))) {
+      out += "z";
+    } else if (ch === "y" && i === 0) {
+      out += "j";
+    } else {
+      out += singleMap[ch] || "";
+    }
+    i++;
+  }
+  const syls = splitIpaIntoTrueSyllables(out);
+  return syls.length ? syls.join(".") : out;
 }
 
 /**
@@ -481,7 +607,12 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
   }
   if (vocabSnap.exists) {
     const existing = vocabSnap.data() || {};
+    const hasPhonology = Boolean(
+      normalizeExternalRpIpa(existing.ipa || existing.IPA || existing.phonetic || "") ||
+      (Array.isArray(existing.MODULEID_ARRAY) && existing.MODULEID_ARRAY.length > 0)
+    );
     const hasRich = Boolean(
+      hasPhonology &&
       (existing.definition || existing.DEFINITION) &&
       Array.isArray(existing.allMeanings) &&
       existing.allMeanings.length > 0 &&
@@ -593,14 +724,19 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
         : seededMeanings
     };
 
-    // Hydrate real British RP IPA & full dictionary meanings at $0.00 if missing, then cache in Firestore forever!
+    // Hydrate real IPA & full dictionary meanings at $0.00 if missing, then cache in Firestore forever!
     let dictHit = null;
+    const hadCachedIpa = Boolean(normalizeExternalRpIpa(merged.ipa || merged.IPA || ""));
     if (!merged.ipa || !merged.definition) {
       dictHit = await fetchFreeDictionaryEntry(word);
-      if (!dictHit) {
+      if (!dictHit || !dictHit.ipa) {
         for (const stem of candidateStemLookups(word).slice(1)) {
-          dictHit = await fetchFreeDictionaryEntry(stem);
-          if (dictHit) break;
+          const stemHit = await fetchFreeDictionaryEntry(stem);
+          if (stemHit) {
+            if (!dictHit) dictHit = stemHit;
+            else if (!dictHit.ipa && stemHit.ipa) dictHit = { ...dictHit, ipa: stemHit.ipa };
+            if (dictHit.ipa && dictHit.definition) break;
+          }
         }
       }
       if (dictHit) {
@@ -617,10 +753,25 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
       }
     }
 
+    // Secondary $0.00 pronunciation lookup (CMUdict via Datamuse — covers 134,000+ compounds & plurals like "wetlands")
+    // followed by deterministic English G2P fallback so EVERY word always has Syllables & Phonemes!
+    let hydratedIpa = normalizeExternalRpIpa(merged.ipa || "");
+    if (!hydratedIpa) {
+      hydratedIpa = await fetchDatamuseIpa(word);
+    }
+    if (!hydratedIpa) {
+      hydratedIpa = deriveDeterministicEnglishIpa(word);
+    }
+    if (hydratedIpa) {
+      merged.ipa = hydratedIpa;
+    }
+
     const sylTree = await resolveCachedSyllableTree(merged, word);
 
-    // Persist newly hydrated dictionary IPA/meanings to `vocabulary/{word}` once for $0.00 instant future lookups
-    if (dictHit && !vocabSnap.exists && (merged.ipa || merged.definition)) {
+    // Persist newly hydrated dictionary IPA/meanings (or heal an existing cached doc that lacked IPA) once for $0.00 future lookups
+    const shouldPersistCache = (dictHit && !vocabSnap.exists && (merged.ipa || merged.definition)) ||
+      (!hadCachedIpa && Boolean(merged.ipa) && sylTree.length > 0);
+    if (shouldPersistCache) {
       const sylIds = sylTree.map((s) => s.id).filter(Boolean);
       await vocabRef.set(
         {
@@ -628,11 +779,11 @@ export const lookupWordClearing = regionalFunctions.https.onCall(async (data, co
           ipa: merged.ipa || "",
           IPA: merged.ipa || "",
           pos: merged.pos || "word",
-          definition: merged.definition || "",
-          exampleSentence: merged.exampleSentence || "",
-          allMeanings: merged.allMeanings || [],
-          etymologyNote: merged.etymologyNote || "",
-          audioUrl: merged.audioUrl || "",
+          ...(merged.definition ? { definition: merged.definition } : {}),
+          ...(merged.exampleSentence ? { exampleSentence: merged.exampleSentence } : {}),
+          ...(Array.isArray(merged.allMeanings) && merged.allMeanings.length ? { allMeanings: merged.allMeanings } : {}),
+          ...(merged.etymologyNote ? { etymologyNote: merged.etymologyNote } : {}),
+          ...(merged.audioUrl ? { audioUrl: merged.audioUrl } : {}),
           ...(sylIds.length ? { MODULEID_ARRAY: sylIds } : {}),
           dictionaryCachedAt: FieldValue.serverTimestamp(),
           updatedAt: FieldValue.serverTimestamp()

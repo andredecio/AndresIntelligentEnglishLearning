@@ -465,6 +465,9 @@ export class LessonBuilderModal {
             <div id="lbmStepLabel" class="lbm-step-pill">Step 1 of 6</div>
           </div>
           <div class="lbm-header-right">
+            <a href="/library" title="Browse &amp; clone from the 63+ Free Global Lesson Library (~80% less)" style="display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border-radius:999px; background:rgba(20,184,166,0.20); border:1px solid rgba(45,212,191,0.55); color:#ccfbf1; font-size:0.78rem; font-weight:600; text-decoration:none; white-space:nowrap; transition:all 0.2s ease;">
+              ✦ Free Library
+            </a>
             <button type="button" id="lbmWalletReadout" title="Open Wallet, Top Up &amp; Currency Settings" style="display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px; background:rgba(37,99,235,0.30); border:1px solid rgba(96,165,250,0.62); color:#eff6ff; box-shadow:0 0 16px rgba(37,99,235,0.24); font-size:0.78rem; font-weight:600; cursor:pointer; transition:all 0.2s ease;">
               Wallet: <strong>$0.00 USD</strong>
             </button>

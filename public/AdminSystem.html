@@ -109,8 +109,8 @@ transition: all 0.24s ease;
 
   <div id="globalAlertMessages" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-rose-500/20 border border-rose-400/50 text-rose-100 text-sm "></div>
 
-  <!-- SIGN-IN SECTION (Centered compact card when signed out) -->
-  <section id="authSection" class="page-foreground w-full max-w-xl glass-card rounded-3xl p-8 sm:p-10 text-center space-y-6">
+  <!-- SIGN-IN SECTION (Hidden initially until auth resolves so signed-in Hub clicks never flash Sign-In) -->
+  <section id="authSection" style="display: none;" class="page-foreground w-full max-w-xl glass-card rounded-3xl p-8 sm:p-10 text-center space-y-6">
     <div class="space-y-2.5">
       <img src="/assets/brand/eye-open.webp?v=eye5" alt="AI Learning" class="w-16 h-16 mx-auto rounded-2xl object-cover brand-eye-hero" />
       <h1 class="text-3xl font-extralight tracking-wide text-white">AI Learning</h1>
@@ -219,11 +219,14 @@ transition: all 0.24s ease;
         Create your own custom-built lesson using the latest articles or videos. Choose your own THEME, Learning Point, and Vocabulary, Quiz, Games, and more for an engaging student experience. Monitor and grade student performance on your Google Classroom. From Lesson Planning to Grading, AI Learning eases your workload.
       </p>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-10 pt-4 w-full">
-        <button id="launchLessonBuilderBtn" data-ti18n="createNewLessonCta" type="button" class="luminous-btn px-10 py-4 sm:py-5 rounded-full text-base sm:text-lg min-w-[260px] w-full sm:w-auto">
+      <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6 pt-4 w-full">
+        <button id="launchLessonBuilderBtn" data-ti18n="createNewLessonCta" type="button" class="luminous-btn px-9 py-4 sm:py-5 rounded-full text-base sm:text-lg min-w-[240px] w-full sm:w-auto">
           ✦ Create New Lesson
         </button>
-        <button id="manageContentBtn" data-ti18n="manageCoursesCta" type="button" class="secondary-pill-btn px-9 py-4 sm:py-5 rounded-full text-base sm:text-lg font-medium min-w-[260px] w-full sm:w-auto">
+        <a href="/library" class="secondary-pill-btn px-8 py-4 sm:py-5 rounded-full text-base sm:text-lg font-medium min-w-[240px] w-full sm:w-auto no-underline text-teal-100 border-teal-400/45 hover:border-teal-300/75 text-center">
+          ✦ Free Lesson Library →
+        </a>
+        <button id="manageContentBtn" data-ti18n="manageCoursesCta" type="button" class="secondary-pill-btn px-8 py-4 sm:py-5 rounded-full text-base sm:text-lg font-medium min-w-[240px] w-full sm:w-auto">
           Manage Courses &amp; Lessons →
         </button>
       </div>
@@ -240,9 +243,9 @@ transition: all 0.24s ease;
 
   <script type="module" src="firebase-services.js"></script>
   <script type="module" src="ui-utilities.js"></script>
-  <script type="module" src="AdminSystem_Auth.js?v=wallet5"></script>
+  <script type="module" src="AdminSystem_Auth.js?v=wallet6"></script>
   <script type="module">
-    import { LessonBuilderModal } from "./js/LessonBuilderModal.js?v=wallet30";
+    import { LessonBuilderModal } from "./js/LessonBuilderModal.js?v=wallet31";
     import { bindHelpMeButton, setGuideContext, resumeGuideIfOpen } from "./js/guideBridge.js?v=avatar13";
     import { initAiLearningOpsBridge } from "./js/telemetryBridge.js";
 
