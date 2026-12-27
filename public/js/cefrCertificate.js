@@ -315,8 +315,8 @@ export function buildCertificateHtml(certData) {
         <div style="margin-bottom:-2px;height:48px;display:flex;align-items:flex-end;">
           <img src="/assets/brand/founder-signature.png?v=sig1" alt="Andre Decio signature" style="max-height:48px;max-width:168px;width:auto;height:auto;object-fit:contain;" />
         </div>
-        <div style="width:205px;border-top:1px solid #64748b;padding-top:4px;font-family:system-ui,-apple-system,sans-serif;">
-          <div style="font-size:11px;font-weight:700;color:#0f172a;">Andre Decio, <abbr title="Bachelor of Science" style="text-decoration:none;cursor:help;">B.Sc.</abbr></div>
+        <div style="width:218px;border-top:1px solid #64748b;padding-top:4px;font-family:system-ui,-apple-system,sans-serif;">
+          <div style="font-size:11px;font-weight:700;color:#0f172a;">Andre Decio, <abbr title="Bachelor of Science with Honours" style="text-decoration:none;cursor:help;">B.Sc. (Hons)</abbr></div>
           <div style="font-size:9.5px;color:#475569;">Founder &amp; Academic Director · AI Learning Education Ltd</div>
         </div>
       </div>
@@ -662,7 +662,7 @@ export async function downloadCertificatePng(
   ctx.textAlign = "left";
   ctx.fillStyle = "#0f172a";
   ctx.font = "700 30px 'Segoe UI', system-ui, sans-serif";
-  ctx.fillText("Andre Decio, B.Sc.", 118, 1498);
+  ctx.fillText("Andre Decio, B.Sc. (Hons)", 118, 1498);
   ctx.fillStyle = "#475569";
   ctx.font = "500 23px 'Segoe UI', system-ui, sans-serif";
   ctx.fillText("Founder & Academic Director · AI Learning Education Ltd", 118, 1534);
